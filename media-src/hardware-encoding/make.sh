@@ -10,29 +10,27 @@ tidy() { # file
   sed -i "s|$WORK|.|g" "$1"
   if grep -q "/home/" "$1"; then echo "$1 still holds a home path" >&2; return 1; fi
 }
-# shape log head passes: the whole log must be what the page cites. head is a regex the first line must match ("" when
-# the log starts with check lines). Every other line is a graph file line or a "pass <check>: " line, and the pass lines
-# number exactly passes. A blank, short or failing log stops the build.
-shape() {
-  local log=$1 head=$2 want=$3 n bad
-  if [ -n "$head" ]; then
-    n=$(grep -cE -- "$head" "$log") || n=0
-    [ "$n" -eq 1 ] || { echo "$log: want one line matching '$head', got $n" >&2; cat "$log" >&2; return 1; }
-    first=$(sed -n 1p "$log")
-    [[ $first =~ $head ]] || { echo "$log: first line '$first' does not match '$head'" >&2; return 1; }
-  fi
-  n=$(grep -cE '^pass [a-z_]+: ' "$log") || n=0
-  [ "$n" -eq "$want" ] || { echo "$log: want $want pass lines, got $n" >&2; cat "$log" >&2; return 1; }
-  bad=$(grep -vE -e '^pass [a-z_]+: ' -e '^\./\.dalcy/(preview/draft\.)?graph\.txt$' ${head:+-e "$head"} "$log") || true
-  [ -z "$bad" ] || { echo "$log: unexpected lines: $bad" >&2; return 1; }
+# exact log regex...: the log must have exactly one line per regex, in order, and each line must match its regex.
+# mapfile reads every line, blank ones included, so a blank, missing, extra or repeated line stops the build.
+exact() {
+  local log=$1 i=0 re
+  shift
+  local -a lines
+  mapfile -t lines < "$log"
+  [ "${#lines[@]}" -eq "$#" ] || { echo "$log: has ${#lines[@]} lines, want $#" >&2; cat "$log" >&2; return 1; }
+  for re in "$@"; do
+    [[ ${lines[$i]} =~ $re ]] || { echo "$log: line $((i + 1)) '${lines[$i]}' does not match '$re'" >&2; return 1; }
+    i=$((i + 1))
+  done
 }
-ok() { # log, head, passes, then the command's arguments; the log holds stdout only
-  local log=$1 head=$2 passes=$3 rc=0
-  shift 3
+ok() { # log, name of an array of line regexes, then the command's arguments; the log holds stdout only
+  local log=$1 rc=0
+  local -n want=$2
+  shift 2
   run "$@" > "$log" || rc=$?
   [ "$rc" -eq 0 ] || { echo "dalcy $* exited $rc, want 0" >&2; return 1; }
   tidy "$log"
-  shape "$log" "$head" "$passes"
+  exact "$log" "${want[@]}"
   cp "$log" "$OUT/$log"
 }
 refuse() { # log, status, expected text, then the command's arguments; the log holds stdout and stderr
@@ -72,14 +70,28 @@ mk() {
 mk h264.dalcy.yaml h264.mp4 960x400 '{codec: h264, hardware: nvenc}' ""
 mk h265.dalcy.yaml h265.mp4 960x400 '{codec: h265, hardware: nvenc}' ""
 cp h264.dalcy.yaml h265.dalcy.yaml "$OUT/"
+# The lines the page cites. A check line names the check and has a message that is not blank; the format line is
+# exact, because the page reads the codec and size from it.
 summary() { printf '^%s\\.dalcy\\.yaml: ok: 1 clips, 96 frames \\(4s\\) at %s, 24 fps$' "$1" "$2"; }
 rendered() { printf '^\\./%s: 96 frames in [0-9]+\\.[0-9]+s$' "$1"; }
-ok check-h264.txt "$(summary h264 960x400)" 0 check -p h264.dalcy.yaml
-ok render-h264.txt "$(rendered 'h264\.mp4')" 8 render -p h264.dalcy.yaml
-ok verify-h264.txt "" 8 verify -p h264.dalcy.yaml h264.mp4
-ok render-h265.txt "$(rendered 'h265\.mp4')" 9 render -p h265.dalcy.yaml
-ok verify-h265.txt "" 9 verify -p h265.dalcy.yaml h265.mp4
-ok draft-h264.txt "$(rendered '\.dalcy/preview/draft\.mp4')" 0 render -p h264.dalcy.yaml --draft
+p() { printf '^pass %s: [^[:space:]].*[^[:space:]]$' "$1"; }
+format() { printf '^pass format: file is 960x400 24 fps %s, aac 48000 Hz 2 ch; output says 960x400 24 fps %s, aac 48000 Hz 2 ch$' "$1" "$1"; }
+CHECK_H264=("$(summary h264 960x400)")
+CHECK_AV1=("$(summary av1 960x400)")
+CHECK_TALL=("$(summary tall 200x1000)")
+VERIFY_H264=("$(p video_length)" "$(p audio_length)" "$(p frame_count)" "$(format h264)" "$(p container)"
+  "$(p black)" "$(p silence)" "$(p cuts)")
+VERIFY_H265=("$(p video_length)" "$(p audio_length)" "$(p frame_count)" "$(format hevc)" "$(p container)"
+  "$(p codec_tag)" "$(p black)" "$(p silence)" "$(p cuts)")
+RENDER_H264=("$(rendered 'h264\.mp4')" '^\./\.dalcy/graph\.txt$' "${VERIFY_H264[@]}")
+RENDER_H265=("$(rendered 'h265\.mp4')" '^\./\.dalcy/graph\.txt$' "${VERIFY_H265[@]}")
+DRAFT_H264=("$(rendered '\.dalcy/preview/draft\.mp4')" '^\./\.dalcy/preview/draft\.graph\.txt$')
+ok check-h264.txt CHECK_H264 check -p h264.dalcy.yaml
+ok render-h264.txt RENDER_H264 render -p h264.dalcy.yaml
+ok verify-h264.txt VERIFY_H264 verify -p h264.dalcy.yaml h264.mp4
+ok render-h265.txt RENDER_H265 render -p h265.dalcy.yaml
+ok verify-h265.txt VERIFY_H265 verify -p h265.dalcy.yaml h265.mp4
+ok draft-h264.txt DRAFT_H264 render -p h264.dalcy.yaml --draft
 
 # --- what ffprobe reads from the files, not dalcy --------------------------------------------------------------------
 # The encoder tag of the picture stream names the encoder that wrote it. Each line must hold every field in full:
@@ -146,7 +158,7 @@ for i in 1 2 3 4 5; do
   tidy "check-av1-$i.txt"
   # A check that exits 0 prints the one summary line; one that exits 1 names the encoder that did not open.
   if [ "$rc" -eq 0 ]; then
-    shape "check-av1-$i.txt" "$(summary av1 960x400)" 0
+    exact "check-av1-$i.txt" "${CHECK_AV1[@]}"
   else
     grep -qF 'output.video.hardware: av1_nvenc does not open on this machine' "check-av1-$i.txt" \
       || { echo "check-av1-$i.txt exited 1 without the open refusal" >&2; cat "check-av1-$i.txt" >&2; exit 1; }
@@ -181,7 +193,7 @@ bad copy 'output.video.hardware' 960x400 '{codec: h264, hardware: nvenc}' $'  co
 # A tall, narrow picture: the full size passes, and the --draft size (480 lines high) is refused.
 mk tall.dalcy.yaml h264.mp4 200x1000 '{codec: h264, hardware: nvenc}' ""
 cp tall.dalcy.yaml "$OUT/tall.dalcy.yaml"
-ok check-tall.txt "$(summary tall 200x1000)" 0 check -p tall.dalcy.yaml
+ok check-tall.txt CHECK_TALL check -p tall.dalcy.yaml
 refuse refuse-tall-draft.txt 1 'the --draft picture' check -p tall.dalcy.yaml --draft
 refuse refuse-tall-render-draft.txt 1 'the --draft picture' render -p tall.dalcy.yaml --draft
 # --chunks with hardware.

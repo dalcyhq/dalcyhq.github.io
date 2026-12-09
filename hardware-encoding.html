@@ -89,7 +89,7 @@ dalcy render -p h264.dalcy.yaml</code></pre>
   <p class="prose"><code>check</code> opened <code>h264_nvenc</code> with one 960x400 picture and printed:</p>
   <pre><code>h264.dalcy.yaml: ok: 1 clips, 96 frames (4s) at 960x400, 24 fps</code></pre>
   <p class="prose"><code>render</code> printed:</p>
-  <pre><code>./h264.mp4: 96 frames in 0.9s
+  <pre><code>./h264.mp4: 96 frames in 1.0s
 ./.dalcy/graph.txt
 pass video_length: picture is 4.000s; the timeline is 4.000s
 pass audio_length: sound is 4.000s; the timeline's mix is 4.000s
@@ -120,7 +120,7 @@ h265.mp4 codec_name=hevc|width=960|height=400|tag:encoder=Lavc63.24.100 hevc_nve
 .dalcy/preview/draft.mp4 codec_name=h264|width=960|height=400|tag:encoder=Lavc63.24.100 h264_nvenc</code></pre>
   <p class="prose">A draft render of the H.264 project uses the <code>p1</code> preset. The project is 400 lines high, under the 480-line draft height, so the draft kept 960x400, as the ffprobe line above shows. It wrote the draft file:</p>
   <pre><code>dalcy render -p h264.dalcy.yaml --draft</code></pre>
-  <pre><code>./.dalcy/preview/draft.mp4: 96 frames in 0.8s
+  <pre><code>./.dalcy/preview/draft.mp4: 96 frames in 0.9s
 ./.dalcy/preview/draft.graph.txt</code></pre>
   <p class="prose">The render times above are one run each of a 4-second project. This page does not compare NVENC speed with software.</p>
 
@@ -139,10 +139,10 @@ h265.mp4 codec_name=hevc|width=960|height=400|tag:encoder=Lavc63.24.100 hevc_nve
 
   <h2 id="av1">AV1</h2>
   <p class="prose">dalcy does not decide from <code>ffmpeg -encoders</code> whether a hardware encoder works. It decides at run time with a real one-picture encode, and refuses with the reason when the encoder cannot open. Whether <code>av1_nvenc</code> opens depends on the machine, the driver and the ffmpeg build.</p>
-  <p class="prose">On 2026-12-09 at 21:48 UTC, on the machine named above, the build ran the same one-picture <code>av1_nvenc</code> encode that dalcy runs, then <code>dalcy check</code> on a copy of the H.264 project with <code>codec: av1</code>, five times, each in a fresh process. All 5 ffmpeg encodes exited 0, and all 5 checks exited 0. This is the build&rsquo;s log:</p>
+  <p class="prose">On 2026-12-09 at 21:54 UTC, on the machine named above, the build ran the same one-picture <code>av1_nvenc</code> encode that dalcy runs, then <code>dalcy check</code> on a copy of the H.264 project with <code>codec: av1</code>, five times, each in a fresh process. All 5 ffmpeg encodes exited 0, and all 5 checks exited 0. This is the build&rsquo;s log:</p>
   <pre><code>ffmpeg -hide_banner -loglevel error -f lavfi -i color=s=960x400:r=30 -frames:v 1 -c:v av1_nvenc -pix_fmt yuv420p -f null -
 dalcy check -p av1.dalcy.yaml</code></pre>
-  <pre><code>date: 2026-12-09T21:48:43Z
+  <pre><code>date: 2026-12-09T21:54:55Z
 gpu, driver: NVIDIA GeForce RTX 4070 SUPER, 610.88
 kernel: 6.6.87.2-microsoft-standard-WSL2
 ffmpeg version n9.1-16-gc287508-whisper-20261209 Copyright (c) 2000-2026 the FFmpeg developers
