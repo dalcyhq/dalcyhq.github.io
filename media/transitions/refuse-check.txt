@@ -1,0 +1,2 @@
+refuse.dalcy.yaml:27:28: error: tracks[1].clips[1].transition.kind: rectcrop paints opaque black where a clip is clear, so it is refused on a video track above the first; use another kind there
+refuse.dalcy.yaml:32:28: error: tracks[1].clips[2].transition.kind: circlecrop paints opaque black where a clip is clear, so it is refused on a video track above the first; use another kind there

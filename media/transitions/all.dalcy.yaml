@@ -1,0 +1,76 @@
+version: 1
+
+output:
+  file: all.mp4
+  size: 480x200
+  fps: 24
+  video: {codec: h264, crf: 30, preset: ultrafast}
+
+media:
+  ship: media/ship.mp4
+  celia: media/celia.mp4
+  thom: media/thom.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: c0, media: ship, in: 0.5s, out: 1.5s}
+      - {id: c1, media: celia, in: 1s, out: 2s, transition: {kind: dissolve, length: 6f}}
+      - {id: c2, media: thom, in: 2s, out: 3s, transition: {kind: wipeleft, length: 6f}}
+      - {id: c3, media: ship, in: 0.5s, out: 1.5s, transition: {kind: wiperight, length: 6f}}
+      - {id: c4, media: celia, in: 1s, out: 2s, transition: {kind: wipeup, length: 6f}}
+      - {id: c5, media: thom, in: 2s, out: 3s, transition: {kind: wipedown, length: 6f}}
+      - {id: c6, media: ship, in: 0.5s, out: 1.5s, transition: {kind: fadeblack, length: 6f}}
+      - {id: c7, media: celia, in: 1s, out: 2s, transition: {kind: fadewhite, length: 6f}}
+      - {id: c8, media: thom, in: 2s, out: 3s, transition: {kind: slideleft, length: 6f}}
+      - {id: c9, media: ship, in: 0.5s, out: 1.5s, transition: {kind: slideright, length: 6f}}
+      - {id: c10, media: celia, in: 1s, out: 2s, transition: {kind: slideup, length: 6f}}
+      - {id: c11, media: thom, in: 2s, out: 3s, transition: {kind: slidedown, length: 6f}}
+      - {id: c12, media: ship, in: 0.5s, out: 1.5s, transition: {kind: circleopen, length: 6f}}
+      - {id: c13, media: celia, in: 1s, out: 2s, transition: {kind: circleclose, length: 6f}}
+      - {id: c14, media: thom, in: 2s, out: 3s, transition: {kind: scatter, length: 6f}}
+      - {id: c15, media: ship, in: 0.5s, out: 1.5s, transition: {kind: circlecrop, length: 6f}}
+      - {id: c16, media: celia, in: 1s, out: 2s, transition: {kind: rectcrop, length: 6f}}
+      - {id: c17, media: thom, in: 2s, out: 3s, transition: {kind: distance, length: 6f}}
+      - {id: c18, media: ship, in: 0.5s, out: 1.5s, transition: {kind: radial, length: 6f}}
+      - {id: c19, media: celia, in: 1s, out: 2s, transition: {kind: smoothleft, length: 6f}}
+      - {id: c20, media: thom, in: 2s, out: 3s, transition: {kind: smoothright, length: 6f}}
+      - {id: c21, media: ship, in: 0.5s, out: 1.5s, transition: {kind: smoothup, length: 6f}}
+      - {id: c22, media: celia, in: 1s, out: 2s, transition: {kind: smoothdown, length: 6f}}
+      - {id: c23, media: thom, in: 2s, out: 3s, transition: {kind: vertopen, length: 6f}}
+      - {id: c24, media: ship, in: 0.5s, out: 1.5s, transition: {kind: vertclose, length: 6f}}
+      - {id: c25, media: celia, in: 1s, out: 2s, transition: {kind: horzopen, length: 6f}}
+      - {id: c26, media: thom, in: 2s, out: 3s, transition: {kind: horzclose, length: 6f}}
+      - {id: c27, media: ship, in: 0.5s, out: 1.5s, transition: {kind: pixelize, length: 6f}}
+      - {id: c28, media: celia, in: 1s, out: 2s, transition: {kind: diagtl, length: 6f}}
+      - {id: c29, media: thom, in: 2s, out: 3s, transition: {kind: diagtr, length: 6f}}
+      - {id: c30, media: ship, in: 0.5s, out: 1.5s, transition: {kind: diagbl, length: 6f}}
+      - {id: c31, media: celia, in: 1s, out: 2s, transition: {kind: diagbr, length: 6f}}
+      - {id: c32, media: thom, in: 2s, out: 3s, transition: {kind: hlslice, length: 6f}}
+      - {id: c33, media: ship, in: 0.5s, out: 1.5s, transition: {kind: hrslice, length: 6f}}
+      - {id: c34, media: celia, in: 1s, out: 2s, transition: {kind: vuslice, length: 6f}}
+      - {id: c35, media: thom, in: 2s, out: 3s, transition: {kind: vdslice, length: 6f}}
+      - {id: c36, media: ship, in: 0.5s, out: 1.5s, transition: {kind: hblur, length: 6f}}
+      - {id: c37, media: celia, in: 1s, out: 2s, transition: {kind: fadegrays, length: 6f}}
+      - {id: c38, media: thom, in: 2s, out: 3s, transition: {kind: wipetl, length: 6f}}
+      - {id: c39, media: ship, in: 0.5s, out: 1.5s, transition: {kind: wipetr, length: 6f}}
+      - {id: c40, media: celia, in: 1s, out: 2s, transition: {kind: wipebl, length: 6f}}
+      - {id: c41, media: thom, in: 2s, out: 3s, transition: {kind: wipebr, length: 6f}}
+      - {id: c42, media: ship, in: 0.5s, out: 1.5s, transition: {kind: squeezeh, length: 6f}}
+      - {id: c43, media: celia, in: 1s, out: 2s, transition: {kind: squeezev, length: 6f}}
+      - {id: c44, media: thom, in: 2s, out: 3s, transition: {kind: zoomin, length: 6f}}
+      - {id: c45, media: ship, in: 0.5s, out: 1.5s, transition: {kind: fadefast, length: 6f}}
+      - {id: c46, media: celia, in: 1s, out: 2s, transition: {kind: fadeslow, length: 6f}}
+      - {id: c47, media: thom, in: 2s, out: 3s, transition: {kind: hlwind, length: 6f}}
+      - {id: c48, media: ship, in: 0.5s, out: 1.5s, transition: {kind: hrwind, length: 6f}}
+      - {id: c49, media: celia, in: 1s, out: 2s, transition: {kind: vuwind, length: 6f}}
+      - {id: c50, media: thom, in: 2s, out: 3s, transition: {kind: vdwind, length: 6f}}
+      - {id: c51, media: ship, in: 0.5s, out: 1.5s, transition: {kind: coverleft, length: 6f}}
+      - {id: c52, media: celia, in: 1s, out: 2s, transition: {kind: coverright, length: 6f}}
+      - {id: c53, media: thom, in: 2s, out: 3s, transition: {kind: coverup, length: 6f}}
+      - {id: c54, media: ship, in: 0.5s, out: 1.5s, transition: {kind: coverdown, length: 6f}}
+      - {id: c55, media: celia, in: 1s, out: 2s, transition: {kind: revealleft, length: 6f}}
+      - {id: c56, media: thom, in: 2s, out: 3s, transition: {kind: revealright, length: 6f}}
+      - {id: c57, media: ship, in: 0.5s, out: 1.5s, transition: {kind: revealup, length: 6f}}
+      - {id: c58, media: celia, in: 1s, out: 2s, transition: {kind: revealdown, length: 6f}}

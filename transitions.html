@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Transitions | dalcy</title>
-<meta name="description" content="Dissolve, wipe, slide, dip to black or white, or open a circle from one shot to the next.">
+<meta name="description" content="Dissolve, wipe, slide, cover or dip from one shot to the next, with a choice of 58 kinds.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dalcy">
 <meta property="og:url" content="https://dalcyhq.github.io/transitions.html">
 <meta property="og:title" content="Transitions | dalcy">
-<meta property="og:description" content="Dissolve, wipe, slide, dip to black or white, or open a circle from one shot to the next.">
+<meta property="og:description" content="Dissolve, wipe, slide, cover or dip from one shot to the next, with a choice of 58 kinds.">
 <meta property="og:image" content="https://dalcyhq.github.io/media/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Transitions | dalcy">
-<meta name="twitter:description" content="Dissolve, wipe, slide, dip to black or white, or open a circle from one shot to the next.">
+<meta name="twitter:description" content="Dissolve, wipe, slide, cover or dip from one shot to the next, with a choice of 58 kinds.">
 <meta name="twitter:image" content="https://dalcyhq.github.io/media/og.png">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
@@ -34,7 +34,7 @@
 </header>
 <main id="main">
   <h1>Transitions</h1>
-  <p class="lead">Dissolve, wipe, slide, dip to black or white, or open a circle from one shot to the next.</p>
+  <p class="lead">Dissolve, wipe, slide, cover or dip from one shot to the next, with a choice of 58 kinds.</p>
 
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
@@ -95,9 +95,11 @@ dalcy still --at 5.25s --json</code></pre>
   <pre><code>edit.dalcy.yaml: ok: 3 clips, 192 frames (8s) at 960x400, 24 fps</code></pre>
   <p class="prose">That is 192 frames: the three clips have 216, and each 12-frame transition takes 12 away.</p>
 
-  <h2>The other kinds</h2>
-  <p class="prose">There are eight more kinds, in three groups. The stills below come from one project with five clips
-  and four transitions of 12 frames each, one still at the middle of each blend.</p>
+  <h2>Dips, slides and circles</h2>
+  <p class="prose">Eight of the kinds are described here, in three groups. Four of them, <code>fadeblack</code>, <code>fadewhite</code>,
+  <code>slideleft</code> and <code>circleopen</code>, have a still of their own. The stills come from one project
+  with five clips and four transitions of 12 frames each, one still at the middle of each blend.
+  <a href="#all-kinds">Every kind has a still further down.</a></p>
   <ul class="prose">
     <li><strong>Dip</strong>: <code>fadeblack</code> and <code>fadewhite</code> fade the first clip to that color, then fade the next clip up from it.</li>
     <li><strong>Slide</strong>: <code>slideleft</code>, <code>slideright</code>, <code>slideup</code> and <code>slidedown</code> push the first clip out of the frame while the next clip moves in behind it. <code>slideleft</code> moves both to the left.</li>
@@ -123,6 +125,52 @@ dalcy still --at 5.25s --json</code></pre>
     <img src="media/transitions/kinds-10.25s.png" width="960" height="400" alt="Thom and Celia in the centre, with the lying man and the armed figure showing through at the left and right edges">
     <figcaption>The frame at 10.25 s, in the middle of <code>circleopen</code>. Thom and Celia fill the centre, and the lying man and the armed figure show through them toward the left and right edges.</figcaption>
   </figure>
+
+  <h2 id="all-kinds">Every kind</h2>
+  <p class="prose"><code>dalcy guide project</code> lists the kinds under &ldquo;Transition kinds&rdquo;. One build read that
+  list and made a project with a clip per kind: 59 clips at 480x200, each 1 s long and each joined to the one before
+  by a 6-frame transition, and one <code>still</code> at the middle frame of each blend. The build stopped unless the list had 58 names and
+  each still reported the frame it was asked for. The names, with the requested time and the returned frame of each still, are in
+  <a href="media/transitions/all-kinds.txt">all-kinds.txt</a>, and the project is
+  <a href="media/transitions/all.dalcy.yaml">all.dalcy.yaml</a>. ffmpeg tiled the 58 stills that dalcy wrote into one sheet and
+  printed each kind&rsquo;s number and name on its tile; the numbers follow the order of the guide&rsquo;s list. This project was
+  checked and still-rendered only: no video render of these 58 blends was made.</p>
+  <pre><code>dalcy guide project
+dalcy check -p all.dalcy.yaml
+dalcy still --at 0.875s -p all.dalcy.yaml --json
+# ... one still per kind, up to
+dalcy still --at 43.625s -p all.dalcy.yaml --json</code></pre>
+  <p class="prose"><code>check</code> printed a warning from dalcy and then its result. The warning is about a render at 1920x1080,
+  and this project is 480x200:</p>
+  <pre><code>all.dalcy.yaml:15:3: warning: tracks: 59 clips and 0 upper video tracks; a render may need more than 3 GB of memory at 1920x1080
+all.dalcy.yaml: ok: 59 clips, 1068 frames (44.5s) at 480x200, 24 fps</code></pre>
+  <p class="prose">The first still, <code>dissolve</code>, is frame 21 (0.875 s). The last, <code>revealdown</code>, is frame 1047 (43.625 s).
+  The same warning is in the <code>--json</code> output of every still.</p>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/transitions/all-kinds.jpg" width="2416" height="2444" alt="A sheet of 58 numbered frames, each from the middle of one transition between shots of Thom, Celia and an armed figure">
+    <figcaption>The middle frame of each of the 58 kinds, numbered in the guide&rsquo;s order, from 1 <code>dissolve</code> to 58 <code>revealdown</code>.
+    Tile 14, <code>scatter</code>, is made of scattered single pixels from both shots. Tile 27, <code>pixelize</code>, is blocks. Tile 36, <code>hblur</code>, is smeared sideways.
+    Tiles 15 and 16, <code>circlecrop</code> and <code>rectcrop</code>, are black at this frame, and tile 44, <code>zoomin</code>, is a flat grey-green.
+    The sheet shows one frame of each kind, not the whole blend.</figcaption>
+  </figure>
+  <p class="prose">The guide says every kind is the FFmpeg <code>xfade</code> transition of the same name, except
+  that <code>dissolve</code> is FFmpeg&rsquo;s <code>fade</code> and <code>scatter</code> is FFmpeg&rsquo;s <code>dissolve</code>. A kind has no settings beyond its name and the <code>length</code>.</p>
+
+  <h2>Kinds that a video track above the first refuses</h2>
+  <p class="prose">The guide says <code>circlecrop</code> and <code>rectcrop</code> paint opaque black where a clip is clear, so they are
+  refused on a video track above the first, and an audio track takes any kind. This project puts both on a second video track:</p>
+  <pre><code>dalcy check -p refuse.dalcy.yaml</code></pre>
+  <p class="prose"><code>check</code> printed these two errors and exited <span class="exit" data-exit="1" data-cmd="dalcy check -p refuse.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>refuse.dalcy.yaml:27:28: error: tracks[1].clips[1].transition.kind: rectcrop paints opaque black where a clip is clear, so it is refused on a video track above the first; use another kind there
+refuse.dalcy.yaml:32:28: error: tracks[1].clips[2].transition.kind: circlecrop paints opaque black where a clip is clear, so it is refused on a video track above the first; use another kind there</code></pre>
+  <p class="prose">The same two kinds on the first track passed <code>check</code> in the 59-clip project above. A second project,
+  <a href="media/transitions/allowed.dalcy.yaml">allowed.dalcy.yaml</a>, has <code>fadeblack</code> on a second video track and <code>circlecrop</code> on an audio track:</p>
+  <pre><code>dalcy check -p allowed.dalcy.yaml</code></pre>
+  <pre><code>allowed.dalcy.yaml: ok: 5 clips, 84 frames (3.5s) at 480x200, 24 fps</code></pre>
+  <p class="prose">The guide also says <code>fadeblack</code> and <code>fadewhite</code> paint their colour over a fully transparent base on a track above the first,
+  so a clear clip there is not clear during the blend. This page measured nothing about that and shows no frame of it.
+  Neither of these two projects was rendered; both were only checked.</p>
 
   <h2>Fade in and fade out</h2>
   <p class="prose">A clip can also fade on its own, with no neighbour. The <code>fade_in</code> and <code>fade_out</code> effects
@@ -157,10 +205,12 @@ dalcy still --at 10.25s -p kinds.dalcy.yaml --json</code></pre>
 
   <h2>What to know</h2>
   <ul class="prose">
-    <li><code>kind</code> is <code>dissolve</code>; <code>wipeleft</code>, <code>wiperight</code>, <code>wipeup</code> or <code>wipedown</code>; <code>slideleft</code>, <code>slideright</code>, <code>slideup</code> or <code>slidedown</code>; <code>fadeblack</code> or <code>fadewhite</code>; or <code>circleopen</code> or <code>circleclose</code>.</li>
+    <li><code>kind</code> is one of the 58 names in <a href="media/transitions/all-kinds-list.txt">all-kinds-list.txt</a>, the list <code>dalcy guide project</code> printed in the build above. <code>dissolve</code> is a crossfade and <code>scatter</code> swaps scattered pixels.</li>
+    <li><code>circlecrop</code> and <code>rectcrop</code> are refused on a video track above the first. An audio track takes any kind.</li>
     <li>A clip with a transition takes no <code>at</code>. Neither clip may be shorter than <code>length</code>, and <code>length</code> is at most 60 s.</li>
     <li>The two transitions of one clip may not overlap.</li>
     <li>The sound is blended too, with ffmpeg's <code>acrossfade</code>, over the same <code>length</code> for every kind.</li>
+    <li>The <a href="guide.html">guide</a> prints the kind list and these notes from the loader&rsquo;s own table (<code>dalcy guide project</code>).</li>
   </ul>
   <nav class="pager" aria-label="Feature pages"><a href="tracks.html">&larr; More tracks</a><a href="features.html">All features</a><a href="keyframes.html">Keyframes &rarr;</a></nav>
   <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>

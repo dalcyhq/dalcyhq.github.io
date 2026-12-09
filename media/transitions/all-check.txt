@@ -1,0 +1,1 @@
+all.dalcy.yaml: ok: 59 clips, 1068 frames (44.5s) at 480x200, 24 fps
