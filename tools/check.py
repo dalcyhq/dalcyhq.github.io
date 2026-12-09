@@ -14,6 +14,8 @@ For every .html file under the repository (outside .git, .worktrees, .tmp, tools
   - every <video> and <img> inside <main> or a card sits in a <figure> or <li> whose credit element
     (class "credit") comes before the media and holds a link to a creativecommons.org license.
 Every top-level page other than index.html must be linked from index.html.
+On a page whose language is English, Han, Hiragana and Katakana characters (text, alt, title, label)
+must sit in an element with a lang attribute that starts with ja.
 A literal backslash followed by n inside <pre> or <code> fails.
 A .dalcy directory anywhere fails (dalcy's scratch files; /.dalcy/ is ignored by git).
 Files over 2 MB fail.
@@ -45,6 +47,11 @@ def is_external(u):
     return bool(urlsplit(u).scheme) or u.startswith("//")
 
 
+CJK = re.compile("[\u3000-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uff66-\uff9f]")
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+TEXT_ATTRS = ("alt", "title", "label", "aria-label", "content")
+
+
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__(convert_charrefs=True)
@@ -61,9 +68,20 @@ class Page(HTMLParser):
         self.video = None      # open <video>: [src, has_track]
         self.videos = []
         self.code_depth = 0    # open <pre>/<code> elements
+        self.langs = []        # (tag, language) of open elements; language is inherited
+        self.page_lang = ""
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "html":
+            self.page_lang = (a.get("lang") or "").lower()
+        lang = (a.get("lang") or (self.langs[-1][1] if self.langs else self.page_lang)).lower()
+        if self.page_lang.startswith("en") and not lang.startswith("ja"):
+            for k in TEXT_ATTRS:
+                if CJK.search(a.get(k) or "") and not (tag == "meta" and k == "content" and a.get("name") != "description"):
+                    err(f"{self.path}: <{tag} {k}> has Japanese or Chinese text and no lang=ja")
+        if tag not in VOID:
+            self.langs.append((tag, lang))
         if tag in ("pre", "code"):
             self.code_depth += 1
         if tag in ("figure", "li"):
@@ -119,6 +137,8 @@ class Page(HTMLParser):
             err(f"{self.path}: has a style attribute")
 
     def handle_endtag(self, tag):
+        if tag not in VOID and self.langs and self.langs[-1][0] == tag:
+            self.langs.pop()
         if tag in ("pre", "code") and self.code_depth:
             self.code_depth -= 1
         if self.credit_tag and tag == self.credit_tag:
@@ -134,6 +154,9 @@ class Page(HTMLParser):
             self.in_title = False
 
     def handle_data(self, data):
+        lang = self.langs[-1][1] if self.langs else self.page_lang
+        if self.page_lang.startswith("en") and not lang.startswith("ja") and CJK.search(data):
+            err(f"{self.path}: Japanese or Chinese text without lang=ja: {data.strip()[:30]!r}")
         if self.code_depth and "\\n" in data:
             err(f"{self.path}: a literal backslash-n inside <pre> or <code>; use a real newline")
         if self.in_title:
