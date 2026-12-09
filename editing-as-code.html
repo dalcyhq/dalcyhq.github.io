@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Editing as code | dalcy</title>
 <meta name="description" content="Editing as Code (EaC) is how an agent edits with dalcy: the agent writes the edit as a YAML file, and dalcy checks it, renders it with ffmpeg and checks the render against it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dalcy">
+<meta property="og:url" content="https://dalcyhq.github.io/editing-as-code.html">
+<meta property="og:title" content="Editing as code | dalcy">
+<meta property="og:description" content="Editing as Code (EaC) is how an agent edits with dalcy: the agent writes the edit as a YAML file, and dalcy checks it, renders it with ffmpeg and checks the render against it.">
+<meta property="og:image" content="https://dalcyhq.github.io/media/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Editing as code | dalcy">
+<meta name="twitter:description" content="Editing as Code (EaC) is how an agent edits with dalcy: the agent writes the edit as a YAML file, and dalcy checks it, renders it with ffmpeg and checks the render against it.">
+<meta name="twitter:image" content="https://dalcyhq.github.io/media/og.png">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
 <link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
@@ -24,9 +34,9 @@
 </header>
 <main id="main">
   <h1>Editing as code</h1>
-  <p class="lead">An agent edits video with dalcy by writing code. dalcy is built on <dfn>Editing as Code
-  (EaC)</dfn>: the agent writes the edit in a YAML file, and dalcy checks it, renders it with ffmpeg and checks the
-  render against it. It is declarative video editing for humans and agents.</p>
+  <p class="lead">An agent edits video with dalcy by writing code. You (or more likely, your coding agent) write the
+  edit in a YAML file, and dalcy checks it, renders it with ffmpeg and checks the render against it. dalcy is built
+  on this idea, <dfn>Editing as Code (EaC)</dfn>. It is declarative video editing for humans and agents.</p>
   <p class="prose">dalcy never opens a window, so the agent edits a file, not a timeline. The agent writes the file,
   can change it with a checked list of operations, reads dalcy's
   checks as JSON and looks at the stills dalcy makes. When the render matches the request, the file is the finished edit.</p>

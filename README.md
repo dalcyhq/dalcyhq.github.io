@@ -41,6 +41,13 @@ resources. Open `index.html` from a file or serve the repository root.
   and when a page that mentions Editing as Code says "coined" or "invented". `media-src/eac/make.sh` builds the example on `editing-as-code.html`.
 - Every page's header nav links `editing-as-code.html` as "Editing as code", after the guide.
 
+- Every page carries one `<meta name="description">` and the social-preview tags (Open Graph and Twitter card).
+  `python3 -I tools/og-tags.py` writes the tags from each page's `<title>` and description; run it after changing
+  either, or after adding a page. The checker fails a page with a missing, duplicate, extra or mismatched tag
+  (`OG_TAGS` in `tools/check.py`). og:image and twitter:image point at `https://dalcyhq.github.io/media/og.png`.
+  That file does not exist yet: `FILES_NOT_YET_ADDED` in `tools/check.py` lets it be missing, and the checker fails
+  once the file exists while it is still listed there, so remove the entry in the PR that adds the image.
+
 ## Rules for pages
 
 - Media comes from `media-src/<page>/make.sh`, run by `tools/render-media.sh <page>`. Do not edit files in `media/` by hand.
