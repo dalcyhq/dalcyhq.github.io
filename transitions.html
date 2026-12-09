@@ -96,7 +96,8 @@ dalcy still --at 5.25s --json</code></pre>
   <p class="prose">That is 192 frames: the three clips have 216, and each 12-frame transition takes 12 away.</p>
 
   <h2>Dips, slides and circles</h2>
-  <p class="prose">Eight of the kinds have a still of their own here, in three groups. The stills come from one project
+  <p class="prose">Eight of the kinds are described here, in three groups. Four of them, <code>fadeblack</code>, <code>fadewhite</code>,
+  <code>slideleft</code> and <code>circleopen</code>, have a still of their own. The stills come from one project
   with five clips and four transitions of 12 frames each, one still at the middle of each blend.
   <a href="#all-kinds">Every kind has a still further down.</a></p>
   <ul class="prose">
@@ -129,7 +130,7 @@ dalcy still --at 5.25s --json</code></pre>
   <p class="prose"><code>dalcy guide project</code> lists the kinds under &ldquo;Transition kinds&rdquo;. One build read that
   list and made a project with a clip per kind: 59 clips at 480x200, each 1 s long and each joined to the one before
   by a 6-frame transition, and one <code>still</code> at the middle frame of each blend. The build stopped unless the list had 58 names and
-  each still reported the frame it was asked for. The names, with the frame and time each still reported, are in
+  each still reported the frame it was asked for. The names, with the requested time and the returned frame of each still, are in
   <a href="media/transitions/all-kinds.txt">all-kinds.txt</a>, and the project is
   <a href="media/transitions/all.dalcy.yaml">all.dalcy.yaml</a>. ffmpeg tiled the 58 stills that dalcy wrote into one sheet and
   printed each kind&rsquo;s number and name on its tile; the numbers follow the order of the guide&rsquo;s list. This project was
