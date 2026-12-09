@@ -1,0 +1,1 @@
+noheight.dalcy.yaml:29:16: error: tracks[1].clips[0].style.bar.height: bar height is in pixels, from 1 to the picture height (400)

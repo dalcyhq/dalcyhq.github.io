@@ -1,0 +1,1 @@
+barbox.dalcy.yaml:29:16: error: tracks[1].clips[0].style.bar: a title takes a `box` or a `bar`, not both

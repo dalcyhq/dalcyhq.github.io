@@ -1,0 +1,2 @@
+fit.dalcy.yaml:31:19: warning: tracks[1].clips[0].style.margin: the bar does not fit the picture with this margin
+fit.dalcy.yaml: ok: 3 clips, 96 frames (4s) at 960x400, 24 fps
