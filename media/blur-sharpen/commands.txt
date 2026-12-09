@@ -10,3 +10,4 @@ dalcy verify --json out.mp4
 dalcy render -p weak.dalcy.yaml --json
 dalcy verify -p weak.dalcy.yaml --json weak.mp4
 dalcy check -p bad.dalcy.yaml
+dalcy check -p bad-size.dalcy.yaml

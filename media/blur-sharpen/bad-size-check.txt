@@ -1,0 +1,1 @@
+bad-size.dalcy.yaml:31:40: error: tracks[0].clips[2].effects[0].sharpen.size: write an odd whole size from 3 to 23
