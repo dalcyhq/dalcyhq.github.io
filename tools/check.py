@@ -9,7 +9,8 @@ For every .html file under the repository (outside .git, .worktrees, .tmp, tools
     point at a local file that exists;
   - <a href> may be external (http, https, mailto); a local one must exist, and a #fragment
     must name an id in the target page.
-  - every <video> has a <track kind=captions|descriptions> or its file has no audio stream (needs ffprobe);
+  - every <video> has a <track kind=captions> with a src, or every source file has no audio stream (needs ffprobe;
+    a failed probe is an error);
   - every <video> and <img> inside <main> or a card sits in a <figure> or <li> whose credit element
     (class "credit") comes before the media and holds a link to a creativecommons.org license.
 Files over 2 MB fail.
@@ -73,10 +74,11 @@ class Page(HTMLParser):
             if not self.stack or not self.stack[-1][0]:
                 err(f"{self.path}: <{tag}> has no credit with a license link before it in its figure")
         if tag == "video":
-            self.video = [a.get("src"), False]
-        if tag == "source" and self.video is not None and a.get("src") and not self.video[0]:
-            self.video[0] = a["src"]
-        if tag == "track" and self.video is not None and (a.get("kind") or "").lower() in ("captions", "descriptions"):
+            self.video = [[a["src"]] if a.get("src") else [], False]
+        if tag == "source" and self.video is not None and a.get("src"):
+            self.video[0].append(a["src"])
+        if tag == "track" and self.video is not None and (a.get("kind") or "").lower() == "captions" \
+                and (a.get("src") or "").strip():
             self.video[1] = True
         if "id" in a:
             self.ids.add(a["id"])
@@ -167,19 +169,24 @@ for p, pg in pages.items():
         err(f"{pg.path}: no title")
     if pg.h1 != 1:
         err(f"{pg.path}: {pg.h1} h1 elements, want 1")
-    for src, has_track in pg.videos:
+    for srcs, has_track in pg.videos:
         if has_track:
             continue
-        f = os.path.normpath(os.path.join(os.path.dirname(p), unquote(urlsplit(src or "").path)))
-        if not src or not os.path.isfile(f):
-            continue   # the missing file is reported below
-        if not shutil.which("ffprobe"):
-            err("ffprobe is needed to check videos without a caption track")
-        else:
+        if not srcs:
+            err(f"{pg.path}: <video> has no source")
+        for src in srcs:
+            f = os.path.normpath(os.path.join(os.path.dirname(p), unquote(urlsplit(src).path)))
+            if not os.path.isfile(f):
+                continue   # the missing file is reported below
+            if not shutil.which("ffprobe"):
+                err("ffprobe is needed to check videos without a caption track")
+                continue
             r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries",
                                 "stream=index", "-of", "csv=p=0", f], capture_output=True, text=True)
-            if r.stdout.strip():
-                err(f"{pg.path}: video {src} has sound and no <track kind=captions>")
+            if r.returncode != 0:
+                err(f"{pg.path}: ffprobe failed on {src}")
+            elif r.stdout.strip():
+                err(f"{pg.path}: video {src} has sound and no <track kind=captions src=...>")
     for kind, url in pg.refs:
         url = url.strip()
         if is_external(url):
