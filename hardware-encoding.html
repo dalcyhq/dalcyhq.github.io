@@ -38,7 +38,7 @@
 
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Rendered by dalcy with <code>h264_nvenc</code>, and one picture decoded from the render with ffmpeg.</p>
-    <img src="media/hardware-encoding/card.jpg" width="960" height="400" alt="A grey-haired man lies on his back with a newspaper over his face, beside two lit candles. Behind him, past a stone balustrade, a soldier in a dark jacket lies aiming a rifle with a scope.">
+    <img src="media/hardware-encoding/card.jpg" width="960" height="400" alt="A grey-haired man lies on his back with a newspaper over his face, beside two lit candles. Behind him, past a stone balustrade, a soldier in a dark jacket crouches, aiming a rifle with a scope.">
     <figcaption>Picture 48 (2 s) of <code>h264.mp4</code>, which dalcy encoded with <code>h264_nvenc</code> on an RTX 4070 SUPER under WSL2.</figcaption>
   </figure>
 
@@ -56,7 +56,7 @@
   <p class="prose">With <code>hardware</code>, <code>crf</code> is the encoder&rsquo;s constant quality value and <code>preset</code> is its <code>p1</code> (fastest) to <code>p7</code> speed setting. The guide says:</p>
   <ul class="prose">
     <li><code>check</code> and <code>render</code> first encode one picture at the size the render encodes, and refuse with the reason when the machine cannot, because ffmpeg lists encoders the GPU cannot open.</li>
-    <li><code>--draft</code> scales to 480 lines, so a tall, narrow picture can be refused for its draft size only. <code>check --draft</code> and <code>render --draft</code> say so, and a full render is not affected.</li>
+    <li><code>--draft</code> scales to 480 lines, so a tall, narrow picture can be refused for its draft size only. <code>check --draft</code> and <code>render --draft</code> say so, and a full render is not affected. A draft scales down only a picture taller than 480 lines; a picture of 480 lines or fewer keeps its size.</li>
     <li>Nothing falls back to software. Remove <code>hardware</code> to encode in software.</li>
     <li><code>--chunks</code> and <code>output.copy</code> are refused with <code>hardware</code>, and so is a codec with no NVENC encoder.</li>
     <li><code>verify</code> cannot tell hardware from software output.</li>
@@ -89,7 +89,7 @@ dalcy render -p h264.dalcy.yaml</code></pre>
   <p class="prose"><code>check</code> opened <code>h264_nvenc</code> with one 960x400 picture and printed:</p>
   <pre><code>h264.dalcy.yaml: ok: 1 clips, 96 frames (4s) at 960x400, 24 fps</code></pre>
   <p class="prose"><code>render</code> printed:</p>
-  <pre><code>./h264.mp4: 96 frames in 1.0s
+  <pre><code>./h264.mp4: 96 frames in 0.9s
 ./.dalcy/graph.txt
 pass video_length: picture is 4.000s; the timeline is 4.000s
 pass audio_length: sound is 4.000s; the timeline's mix is 4.000s
@@ -100,7 +100,7 @@ pass black: no black picture of 0.5s or more under a clip
 pass silence: no silence where a source has sound
 pass cuts: a cut is seen at every change of media that was checked</code></pre>
   <pre><code>dalcy render -p h265.dalcy.yaml</code></pre>
-  <pre><code>./h265.mp4: 96 frames in 1.3s
+  <pre><code>./h265.mp4: 96 frames in 0.9s
 ./.dalcy/graph.txt
 pass video_length: picture is 4.000s; the timeline is 4.000s
 pass audio_length: sound is 4.000s; the timeline's mix is 4.000s
@@ -114,17 +114,18 @@ pass cuts: a cut is seen at every change of media that was checked</code></pre>
   <p class="prose"><code>verify</code> on each file printed the same check lines as its render. The checks are the ones a software render gets; none of them says which encoder wrote the file.</p>
   <pre><code>dalcy verify -p h264.dalcy.yaml h264.mp4
 dalcy verify -p h265.dalcy.yaml h265.mp4</code></pre>
-  <p class="prose">ffprobe (not a dalcy command) read the encoder tag of each picture stream. The build stops unless the tags name NVENC. dalcy&rsquo;s design notes say some containers do not write this tag, so it is not a check dalcy runs.</p>
+  <p class="prose">ffprobe (not a dalcy command) read the codec, size and encoder tag of each picture stream, including the draft file made below. The build stops unless every line holds all four fields and the tag names NVENC. dalcy&rsquo;s design notes say some containers do not write this tag, so it is not a check dalcy runs.</p>
   <pre><code>h264.mp4 codec_name=h264|width=960|height=400|tag:encoder=Lavc63.24.100 h264_nvenc
-h265.mp4 codec_name=hevc|width=960|height=400|tag:encoder=Lavc63.24.100 hevc_nvenc</code></pre>
-  <p class="prose">A draft render of the H.264 project used the <code>p1</code> preset and wrote the draft file:</p>
+h265.mp4 codec_name=hevc|width=960|height=400|tag:encoder=Lavc63.24.100 hevc_nvenc
+.dalcy/preview/draft.mp4 codec_name=h264|width=960|height=400|tag:encoder=Lavc63.24.100 h264_nvenc</code></pre>
+  <p class="prose">A draft render of the H.264 project uses the <code>p1</code> preset. The project is 400 lines high, under the 480-line draft height, so the draft kept 960x400, as the ffprobe line above shows. It wrote the draft file:</p>
   <pre><code>dalcy render -p h264.dalcy.yaml --draft</code></pre>
-  <pre><code>./.dalcy/preview/draft.mp4: 96 frames in 1.1s
+  <pre><code>./.dalcy/preview/draft.mp4: 96 frames in 0.8s
 ./.dalcy/preview/draft.graph.txt</code></pre>
   <p class="prose">The render times above are one run each of a 4-second project. This page does not compare NVENC speed with software.</p>
 
   <h2>What the guide measured</h2>
-  <p class="prose">The same <code>crf</code> gives a different size on NVENC, so the guide says the NVENC defaults were picked from measured renders of the <cite>Tears of Steel</cite> ship shot at 1920x800, 24 fps, 4 s, on an RTX 4070 SUPER under WSL2. Size and SSIM are against a lossless render of the same shot. This is the guide&rsquo;s list:</p>
+  <p class="prose">The same <code>crf</code> gives a different size on NVENC, so the guide says the NVENC defaults were picked from measured renders of the <cite>Tears of Steel</cite> ship shot at 1920x800, 24 fps, 4 s, on an RTX 4070 SUPER under WSL2. The table lists each file&rsquo;s size and its SSIM against a lossless render of the same shot. The sizes are of the whole file. This is the guide&rsquo;s list:</p>
   <table class="prose">
     <thead><tr><th>Render</th><th>Size</th><th>SSIM</th></tr></thead>
     <tbody>
@@ -138,10 +139,10 @@ h265.mp4 codec_name=hevc|width=960|height=400|tag:encoder=Lavc63.24.100 hevc_nve
 
   <h2 id="av1">AV1</h2>
   <p class="prose">dalcy does not decide from <code>ffmpeg -encoders</code> whether a hardware encoder works. It decides at run time with a real one-picture encode, and refuses with the reason when the encoder cannot open. Whether <code>av1_nvenc</code> opens depends on the machine, the driver and the ffmpeg build.</p>
-  <p class="prose">On 2026-12-09 at 21:32 UTC, on the machine named above, the build ran the same one-picture <code>av1_nvenc</code> encode that dalcy runs, then <code>dalcy check</code> on a copy of the H.264 project with <code>codec: av1</code>, five times, each in a fresh process. All 5 ffmpeg encodes exited 0, and all 5 checks exited 0. This is the build&rsquo;s log:</p>
+  <p class="prose">On 2026-12-09 at 21:41 UTC, on the machine named above, the build ran the same one-picture <code>av1_nvenc</code> encode that dalcy runs, then <code>dalcy check</code> on a copy of the H.264 project with <code>codec: av1</code>, five times, each in a fresh process. All 5 ffmpeg encodes exited 0, and all 5 checks exited 0. This is the build&rsquo;s log:</p>
   <pre><code>ffmpeg -hide_banner -loglevel error -f lavfi -i color=s=960x400:r=30 -frames:v 1 -c:v av1_nvenc -pix_fmt yuv420p -f null -
 dalcy check -p av1.dalcy.yaml</code></pre>
-  <pre><code>date: 2026-12-09T21:32:47Z
+  <pre><code>date: 2026-12-09T21:41:37Z
 gpu, driver: NVIDIA GeForce RTX 4070 SUPER, 610.88
 kernel: 6.6.87.2-microsoft-standard-WSL2
 ffmpeg version n9.1-16-gc287508-whisper-20261209 Copyright (c) 2000-2026 the FFmpeg developers

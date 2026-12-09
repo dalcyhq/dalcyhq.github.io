@@ -1,2 +1,2 @@
-./.dalcy/preview/draft.mp4: 96 frames in 1.1s
+./.dalcy/preview/draft.mp4: 96 frames in 0.8s
 ./.dalcy/preview/draft.graph.txt

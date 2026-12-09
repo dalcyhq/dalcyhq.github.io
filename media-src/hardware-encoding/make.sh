@@ -30,9 +30,12 @@ refuse() { # log, status, expected text, then the command's arguments; the log h
 
 # --- the machine ------------------------------------------------------------------------------------------------------
 # The page says which GPU and driver ran these commands. nvidia-smi names them; the build stops without it.
+# Every measure in this script is assigned first, so a failing command stops the build (set -e), and then checked
+# against the form the page expects before it is printed or compared.
 gpu=$(nvidia-smi --query-gpu=name,driver_version --format=csv,noheader)
-[ -n "$gpu" ] || { echo "nvidia-smi named no GPU" >&2; exit 1; }
+[[ $gpu =~ ^NVIDIA\ [^,]+,\ [0-9]+\.[0-9]+$ ]] || { echo "nvidia-smi gave '$gpu', want 'NVIDIA <name>, <driver>'" >&2; exit 1; }
 kernel=$(uname -r)
+[[ $kernel =~ -microsoft-standard-WSL2$ ]] || { echo "kernel '$kernel' is not WSL2, which the page says" >&2; exit 1; }
 echo "$gpu" > gpu.txt
 echo "$kernel" >> gpu.txt
 cp gpu.txt "$OUT/gpu.txt"
@@ -58,26 +61,41 @@ ok verify-h264.txt verify -p h264.dalcy.yaml h264.mp4
 ok render-h265.txt render -p h265.dalcy.yaml
 ok verify-h265.txt verify -p h265.dalcy.yaml h265.mp4
 ok draft-h264.txt render -p h264.dalcy.yaml --draft
-for f in h264.mp4 h265.mp4; do [ -s "$f" ] || { echo "no $f" >&2; exit 1; }; done
 
 # --- what ffprobe reads from the files, not dalcy --------------------------------------------------------------------
-# The encoder tag of the picture stream names the encoder that wrote it. The build stops unless it names NVENC.
-tag() { # file
-  local v
+# The encoder tag of the picture stream names the encoder that wrote it. Each line must hold every field in full:
+# the codec, the size and an encoder tag that names the NVENC encoder. The draft keeps 960x400, because a draft
+# scales down only a picture taller than 480 lines.
+tag() { # file codec size encoder
+  local v w h
+  w=${3%x*}; h=${3#*x}
   v=$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height:stream_tags=encoder -of compact=p=0 "$1")
-  [ -n "$v" ] || { echo "ffprobe read nothing from $1" >&2; return 1; }
-  printf '%s %s\n' "$1" "$v"
+  [[ $v =~ ^codec_name=$2\|width=$w\|height=$h\|tag:encoder=Lavc[0-9.]+\ $4$ ]] \
+    || { echo "ffprobe gave '$v' for $1, want codec $2, size $3 and encoder $4" >&2; return 1; }
+  printf '%s %s\n' "$1" "$v" >> probe.txt
 }
-{ tag h264.mp4; tag h265.mp4; } > probe.txt
-grep -q '^h264.mp4 .*h264_nvenc' probe.txt && grep -q '^h265.mp4 .*hevc_nvenc' probe.txt \
-  || { echo "an encoder tag does not name NVENC" >&2; cat probe.txt >&2; exit 1; }
+: > probe.txt
+tag h264.mp4 h264 960x400 h264_nvenc
+tag h265.mp4 hevc 960x400 hevc_nvenc
+tag .dalcy/preview/draft.mp4 h264 960x400 h264_nvenc
+n=$(wc -l < probe.txt)
+[ "$n" -eq 3 ] || { echo "probe.txt has $n lines, want 3" >&2; exit 1; }
 cp probe.txt "$OUT/probe.txt"
 cat probe.txt
 
-# The picture: frame 48 (2 s) of the H.264 NVENC render.
-ffmpeg -hide_banner -loglevel error -y -i h264.mp4 -map 0:v -vf "select=eq(n\,48)" -fps_mode passthrough -frames:v 1 \
-  -q:v 3 "$OUT/card.jpg"
-[ -s "$OUT/card.jpg" ]
+# The picture: frame 48 (2 s) of the H.264 NVENC render. The JPEG is made in the work directory and copied only after
+# it decodes with no error, is 960x400, and is close to the same frame decoded losslessly (SSIM at least 0.9).
+ffmpeg -hide_banner -loglevel error -y -i h264.mp4 -map 0:v -vf "select=eq(n\,48)" -fps_mode passthrough -frames:v 1 frame48.png
+ffmpeg -hide_banner -loglevel error -y -i frame48.png -q:v 3 "$WORK/card.jpg"
+derr=$(ffmpeg -hide_banner -v error -i "$WORK/card.jpg" -f null - 2>&1)
+[ -z "$derr" ] || { echo "card.jpg does not decode cleanly: $derr" >&2; exit 1; }
+size=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$WORK/card.jpg")
+[ "$size" = 960x400 ] || { echo "card.jpg is '$size', want 960x400" >&2; exit 1; }
+ssimlog=$(ffmpeg -hide_banner -i "$WORK/card.jpg" -i frame48.png -lavfi "[0:v]format=yuv420p[a];[1:v]format=yuv420p[b];[a][b]ssim" -f null - 2>&1)
+ssim=$(printf '%s\n' "$ssimlog" | sed -n 's/.*SSIM .* All:\([0-9.]*\) .*/\1/p')
+[[ $ssim =~ ^[01]\.[0-9]+$ ]] || { echo "no SSIM for card.jpg: '$ssim'" >&2; exit 1; }
+awk -v v="$ssim" 'BEGIN { exit !(v >= 0.9) }' || { echo "card.jpg SSIM $ssim is below 0.9" >&2; exit 1; }
+cp "$WORK/card.jpg" "$OUT/card.jpg"
 
 # --- av1 ---------------------------------------------------------------------------------------------------------------
 # Whether av1_nvenc opens depends on the machine, driver and ffmpeg build, so it is tried five times, each in a fresh
@@ -85,10 +103,13 @@ ffmpeg -hide_banner -loglevel error -y -i h264.mp4 -map 0:v -vf "select=eq(n\,48
 # accepted; any other code stops the build. Nothing about av1 quality or size is measured here.
 mk av1.dalcy.yaml av1.mp4 960x400 '{codec: av1, hardware: nvenc}' ""
 cp av1.dalcy.yaml "$OUT/av1.dalcy.yaml"
-ff=$(ffmpeg -hide_banner -version | head -1)
-[ -n "$ff" ] || { echo "no ffmpeg version line" >&2; exit 1; }
+ffv=$(ffmpeg -hide_banner -version)
+ff=${ffv%%$'\n'*}
+[[ $ff =~ ^ffmpeg\ version\ [^\ ]+\  ]] || { echo "no ffmpeg version line: '$ff'" >&2; exit 1; }
+when=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+[[ $when =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]] || { echo "date gave '$when'" >&2; exit 1; }
 {
-  printf 'date: %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  printf 'date: %s\n' "$when"
   printf 'gpu, driver: %s\n' "$gpu"
   printf 'kernel: %s\n' "$kernel"
   printf '%s\n' "$ff"
@@ -107,6 +128,11 @@ for i in 1 2 3 4 5; do
   printf 'run %d: dalcy check -p av1.dalcy.yaml exit %d\n' "$i" "$rc" >> av1-runs.txt
   { printf 'run %d (exit %d): ' "$i" "$rc"; cat "check-av1-$i.txt"; } >> av1-checks.txt
 done
+# Ten run lines, each with exit 0 or 1, and five check lines.
+n=$(grep -cE '^run [1-5]: (ffmpeg one-frame av1_nvenc encode|dalcy check -p av1.dalcy.yaml) exit [01]$' av1-runs.txt)
+[ "$n" -eq 10 ] || { echo "av1-runs.txt has $n run lines, want 10" >&2; exit 1; }
+n=$(wc -l < av1-checks.txt)
+[ "$n" -eq 5 ] || { echo "av1-checks.txt has $n lines, want 5" >&2; exit 1; }
 cp av1-runs.txt av1-checks.txt "$OUT/"
 cat av1-runs.txt av1-checks.txt
 
@@ -137,5 +163,12 @@ refuse refuse-chunks.txt 1 '--chunks cannot be used with output.video.hardware' 
 for f in "$OUT"/refuse-*.txt; do [ -s "$f" ] || { echo "$f is empty" >&2; exit 1; }; done
 
 # --- exit statuses -------------------------------------------------------------------------------------------------------
-[ "$(grep -v " av1.dalcy.yaml$" "$OUT/exits.txt" | grep -c "^1 ")" -eq 10 ] || { echo "want 10 runs that exit 1" >&2; cat "$OUT/exits.txt" >&2; exit 1; }
+# Every line is "<status> dalcy ...". Besides the five av1 checks, ten runs exit 1 and the rest exit 0.
+n=$(wc -l < "$OUT/exits.txt")
+[ "$n" -eq 22 ] || { echo "exits.txt has $n lines, want 22" >&2; exit 1; }
+n=$(grep -cE '^[01] dalcy ' "$OUT/exits.txt")
+[ "$n" -eq 22 ] || { echo "exits.txt has $n lines of status 0 or 1, want 22" >&2; cat "$OUT/exits.txt" >&2; exit 1; }
+rest=$(grep -v ' av1.dalcy.yaml$' "$OUT/exits.txt")
+ones=$(printf '%s\n' "$rest" | grep -c '^1 ')
+[ "$ones" -eq 10 ] || { echo "want 10 runs that exit 1, got $ones" >&2; cat "$OUT/exits.txt" >&2; exit 1; }
 cat "$OUT/exits.txt"
