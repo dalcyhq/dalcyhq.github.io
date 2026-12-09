@@ -1,0 +1,11 @@
+1
+00:00:01,000 --> 00:00:03,000
+A caption inside the first part.
+
+2
+00:00:03,500 --> 00:00:06,500
+This caption crosses the first join.
+
+3
+00:00:08,000 --> 00:00:10,500
+This one crosses the second join.

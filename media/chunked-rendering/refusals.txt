@@ -1,0 +1,6 @@
+$ dalcy render --chunks 8
+dalcy: chunks 8 gives part 0 only 39 frames (1.62 s); each part needs at least 2 seconds, 48 frames
+exit 1
+$ dalcy render --chunks 2 --range 0-5
+dalcy: --chunks takes a count of 1 or more, with --jobs of 1 or more, and only a full render: it cannot be used with --range or --draft
+exit 1
