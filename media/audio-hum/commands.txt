@@ -1,0 +1,5 @@
+dalcy check
+dalcy render --json
+dalcy verify --json out.mp4
+dalcy check
+dalcy render --json

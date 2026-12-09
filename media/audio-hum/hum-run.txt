@@ -1,0 +1,2 @@
+edit.dalcy.yaml: ok: 1 clips, 192 frames (8s) at 640x360, 24 fps
+pass  hum: the hum fell by at least 10 dB

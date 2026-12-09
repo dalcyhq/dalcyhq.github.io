@@ -1,0 +1,2 @@
+white noise  -32.3 dB
+nlm, 1       -61.0 dB
