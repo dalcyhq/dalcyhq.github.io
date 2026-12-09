@@ -157,6 +157,7 @@ render.sh</code></pre>
     <li>A <code>hum</code> check is added only when a clip has the <code>hum</code> effect, which this project does not use. The <a href="audio-finishing.html#hum">audio finishing page</a> runs it.</li>
     <li>A <code>grade_effect</code> check is added only when a clip has a <code>balance</code> or <code>vignette</code>; see <a href="balance-vignette.html">Balance and vignette</a>.</li>
     <li>A <code>loudness</code> check is added only when <code>output.loudness</code> is set, which this project does not do.</li>
+    <li>A <code>window_motion</code> check is added only when a clip has a mask window with keys, which this project does not have (<a href="window-keys.html">Moving windows</a>).</li>
     <li>A render with <code>--range</code> or <code>--draft</code> is not verified.</li>
     <li>A failed check makes <code>render</code> exit with code 3 with or without <code>--report</code>.</li>
     <li>Both modes write the working files in <code>.dalcy</code>. A render without <code>--report</code> does not touch <code>out.verify.json</code>, <code>out.sheet.png</code> or <code>.dalcy/render.sh</code> from an earlier render, so they can describe an older output.</li>

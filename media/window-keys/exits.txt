@@ -1,0 +1,11 @@
+0 dalcy check
+0 dalcy render --json
+0 dalcy still --at 0.1s --json
+0 dalcy still --at 1.5s --json
+0 dalcy still --at 2.9s --json
+0 dalcy verify out.mp4
+1 dalcy check -p outside.dalcy.yaml
+1 dalcy check -p qualifier.dalcy.yaml
+0 dalcy check -p still.dalcy.yaml
+0 dalcy render --json -p still.dalcy.yaml
+0 dalcy verify -p still.dalcy.yaml out.mp4
