@@ -74,8 +74,7 @@ dalcy render -p h265.dalcy.yaml --json
 dalcy render -p av1.dalcy.yaml --json
 dalcy render -p vp9.dalcy.yaml --json
 dalcy render -p mkv.dalcy.yaml --json</code></pre>
-  <p class="prose">Each rendered the same four seconds and passed every check. <code>render --json</code> reported the size of each file and the seconds the render took, on one
-  machine and one run:</p>
+  <p class="prose">Each rendered the same four seconds and passed every check. <code>render --json</code> reported the seconds each render took (<code>elapsed_s</code>) and the path of the file. The byte counts come from <code>stat -c %s</code> on each file, run by <code>media-src/delivery-codecs/make.sh</code>. Both are from one run on one machine:</p>
   <table class="prose">
     <thead><tr><th>File</th><th>Video</th><th>Sound</th><th>Bytes</th><th>Render, seconds</th></tr></thead>
     <tbody>
@@ -110,7 +109,7 @@ dalcy render -p mkv.dalcy.yaml --json</code></pre>
       <tr><td><code>.webm</code></td><td><code>av1</code>, <code>vp9</code></td><td><code>opus</code></td></tr>
     </tbody>
   </table>
-  <p class="prose">Any other extension takes only <code>h264</code> with <code>aac</code>.</p>
+  <p class="prose">The guide says any other extension takes only <code>h264</code> with <code>aac</code>. That pair skips the container rules above, but the extension must still be one FFmpeg can write. A copy of the base project with <code>output.file: out.unknown</code> passed <code>check</code>, and <code>render</code> ended with exit code 2 because FFmpeg could not choose an output format for that name. That run was made in scratch and is not logged on this page.</p>
 
   <h2>What ffprobe sees in each file</h2>
   <p class="prose">The container, the codec of each stream and its MP4 tag, read from the five files with <code>ffprobe</code> (not a dalcy command):</p>
@@ -196,7 +195,7 @@ pass  codec_tag: video tag is "hvc1"; h265 in MP4 needs "hvc1" to play in QuickT
   <pre><code>dalcy: av1 cannot be joined from MPEG-TS parts; render in one pass or use h264 or h265</code></pre>
 
   <h2>Limits</h2>
-  <p class="prose">The loader refuses a codec, a rate or a file name the tables do not allow, and never resamples. Three copies of the base project, one with Opus at
+  <p class="prose">The loader refuses a codec, an output rate or a file name the tables do not allow, and does not substitute another rate. This is about the <code>audio_rate</code> of the output: the sound of a source file is still resampled to the mix rate. Three copies of the base project, one with Opus at
   44100 Hz, one that writes H.264 into a <code>.webm</code> and one with an H.265 <code>crf</code> of 60, ended with
   <span class="exit" data-exit="1" data-cmd="dalcy check -p opus-44100.dalcy.yaml">exit code 1</span>,
   <span class="exit" data-exit="1" data-cmd="dalcy check -p webm-h264.dalcy.yaml">exit code 1</span> and
@@ -217,8 +216,8 @@ h265-crf.dalcy.yaml:7:29: error: output.video.crf: crf 60 is outside 0-51 for h2
   <ul class="prose">
     <li>The same <code>crf</code> does not give the same quality or size on two encoders, and the ranges differ: 0 to 51 for <code>h264</code> and <code>h265</code>, 0 to 63 for <code>av1</code> and <code>vp9</code>.</li>
     <li>The render times above are one run each of a four-second project. They do not show how the encoders compare on a long one.</li>
-    <li>Opus takes only 48000 Hz: an Opus file plays and probes at 48000 Hz whatever rate it was encoded from.</li>
-    <li>A file name that is none of <code>.mp4</code>, <code>.mkv</code> and <code>.webm</code> keeps working for <code>h264</code> with <code>aac</code> only.</li>
+    <li>Opus takes only an <code>audio_rate</code> of 48000. <code>aac</code> takes the twelve rates listed above.</li>
+    <li>A file name that is none of <code>.mp4</code>, <code>.mkv</code> and <code>.webm</code> skips the container rules for <code>h264</code> with <code>aac</code> only, and FFmpeg must still know the extension.</li>
   </ul>
   <nav class="pager" aria-label="Feature pages"><a href="chunked-rendering.html">&larr; Chunked rendering</a><a href="features.html">All features</a></nav>
   <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>
