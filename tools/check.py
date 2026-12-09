@@ -95,7 +95,6 @@ FOOTER_LINKS = [("features.html", "Features"), ("agents.html", "With an agent"),
 FOOTER_CLASS = "site"
 GUIDE_PAGE = "guide.html"
 # The features lists: the features grid, the home page's jobs list and the feature pager. The guide is in none of them.
-FEATURE_LISTS = {"grid", "jobs", "pager"}
 FEATURE_LIST_TAGS = {("ul", "grid"), ("ul", "jobs"), ("nav", "pager")}
 FAVICON = "logo/favicon-32.png"
 TOUCH_ICON = "logo/apple-touch-icon.png"
@@ -139,9 +138,8 @@ class Page(HTMLParser):
         self.in_head = False     # inside <head>
         self.header_imgs = []    # every <img> in the header: (attributes of the name link it is in or None, attributes)
         self.icons = []          # every <link> whose rel has "icon" in it: (rel tokens, href, inside <head>)
-        self.in_grid = False     # inside <ul class="grid">
+        self.lists = []          # every open <ul> and <nav>: [tag, features-list class or None]
         self.cards = []          # every <li> of a grid: [has a picture, hrefs inside it]
-        self.feat_lists = []     # open features lists (<ul class="grid">, <ul class="jobs">, <nav class="pager">): tag names
         self.feat_hrefs = []     # every href inside a features list
 
     def handle_starttag(self, tag, attrs):
@@ -174,16 +172,15 @@ class Page(HTMLParser):
             self.code_depth += 1
         if tag in ("pre", "code"):
             self.code_stack.append([tag, ""])
-        if tag in ("ul", "nav") and FEATURE_LISTS & set((a.get("class") or "").split()) and \
-                (tag, next(iter(FEATURE_LISTS & set((a.get("class") or "").split())))) in FEATURE_LIST_TAGS:
-            self.feat_lists.append(tag)
-        if self.feat_lists and tag == "a" and a.get("href"):
+        if tag in ("ul", "nav"):
+            kind = next((k for k in (a.get("class") or "").split() if (tag, k) in FEATURE_LIST_TAGS), None)
+            self.lists.append([tag, kind])
+        in_feat = any(k for _, k in self.lists)
+        if in_feat and tag == "a" and a.get("href"):
             self.feat_hrefs.append(a["href"])
-        if tag == "ul" and "grid" in (a.get("class") or "").split():
-            self.in_grid = True
-        if self.in_grid and tag == "li":
-            self.cards.append([False, []])
-        if self.in_grid and self.cards:
+        if tag == "li" and self.lists and self.lists[-1][1] == "grid":
+            self.cards.append([False, []])   # a card is an <li> directly in a grid, not one in a list inside a card
+        if self.cards and any(k == "grid" for _, k in self.lists):
             if tag == "img":
                 self.cards[-1][0] = True
             if tag == "a" and a.get("href"):
@@ -251,10 +248,8 @@ class Page(HTMLParser):
         if tag == "span" and self.exit_span is not None:
             self.exit_spans.append(tuple(self.exit_span))
             self.exit_span = None
-        if tag == "ul":
-            self.in_grid = False
-        if self.feat_lists and self.feat_lists[-1] == tag:
-            self.feat_lists.pop()
+        if tag in ("ul", "nav") and self.lists and self.lists[-1][0] == tag:
+            self.lists.pop()
         if tag == "head":
             self.in_head = False
         if tag == "header":
