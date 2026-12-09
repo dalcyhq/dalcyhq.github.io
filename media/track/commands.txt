@@ -1,0 +1,22 @@
+dalcy check -p follow.dalcy.yaml
+dalcy render -p follow.dalcy.yaml --json
+dalcy verify -p follow.dalcy.yaml out.mp4
+dalcy still --at 0s -p follow.dalcy.yaml --json
+dalcy still --at 0s -p base.dalcy.yaml --json
+dalcy still --at 1s -p follow.dalcy.yaml --json
+dalcy still --at 1s -p base.dalcy.yaml --json
+dalcy still --at 2s -p follow.dalcy.yaml --json
+dalcy still --at 2s -p base.dalcy.yaml --json
+dalcy still --at 2.9s -p follow.dalcy.yaml --json
+dalcy still --at 2.9s -p base.dalcy.yaml --json
+dalcy graph -p follow.dalcy.yaml
+dalcy graph -p frames.dalcy.yaml
+dalcy check -p missing.dalcy.yaml
+dalcy check -p empty.dalcy.yaml
+dalcy check -p broken.dalcy.yaml
+dalcy check -p many.dalcy.yaml
+dalcy check -p outside.dalcy.yaml
+dalcy check -p layeradd.dalcy.yaml
+dalcy check -p withx.dalcy.yaml
+dalcy check -p long.dalcy.yaml
+dalcy check -p jagged.dalcy.yaml

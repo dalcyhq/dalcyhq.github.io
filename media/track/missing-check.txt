@@ -1,0 +1,2 @@
+missing.dalcy.yaml:30:34: error: tracks[0].clips[0].effects[0].color.mask.window.follow.file: tracker file absent.track.json is not a readable file
+missing.dalcy.yaml:41:30: error: tracks[1].clips[0].effects[0].transform.follow.file: tracker file absent.track.json is not a readable file

@@ -1,0 +1,1 @@
+withx.dalcy.yaml:41:18: error: tracks[1].clips[0].effects[0].transform.x: x and y come from `follow`; leave them out
