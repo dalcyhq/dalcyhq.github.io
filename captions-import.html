@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Captions import | dalcy</title>
+<meta name="description" content="Burn in captions made elsewhere, from an SRT or WebVTT file.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="name" href="index.html">dalcy</a>
+  <nav aria-label="Site">
+    <a href="index.html#features">Features</a>
+    <a href="index.html#start">Quick start</a>
+    <a href="credits.html">Credits</a>
+  </nav>
+</header>
+<main id="main">
+  <h1>Captions import</h1>
+  <p class="lead">Burn in captions made elsewhere, from an SRT or WebVTT file.</p>
+
+  <p class="prose">dalcy can burn in captions that were made somewhere else. <code>captions import</code> reads an <code>.srt</code> or <code>.vtt</code> file, checks it, and writes it as the SRT that the project's <code>captions</code> block burns into the picture. The example here has one clip and two caption files, Japanese and English.</p>
+
+  <h2>The cue files</h2>
+  <p class="prose">The Japanese cues are the lines whisper heard in the clip, from the Japanese captions page, with two hand edits: <span lang="ja">タクシュー</span> became <span lang="ja">タクシー</span> (taxi) in two cues, judging by the sentences around them. The English cues are my own translation of those Japanese lines. Neither the corrections nor the translation were checked against the recording by ear. Treat both as demonstration text.</p>
+  <p class="prose">The Japanese file, <code>ja.vtt</code>:</p>
+  <pre lang="ja"><code>WEBVTT
+
+00:01.483 --&gt; 00:03.483
+向こうに穴船が見えますけれど
+
+00:03.483 --&gt; 00:05.783
+これが多分観光の船なんだと思いますけどね
+
+00:05.783 --&gt; 00:07.983
+遊覧船に乗ってたくさん住んでいる
+
+00:07.983 --&gt; 00:09.963
+不思議なタイの群れを見に行くのです
+
+00:09.966 --&gt; 00:12.032
+ちょうどタクシーがやってきました。
+
+00:12.032 --&gt; 00:13.868
+呼ぶと、まぁだいたい5分くらいで
+
+00:13.868 --&gt; 00:15.704
+来てくれましたけど、タクシーは
+
+00:15.704 --&gt; 00:16.966
+1台しかないそうです。
+
+00:18.966 --&gt; 00:19.946
+少し進んで。
+
+00:19.950 --&gt; 00:21.950
+1.7キロぐらいのところ
+
+00:22.750 --&gt; 00:23.750
+つきましたまずこちら</code></pre>
+  <p class="prose">The English file, <code>en.srt</code>, with the same times:</p>
+  <pre><code>1
+00:00:01,483 --&gt; 00:00:03,483
+I can see a boat over there,
+
+2
+00:00:03,483 --&gt; 00:00:05,783
+which I think is probably the tour boat.
+
+3
+00:00:05,783 --&gt; 00:00:07,983
+You ride the excursion boat to see the many
+
+4
+00:00:07,983 --&gt; 00:00:09,963
+strange sea bream that live here.
+
+5
+00:00:09,966 --&gt; 00:00:12,032
+A taxi has just arrived.
+
+6
+00:00:12,032 --&gt; 00:00:13,868
+When you call one, it comes in about five minutes,
+
+7
+00:00:13,868 --&gt; 00:00:15,704
+though they say there is
+
+8
+00:00:15,704 --&gt; 00:00:16,966
+only one taxi.
+
+9
+00:00:18,966 --&gt; 00:00:19,946
+Going on a little.
+
+10
+00:00:19,950 --&gt; 00:00:21,950
+About 1.7 km further
+
+11
+00:00:22,750 --&gt; 00:00:23,750
+We have arrived. First, this.</code></pre>
+
+  <h2>Import and burn in</h2>
+  <p class="prose">There is one project file per language. They differ in <code>output.file</code>, the name of the caption file and <code>language</code>:</p>
+  <pre><code>dalcy: 1
+
+output:
+  file: ja.mp4
+  size: 640x360
+  fps: 24
+  video: {codec: h264, crf: 30, preset: slow}
+
+media:
+  speech: clip.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: speech, media: speech, in: 0s, out: 24s}
+
+captions:
+  file: captions-ja.srt
+  language: ja
+  size: 22
+  margin: 40</code></pre>
+  <p class="prose">The commands for Japanese were:</p>
+  <pre><code>dalcy captions import -p ja.dalcy.yaml --json ja.vtt
+dalcy check -p ja.dalcy.yaml
+dalcy render -p ja.dalcy.yaml --json
+dalcy verify -p ja.dalcy.yaml --json ja.mp4
+dalcy still -p ja.dalcy.yaml --at 8s --json</code></pre>
+  <p class="prose"><code>captions import --json</code> printed JSON for the Japanese file. These are its fields:</p>
+  <pre><code>file: captions-ja.srt
+cues: 11
+first cue starts: 1.483 s
+last cue ends: 23.75 s</code></pre>
+  <p class="prose">It wrote <code>captions-ja.srt</code>, whose cues <code>check</code> then treats as the project's captions. <code>verify</code> on the render passed every check:</p>
+  <pre><code>pass  video_length: picture is 24.000s; the timeline is 24.000s
+pass  audio_length: sound is 24.000s; the timeline's mix is 24.000s
+pass  frame_count: 576 frames; the timeline has 576
+pass  format: file is 640x360 24 fps h264, aac 48000 Hz; output says 640x360 24 fps h264, aac 48000 Hz
+pass  black: no black picture of 0.5s or more under a clip
+pass  silence: no silence where a source has sound
+pass  cuts: a cut is seen at every visible change of media</code></pre>
+  <figure>
+    <p class="credit">Video: &ldquo;<span lang="ja">【千葉】安房鴨川を日帰り観光　気楽で充実　12/16-101</span>&rdquo; (a day trip to Awa-Kamogawa), <span lang="ja">スーツ 旅行</span> / Suit Travel, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> (<a href="https://www.youtube.com/watch?v=H2k-c8Pj5A8">source</a>, <a href="https://commons.wikimedia.org/wiki/File:%E3%80%90%E5%8D%83%E8%91%89%E3%80%91%E5%AE%89%E6%88%BF%E9%B4%A8%E5%B7%9D%E3%82%92%E6%97%A5%E5%B8%B0%E3%82%8A%E8%A6%B3%E5%85%89_%E6%B0%97%E6%A5%BD%E3%81%A7%E5%85%85%E5%AE%9F_12-16-101.webm">Commons file</a>). Edited: 24 s from 2:00, with the sound kept, and captions imported by the dalcy site team.</p>
+    <video controls preload="none" width="640" height="360" poster="media/captions-import/poster.jpg" src="media/captions-import/ja.mp4"><track kind="captions" src="media/captions-import/captions-ja.vtt" srclang="ja" lang="ja" label="日本語"></video>
+    <figcaption>A walk through a seaside town, with a man speaking in Japanese over it and a line of white Japanese caption text near the bottom edge. The same lines are in the caption track.</figcaption>
+  </figure>
+  <p class="prose">The English version has the same commands with <code>en</code> in place of <code>ja</code> and <code>en.srt</code> in place of <code>ja.vtt</code>. The sound is still Japanese, so these are subtitles.</p>
+  <figure>
+    <p class="credit">Video: &ldquo;<span lang="ja">【千葉】安房鴨川を日帰り観光　気楽で充実　12/16-101</span>&rdquo; (a day trip to Awa-Kamogawa), <span lang="ja">スーツ 旅行</span> / Suit Travel, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> (<a href="https://www.youtube.com/watch?v=H2k-c8Pj5A8">source</a>, <a href="https://commons.wikimedia.org/wiki/File:%E3%80%90%E5%8D%83%E8%91%89%E3%80%91%E5%AE%89%E6%88%BF%E9%B4%A8%E5%B7%9D%E3%82%92%E6%97%A5%E5%B8%B0%E3%82%8A%E8%A6%B3%E5%85%89_%E6%B0%97%E6%A5%BD%E3%81%A7%E5%85%85%E5%AE%9F_12-16-101.webm">Commons file</a>). Edited: 24 s from 2:00, with the sound kept, and captions imported by the dalcy site team.</p>
+    <video controls preload="none" width="640" height="360" poster="media/captions-import/still-en-8s.png" src="media/captions-import/en.mp4"><track kind="captions" src="media/captions-import/captions-en.vtt" srclang="en" label="English"></video>
+    <figcaption>The same walk, with English caption text near the bottom edge. The man still speaks Japanese. The same lines are in the caption track.</figcaption>
+  </figure>
+  <figure>
+    <p class="credit">Video: &ldquo;<span lang="ja">【千葉】安房鴨川を日帰り観光　気楽で充実　12/16-101</span>&rdquo; (a day trip to Awa-Kamogawa), <span lang="ja">スーツ 旅行</span> / Suit Travel, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> (<a href="https://www.youtube.com/watch?v=H2k-c8Pj5A8">source</a>, <a href="https://commons.wikimedia.org/wiki/File:%E3%80%90%E5%8D%83%E8%91%89%E3%80%91%E5%AE%89%E6%88%BF%E9%B4%A8%E5%B7%9D%E3%82%92%E6%97%A5%E5%B8%B0%E3%82%8A%E8%A6%B3%E5%85%89_%E6%B0%97%E6%A5%BD%E3%81%A7%E5%85%85%E5%AE%9F_12-16-101.webm">Commons file</a>). Edited: 24 s from 2:00, with the sound kept, and captions imported by the dalcy site team.</p>
+    <img src="media/captions-import/still-en-8s.png" width="640" height="360" alt="A street beside a building with a dark blue van on the left and two people with luggage seen from behind, with the English caption strange sea bream that live here. near the bottom edge.">
+    <figcaption>The frame at 8 s of the English version, written by <code>dalcy still --at 8s</code>.</figcaption>
+  </figure>
+
+  <h2>What import refuses</h2>
+  <p class="prose"><code>captions import</code> stops with exit 1 and writes nothing when a file breaks a rule. Here is a one-cue WebVTT file with voice markup, written for this page:</p>
+  <pre lang="ja"><code>WEBVTT
+
+00:01.000 --&gt; 00:03.000
+&lt;v Guide&gt;向こうに船が見えます&lt;/v&gt;</code></pre>
+  <pre><code>dalcy captions import -p ja.dalcy.yaml bad.vtt</code></pre>
+  <p class="prose">dalcy said:</p>
+  <pre><code>dalcy: bad.vtt: cue 1 (line 4): unknown tag &lt;v Guide&gt;; only &lt;i&gt;, &lt;b&gt; and &lt;u&gt; are supported</code></pre>
+  <p class="prose">It refuses, naming the cue and the line of the file, when:</p>
+  <ul class="prose">
+    <li>a cue ends at or before its start, starts before the previous cue ends, or ends after the end of the program;</li>
+    <li>there is any markup other than <code>&lt;i&gt;</code>, <code>&lt;b&gt;</code> and <code>&lt;u&gt;</code>, including <code>&lt;v&gt;</code>, <code>&lt;c&gt;</code>, <code>&lt;font&gt;</code>, timestamps, <code>{\an8}</code> overrides, WebVTT cue settings, and <code>STYLE</code> and <code>REGION</code> blocks;</li>
+    <li>WebVTT text has an <code>&amp;</code>, since SubRip has no character references;</li>
+    <li>a character is not printable (controls, a byte order mark in cue text, bidi marks, unassigned characters; one UTF-8 byte order mark before the file header is accepted) or the file is not valid UTF-8.</li>
+  </ul>
+
+  <h2>What to know</h2>
+  <ul class="prose">
+    <li>The destination must be an <code>.srt</code> file inside the project folder: the project's <code>captions.file</code>, or <code>captions.srt</code>, or <code>-o</code>. Import will not replace the project file, the file it reads, or a media file.</li>
+    <li>Times are <code>HH:MM:SS,mmm</code> in SubRip and <code>[HH:]MM:SS.mmm</code> in WebVTT, with three-digit milliseconds.</li>
+    <li><code>check</code> applies the same rules to a <code>captions.file</code> that ends in <code>.srt</code> or <code>.vtt</code>.</li>
+    <li>The captions are burned in with ffmpeg's <code>subtitles</code> filter at render, still and sheet time. A project has one caption file, so each language is a separate render.</li>
+    <li>For <code>ja</code>, <code>zh</code>, <code>yue</code> and <code>ko</code>, <code>check</code> looks for an installed font with those glyphs and fails on <code>captions.language</code> when there is none. <code>captions.font</code> names a font family of letters, digits, spaces and <code>- . _ /</code>.</li>
+  </ul>
+
+  <h2>The commands</h2>
+  <pre><code>dalcy captions import -p ja.dalcy.yaml --json ja.vtt
+dalcy check -p ja.dalcy.yaml
+dalcy render -p ja.dalcy.yaml --json
+dalcy verify -p ja.dalcy.yaml --json ja.mp4
+dalcy still -p ja.dalcy.yaml --at 8s --json
+dalcy captions import -p en.dalcy.yaml --json en.srt
+dalcy check -p en.dalcy.yaml
+dalcy render -p en.dalcy.yaml --json
+dalcy verify -p en.dalcy.yaml --json en.mp4
+dalcy still -p en.dalcy.yaml --at 8s --json
+dalcy captions import -p ja.dalcy.yaml bad.vtt</code></pre>
+  <nav class="pager" aria-label="Feature pages"><a href="input-seeking.html">&larr; Input seeking</a><a href="index.html#features">All features</a><span></span></nav>
+  <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>
+</main>
+<footer class="site">dalcy website. No scripts, no tracking, no external fonts.</footer>
+</body>
+</html>
