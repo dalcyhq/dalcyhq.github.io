@@ -1,0 +1,4 @@
+dalcy check -p ramp.dalcy.yaml
+dalcy render -p ramp.dalcy.yaml --json
+dalcy render -p ramp-l.dalcy.yaml --json
+dalcy render -p base-l.dalcy.yaml --json

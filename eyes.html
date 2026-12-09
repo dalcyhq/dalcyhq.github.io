@@ -30,7 +30,7 @@
     <img src="media/eyes/still-4s.png" width="960" height="400" alt="Thom looking at Celia, whose hair fills the right edge; a robot hand is raised between them">
     <figcaption>The frame at 4 s of the finished cut, written by <code>dalcy still --at 4s</code>. Thom is in focus, and the shot has not changed since 3 s.</figcaption>
   </figure>
-  <pre><code>dalcy still --at 4s</code></pre>
+  <pre><code>dalcy still --at 4s --json</code></pre>
 
   <h2>The whole cut at a glance: <code>sheet</code></h2>
   <figure>
@@ -38,10 +38,10 @@
     <img src="media/eyes/sheet.png" width="1280" height="626" alt="Nine labelled frames, one per second: a man lying down with an armed figure behind him at 0 to 2 s, Thom facing Celia at 3 to 5 s, Thom walking at 6 to 8 s">
     <figcaption>The sheet, one labelled frame per second, with the clip id under each time. Check that the shot changes at 3 s and 6 s. This image is the sheet dalcy wrote, scaled to 1280 pixels wide.</figcaption>
   </figure>
-  <pre><code>dalcy sheet</code></pre>
+  <pre><code>dalcy sheet --json</code></pre>
   <p class="prose">Each tile is also listed in the JSON that <code>--json</code> prints, for example:</p>
   <pre><code>[{"time_s":0,"frame":0,"clip":"ship"},{"time_s":1,"frame":24,"clip":"ship"},{"time_s":2,"frame":48,"clip":"ship"},{"time_s":3,"frame":72,"clip":"celia"}]</code></pre>
-  <p class="prose"><code>dalcy sheet FILE</code> draws the same grid for a raw file, before any project exists.</p>
+  <p class="prose"><code>sheet</code> given a file name draws the same grid for a raw file, before any project exists.</p>
 
   <h2>A few seconds of motion: <code>render --range --draft</code></h2>
   <figure>
@@ -49,7 +49,7 @@
     <video controls preload="none" width="960" height="400" poster="media/eyes/draft-poster.jpg" src="media/eyes/draft.mp4"></video>
     <figcaption>Seconds 3 to 6 of the cut, rendered alone with a fast encoder preset. It holds Thom and Celia's whole shot. The cut to Thom walking is at 6 s, and <code>--range</code> does not include its end time. This copy on the site has no sound.</figcaption>
   </figure>
-  <pre><code>dalcy render --range 3s-6s --draft</code></pre>
+  <pre><code>dalcy render --range 3s-6s --draft --json</code></pre>
   <p class="prose">A range or draft render goes to <code>.dalcy/preview/</code> and is not verified.</p>
 
   <h2>Color: <code>scope</code></h2>

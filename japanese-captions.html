@@ -73,7 +73,7 @@ pass  cuts: a cut is seen at every visible change of media</code></pre>
   </figure>
 
   <h2>The captions file</h2>
-  <p class="prose">The SRT is the one in dalcy's <code>examples/ja/</code>, which <code>dalcy captions</code> wrote with <code>ggml-small.bin</code> and
+  <p class="prose">The SRT is the one in dalcy's <code>examples/ja/</code>, which the <code>captions</code> command wrote with <code>ggml-small.bin</code> and
   <code>--language ja</code>. This site build did not run the transcription again. The start of the file:</p>
   <pre lang="ja"><code>1
 00:00:00,000 --&gt; 00:00:05,000
@@ -108,7 +108,7 @@ pass  cuts: a cut is seen at every visible change of media</code></pre>
 dalcy render --json
 dalcy verify --json out.mp4
 dalcy still --at 11s --json</code></pre>
-  <p class="prose">Those are the commands the site build ran. The SRT was written earlier by <code>dalcy captions --model ggml-small.bin</code>, with the language taken from <code>captions.language</code> in the project.</p>
+  <p class="prose">Those are the commands the site build ran. The SRT was written earlier by <code>captions</code> with <code>--model ggml-small.bin</code>, with the language taken from <code>captions.language</code> in the project.</p>
   <nav class="pager" aria-label="Feature pages"><a href="audio-finishing.html">&larr; Audio finishing</a><a href="index.html#features">All features</a><span></span></nav>
   <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>
 </main>

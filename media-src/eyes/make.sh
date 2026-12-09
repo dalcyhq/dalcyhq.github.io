@@ -1,11 +1,11 @@
 set -eu
 cd "$WORK"
-"$DALCY" check
-"$DALCY" still --at 4s --json > still.json
-"$DALCY" sheet --json > sheet.json
-"$DALCY" scope --at 4s --json > scope.json
-"$DALCY" render --range 3s-6s --draft --json > draft.json
-"$DALCY" render > /dev/null
+run check
+run still --at 4s --json > still.json
+run sheet --json > sheet.json
+run scope --at 4s --json > scope.json
+run render --range 3s-6s --draft --json > draft.json
+run render > /dev/null
 cp "$(jq -r .output still.json)" "$OUT/still-4s.png"
 cp "$(jq -r .output sheet.json)" sheet-full.png
 ffmpeg -hide_banner -loglevel error -y -i sheet-full.png -vf scale=1280:-1 "$OUT/sheet.png"

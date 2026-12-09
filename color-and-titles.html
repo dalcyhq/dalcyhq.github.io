@@ -107,9 +107,9 @@ tracks:
 
   <h2>The commands</h2>
   <pre><code>dalcy check
-dalcy render
-dalcy still --at 1s
-dalcy scope --at 7s</code></pre>
+dalcy render --json
+dalcy still --at 1s -p edit.dalcy.yaml --json
+dalcy scope --at 7s --json</code></pre>
   <p class="prose"><code>check</code> printed:</p>
   <pre><code>edit.dalcy.yaml: ok: 4 clips, 216 frames (9s) at 960x400, 24 fps</code></pre>
 

@@ -1,0 +1,3 @@
+dalcy check
+dalcy render --json
+dalcy render -p lossless.dalcy.yaml --json

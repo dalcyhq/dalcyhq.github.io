@@ -1,0 +1,9 @@
+dalcy check
+dalcy render --json
+dalcy still --at 1s -p edit.dalcy.yaml --json
+dalcy still --at 1s -p plain.dalcy.yaml --json
+dalcy still --at 4s -p edit.dalcy.yaml --json
+dalcy still --at 4s -p plain.dalcy.yaml --json
+dalcy still --at 7s -p edit.dalcy.yaml --json
+dalcy still --at 7s -p plain.dalcy.yaml --json
+dalcy scope --at 7s --json

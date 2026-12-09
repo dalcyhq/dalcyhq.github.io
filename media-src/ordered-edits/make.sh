@@ -1,12 +1,12 @@
 set -eu
 cd "$WORK"
 for v in a b; do
-  "$DALCY" check -p $v.dalcy.yaml | tee check-$v.txt
-  "$DALCY" render -p $v.dalcy.yaml --json > render-$v.json
-  "$DALCY" sheet -p $v.dalcy.yaml --json > sheet-$v.json
+  run check -p $v.dalcy.yaml | tee check-$v.txt
+  run render -p $v.dalcy.yaml --json > render-$v.json
+  run sheet -p $v.dalcy.yaml --json > sheet-$v.json
   ffmpeg -hide_banner -loglevel error -y -i "$(jq -r .output sheet-$v.json)" -vf scale=1280:-1 "$OUT/sheet-$v.png"
   for t in 3.5 4.5; do
-    "$DALCY" still --at ${t}s -p $v.dalcy.yaml --json > s.json
+    run still --at ${t}s -p $v.dalcy.yaml --json > s.json
     cp "$(jq -r .output s.json)" "$OUT/still-$v-${t}s.png"
   done
   jq -c '[.tiles[] | {time_s, frame, clip}]' sheet-$v.json > "$OUT/tiles-$v.json"

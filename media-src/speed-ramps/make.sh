@@ -1,8 +1,8 @@
 set -eu
 cd "$WORK"
-"$DALCY" check -p ramp.dalcy.yaml | tee check.txt
+run check -p ramp.dalcy.yaml | tee check.txt
 cp check.txt "$OUT/check.txt"
-"$DALCY" render -p ramp.dalcy.yaml --json > render.json
+run render -p ramp.dalcy.yaml --json > render.json
 ffmpeg -hide_banner -loglevel error -y -i out.mp4 -c copy -an "$OUT/ramp.mp4"   # the site copy has no sound track
 ffmpeg -hide_banner -loglevel error -y -ss 0.5 -i out.mp4 -frames:v 1 "$OUT/poster.jpg"
 # Frame identity: the ramp project and the same project at constant speed 1, both rendered lossless.
@@ -11,7 +11,7 @@ for n in ramp base; do
     ramp) sed -E 's/crf: 26, preset: slow/crf: 0, preset: ultrafast/; s/out.mp4/ramp-l.mp4/' ramp.dalcy.yaml > ramp-l.dalcy.yaml ;;
     base) sed -E 's/crf: 26, preset: slow/crf: 0, preset: ultrafast/; s/out.mp4/base-l.mp4/; /^        speed:/,$d' ramp.dalcy.yaml > base-l.dalcy.yaml ;;
   esac
-  "$DALCY" render -p $n-l.dalcy.yaml --json > r-$n.json
+  run render -p $n-l.dalcy.yaml --json > r-$n.json
   ffmpeg -hide_banner -loglevel error -y -i $n-l.mp4 -map 0:v -f framemd5 - | grep -v '^#' | awk -F, '{gsub(/ /,"",$6); print $6}' > md5-$n.txt
 done
 python3 -I - <<'PY' > "$OUT/identity.txt"

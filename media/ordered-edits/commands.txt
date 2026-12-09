@@ -1,0 +1,10 @@
+dalcy check -p a.dalcy.yaml
+dalcy render -p a.dalcy.yaml --json
+dalcy sheet -p a.dalcy.yaml --json
+dalcy still --at 3.5s -p a.dalcy.yaml --json
+dalcy still --at 4.5s -p a.dalcy.yaml --json
+dalcy check -p b.dalcy.yaml
+dalcy render -p b.dalcy.yaml --json
+dalcy sheet -p b.dalcy.yaml --json
+dalcy still --at 3.5s -p b.dalcy.yaml --json
+dalcy still --at 4.5s -p b.dalcy.yaml --json

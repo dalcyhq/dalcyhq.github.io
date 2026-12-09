@@ -1,0 +1,8 @@
+dalcy check -p plain.dalcy.yaml
+dalcy still --at 1s -p plain.dalcy.yaml --json
+dalcy check -p qualifier.dalcy.yaml
+dalcy still --at 1s -p qualifier.dalcy.yaml --json
+dalcy check -p window.dalcy.yaml
+dalcy still --at 1s -p window.dalcy.yaml --json
+dalcy check -p both.dalcy.yaml
+dalcy still --at 1s -p both.dalcy.yaml --json

@@ -1,8 +1,5 @@
 set -eu
 cd "$WORK"
-# run: writes each dalcy command to commands.txt as it runs it, and the page shows that file.
-: > "$OUT/commands.txt"
-run() { echo "dalcy $*" >> "$OUT/commands.txt"; "$DALCY" "$@"; }
 run check | tee check.txt
 cp check.txt "$OUT/check.txt"
 run render --json > render.json
