@@ -239,6 +239,9 @@ class Page(HTMLParser):
         if tag == "meta" and a.get("content"):
             self.meta_text.append(a["content"])
         if tag == "meta" and (a.get("name") or "").lower() == "description":
+            # A description outside <head> still replaces the value the preview tags are compared with; only the
+            # count in <head> is checked. Left as is by review decision (PR 54): tools/og-tags.py writes one
+            # description in <head>, and the preview checks get tightened when the owner adds media/og.png.
             self.description = a.get("content") or ""
             self.descriptions += self.in_head
         if tag == "meta":
@@ -670,6 +673,9 @@ for p, pg in pages.items():
     for attr, key in OG_TAGS:
         if (attr, key) not in seen:
             err(f"{pg.path}: no <meta {attr}=\"{key}\">; run tools/og-tags.py")
+# Only the file's presence is checked, not that it is a readable PNG. Left as is by review decision (PR 54): the image
+# is not in the repo yet. When the owner adds media/og.png, tighten this: check the PNG signature, and give the ok*
+# fixtures a small PNG.
 og_file = os.path.join(ROOT, OG_IMAGE_PATH)
 if not os.path.isfile(og_file) and OG_IMAGE_PATH not in FILES_NOT_YET_ADDED:
     err(f"{OG_IMAGE_PATH}: the pages point og:image at it, and the file is missing")
