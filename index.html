@@ -92,18 +92,19 @@ tracks:
           - {at: 7.5s, value: -14dB}
           - {at: 10s, value: -60dB}</code></pre>
       </details>
-      <p class="hero-label">Rendering it again needs no agent. A site build ran:</p>
+      <p class="hero-label">Rendering it again needs no agent. A later site build repeated these with the current
+      dalcy:</p>
 <pre><code>dalcy check
 edit.dalcy.yaml: ok: 5 clips, 240 frames (10s) at 1920x800, 24 fps
 dalcy render --report --json</code></pre>
-      <p class="hero-label">All seven checks in <code>out.verify.json</code> passed.
+      <p class="hero-label">All seven checks in the repeat's <code>out.verify.json</code> passed.
       <a href="agents.html">See the whole run</a>.</p>
     </div>
     <figure>
       <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Music: &ldquo;Local Forecast - Elevator&rdquo;, Kevin MacLeod (<a href="https://incompetech.com">source</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cut by an agent with dalcy.</p>
       <video controls preload="none" width="960" height="400" poster="media/agents/poster.jpg" src="media/agents/cut.mp4"></video>
-      <figcaption>The render of the agent's file, 10 seconds. The render has music, and this copy on the site has no
-      sound.</figcaption>
+      <figcaption>An earlier site build rendered the agent's file into this clip, 10 seconds, not the repeat
+      beside it. The render has music, and this copy on the site has no sound.</figcaption>
     </figure>
   </div>
 

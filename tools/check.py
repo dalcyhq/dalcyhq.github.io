@@ -36,10 +36,11 @@ dalcy is not what made the media shown; label it as a repeat).
 No page says a hard window edge is hard only on whole pixels (EDGE_CLAIMS); dalcy decides each pixel by its centre.
 A .dalcy directory anywhere fails (dalcy's scratch files; /.dalcy/ is ignored by git).
 Every <img> outside the header has an alt attribute and numeric width and height.
-EAC_PAGE (editing-as-code.html) exists and its text holds EAC_TERM. Outside its site header and footer, index.html links
-EAC_PAGE and says agent (AGENT_WORD). index.html names ffmpeg as the renderer (RENDERER), and has no <h2> titled like a discussion section
+EAC_PAGE (editing-as-code.html) exists and its visible text holds EAC_TERM. In its visible text outside the site header
+and footer, index.html links EAC_PAGE and says agent (AGENT_WORD). Visible text leaves out <head>, so a <title> or
+<meta> does not count. index.html names ffmpeg as the renderer (RENDERER), and has no <h2> titled like a discussion section
 (DISCUSSION_H2: "Why ...", "How ..."); the discussion lives on EAC_PAGE. No page says a BANNED phrase ("AI-powered",
-"FFmpeg wrapper"). A page whose text holds "Editing as Code" may not say "coined" or "invented" (TERM_ORIGIN).
+"FFmpeg wrapper") in its text or in a <meta> content attribute. A page whose text holds "Editing as Code" may not say "coined" or "invented" (TERM_ORIGIN).
 Files over 2 MB fail.
 """
 import os
@@ -170,7 +171,9 @@ class Page(HTMLParser):
         self.prose = []          # text outside <pre> and <code>
         self.text = ""           # all text of the page, tags stripped
         self.body_hrefs = []     # every <a href> outside <header class="site"> and <footer>
-        self.body_text = ""      # all text outside <header class="site"> and <footer>
+        self.body_text = ""      # all text outside <head>, <header class="site"> and <footer>
+        self.visible_text = ""   # all text outside <head>
+        self.meta_text = []      # the content attribute of every <meta>
         self.h2s = []            # the text of every <h2>
         self.in_h2 = False
 
@@ -183,6 +186,8 @@ class Page(HTMLParser):
             self.footers.append((attrs, self.foot))
         if tag == "head":
             self.in_head = True
+        if tag == "meta" and a.get("content"):
+            self.meta_text.append(a["content"])
         if tag == "a" and not self.in_header and self.foot is None and a.get("href"):
             self.body_hrefs.append(a["href"])
         if tag == "h2":
@@ -349,8 +354,10 @@ class Page(HTMLParser):
             self.title += data
         if self.in_h2:
             self.h2s[-1] += data
-        if not self.in_header and self.foot is None:
-            self.body_text += data
+        if not self.in_head:
+            self.visible_text += data
+            if not self.in_header and self.foot is None:
+                self.body_text += data
         self.text += data
 
 
@@ -540,11 +547,11 @@ else:
 eac = pages.get(os.path.join(ROOT, EAC_PAGE))
 if eac is None:
     err(f"{EAC_PAGE}: the site has no page for the Editing as Code discussion")
-elif EAC_TERM not in " ".join(eac.text.split()):
+elif EAC_TERM not in " ".join(eac.visible_text.split()):
     err(f"{EAC_PAGE}: does not name {EAC_TERM!r}; the page introduces the term in full")
 
 for p, pg in pages.items():
-    for m in BANNED.finditer(" ".join(pg.text.split())):
+    for m in BANNED.finditer(" ".join((pg.text + " " + " ".join(pg.meta_text)).split())):
         err(f"{pg.path}: says {m.group(0)!r}; dalcy is not described that way")
 
 # No page claims the term was made up here.
