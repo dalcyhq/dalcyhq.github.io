@@ -1,7 +1,7 @@
 set -euo pipefail
 cd "$WORK"
-# The source: the first 10 s of the interview, with the first 5 s lowered to 0.2 of their amplitude by ffmpeg, so that
-# the clip has a quiet half and a loud half. The interview as recorded is already even.
+# The source: the first 10 s of the interview, with the first 5 s lowered to 0.2 of their amplitude by ffmpeg, to widen
+# the level difference between the halves. The interview as recorded has a smaller difference, which levels.txt logs.
 mkdir -p src
 ffmpeg -hide_banner -loglevel error -y -t 10 -i "$SRC/interview.mp4" \
   -af "volume='if(lt(t,5),0.2,1)':eval=frame" -vf scale=640:360 \
@@ -23,9 +23,12 @@ run verify --json out.mp4 > verify.json
 jq -r '.checks[] | select(.name == "compress") | "\(.status)  \(.name): \(.message)"' verify.json
 } | tee "$OUT/compress-run.txt"
 {
+a=$(span "$SRC/interview.mp4" 0)
+b=$(span "$SRC/interview.mp4" 5)
+echo "interview   first 5 s $a dB  last 5 s $b dB"
 a=$(span src/uneven.mp4 0)
 b=$(span src/uneven.mp4 5)
-echo "source      first 5 s $a dB  last 5 s $b dB"
+echo "lowered     first 5 s $a dB  last 5 s $b dB"
 a=$(span out.mp4 0)
 b=$(span out.mp4 5)
 echo "compressed  first 5 s $a dB  last 5 s $b dB"

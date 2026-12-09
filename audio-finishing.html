@@ -112,7 +112,7 @@ pass  loudness: integrated loudness is -15.9 LUFS; output.loudness is -16, withi
     <li><strong><code>audio_eq</code></strong> takes up to 8 <code>bands</code> of <code>type</code> (<code>highpass</code>, <code>lowpass</code> or <code>peak</code>), <code>freq</code> in Hz, and for <code>peak</code> a <code>gain</code> in dB and a <code>q</code>. The project above cuts the rumble below 80 Hz from the voice.</li>
     <li><strong><code>hum</code></strong> takes <code>freq</code> (50 or 60, the mains frequency), <code>harmonics</code> (1 to 8, default 4) and <code>width</code> as a Q (5 to 100, default 30). It puts <code>harmonics</code> notches, at <code>freq</code> and then at its multiples, so the base counts as the first. Any other tone is removed with <code>audio_eq</code>. The notches are fixed, so hum that drifts is not followed, and a notch also takes a little of any real sound near it: a low voice has energy at 120 Hz, and a lower <code>width</code> takes more of it. The <a href="#hum">hum section</a> below runs it.</li>
     <li><strong><code>denoise</code></strong> takes <code>strength</code> (0.01 to 1), <code>method</code> (<code>fft</code>, the default, or <code>nlm</code>) and, with <code>fft</code> only, <code>floor</code> in dB (-80 to -20, default -50). The <code>fft</code> method removes only noise near its <code>floor</code>, so set <code>floor</code> to the noise level of the recording. The default of -50 dB leaves louder noise alone. The <code>nlm</code> method has no noise level, and <code>floor</code> is refused with it. The <a href="#nlm">nlm section</a> below runs it. <code>denoise</code> works on sound only; the picture&rsquo;s effect is <code>video_denoise</code> (<a href="video-denoise.html">Video noise reduction</a>).</li>
-    <li><strong><code>compress</code></strong> takes <code>threshold</code> in dB (-60 to 0) and <code>ratio</code> (1.1 to 20), both required, and <code>attack</code> in ms (1 to 2000, default 20), <code>release</code> in ms (10 to 9000, default 250) and <code>makeup</code> in dB (0 to 36, default 0). A clip with sound takes it as an effect, and a track takes the same values in a <code>compress</code> field. The <a href="#compress">compress section</a> below runs it.</li>
+    <li><strong><code>compress</code></strong> takes <code>threshold</code> in dB (-60 to 0) and <code>ratio</code> (1.1 to 20), both required, and <code>attack</code> in ms (1 to 2000, default 20), <code>release</code> in ms (10 to 9000, default 250) and <code>makeup</code> in dB (0 to 36, default 0). It is a clip effect and a track field, and both take these values. The <a href="#compress">compress section</a> below runs it.</li>
     <li><strong><code>duck</code></strong> on a track lowers its sound by about <code>amount</code> dB (1 to 40) while the <code>key</code> track plays sound, with <code>attack</code> (default 20 ms) and <code>release</code> (default 400 ms). The key is another track that has no <code>duck</code>, and it stays at its own level. A stretch where the key or the ducked track has no sound is not ducked.</li>
     <li><strong><code>output.loudness</code></strong> (LUFS, -70 to -5) sets the loudness of a full render in two passes. The first pass measures the mix, and the render applies one constant gain, so the dynamics do not change. If that gain would take the true peak over -1.5 dBTP, dalcy stops with exit 1 and the numbers, and renders nothing.</li>
     <li><strong><code>output.limiter: true</code></strong> runs a peak limiter last on every render. With it the gain is not refused, and <code>verify</code> adds a <code>true_peak</code> check that fails when the file passes -1.5 dBTP.</li>
@@ -162,7 +162,7 @@ nlm, 1       -61.0 dB</code></pre>
   <p class="prose">This is one measurement on steady white noise. The effect depends on the noise, and <code>nlm</code> takes about 4 times as long as <code>fft</code> by dalcy's own design notes, which this page did not time.</p>
 
   <h2 id="compress">Even out the level with <code>compress</code></h2>
-  <p class="prose">The interview as recorded is already even, so the source here is its first 10 seconds with the first 5 seconds lowered to 0.2 of their amplitude by ffmpeg. The clip has a quiet half and a loud half. The project sets <code>compress: {threshold: -40, ratio: 6, makeup: 12}</code> on the clip:</p>
+  <p class="prose">The source is the first 10 seconds of the interview with the first 5 seconds lowered to 0.2 of their amplitude by ffmpeg, to widen the level difference between the two halves. As recorded, the halves measure -15.4 dB and -18.3 dB; the meter lines below give the lowered file. The project sets <code>compress: {threshold: -40, ratio: 6, makeup: 12}</code> on the clip:</p>
   <pre><code>version: 1
 
 output:
@@ -184,26 +184,47 @@ tracks:
         out: 10s
         effects:
           - compress: {threshold: -40, ratio: 6, makeup: 12}</code></pre>
-  <p class="prose">Interview: &ldquo;Interview on extreme weather with physical geographer Hannah Cloke&rdquo;, &copy; The Royal Society, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> (<a href="https://commons.wikimedia.org/wiki/File:Interview_on_extreme_weather_with_physical_geographer_Hannah_Cloke_%E2%80%93_The_Royal_Society.webm">source</a>), shortened and re-encoded. The quiet half was made for this page.</p>
+  <p class="prose">Interview: &ldquo;Interview on extreme weather with physical geographer Hannah Cloke&rdquo;, &copy; The Royal Society, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> (<a href="https://commons.wikimedia.org/wiki/File:Interview_on_extreme_weather_with_physical_geographer_Hannah_Cloke_%E2%80%93_The_Royal_Society.webm">source</a>), shortened and re-encoded. The lowered half was made for this page.</p>
   <pre><code>dalcy check
 dalcy render --json
 dalcy verify --json out.mp4</code></pre>
   <p class="prose"><code>check</code> printed <code>edit.dalcy.yaml: ok: 1 clips, 240 frames (10s) at 640x360, 24 fps</code>. <code>verify</code> has a <code>compress</code> check that runs only when a clip has <code>compress</code>. Its line for this render:</p>
   <pre><code>pass  compress: 1 compressed spans measured, 0 not measured: the source is silent, 0 left out; a clip that is retimed, ducked, under other sound, on a program with cuts or has keyed volume, a clip's fades, and a span too short or too quiet in the render to measure are left out</code></pre>
-  <p class="prose">The check warns when a clip with <code>compress</code> that plays for 1 s or more has a level spread in the render that is not 1 dB narrower than the source's. It compares the source's blocks louder than -50 dB. A track's <code>compress</code> is not checked. A clip that is retimed, ducked, under other sound, on a program with cuts or has keyed volume, a clip's fades, and a span too short or too quiet in the render to measure are left out; the line above counts them. ffmpeg's RMS level meter on each half of the source and of the render:</p>
-  <pre><code>source      first 5 s -29.4 dB  last 5 s -18.3 dB
+  <p class="prose">The check warns when a clip with <code>compress</code> that plays for 1 s or more has a level spread in the render that is not 1 dB narrower than the source's. It compares the source's blocks louder than -50 dB. A track's <code>compress</code> is not checked. A clip that is retimed, ducked, under other sound, on a program with cuts or has keyed volume, a clip's fades, and a span too short or too quiet in the render to measure are left out; the line above counts them. ffmpeg's RMS level meter on each half of the interview as recorded, of the lowered source, and of the render:</p>
+  <pre><code>interview   first 5 s -15.4 dB  last 5 s -18.3 dB
+lowered     first 5 s -29.4 dB  last 5 s -18.3 dB
 compressed  first 5 s -30.6 dB  last 5 s -29.9 dB</code></pre>
-  <p class="prose">The loud half fell by 11.6 dB and the quiet half by 1.2 dB, so the halves are 0.7 dB apart instead of 11.1 dB. This is one measurement on one clip with these settings. The effect depends on the sound.</p>
+  <p class="prose">From the lowered source to the render, the last half fell by 11.6 dB and the first half by 1.2 dB, so the halves are 0.7 dB apart instead of 11.1 dB. This is one measurement on one clip with these settings. The effect depends on the sound.</p>
 
   <h3>When the check warns</h3>
-  <p class="prose">A copy of the project with <code>compress: {threshold: 0, ratio: 1.1}</code> leaves the spread where it was, and <code>verify</code> warns:</p>
+  <p class="prose">A copy of the project with <code>compress: {threshold: 0, ratio: 1.1}</code> and the output file <code>weak.mp4</code> leaves the spread where it was, and <code>verify</code> warns:</p>
   <pre><code>dalcy render -p weak.dalcy.yaml --json
 dalcy verify -p weak.dalcy.yaml --json weak.mp4</code></pre>
   <pre><code>warn  compress: clip interview from 0.00s to 10.00s has a level spread of 25.6 dB in the source and 25.6 dB in the render; compress should narrow it by 1 dB or more, so check that the threshold is under the loud part of the clip</code></pre>
 
   <h3>On a track</h3>
-  <p class="prose">A track takes the same values in a <code>compress</code> field. The copy below puts it on an audio track that plays music under the same interview clip; the project is as above, with <code>music: media/music.mp3</code> added under <code>media</code>. Music: &ldquo;Local Forecast - Elevator&rdquo;, Kevin MacLeod (<a href="https://incompetech.com">source</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-  <pre><code>  - name: music
+  <p class="prose">A track takes the same values in a <code>compress</code> field. The project below is a new one, not an edit of the clip project: its interview clip has no effect, so no clip has <code>compress</code>. It adds the music file under <code>media</code> and an audio track with <code>compress</code>, and it writes <code>track.mp4</code>. Music: &ldquo;Local Forecast - Elevator&rdquo;, Kevin MacLeod (<a href="https://incompetech.com">source</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <pre><code>version: 1
+
+output:
+  file: track.mp4
+  size: 640x360
+  fps: 24
+  video: {codec: h264, crf: 30, preset: slow}
+
+media:
+  interview: src/uneven.mp4
+  music: media/music.mp3
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: interview
+        media: interview
+        in: 0s
+        out: 10s
+  - name: music
     kind: audio
     compress: {threshold: -30, ratio: 3}
     clips:
@@ -214,7 +235,7 @@ dalcy verify -p weak.dalcy.yaml --json weak.mp4</code></pre>
   <pre><code>dalcy check -p track.dalcy.yaml
 dalcy render -p track.dalcy.yaml --json
 dalcy verify -p track.dalcy.yaml --json track.mp4</code></pre>
-  <p class="prose"><code>check</code> printed <code>track.dalcy.yaml: ok: 2 clips, 240 frames (10s) at 640x360, 24 fps</code>. The <code>verify</code> report of the render had 0 lines for <code>compress</code>, because dalcy does not check a track's <code>compress</code>.</p>
+  <p class="prose"><code>check</code> printed <code>track.dalcy.yaml: ok: 2 clips, 240 frames (10s) at 640x360, 24 fps</code>. The <code>verify</code> report of the render had 0 lines for <code>compress</code>. The project has no clip with <code>compress</code>, and dalcy does not check a track's <code>compress</code>.</p>
 
   <h3>What dalcy refuses</h3>
   <p class="prose">Three copies of the clip project, each with one change, were refused by <code>check</code>, and each ended with
