@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eyes | dalcy</title>
+<meta name="description" content="Look at an edit without playing it: one frame, a contact sheet, a few seconds, a graph of the filters.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="name" href="index.html">dalcy</a>
+  <nav aria-label="Site">
+    <a href="index.html#features">Features</a>
+    <a href="index.html#start">Quick start</a>
+    <a href="credits.html">Credits</a>
+  </nav>
+</header>
+<main id="main">
+  <h1>Eyes</h1>
+  <p class="lead">Look at an edit without playing it: one frame, a contact sheet, a few seconds, a graph of the filters.</p>
+  <p><span class="status">Status: merged into dalcy main</span></p>
+
+  <p class="prose">These commands run on the same project file as the three-cut edit. <code>still</code>, <code>sheet</code>, <code>scope</code> and <code>render --range</code> write into
+  <code>.dalcy/preview/</code>, so a preview never replaces the output file.</p>
+
+  <h2>One frame: <code>still</code></h2>
+  <figure>
+    <img src="media/eyes/still-4s.png" width="960" height="400" alt="Thom looking at Celia, whose hair fills the right edge; a robot hand is raised between them">
+    <figcaption>The frame at 4 s of the finished cut, written by <code>dalcy still --at 4s</code>. Thom is in focus, and the shot has not changed since 3 s.</figcaption>
+  </figure>
+  <pre><code>dalcy still --at 4s</code></pre>
+
+  <h2>The whole cut at a glance: <code>sheet</code></h2>
+  <figure>
+    <img src="media/eyes/sheet.png" width="1280" height="626" alt="Nine labelled frames, one per second: the ship shot at 0 to 2 s, Celia at 3 to 5 s, Thom walking at 6 to 8 s">
+    <figcaption>The sheet, one labelled frame per second, with the clip id under each time. Check that the shot changes at 3 s and 6 s. This image is the sheet dalcy wrote, scaled to 1280 pixels wide.</figcaption>
+  </figure>
+  <pre><code>dalcy sheet</code></pre>
+  <p class="prose">Each tile is also listed in the JSON that <code>--json</code> prints, for example:</p>
+  <pre><code>[{"time_s":0,"frame":0,"clip":"ship"},{"time_s":1,"frame":24,"clip":"ship"},{"time_s":2,"frame":48,"clip":"ship"},{"time_s":3,"frame":72,"clip":"celia"}]</code></pre>
+  <p class="prose"><code>dalcy sheet FILE</code> draws the same grid for a raw file, before any project exists.</p>
+
+  <h2>A few seconds of motion: <code>render --range --draft</code></h2>
+  <figure>
+    <video controls preload="none" width="960" height="400" poster="media/eyes/draft-poster.jpg" src="media/eyes/draft.mp4"></video>
+    <figcaption>Seconds 3 to 6 of the cut, rendered alone with a fast encoder preset. It holds Celia's whole shot. The cut to Thom is at 6 s, and <code>--range</code> does not include its end time.</figcaption>
+  </figure>
+  <pre><code>dalcy render --range 3s-6s --draft</code></pre>
+  <p class="prose">A range or draft render goes to <code>.dalcy/preview/</code> and is not verified.</p>
+
+  <h2>Color: <code>scope</code></h2>
+  <p class="prose">For color work, <code>dalcy scope --at 4s</code> writes two images of one frame.</p>
+  <figure>
+    <img src="media/eyes/scope-waveform.png" width="960" height="256" alt="Waveform: white traces across the picture width, brightness on the vertical axis between the marked levels 16 and 235">
+    <figcaption>The waveform shows brightness from left to right across the picture.</figcaption>
+  </figure>
+  <figure>
+    <img src="media/eyes/scope-vectorscope.png" width="256" height="256" alt="Vectorscope of the same frame">
+    <figcaption>The vectorscope shows which colors the frame holds and how strong they are.</figcaption>
+  </figure>
+
+  <h2>The command behind it: <code>graph</code></h2>
+  <p class="prose"><code>dalcy graph</code> prints the ffmpeg command and filter graph without running it. The start of the
+  graph for this project, one chain per clip:</p>
+  <pre><code>[0:v:0]setpts=PTS-STARTPTS,fps=24,trim=start_frame=12:end_frame=84,setpts=PTS-STARTPTS,scale=960:400:force_original_aspect_ratio=decrease:force_divisible_by=2:reset_sar=1,pad=960:400:-1:-1:black,setsar=1,format=yuv420p[v0_0];
+[1:v:0]setpts=PTS-STARTPTS,fps=24,trim=start_frame=24:end_frame=96,setpts=PTS-STARTPTS,scale=960:400:force_original_aspect_ratio=decrease:force_divisible_by=2:reset_sar=1,pad=960:400:-1:-1:black,setsar=1,format=yuv420p[v0_1];
+[2:v:0]setpts=PTS-STARTPTS,fps=24,trim=start_frame=48:end_frame=120,setpts=PTS-STARTPTS,scale=960:400:force_original_aspect_ratio=decrease:force_divisible_by=2:reset_sar=1,pad=960:400:-1:-1:black,setsar=1,format=yuv420p[v0_2];</code></pre>
+
+  <h2>What to know</h2>
+  <ul class="prose">
+    <li>By default <code>sheet</code> takes one still every second, up to 48.</li>
+    <li>Sheet labels need a font that ffmpeg can find through fontconfig.</li>
+    <li>The draft here is 960x400, the same size as the full render.</li>
+  </ul>
+  <nav class="pager" aria-label="Feature pages"><a href="three-cut-edit.html">&larr; Three-cut edit</a><a href="index.html#features">All features</a><a href="checks.html">Checks &rarr;</a></nav>
+  <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation, <a href="https://mango.blender.org">mango.blender.org</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Shots are cut, scaled and joined by dalcy.
+  See the <a href="credits.html">credits page</a>.</p>
+</main>
+<footer class="site">dalcy website. No scripts, no tracking, no external fonts.</footer>
+</body>
+</html>
