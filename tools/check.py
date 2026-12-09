@@ -36,9 +36,10 @@ dalcy is not what made the media shown; label it as a repeat).
 No page says a hard window edge is hard only on whole pixels (EDGE_CLAIMS); dalcy decides each pixel by its centre.
 A .dalcy directory anywhere fails (dalcy's scratch files; /.dalcy/ is ignored by git).
 Every <img> outside the header has an alt attribute and numeric width and height.
-EAC_PAGE (editing-as-code.html) exists and its visible text holds EAC_TERM. In its visible text outside the site header
-and footer, index.html links EAC_PAGE and says agent (AGENT_WORD). Visible text leaves out <head>, so a <title> or
-<meta> does not count. index.html names ffmpeg as the renderer (RENDERER), and has no <h2> titled like a discussion section
+EAC_PAGE (editing-as-code.html) exists and its lead text holds EAC_TERM. In its lead text, index.html links EAC_PAGE
+and says agent (AGENT_WORD). Every such lead rule reads lead_text(): the visible text and links inside <main>. Visible
+leaves out any element with a hidden attribute, aria-hidden="true", or a style of display:none or visibility:hidden, and
+everything inside it, so text in <head>, the site header, the footer or a hidden element does not count. index.html names ffmpeg as the renderer (RENDERER), and has no <h2> titled like a discussion section
 (DISCUSSION_H2: "Why ...", "How ..."); the discussion lives on EAC_PAGE. No page says a BANNED phrase ("AI-powered",
 "FFmpeg wrapper") in its text or in a <meta> content attribute. A page whose text holds "Editing as Code" may not say "coined" or "invented" (TERM_ORIGIN).
 Files over 2 MB fail.
@@ -73,6 +74,20 @@ def is_external(u):
 CJK = re.compile("[\u3000-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uff66-\uff9f]")
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 TEXT_ATTRS = ("alt", "title", "label", "aria-label", "content")
+
+
+HIDING_STYLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)
+
+
+def is_hidden(attrs):
+    """True when an element with these attributes is not shown: hidden, aria-hidden="true", or a hiding style."""
+    return "hidden" in attrs or (attrs.get("aria-hidden") or "").strip().lower() == "true" \
+        or bool(HIDING_STYLE.search(attrs.get("style") or ""))
+
+
+def lead_text(pg):
+    """The text a visitor reads in a page's main content, and its links: visible text and hrefs inside <main>."""
+    return " ".join(pg.main_text.split()), pg.main_hrefs
 
 
 def is_cjk_lang(lang):
@@ -170,9 +185,10 @@ class Page(HTMLParser):
         self.feat_hrefs = []     # every href inside a features list
         self.prose = []          # text outside <pre> and <code>
         self.text = ""           # all text of the page, tags stripped
-        self.body_hrefs = []     # every <a href> outside <header class="site"> and <footer>
-        self.body_text = ""      # all text outside <head>, <header class="site"> and <footer>
-        self.visible_text = ""   # all text outside <head>
+        self.main_depth = 0      # open <main> elements
+        self.hidden = []         # (tag, hidden) of open elements; hidden is inherited from the parent
+        self.main_hrefs = []     # every visible <a href> inside <main>; read it through lead_text()
+        self.main_text = ""      # all visible text inside <main>; read it through lead_text()
         self.meta_text = []      # the content attribute of every <meta>
         self.h2s = []            # the text of every <h2>
         self.in_h2 = False
@@ -188,8 +204,13 @@ class Page(HTMLParser):
             self.in_head = True
         if tag == "meta" and a.get("content"):
             self.meta_text.append(a["content"])
-        if tag == "a" and not self.in_header and self.foot is None and a.get("href"):
-            self.body_hrefs.append(a["href"])
+        hidden = bool(self.hidden and self.hidden[-1][1]) or is_hidden(a)
+        if tag not in VOID:
+            self.hidden.append((tag, hidden))
+        if tag == "main":
+            self.main_depth += 1
+        if tag == "a" and self.main_depth and not hidden and a.get("href"):
+            self.main_hrefs.append(a["href"])
         if tag == "h2":
             self.in_h2 = True
             self.h2s.append("")
@@ -296,6 +317,10 @@ class Page(HTMLParser):
             self.in_head = False
         if tag == "h2":
             self.in_h2 = False
+        if tag not in VOID and self.hidden and self.hidden[-1][0] == tag:
+            self.hidden.pop()
+        if tag == "main" and self.main_depth:
+            self.main_depth -= 1
         if tag == "header":
             self.in_header = False
         if tag == "a":
@@ -354,10 +379,8 @@ class Page(HTMLParser):
             self.title += data
         if self.in_h2:
             self.h2s[-1] += data
-        if not self.in_head:
-            self.visible_text += data
-            if not self.in_header and self.foot is None:
-                self.body_text += data
+        if self.main_depth and not (self.hidden and self.hidden[-1][1]):
+            self.main_text += data
         self.text += data
 
 
@@ -534,12 +557,13 @@ else:
     # The home page shows results: it says an agent drives dalcy, says plainly that ffmpeg does the rendering, and
     # links the page that holds the discussion instead of carrying it.
     home_text = " ".join(home.text.split())
-    if not AGENT_WORD.search(home.body_text):
+    lead, lead_hrefs = lead_text(home)
+    if not AGENT_WORD.search(lead):
         err("index.html: does not say agent; the home page leads with editing by an agent")
     if not RENDERER.search(home_text):
         err("index.html: does not name ffmpeg as the renderer (for example 'renders it with ffmpeg')")
-    if not any(urlsplit(h.strip()).path == EAC_PAGE for h in home.body_hrefs if not is_external(h.strip())):
-        err(f"index.html: does not link {EAC_PAGE} outside the site header and footer; the home page links the discussion")
+    if not any(urlsplit(h.strip()).path == EAC_PAGE for h in lead_hrefs if not is_external(h.strip())):
+        err(f"index.html: does not link {EAC_PAGE} from the visible text of its <main>; the home page links the discussion")
     for h in home.h2s:
         if DISCUSSION_H2.search(h):
             err(f"index.html: has the heading {' '.join(h.split())!r}; a discussion section belongs on {EAC_PAGE}")
@@ -547,7 +571,7 @@ else:
 eac = pages.get(os.path.join(ROOT, EAC_PAGE))
 if eac is None:
     err(f"{EAC_PAGE}: the site has no page for the Editing as Code discussion")
-elif EAC_TERM not in " ".join(eac.visible_text.split()):
+elif EAC_TERM not in lead_text(eac)[0]:
     err(f"{EAC_PAGE}: does not name {EAC_TERM!r}; the page introduces the term in full")
 
 for p, pg in pages.items():

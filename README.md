@@ -28,9 +28,10 @@ resources. Open `index.html` from a file or serve the repository root.
 - The home page is a highlight reel: it leads with editing by an agent and shows results (the agent's real run from
   `agents.html` and one picture and one line per feature group). The discussion of Editing as Code (EaC), its
   principles and their example live on `editing-as-code.html`, and no other page repeats the principles.
-  The checker reads visible text only, so a `<title>` or `<meta>` does not count. It fails when
-  `editing-as-code.html` is missing or lacks "Editing as Code (EaC)"; when `index.html`, outside its header and
-  footer, does not say "agent" or does not link `editing-as-code.html`; when `index.html`
+  These lead rules read only the visible text and links inside `<main>`; an element with `hidden`,
+  `aria-hidden="true"` or a hiding style does not count, and neither do `<head>`, the site header or the footer.
+  The checker fails when `editing-as-code.html` is missing or does not say "Editing as Code (EaC)" there; when
+  `index.html` does not say "agent" or does not link `editing-as-code.html` there; when `index.html`
   does not say that dalcy renders with ffmpeg (for example "renders it with ffmpeg") or has an `<h2>` that starts
   with "Why" or "How"; when any page says "AI-powered" or "FFmpeg wrapper", in its text or in a `<meta>` content attribute; and when a page that mentions Editing
   as Code says "coined" or "invented". `media-src/eac/make.sh` builds the example on `editing-as-code.html`.

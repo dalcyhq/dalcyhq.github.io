@@ -1,1 +1,1 @@
-index.html: does not link editing-as-code.html outside the site header and footer
+index.html: does not link editing-as-code.html from the visible text of its <main>
