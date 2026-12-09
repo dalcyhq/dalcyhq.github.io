@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Speed | dalcy</title>
-<meta name="description" content="Play a clip faster or slower, with every frame keeping its source identity.">
+<meta name="description" content="Play a clip faster, slower or with a ramp, with every frame keeping its source identity.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,7 +19,7 @@
 </header>
 <main id="main">
   <h1>Speed</h1>
-  <p class="lead">Play a clip faster or slower, with every frame keeping its source identity.</p>
+  <p class="lead">Play a clip faster, slower or with a ramp, with every frame keeping its source identity.</p>
 
   <p class="prose"><code>speed</code> on a media clip plays its <code>in</code> to <code>out</code> range faster (above 1) or slower
   (below 1). The project below uses one 2-second stretch of a shot three times: at normal speed, at 0.5 and at 2.</p>
@@ -48,12 +48,40 @@ fast frames 0-5 are source frames [0, 2, 4, 6, 8, 10]</code></pre>
   <p class="prose">A video clip's own sound plays at the same speed, like tape: its pitch follows the speed, and its length is the range's length divided by
   the speed. dalcy does not keep the pitch. That is a later task. The site copy of the clip has no sound, and this page did not measure the sound.</p>
 
+
+  <h2>Speed ramps</h2>
+  <p class="prose"><code>speed</code> may also be a list of keys <code>{at, value, ease}</code>. <code>at</code> is output time from the clip's start.
+  <code>ease</code> is <code>linear</code> (the default) or <code>hold</code>. The speed goes in a straight line from one key's value to the next,
+  or, for <code>hold</code>, stays at the earlier value until the next key. Before the first key and after the last it is that key's value.
+  A list with one key is a constant speed. This clip starts at normal speed and reaches 4 times over 2 seconds (48 frames):</p>
+  <pre><code>        speed:
+          - {at: 0f, value: 1}
+          - {at: 48f, value: 4}</code></pre>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <video controls preload="none" width="960" height="400" poster="media/speed-ramps/poster.jpg" src="media/speed-ramps/ramp.mp4"></video>
+    <figcaption>Thom walks to the right across a bridge past a lamp post, then along a street of brick houses. The picture starts at normal speed and speeds up until the background rushes past. The 6-second source plays in 2.25 seconds. This copy on the site has no sound.</figcaption>
+  </figure>
+  <p class="prose">Output frame j shows the last source frame that has started by j, which is source frame floor(P(j)), where P is the integral of the speed over the output frames.
+  The clip lasts until the frame after the range would start. The site build checked this on lossless renders, by comparing the checksum of every frame with the same
+  project at constant speed. This is what it printed:</p>
+  <pre><code>the ramp clip has 54 frames and the source range has 144
+all 54 frames match the source frame floor(P(j)), where P(j) = j + 3j^2/96 up to frame 48 and 4 per frame after it
+source frames shown by output frames 0-9: [0, 1, 2, 3, 4, 5, 7, 8, 10, 11]
+source frames shown by output frames 44-53: [104, 108, 112, 116, 120, 124, 128, 132, 136, 140]</code></pre>
+  <ul class="prose">
+    <li>A ramp must last at least 4 output frames, and its first two keys must be at least 2 frames apart. <code>check</code> refuses a shorter one.</li>
+    <li>A key may be at most 50,000 output frames from the clip's start. <code>check</code> refuses a later one.</li>
+    <li>Sound on a ramp is built in groups of 6 output frames, each at that group's constant ratio, so its pitch steps with the speed. The site copy has no sound, and this page did not measure it.</li>
+    <li>A key may lie after the clip's last frame. It still sets the line that the speed follows toward it, so the clip can end before it reaches that key's speed. With the keys above and a 1-second source range (24 frames) instead of 6 seconds, <code>check</code> reports a clip of 16 frames, which ends before the key at frame 48. The shown 6-second clip is 54 frames, so its last key is inside it.</li>
+  </ul>
+
   <h2>What to know</h2>
   <ul class="prose">
     <li>A clip's speed is part of the program before any operation, so a <code>layer.add</code> and a <code>range.cut</code> count the retimed frames, and each frame keeps its source identity.</li>
     <li>An image, color or text clip takes no <code>speed</code>.</li>
-    <li><code>stabilize</code> is refused on a clip that has a <code>speed</code>.</li>
-    <li>Only a constant speed is covered here. A speed that changes during a clip is not on this page.</li>
+    
+    <li><code>stabilize</code> is refused on a retimed clip, that is, for any <code>speed</code> other than 1. A <code>speed</code> of 1 does not retime a clip, and <code>check</code> accepts <code>stabilize</code> on it.</li>
   </ul>
 
   <h2>The commands</h2>
