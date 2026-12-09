@@ -49,9 +49,9 @@
   <ul class="prose">
     <li>The waveform has one band per channel and draws the peak of the sound over time. The guide says it shows how the channels differ and where loud parts fall, and that it hides the level of a quiet bed under a loud peak.</li>
     <li>The spectrum has frequency up the picture, from 0 Hz to <code>--top</code> (default 8000 Hz), time along it, and loudness as color. The guide says a steady tone is a horizontal line and a notch is a gap in a line.</li>
-    <li>The levels are the peak and the RMS of each channel over the span, in dBFS. 0 is the loudest a file can hold. A channel at or under -90 dBFS is reported as silent and not measured.</li>
+    <li>The levels are the peak and the RMS of each channel over the span, in dBFS. 0 dBFS is digital full scale. A channel whose peak is at or under -90 dBFS is reported as silent and not measured.</li>
   </ul>
-  <p class="prose">With no file, the sound is the timeline&rsquo;s mix before <code>output.loudness</code> and <code>output.limiter</code>, so its levels differ from the render&rsquo;s by that gain.
+  <p class="prose">With no file, the sound is the timeline&rsquo;s mix before <code>output.loudness</code> and <code>output.limiter</code>.
   With a file, it is the first audio stream of that file, so run the command on a render to see what the render holds. The pictures go to <code>.dalcy/preview/</code>,
   named by the range and <code>--top</code>. The rest of the page runs both kinds of sound, then the refusals.</p>
 
@@ -85,11 +85,11 @@ dalcy sound --range 1s-4s</code></pre>
 ./.dalcy/preview/sound-1-4-wave.png
 ./.dalcy/preview/sound-1-4-top8000-spectrum.png
 measured over 1s-4s of the timeline mix before output loudness and limiter, 2 channels, levels in dBFS (0 is digital full scale): channel 1 peak -3.4 dBFS, RMS -15.0 dBFS; channel 2 is silent, not measured</code></pre>
-  <p class="prose">Channel 1 has a level. Channel 2 has none, because it is at or under -90 dBFS, so dalcy says it is silent and not measured and prints no number for it
+  <p class="prose">Channel 1 has a level. Channel 2 has none, because its peak is at or under -90 dBFS, so dalcy says it is silent and not measured and prints no number for it
   (<code>media/sound-pictures/pan-sound.txt</code>). Here are the two pictures dalcy wrote.</p>
   <figure>
     <p class="credit">Interview: &ldquo;Interview on extreme weather with physical geographer Hannah Cloke&rdquo;, &copy; The Royal Society, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> (<a href="https://commons.wikimedia.org/wiki/File:Interview_on_extreme_weather_with_physical_geographer_Hannah_Cloke_%E2%80%93_The_Royal_Society.webm">source</a>), shortened and re-encoded. Picture drawn with dalcy.</p>
-    <img src="media/sound-pictures/pan-wave.png" width="1200" height="240" alt="A white picture with a red trace in its upper half, thick in bursts with narrow gaps between them. Its lower half is blank.">
+    <img src="media/sound-pictures/pan-wave.png" width="1200" height="240" alt="A red trace in the upper half of the picture, thick in bursts with narrow gaps between them. The lower half is blank.">
     <figcaption>The waveform has a red trace in its upper band, in bursts that are separated by gaps. Its lower band is blank, where the log says channel 2 is silent.</figcaption>
   </figure>
   <figure>
