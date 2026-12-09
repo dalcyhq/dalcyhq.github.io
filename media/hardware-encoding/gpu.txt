@@ -1,0 +1,2 @@
+NVIDIA GeForce RTX 4070 SUPER, 610.88
+6.6.87.2-microsoft-standard-WSL2

@@ -1,0 +1,22 @@
+0 dalcy check -p h264.dalcy.yaml
+0 dalcy render -p h264.dalcy.yaml
+0 dalcy verify -p h264.dalcy.yaml h264.mp4
+0 dalcy render -p h265.dalcy.yaml
+0 dalcy verify -p h265.dalcy.yaml h265.mp4
+0 dalcy render -p h264.dalcy.yaml --draft
+0 dalcy check -p av1.dalcy.yaml
+0 dalcy check -p av1.dalcy.yaml
+0 dalcy check -p av1.dalcy.yaml
+0 dalcy check -p av1.dalcy.yaml
+0 dalcy check -p av1.dalcy.yaml
+1 dalcy check -p bad-vp9.dalcy.yaml
+1 dalcy check -p bad-name.dalcy.yaml
+1 dalcy check -p bad-crf.dalcy.yaml
+1 dalcy check -p bad-preset.dalcy.yaml
+1 dalcy check -p bad-small.dalcy.yaml
+1 dalcy check -p bad-large.dalcy.yaml
+1 dalcy check -p bad-copy.dalcy.yaml
+0 dalcy check -p tall.dalcy.yaml
+1 dalcy check -p tall.dalcy.yaml --draft
+1 dalcy render -p tall.dalcy.yaml --draft
+1 dalcy render -p h264.dalcy.yaml --chunks 2

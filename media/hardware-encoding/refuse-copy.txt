@@ -1,0 +1,1 @@
+dalcy: output.copy cannot copy this project (copy_output): output.video.codec, output.video.hardware is written; remove the encoding setting, or set size, fps and audio_rate to the source's

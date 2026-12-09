@@ -1,0 +1,22 @@
+dalcy check -p h264.dalcy.yaml
+dalcy render -p h264.dalcy.yaml
+dalcy verify -p h264.dalcy.yaml h264.mp4
+dalcy render -p h265.dalcy.yaml
+dalcy verify -p h265.dalcy.yaml h265.mp4
+dalcy render -p h264.dalcy.yaml --draft
+dalcy check -p av1.dalcy.yaml
+dalcy check -p av1.dalcy.yaml
+dalcy check -p av1.dalcy.yaml
+dalcy check -p av1.dalcy.yaml
+dalcy check -p av1.dalcy.yaml
+dalcy check -p bad-vp9.dalcy.yaml
+dalcy check -p bad-name.dalcy.yaml
+dalcy check -p bad-crf.dalcy.yaml
+dalcy check -p bad-preset.dalcy.yaml
+dalcy check -p bad-small.dalcy.yaml
+dalcy check -p bad-large.dalcy.yaml
+dalcy check -p bad-copy.dalcy.yaml
+dalcy check -p tall.dalcy.yaml
+dalcy check -p tall.dalcy.yaml --draft
+dalcy render -p tall.dalcy.yaml --draft
+dalcy render -p h264.dalcy.yaml --chunks 2

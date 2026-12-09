@@ -1,0 +1,5 @@
+run 1 (exit 0): av1.dalcy.yaml: ok: 1 clips, 96 frames (4s) at 960x400, 24 fps
+run 2 (exit 0): av1.dalcy.yaml: ok: 1 clips, 96 frames (4s) at 960x400, 24 fps
+run 3 (exit 0): av1.dalcy.yaml: ok: 1 clips, 96 frames (4s) at 960x400, 24 fps
+run 4 (exit 0): av1.dalcy.yaml: ok: 1 clips, 96 frames (4s) at 960x400, 24 fps
+run 5 (exit 0): av1.dalcy.yaml: ok: 1 clips, 96 frames (4s) at 960x400, 24 fps

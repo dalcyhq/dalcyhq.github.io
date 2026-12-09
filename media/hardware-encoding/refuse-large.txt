@@ -1,0 +1,1 @@
+dalcy: output.video.hardware: h264_nvenc cannot encode a picture larger than 4096x4096 for the output picture (4352x1800); remove hardware to encode in software

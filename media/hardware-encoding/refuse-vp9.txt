@@ -1,0 +1,1 @@
+bad-vp9.dalcy.yaml:7:33: error: output.video.hardware: vp9 has no NVENC encoder; remove hardware or use h264, h265, av1
