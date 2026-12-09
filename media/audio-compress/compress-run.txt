@@ -1,0 +1,2 @@
+edit.dalcy.yaml: ok: 1 clips, 240 frames (10s) at 640x360, 24 fps
+pass  compress: 1 compressed spans measured, 0 not measured: the source is silent, 0 left out; a clip that is retimed, ducked, under other sound, on a program with cuts or has keyed volume, a clip's fades, and a span too short or too quiet in the render to measure are left out

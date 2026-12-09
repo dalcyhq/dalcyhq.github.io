@@ -1,0 +1,28 @@
+version: 1
+
+output:
+  file: track.mp4
+  size: 640x360
+  fps: 24
+  video: {codec: h264, crf: 30, preset: slow}
+
+media:
+  interview: src/uneven.mp4
+  music: media/music.mp3
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: interview
+        media: interview
+        in: 0s
+        out: 10s
+  - name: music
+    kind: audio
+    compress: {threshold: -30, ratio: 3}
+    clips:
+      - id: music
+        media: music
+        in: 0s
+        out: 10s

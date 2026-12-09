@@ -1,0 +1,2 @@
+track.dalcy.yaml: ok: 2 clips, 240 frames (10s) at 640x360, 24 fps
+compress lines in verify: 0

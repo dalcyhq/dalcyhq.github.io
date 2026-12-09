@@ -1,0 +1,12 @@
+dalcy check
+dalcy render --json
+dalcy verify --json out.mp4
+dalcy render -p weak.dalcy.yaml --json
+dalcy verify -p weak.dalcy.yaml --json weak.mp4
+dalcy check -p track.dalcy.yaml
+dalcy render -p track.dalcy.yaml --json
+dalcy verify -p track.dalcy.yaml --json track.mp4
+dalcy check -p bad-threshold.dalcy.yaml
+dalcy check -p bad-missing.dalcy.yaml
+dalcy check -p bad-field.dalcy.yaml
+dalcy export otio -o out.otio

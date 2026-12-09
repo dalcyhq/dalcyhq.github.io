@@ -1,0 +1,1 @@
+warn  compress: clip interview from 0.00s to 10.00s has a level spread of 25.6 dB in the source and 25.6 dB in the render; compress should narrow it by 1 dB or more, so check that the threshold is under the loud part of the clip
