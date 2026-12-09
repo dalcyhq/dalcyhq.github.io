@@ -1,0 +1,1 @@
+old.dalcy.yaml:2:1: error: dalcy: the key `dalcy` was renamed to `version`; change `dalcy: 1` to `version: 1`
