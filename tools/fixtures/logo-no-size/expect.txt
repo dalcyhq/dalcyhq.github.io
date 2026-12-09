@@ -1,0 +1,1 @@
+index.html: the header logo needs numeric width and height attributes

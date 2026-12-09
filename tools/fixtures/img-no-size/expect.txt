@@ -1,0 +1,1 @@
+index.html: <img src="pic.png"> needs an alt attribute and numeric width and height

@@ -1,0 +1,1 @@
+index.html: the <head> must hold exactly one <link rel="icon" href="logo/favicon-32.png"> and no other icon link anywhere

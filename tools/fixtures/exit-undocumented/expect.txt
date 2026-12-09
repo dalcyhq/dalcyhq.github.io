@@ -1,0 +1,1 @@
+index.html: shows 'dalcy render --json', which exited ['1'] in the build; add <span class="exit" ...>

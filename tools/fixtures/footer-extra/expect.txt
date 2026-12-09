@@ -1,0 +1,1 @@
+other.html: 2 <footer> elements, want 1
