@@ -30,6 +30,9 @@ and every such span must name a logged command and the status the build logged.
 On a page whose language is English, Han, Hiragana and Katakana characters (text, alt, title, label)
 must sit in an element with a lang attribute that is not English (ja, zh-Hans, ...).
 A literal backslash followed by n inside <pre> or <code> fails.
+Prose outside <pre> and <code> must not say that a render "writes only the output file" (it also writes working files in
+.dalcy; the report files are the opt-in ones), nor call a rerun "the commands this page's media ran" (a rerun with a later
+dalcy is not what made the media shown; label it as a repeat).
 A .dalcy directory anywhere fails (dalcy's scratch files; /.dalcy/ is ignored by git).
 Every <img> outside the header has an alt attribute and numeric width and height.
 Files over 2 MB fail.
@@ -152,6 +155,7 @@ class Page(HTMLParser):
         self.lists = []          # every open <ul> and <nav>: [tag, features-list class or None]
         self.cards = []          # every <li> of a grid: [has a picture, hrefs inside it]
         self.feat_hrefs = []     # every href inside a features list
+        self.prose = []          # text outside <pre> and <code>
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -310,6 +314,8 @@ class Page(HTMLParser):
             self.foot.append(" ".join(data.split()))
         for item in self.code_stack:
             item[1] += data
+        if not self.code_stack:
+            self.prose.append(data)
         lang = self.langs[-1][1] if self.langs else self.page_lang
         if self.page_lang.startswith("en") and not is_cjk_lang(lang) and CJK.search(data):
             err(f"{self.path}: Japanese or Chinese text not tagged with its language; tag it with the right language (ja, zh-Hans, ...): {data.strip()[:30]!r}")
@@ -404,6 +410,20 @@ def home_path(h): return os.path.join(ROOT, h.path)
 for p, pg in pages.items():
     if pg.is_feature and pg.built_pre == 0:
         err(f"{pg.path}: a feature page must show at least one dalcy command in a <pre> that a build logged")
+
+# Two claims that are wrong about dalcy or about the media: see the module text.
+WRONG_PROSE = [
+    (re.compile(r"writes? only (?:its|the) output file", re.I),
+     "says a render writes only the output file; it also writes working files in .dalcy, and only the report files are opt-in"),
+    (re.compile(r"commands? (?:that )?this page['\u2019]s media ran", re.I),
+     "calls its commands the ones this page's media ran; a rerun with a later dalcy is a repeat, so label it as one"),
+]
+for p, pg in pages.items():
+    text = " ".join("".join(pg.prose).split())
+    for rx, why in WRONG_PROSE:
+        m = rx.search(text)
+        if m:
+            err(f"{pg.path}: {why}: {m.group(0)!r}")
 
 # A command a build ran and that did not exit 0 is shown with its exit status, and the status is the one logged.
 for p, pg in pages.items():
