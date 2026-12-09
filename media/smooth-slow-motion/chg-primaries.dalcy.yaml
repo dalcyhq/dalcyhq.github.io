@@ -1,0 +1,21 @@
+version: 1
+
+output:
+  file: chg-primaries.mp4
+  size: 640x266
+  fps: 24
+  video: {codec: h264, crf: 0, preset: ultrafast}
+
+media:
+  src: src/chg-primaries.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: clip
+        media: src
+        in: 1s
+        out: 3s
+        speed: 0.5
+        smooth: true

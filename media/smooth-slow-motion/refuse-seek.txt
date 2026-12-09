@@ -1,0 +1,1 @@
+bad-seek.dalcy.yaml:22:17: error: tracks[0].clips[0].smooth: smooth does not work with `seek`

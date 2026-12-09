@@ -1,0 +1,1 @@
+bad-tenbit.dalcy.yaml:21:17: error: tracks[0].clips[0].smooth: smooth works on 8-bit planar video only, and clip plays yuv420p10le

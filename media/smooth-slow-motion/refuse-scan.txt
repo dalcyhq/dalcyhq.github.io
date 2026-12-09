@@ -1,0 +1,1 @@
+bad-scan.dalcy.yaml:21:17: error: tracks[0].clips[0].smooth: smooth needs a video file of at most 3600 frames, to scan its picture for a change of size; src has about 3701; cut the file shorter first

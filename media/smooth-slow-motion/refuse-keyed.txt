@@ -1,0 +1,1 @@
+bad-keyed.dalcy.yaml:23:17: error: tracks[0].clips[0].smooth: smooth needs one constant `speed`; a keyed speed is not interpolated

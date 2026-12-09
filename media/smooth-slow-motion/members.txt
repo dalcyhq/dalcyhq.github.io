@@ -1,0 +1,7 @@
+size                 frames 0-47: 640x266 frames 48-95: 320x134
+pixfmt               frames 0-47: yuv420p frames 48-95: yuv444p
+matrix               frames 0-47: bt709 frames 48-95: smpte170m
+range                frames 0-47: tv    frames 48-95: pc
+chroma               frames 0-47: left  frames 48-95: topleft
+primaries            frames 0-47: bt709 frames 48-95: bt2020
+transfer             frames 0-47: bt709 frames 48-95: smpte2084

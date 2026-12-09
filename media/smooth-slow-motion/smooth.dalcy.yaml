@@ -1,0 +1,21 @@
+version: 1
+
+output:
+  file: smooth.mp4
+  size: 640x266
+  fps: 24
+  video: {codec: h264, crf: 0, preset: ultrafast}
+
+media:
+  src: src/walk.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: clip
+        media: src
+        in: 1s
+        out: 2s
+        speed: 0.25
+        smooth: true

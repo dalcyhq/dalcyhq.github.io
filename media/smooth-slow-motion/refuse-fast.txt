@@ -1,0 +1,1 @@
+bad-fast.dalcy.yaml:21:17: error: tracks[0].clips[0].smooth: smooth needs a `speed` below 1, such as 0.25 or 0.5; this clip plays at the source speed or faster

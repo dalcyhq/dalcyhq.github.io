@@ -1,0 +1,6 @@
+by dalcy, scene detection on: frame 23 is frame 22            yes
+by dalcy, scene detection on: frame 23 is frame 24            no
+by ffmpeg, scd=none: frame 23 is frame 22                     no
+by ffmpeg, scd=none: frame 23 is frame 24                     no
+the two runs: frame 22 is the same picture                    yes
+the two runs: frame 24 is the same picture                    yes

@@ -1,0 +1,3 @@
+smooth clip out 46f, speed 0.5: output frames (92 wanted)                   92
+smooth clip out 1s (frame 24), speed 0.5: output frames (48 wanted)         48
+plain clip 1s to 3s across the change, speed 1: output frames (48 wanted)   26
