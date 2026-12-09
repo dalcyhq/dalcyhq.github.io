@@ -1,0 +1,9 @@
+0 dalcy check -p plain.dalcy.yaml
+0 dalcy render -p plain.dalcy.yaml --json
+0 dalcy check -p garbage.dalcy.yaml
+0 dalcy render -p garbage.dalcy.yaml --json
+0 dalcy check -p invert.dalcy.yaml
+0 dalcy render -p invert.dalcy.yaml --json
+0 dalcy still --at 1s -p invert.dalcy.yaml --json
+1 dalcy check -p outside.dalcy.yaml
+1 dalcy check -p empty.dalcy.yaml

@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keying | dalcy</title>
-<meta name="description" content="Make part of a clip transparent by color or by brightness, and check that the key found something.">
+<meta name="description" content="Make part of a clip transparent by color or by brightness, clear what lies outside a window, and check that the key found something.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dalcy">
 <meta property="og:url" content="https://dalcyhq.github.io/keying.html">
 <meta property="og:title" content="Keying | dalcy">
-<meta property="og:description" content="Make part of a clip transparent by color or by brightness, and check that the key found something.">
+<meta property="og:description" content="Make part of a clip transparent by color or by brightness, clear what lies outside a window, and check that the key found something.">
 <meta property="og:image" content="https://dalcyhq.github.io/media/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Keying | dalcy">
-<meta name="twitter:description" content="Make part of a clip transparent by color or by brightness, and check that the key found something.">
+<meta name="twitter:description" content="Make part of a clip transparent by color or by brightness, clear what lies outside a window, and check that the key found something.">
 <meta name="twitter:image" content="https://dalcyhq.github.io/media/og.png">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
@@ -34,7 +34,7 @@
 </header>
 <main id="main">
   <h1>Keying</h1>
-  <p class="lead">Make part of a clip transparent by color or by brightness, and check that the key found something.</p>
+  <p class="lead">Make part of a clip transparent by color or by brightness, clear what lies outside a window, and check that the key found something.</p>
 
   <p class="prose"><code>chroma_key</code> and <code>luma_key</code> are clip effects that make part of a clip's picture transparent, so the tracks below show through.
   A key goes on a clip on an upper video track. The project below puts a green-screen shot of a man on an upper track over a shot of a soldier on a balcony.</p>
@@ -99,6 +99,54 @@
     </tbody>
   </table>
 
+  <h2 id="garbage">Garbage matte</h2>
+  <p class="prose">Both keys take a <code>garbage</code> field. It is a garbage matte: a window, placed like a <code>mask</code> window in output pixels, whose outside the key clears.
+  <code>invert: true</code> clears the inside instead. Its fields are those of a mask window, <code>shape</code>, <code>x</code>, <code>y</code>, <code>w</code>, <code>h</code> and <code>feather</code>, and <code>invert</code>.
+  <code>x</code>, <code>y</code>, <code>w</code> and <code>h</code> take keyframes (<a href="window-keys.html">Moving windows</a>), and <code>feather</code> softens the edge inside the window.
+  The guide says the matte runs after the key's own filters and sets the alpha (<a href="guide.html">Guide for agents</a>).</p>
+  <p class="prose">The green-screen shot carries more than the man: flecks in the air, a small black mark at the top, and an amber ball and light scraps at the right. The chroma key above leaves them.
+  This project adds a rectangle, 280 by 330 pixels at x 40, y 30 of the 640 by 360 picture, around the man:</p>
+  <pre><code>        effects:
+          - chroma_key:
+              color: "#3f9649"
+              similarity: 0.06
+              softness: 0.02
+              spill: 0.5
+              garbage: {shape: rect, x: 40, y: 30, w: 280, h: 330}</code></pre>
+  <p class="prose">The commands were:</p>
+  <pre><code>dalcy check -p plain.dalcy.yaml
+dalcy render -p plain.dalcy.yaml --json
+dalcy check -p garbage.dalcy.yaml
+dalcy render -p garbage.dalcy.yaml --json</code></pre>
+  <p class="prose"><code>plain.dalcy.yaml</code> is the same project without the <code>garbage</code> line. <code>check</code> printed:</p>
+  <pre><code>garbage.dalcy.yaml: ok: 2 clips, 72 frames (3s) at 640x360, 24 fps</code></pre>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. The green-screen shot is from the film's original footage (<a href="https://media.xiph.org/tearsofsteel/tearsofsteel-footage-exr/">media.xiph.org</a>) and the other shot is from the film. Keyed and cut with dalcy.</p>
+    <video controls preload="none" width="1280" height="360" poster="media/keying-garbage/poster.jpg" src="media/keying-garbage/compare.mp4"></video>
+    <figcaption>Left, the key without the matte: orange flecks in the air, a small black mark at the top, and an amber ball and light scraps on the balcony at the right. Right, the key with it: the black mark, the amber ball, the scraps and the flecks to the right of the man's head are gone.
+    The flecks at the far left edge and a light scrap beside the man's shoulder, which lie inside the window, stay. This copy on the site has no sound.</figcaption>
+  </figure>
+  <p class="prose">With <code>invert: true</code> the window clears its inside. This window is 140 by 200 pixels at x 500, y 100, over the amber ball and the scraps at the right:</p>
+  <pre><code>              garbage: {shape: rect, x: 500, y: 100, w: 140, h: 200, invert: true}</code></pre>
+  <p class="prose">The commands were:</p>
+  <pre><code>dalcy check -p invert.dalcy.yaml
+dalcy render -p invert.dalcy.yaml --json
+dalcy still --at 1s -p invert.dalcy.yaml --json</code></pre>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. The green-screen shot is from the film's original footage (<a href="https://media.xiph.org/tearsofsteel/tearsofsteel-footage-exr/">media.xiph.org</a>) and the other shot is from the film. Keyed and cut with dalcy.</p>
+    <img src="media/keying-garbage/invert-1s.png" width="640" height="360" alt="The keyed man at the left, in front of the balcony shot with its balustrade, a candle and a soldier aiming a rifle at the right. Orange flecks show at the far left, and a black mark at the top. The amber ball and the light scraps at the right are gone.">
+    <figcaption>The frame at 1 s. The window cleared the amber ball and the light scraps inside it. The black mark at the top and the flecks at the left, which lie outside it, stay.</figcaption>
+  </figure>
+  <p class="prose"><code>check</code> refuses a window that is not a part of the output picture. This copy of <code>garbage.dalcy.yaml</code> has x at 400, so the window reaches 400 + 280 pixels, more than the 640-pixel picture, and dalcy ended with
+  <span class="exit" data-exit="1" data-cmd="dalcy check -p outside.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>dalcy check -p outside.dalcy.yaml</code></pre>
+  <pre><code>outside.dalcy.yaml:32:24: error: tracks[1].clips[0].effects[0].chroma_key.garbage: the window must be a part of the 640x360 picture; at frame 0 of the clip it is not</code></pre>
+  <p class="prose">A <code>garbage</code> with no fields is refused too. This copy has <code>garbage: {}</code> in place of the rectangle, and dalcy ended with
+  <span class="exit" data-exit="1" data-cmd="dalcy check -p empty.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>dalcy check -p empty.dalcy.yaml</code></pre>
+  <pre><code>empty.dalcy.yaml:32:24: error: tracks[1].clips[0].effects[0].chroma_key.garbage: garbage takes the fields of a window and invert</code></pre>
+  <p class="prose">To cut a clip's own picture to a window with no key, use <a href="shape-mask.html"><code>shape_mask</code></a>. A clip takes a key or a <code>shape_mask</code>, not both.</p>
+
   <h2>Check that the key found something</h2>
   <p class="prose"><code>verify</code> has a <code>key_coverage</code> check. It measures how much of the picture the key clears at the first, middle and last frame the program still shows. It warns below 2%, because the key found nothing, and above 98%, because the key removed the shot. It only warns. The commands were:</p>
   <pre><code>dalcy verify -p chroma.dalcy.yaml --json chroma.mp4
@@ -120,7 +168,7 @@ pass  key_coverage: every key clears between 2% and 98% of the picture</code></p
 
   <h2>What to know</h2>
   <ul class="prose">
-    <li>The key values are constants. A list of keyframes or an explicit <code>null</code> is refused.</li>
+    <li>The key values are constants. A list of keyframes or an explicit <code>null</code> is refused. Only the window of a <code>garbage</code> matte takes keyframes.</li>
     <li>A key works with constant speed and speed ramps. A transition on a keyed clip blends its transparency.</li>
     <li>The key acts on the clip's fitted picture, before the bars and the grades, so the grades, <code>transform</code>, <code>opacity</code> and fades act on the picture that is left.</li>
     <li>The source must be YUV, with its color matrix tagged <code>smpte170m</code>, <code>bt470bg</code> or <code>bt709</code> and its range tagged <code>tv</code> or <code>pc</code>. A BT.2020 or untagged file is refused, so tag files when you encode them. <code>probe</code> shows the tags.</li>
@@ -131,7 +179,7 @@ pass  key_coverage: every key clears between 2% and 98% of the picture</code></p
     <li>an image, text or color clip, or an audio track;</li>
     <li>a file with an alpha channel;</li>
     <li>a clip that also has <code>stabilize</code> or a masked grade;</li>
-    <li>a clip that already has a key, because a clip takes one key;</li>
+    <li>a clip that already has a key, because a clip takes one key, or that has a <code>shape_mask</code> (<a href="shape-mask.html">Shape mask</a>);</li>
     <li>a <code>layer.add</code> operation, which takes no key.</li>
   </ul>
   <p class="prose"><code>spill</code> is refused when the key color is neither mainly green nor mainly blue.</p>
@@ -145,7 +193,7 @@ dalcy check -p wrong.dalcy.yaml
 dalcy render -p wrong.dalcy.yaml --json
 dalcy check -p luma.dalcy.yaml
 dalcy render -p luma.dalcy.yaml --json</code></pre>
-  <nav class="pager" aria-label="Feature pages"><a href="window-keys.html">&larr; Moving windows</a><a href="features.html">All features</a><a href="stabilizing.html">Stabilizing &rarr;</a></nav>
+  <nav class="pager" aria-label="Feature pages"><a href="window-keys.html">&larr; Moving windows</a><a href="features.html">All features</a><a href="shape-mask.html">Shape mask &rarr;</a></nav>
   <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>
 </main>
 <footer class="site">

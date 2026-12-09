@@ -1,0 +1,1 @@
+first.dalcy.yaml:23:11: error: tracks[0].clips[0].effects: clip ship has a shape_mask on the first video track; a shape_mask shows the layers below, so put the clip on an upper track

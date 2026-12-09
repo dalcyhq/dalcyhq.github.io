@@ -1,0 +1,33 @@
+version: 1
+
+output:
+  file: hole.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  ship: media/ship.mp4
+  thom: media/thom.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: thom, media: thom, in: 0.5s, out: 3.5s, audio: false}
+  - name: over
+    kind: video
+    clips:
+      - id: ship
+        media: ship
+        in: 0.5s
+        out: 3.5s
+        audio: false
+        effects:
+          - shape_mask:
+              shape: ellipse
+              x: 330
+              y: 60
+              w: 300
+              h: 280
+              invert: true

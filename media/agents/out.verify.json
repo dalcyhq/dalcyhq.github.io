@@ -40,7 +40,7 @@
     {
       "name": "cuts",
       "status": "pass",
-      "message": "a cut is seen at every visible change of media"
+      "message": "a cut is seen at every change of media that was checked"
     }
   ],
   "measured": {

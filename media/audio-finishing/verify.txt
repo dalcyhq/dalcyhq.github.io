@@ -5,6 +5,6 @@ pass  format: file is 640x360 24 fps h264, aac 48000 Hz 2 ch; output says 640x36
 pass  container: file is "mov,mp4,m4a,3gp,3g2,mj2"; .mp4 should be "mov,mp4,m4a,3gp,3g2,mj2"
 pass  black: no black picture of 0.5s or more under a clip
 pass  silence: no silence where a source has sound
-pass  cuts: a cut is seen at every visible change of media
+pass  cuts: a cut is seen at every change of media that was checked
 pass  true_peak: true peak is -4.0 dBTP; output.limiter holds it under -1.5
 pass  loudness: integrated loudness is -15.9 LUFS; output.loudness is -16, within 1 LU
