@@ -14,7 +14,8 @@ For every .html file under the repository (outside .git, .worktrees, .tmp, tools
   - every <video> and <img> inside <main> or a card sits in a <figure> or <li> whose credit element
     (class "credit") comes before the media and holds a link to a creativecommons.org license.
 Every top-level page other than index.html must be linked from index.html.
-Every page has exactly one <footer class="site">, and it is the same on every page as on index.html.
+Every page has exactly one parsed <footer> element (a commented-out one is not an element), and it has exactly the form
+in FOOTER_LINKS: class "site" and no other attribute, holding one <nav aria-label="Footer"> of those links in that order.
 In the text of every <pre> and <code> element (tags stripped, spaces collapsed), every line that starts with "dalcy " must be a line of some media/*/commands.txt, which
 media-src/*/make.sh writes through tools/render-media.sh, so that no shown command is typed by hand.
 On a page whose language is English, Han, Hiragana and Katakana characters (text, alt, title, label)
@@ -67,7 +68,13 @@ for _d, _dirs, _files in os.walk(os.path.join(ROOT, "media")):
             BUILT.update(l.strip() for l in _fh if l.strip())
 
 
-FOOTER = re.compile(r"<footer\s+class=\"site\"\s*>.*?</footer>", re.S)
+FOOTER_LINKS = [("features.html", "Features"), ("agents.html", "With an agent"), ("credits.html", "Credits"),
+                ("credits.html#license", "License"), ("https://github.com/dalcyhq", "GitHub")]
+FOOTER_CLASS = "site"
+FOOTER_TOKENS = [("<", "nav", (("aria-label", "Footer"),))]
+for _href, _text in FOOTER_LINKS:
+    FOOTER_TOKENS += [("<", "a", (("href", _href),)), _text, (">", "a")]
+FOOTER_TOKENS.append((">", "nav"))
 
 
 class Page(HTMLParser):
@@ -89,9 +96,16 @@ class Page(HTMLParser):
         self.code_stack = []   # open <pre>/<code> elements: [tag, text so far]
         self.langs = []        # (tag, language) of open elements; language is inherited
         self.page_lang = ""
+        self.footers = []      # every parsed <footer>: (class attribute, its content as tokens); comments are not parsed
+        self.foot = None       # tokens of the open <footer>
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if self.foot is not None:
+            self.foot.append(("<", tag, tuple(sorted(attrs))))
+        if tag == "footer":
+            self.foot = []
+            self.footers.append((attrs, self.foot))
         if tag == "html":
             self.page_lang = (a.get("lang") or "").lower()
         lang = (a.get("lang") or (self.langs[-1][1] if self.langs else self.page_lang)).lower()
@@ -158,6 +172,10 @@ class Page(HTMLParser):
             err(f"{self.path}: has a style attribute")
 
     def handle_endtag(self, tag):
+        if tag == "footer":
+            self.foot = None
+        elif self.foot is not None:
+            self.foot.append((">", tag))
         if tag not in VOID and self.langs and self.langs[-1][0] == tag:
             self.langs.pop()
         if tag in ("pre", "code") and self.code_depth:
@@ -186,6 +204,8 @@ class Page(HTMLParser):
             self.in_title = False
 
     def handle_data(self, data):
+        if self.foot is not None and data.strip():
+            self.foot.append(" ".join(data.split()))
         for item in self.code_stack:
             item[1] += data
         lang = self.langs[-1][1] if self.langs else self.page_lang
@@ -224,9 +244,7 @@ pages = {}
 for p in walk(".html"):
     with open(p, encoding="utf-8") as fh:
         pg = Page(os.path.relpath(p, ROOT))
-        text = fh.read()
-        pg.feed(text)
-        pg.footers = [" ".join(m.split()) for m in FOOTER.findall(text)]
+        pg.feed(fh.read())
     pages[os.path.abspath(p)] = pg
 
 for p, pg in pages.items():
@@ -280,15 +298,16 @@ for p, pg in pages.items():
 def home_path(h): return os.path.join(ROOT, h.path)
 
 
+for p, pg in pages.items():
+    if len(pg.footers) != 1:
+        err(f"{pg.path}: {len(pg.footers)} <footer> elements, want 1")
+    elif pg.footers[0] != ([("class", FOOTER_CLASS)], FOOTER_TOKENS):
+        err(f"{pg.path}: the <footer> is not exactly class=\"{FOOTER_CLASS}\" with the nav of FOOTER_LINKS in tools/check.py")
+
 home = pages.get(os.path.join(ROOT, "index.html"))
 if home is None:
     err("index.html: the site has no home page")
 else:
-    for p, pg in pages.items():
-        if len(pg.footers) != 1:
-            err(f"{pg.path}: {len(pg.footers)} <footer class=\"site\"> elements, want 1")
-        elif len(home.footers) == 1 and pg.footers != home.footers:
-            err(f"{pg.path}: footer differs from the one on index.html")
     linked = {os.path.normpath(os.path.join(ROOT, unquote(urlsplit(u).path)))
               for k, u in home.refs if k == "nav" and not is_external(u.strip()) and urlsplit(u).path}
     for p in pages:
