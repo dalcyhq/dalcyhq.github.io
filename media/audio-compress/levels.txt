@@ -1,0 +1,3 @@
+interview   first 5 s -15.4 dB  last 5 s -18.3 dB
+lowered     first 5 s -29.4 dB  last 5 s -18.3 dB
+compressed  first 5 s -30.6 dB  last 5 s -29.9 dB

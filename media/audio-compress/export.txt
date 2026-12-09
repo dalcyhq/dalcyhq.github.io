@@ -1,0 +1,1 @@
+warning: clip interview: compress kept in metadata.dalcy, not as OTIO effects

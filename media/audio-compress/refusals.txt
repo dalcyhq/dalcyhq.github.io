@@ -1,0 +1,3 @@
+bad-threshold.dalcy.yaml:21:35: error: tracks[0].clips[0].effects[0].compress.threshold: write threshold from -60 to 0
+bad-missing.dalcy.yaml:21:23: error: tracks[0].clips[0].effects[0].compress.ratio: compress needs ratio
+bad-field.dalcy.yaml:21:56: error: tracks[0].clips[0].effects[0].compress.gain: unknown field "gain"; use threshold, ratio, attack, release, makeup
