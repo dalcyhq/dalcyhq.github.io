@@ -1,1 +1,0 @@
-index.html: says an edge is hard or soft depending on whether it falls on a whole pixel

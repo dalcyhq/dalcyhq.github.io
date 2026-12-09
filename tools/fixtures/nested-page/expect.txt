@@ -1,1 +1,0 @@
-pages must be in the top-level directory

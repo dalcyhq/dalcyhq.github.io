@@ -1,0 +1,168 @@
+---
+title: "Blend modes"
+description: "Mix an upper video track with the picture below it: multiply, screen, overlay, difference and twelve more."
+group: "picture"
+weight: 130
+card:
+  image: "media/blend-modes/poster.jpg"
+  width: 960
+  height: 400
+  alt: "A man looking at the back of a woman's head, paler, with an orange haze over the trees at the left and a blue haze over the woman at the right"
+  text: "Mix an upper video track with the picture below it: multiply, screen, overlay and more."
+  credit: "tears-of-steel"
+  credit_note: "The orange and blue picture was made with ffmpeg."
+---
+  <h1>Blend modes</h1>
+  <p class="lead">Mix an upper video track with the picture below it: multiply, screen, overlay, difference and twelve more.</p>
+
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy. The orange and blue picture was made with ffmpeg.</p>
+    <video controls preload="none" width="960" height="400" poster="media/blend-modes/poster.jpg" src="media/blend-modes/cut.mp4"></video>
+    <figcaption>One two-second shot played six times. The first copy has nothing over it. Over the next five lies the same orange and blue picture, mixed in by <code>multiply</code>, <code>screen</code>, <code>overlay</code> and <code>difference</code>, and by <code>multiply</code> at half opacity. This copy on the site has no sound.</figcaption>
+  </figure>
+
+  <h2>The project file</h2>
+  <p class="prose">A video track above the first takes a <code>blend</code> field. Without it, or with <code>normal</code>, the track is laid over the picture as before
+  (<a href="tracks.html">Tracks</a>). <code>dalcy guide project</code> lists the modes for an agent (<a href="guide.html">Guide for agents</a>). The guide says
+  the track&rsquo;s picture is mixed with everything below it in RGB, and that the track&rsquo;s alpha says how much shows, so <code>opacity</code>, fades and gaps
+  work as they do for a normal track. The project below keeps one shot on the first track and puts one orange and blue picture on each of five upper tracks:
+  four modes, with <code>multiply</code> on two tracks at two opacities, so that each meets the same frame.</p>
+  <pre><code>version: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  celia: media/celia.mp4
+  wash: wash.png                # a 960x400 picture, orange at the left shading to blue at the right
+
+tracks:
+  - name: main                  # the first video track has nothing below it, so it takes no blend
+    kind: video
+    clips:
+      - {id: plain, media: celia, in: 1s, out: 3s, audio: false}
+      - {id: multiply, media: celia, in: 1s, out: 3s, audio: false}
+      - {id: screen, media: celia, in: 1s, out: 3s, audio: false}
+      - {id: overlay, media: celia, in: 1s, out: 3s, audio: false}
+      - {id: difference, media: celia, in: 1s, out: 3s, audio: false}
+      - {id: half, media: celia, in: 1s, out: 3s, audio: false}
+  - name: multiply
+    kind: video
+    blend: multiply
+    clips:
+      - {id: wash-multiply, media: wash, at: 2s, length: 2s}
+  - name: screen
+    kind: video
+    blend: screen
+    clips:
+      - {id: wash-screen, media: wash, at: 4s, length: 2s}
+  - name: overlay
+    kind: video
+    blend: overlay
+    clips:
+      - {id: wash-overlay, media: wash, at: 6s, length: 2s}
+  - name: difference
+    kind: video
+    blend: difference
+    clips:
+      - {id: wash-difference, media: wash, at: 8s, length: 2s}
+  - name: half
+    kind: video
+    blend: multiply
+    clips:
+      - id: wash-half
+        media: wash
+        at: 10s
+        length: 2s
+        effects:
+          - opacity: 0.5</code></pre>
+
+  <h2>The same frame under each mode</h2>
+  <p class="prose">Each still is one second into its two-second section. The first has no upper clip. Where a track has a gap, the picture below shows as it does for a normal track. The picture that is blended in comes first, beside the shot with nothing over it.</p>
+  <figure class="pair">
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy. The orange and blue picture was made with ffmpeg.</p>
+    <div class="pair-grid">
+      <div><img src="media/blend-modes/wash.png" width="960" height="400" alt="A flat picture that shades smoothly from orange at the left edge to blue at the right edge" loading="lazy"><p>The upper picture, <code>wash.png</code>: orange at the left shading to blue at the right, fully opaque.</p></div>
+      <div><img src="media/blend-modes/plain.png" width="960" height="400" alt="A man in a dark jacket looks at the back of a woman's head; trees and a canal behind them, in natural colors" loading="lazy"><p>No upper clip, at 1 s. The shot as it is.</p></div>
+    </div>
+  </figure>
+  <figure class="pair">
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy. The orange and blue picture was made with ffmpeg.</p>
+    <div class="pair-grid">
+      <div><img src="media/blend-modes/multiply.png" width="960" height="400" alt="The same frame, darker, with an orange tint at the left and a deep blue at the right where the woman&#39;s head is nearly black" loading="lazy"><p><code>blend: multiply</code>, at 3 s. The frame is darker, orange at the left and blue at the right.</p></div>
+      <div><img src="media/blend-modes/screen.png" width="960" height="400" alt="The same frame, paler, with an orange haze over the trees at the left and a blue haze over the woman&#39;s head at the right" loading="lazy"><p><code>blend: screen</code>, at 5 s. The frame is lighter, with an orange haze at the left and a blue haze at the right.</p></div>
+      <div><img src="media/blend-modes/overlay.png" width="960" height="400" alt="The same frame with orange tones at the left and blue tones at the right; the man&#39;s face is warmer and redder than in the unblended frame" loading="lazy"><p><code>blend: overlay</code>, at 7 s. The orange and blue are stronger in the dark and light parts, and the man&rsquo;s face takes a warmer, redder cast than in the first still.</p></div>
+      <div><img src="media/blend-modes/difference.png" width="960" height="400" alt="The same frame in false colors: the man&#39;s face is green, his hair pale pink, the trees red and blue, and the woman&#39;s head bright blue" loading="lazy"><p><code>blend: difference</code>, at 9 s. The colors are false: the face is green and the hair is pale.</p></div>
+      <div><img src="media/blend-modes/half.png" width="960" height="400" alt="The same frame close to the unblended one, with a faint blue cast at the right and a slight warmth at the left" loading="lazy"><p><code>blend: multiply</code> with <code>opacity: 0.5</code> on the clip, at 11 s. The multiply is weaker than at 3 s.</p></div>
+    </div>
+  </figure>
+
+  <h2>The modes</h2>
+  <p class="prose">The guide lists these modes, with the FFmpeg <code>blend</code> mode behind each in brackets: <code>add</code> (<code>addition</code>), <code>multiply</code>,
+  <code>screen</code>, <code>overlay</code>, <code>softlight</code>, <code>hardlight</code>, <code>difference</code>, <code>exclusion</code>, <code>darken</code>,
+  <code>lighten</code>, <code>dodge</code>, <code>burn</code>, <code>linearlight</code>, <code>vividlight</code>, <code>subtract</code> and <code>divide</code>. <code>normal</code> is the default.
+  The guide says the formulas are FFmpeg&rsquo;s, not another editor&rsquo;s. It also gives the step a mode runs. For <code>screen</code>:</p>
+  <pre><code>[a]format=yuv420p,split[c_u1][c_u2]; [b]split[c_o1][c_o2]; [c_o2]alphaextract[c_m]; [c_u1]format=gbrp[c_ug]; [c_o1]format=gbrp[c_og]; [c_og][c_ug]blend=all_mode=screen:eof_action=pass,format=yuv420p[c_b]; [c_b][c_m]alphamerge[c_ba]; [c_u2][c_ba]overlay=eof_action=pass:format=auto[c]</code></pre>
+
+  <h2>Limits</h2>
+  <p class="prose">A copy of the project with the unknown mode <code>colorize</code> on the <code>multiply</code> track gives one error, and a copy with
+  <code>blend: screen</code> on the first track gives another. A copy with <code>blend: normal</code> on the first track gives none. <code>check</code> refused the first two, and they ended with
+  <span class="exit" data-exit="1" data-cmd="dalcy check -p bad-mode.dalcy.yaml">exit code 1</span> and
+  <span class="exit" data-exit="1" data-cmd="dalcy check -p bad-first.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>dalcy check -p bad-mode.dalcy.yaml</code></pre>
+  <pre><code>bad-mode.dalcy.yaml:25:12: error: tracks[1].blend: blend "colorize" is not supported; use normal, add, multiply, screen, overlay, softlight, hardlight, difference, exclusion, darken, lighten, dodge, burn, linearlight, vividlight, subtract, divide</code></pre>
+  <pre><code>dalcy check -p bad-first.dalcy.yaml</code></pre>
+  <pre><code>bad-first.dalcy.yaml:16:12: error: tracks[0].blend: blend mixes a track with the picture below it; the first track has none, so put the clip on an upper track</code></pre>
+  <p class="prose">With <code>blend: normal</code> on the first track, <code>check</code> printed:</p>
+  <pre><code>dalcy check -p normal-first.dalcy.yaml</code></pre>
+  <pre><code>normal-first.dalcy.yaml: ok: 11 clips, 288 frames (12s) at 960x400, 24 fps</code></pre>
+
+  <h2>Check that the mode shows</h2>
+  <p class="prose"><code>verify</code> has a <code>blend</code> check. It runs only for a track with <code>blend</code>. The guide says it warns when a clip&rsquo;s middle shown frame
+  differs from the same frame stacked normally by under 1 of 255. A clip under 5% opaque there, a frame the clip does not show, a clip with a <code>shape_mask</code> (<a href="shape-mask.html">Shape mask</a>), or a picture under 16 by 16 pixels is reported as
+  &ldquo;not measured&rdquo;. The commands were:</p>
+  <pre><code>dalcy verify --json out.mp4
+dalcy render -p weak.dalcy.yaml --json
+dalcy verify -p weak.dalcy.yaml --json weak.mp4</code></pre>
+  <p class="prose">The <code>blend</code> line for the project above:</p>
+  <pre><code>pass  blend: track multiply multiply clip wash-multiply at frame 72: differs from normal stacking by 89.3 of 255; track screen screen clip wash-screen at frame 120: differs from normal stacking by 43.7 of 255; track overlay overlay clip wash-overlay at frame 168: differs from normal stacking by 54.6 of 255; track difference difference clip wash-difference at frame 216: differs from normal stacking by 74.7 of 255; track half multiply clip wash-half at frame 264: differs from normal stacking by 44.7 of 255</code></pre>
+  <p class="prose">A copy of the project with the opacity of the last clip changed from 0.5 to 0.001 gives two lines. The first measures the other four clips. The second says the last clip is
+  not measured, as the guide says for a clip under 5% opaque:</p>
+  <pre><code>pass  blend: track multiply multiply clip wash-multiply at frame 72: differs from normal stacking by 89.3 of 255; track screen screen clip wash-screen at frame 120: differs from normal stacking by 43.7 of 255; track overlay overlay clip wash-overlay at frame 168: differs from normal stacking by 54.6 of 255; track difference difference clip wash-difference at frame 216: differs from normal stacking by 74.7 of 255
+pass  blend: not measured: track half multiply clip wash-half at frame 264: the clip is under 5% opaque there</code></pre>
+
+  <h2>The OpenTimelineIO export</h2>
+  <p class="prose">OpenTimelineIO has no field for a blend mode. <code>export otio</code> keeps a track&rsquo;s <code>blend</code> in the track&rsquo;s <code>metadata.dalcy</code>, adds no OTIO effect, and prints one warning for each such track on stderr
+  (<a href="otio-export.html">OpenTimelineIO export</a>). The command was:</p>
+  <pre><code>dalcy export otio -o out.otio</code></pre>
+  <p class="prose">It printed these warnings on stderr, and the opacity of the last clip is kept the same way:</p>
+  <pre><code>warning: track multiply: blend multiply kept in metadata.dalcy, not as an OTIO effect
+warning: track screen: blend screen kept in metadata.dalcy, not as an OTIO effect
+warning: track overlay: blend overlay kept in metadata.dalcy, not as an OTIO effect
+warning: track difference: blend difference kept in metadata.dalcy, not as an OTIO effect
+warning: clip wash-half: opacity kept in metadata.dalcy, not as OTIO effects
+warning: track half: blend multiply kept in metadata.dalcy, not as an OTIO effect</code></pre>
+
+  <h2>The commands</h2>
+  <pre><code>dalcy check
+dalcy render --json
+dalcy still --at 1s --json
+dalcy still --at 3s --json
+dalcy still --at 5s --json
+dalcy still --at 7s --json
+dalcy still --at 9s --json
+dalcy still --at 11s --json</code></pre>
+  <p class="prose"><code>check</code> printed:</p>
+  <pre><code>edit.dalcy.yaml: ok: 11 clips, 288 frames (12s) at 960x400, 24 fps</code></pre>
+
+  <h2>What to know</h2>
+  <ul class="prose">
+    <li><code>blend</code> is for video tracks above the first. On the first track <code>check</code> refuses any mode other than <code>normal</code>, as shown above; <code>normal</code> there passes.</li>
+    <li>It is set on the track, so one track has one mode. A second mode needs a second track.</li>
+    <li><code>opacity</code>, fades and gaps work as they do for a normal track, because the track&rsquo;s alpha says how much of the mix shows.</li>
+    <li>The formulas are FFmpeg&rsquo;s <code>blend</code> modes, not another editor&rsquo;s, so a mode can look different from the same name elsewhere.</li>
+    <li>The <code>blend</code> check measures one frame of each clip, and only warns.</li>
+  </ul>

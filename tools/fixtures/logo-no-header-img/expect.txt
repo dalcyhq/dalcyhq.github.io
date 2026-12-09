@@ -1,1 +1,0 @@
-index.html: 0 <img> elements in <header class="site">, want 1 (the logo)

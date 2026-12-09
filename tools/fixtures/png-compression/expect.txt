@@ -1,1 +1,0 @@
-index.html: screenshot media/ui/shot.png is not a valid PNG: IHDR compression 1, filter 0 or interlace 0 is not allowed

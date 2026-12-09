@@ -1,2 +1,0 @@
-warn  hum: clip a: the hum fell 1.4 dB; the notches should give at least 10 dB
-source  60 Hz -24.1 dB  120 Hz -24.0 dB

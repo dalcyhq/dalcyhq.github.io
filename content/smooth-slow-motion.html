@@ -1,0 +1,292 @@
+---
+title: "Smooth slow motion"
+description: "Slow a clip with frames an interpolator makes between the source frames instead of repeats: smooth true on a media clip, the rules it is refused under, and what scene detection does at a cut."
+group: "assemble"
+weight: 80
+card:
+  image: "media/smooth-slow-motion/card.jpg"
+  width: 960
+  height: 400
+  alt: "A man in a dark jacket and a patterned shirt in front of a green railing, with a lamp post at the left edge"
+  text: "Fill the frames a slow motion would repeat with interpolated ones, and see what it is refused for."
+  credit: "tears-of-steel"
+---
+  <h1>Smooth slow motion</h1>
+  <p class="lead">Add <code>smooth: true</code> to a slowed clip and dalcy fills the frames a plain slow motion would repeat with frames an interpolator makes from the two source frames around them. The guide lists twelve conditions the clip is refused under, and this page runs ten of them.</p>
+
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Slowed by dalcy, then compared and differenced with ffmpeg.</p>
+    <img src="media/smooth-slow-motion/compare.jpg" width="960" height="400" alt="Four panels in two rows. The upper left panel is a man in a dark jacket and a patterned shirt in front of a green railing, with a lamp post at the left edge, a brick building and trees behind him. The upper right panel is a black picture with white outlines of the railing, the lamp post, the tree leaves, the bricks and the cobbles, and fainter outlines of the man. The lower left panel is the same street picture. The lower right panel is entirely black.">
+    <figcaption>Output frame 2 of two renders of the same second at speed 0.25, with the frame&rsquo;s difference from output frame 0 (the absolute difference, brightened 8 times) to its right. The upper row is the render with <code>smooth: true</code>: its frame 2 differs from frame 0 along the edges of the whole picture. The lower row is the render without it: the difference is black.</figcaption>
+  </figure>
+
+  <h2>What it does</h2>
+  <p class="prose">The guide (<a href="guide.html">Guide for agents</a>, in the <code>project</code> topic) says <code>smooth: true</code> on a media clip fills the frames a slowed clip would repeat with frames the interpolator makes from the two source frames around them, so a slow motion moves instead of stepping. It says <code>check</code> and the render refuse the clip unless every one of these holds. The list is the guide&rsquo;s own (<code>project.SmoothRules</code>), word for word:</p>
+  <ul class="prose">
+    <li>video: a clip of a video file on a video track</li>
+    <li>opaque: a picture without an alpha channel</li>
+    <li>pixel format: an 8-bit planar pixel format: yuv420p, yuv422p, yuv444p, yuvj420p, yuvj422p, yuvj444p, gbrp, gray</li>
+    <li>speed below 1: a <code>speed</code> below 1</li>
+    <li>constant speed: one constant <code>speed</code>, not keys</li>
+    <li>slowest speed: a <code>speed</code> of at least 0.25</li>
+    <li>speed step: a <code>speed</code> with at most 2 decimal places</li>
+    <li>seek: no <code>seek</code></li>
+    <li>length: a clip of at most 1800 output frames</li>
+    <li>scan length: a video file of at most 3600 frames</li>
+    <li>constant picture: the same picture size, pixel format, color matrix, color range, chroma location, color primaries, color transfer, pixel aspect ratio, field order, rotation in every frame, from the start of the file to 2 frames after the clip&rsquo;s end</li>
+    <li>fitted size: at least 32 pixels on each side after the picture is fitted to the output size</li>
+  </ul>
+  <p class="prose">The filter the guide names is <code>minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=fdiff:scd_threshold=10</code>. The sections below run the rules one at a time. The guide says the fitted size is measured by one scale of the file&rsquo;s first frame with the render&rsquo;s own filter, so a source with a pixel aspect ratio or a rotation is measured as it is rendered. This page ran neither of those sources.</p>
+
+  <h2>A smooth clip next to a plain one</h2>
+  <p class="prose">The source is 4 seconds of the <cite>Tears of Steel</cite> shot of a man walking across a bridge, scaled to 640x266 by ffmpeg, with no sound (<code>src/walk.mp4</code>, 96 frames at 24 fps). The project takes source frames 24 to 47 (<code>in: 1s</code>, <code>out: 2s</code>) at <code>speed: 0.25</code>, which is 96 output frames. Its output is lossless h264 (<code>crf: 0</code>) so that the build can compare decoded pictures. The build ran in a scratch directory and the logs write <code>.</code> for its path. This is <code>smooth.dalcy.yaml</code>; <code>plain.dalcy.yaml</code> is the same file with the <code>smooth: true</code> line removed and <code>plain.mp4</code> as its output file.</p>
+  <pre><code>version: 1
+
+output:
+  file: smooth.mp4
+  size: 640x266
+  fps: 24
+  video: {codec: h264, crf: 0, preset: ultrafast}
+
+media:
+  src: src/walk.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: clip
+        media: src
+        in: 1s
+        out: 2s
+        speed: 0.25
+        smooth: true</code></pre>
+  <pre><code>dalcy check -p plain.dalcy.yaml
+dalcy check -p smooth.dalcy.yaml
+dalcy render -p plain.dalcy.yaml
+dalcy render -p smooth.dalcy.yaml</code></pre>
+  <p class="prose">Both <code>check</code> runs printed the same line apart from the file name:</p>
+  <pre><code>smooth.dalcy.yaml: ok: 1 clips, 96 frames (4s) at 640x266, 24 fps</code></pre>
+  <p class="prose">The smooth <code>render</code> printed this, and every check it ran passed. The plain render printed the same lines with <code>0.1s</code> in its first line:</p>
+  <pre><code>./smooth.mp4: 96 frames in 2.0s
+./.dalcy/graph.txt
+pass video_length: picture is 4.000s; the timeline is 4.000s
+pass audio_length: sound is 4.000s; the timeline's mix is 4.000s
+pass frame_count: 96 frames; the timeline has 96
+pass format: file is 640x266 24 fps h264, aac 48000 Hz 2 ch; output says 640x266 24 fps h264, aac 48000 Hz 2 ch
+pass container: file is "mov,mp4,m4a,3gp,3g2,mj2"; .mp4 should be "mov,mp4,m4a,3gp,3g2,mj2"
+pass black: no black picture of 0.5s or more under a clip
+pass silence: no silence where a source has sound
+pass cuts: a cut is seen at every change of media that was checked</code></pre>
+  <p class="prose">The build ran with 2 CPUs (the <code>CPUQuota=200%</code> in <code>tools/render-media.sh</code>), and the render took 2.0 s for 96 frames of 640x266 with <code>smooth</code> and 0.1 s without it. That is one run of each. The guide gives about 85 ms for each interpolated frame of a 960x540 clip with 2 CPUs, and says the cost scales with the picture&rsquo;s pixels.</p>
+  <p class="prose">The build decoded the first 12 output frames of each lossless file and counted the distinct pictures by their md5:</p>
+  <pre><code>output frames 0 to 11, distinct pictures (md5 of the decoded picture)
+without smooth        3
+with smooth: true     12</code></pre>
+  <p class="prose">At speed 0.25 the plain render shows each source frame 4 times, so its 12 frames hold 3 pictures. The smooth render has a different picture in each of its 12. The picture at the top of the page shows one pair: the plain render&rsquo;s frame 2 is its frame 0 again, and the smooth render&rsquo;s frame 2 is not.</p>
+  <p class="prose"><code>.dalcy/graph.txt</code> of the smooth render holds this chain for the clip (the build printed its first line). The filter is the guide&rsquo;s, and it runs after the clip is stretched to 4 times its length and fitted to the output size:</p>
+  <pre><code>[0:v:0]setpts=PTS-STARTPTS,fps=24,trim=start_frame=24:end_frame=48,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop=2,settb=1/24,setpts=PTS*4/1,scale=640:266:force_original_aspect_ratio=decrease:force_divisible_by=2:reset_sar=1,minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=fdiff:scd_threshold=10,trim=start_frame=0:end_frame=96,setpts=PTS-STARTPTS,pad=640:266:-1:-1:black,setsar=1,format=yuv420p[v0_0]</code></pre>
+
+  <h2>What an interpolated frame looks like</h2>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Slowed by dalcy, one frame saved by ffmpeg.</p>
+    <img src="media/smooth-slow-motion/smooth-2.jpg" width="640" height="266" alt="A man in a dark jacket and a patterned shirt stands in front of a green railing. A lamp post stands at the left edge, and a brick building and trees are behind him.">
+    <figcaption>Output frame 2 of the smooth render, at the size it was made (640x266).</figcaption>
+  </figure>
+  <p class="prose">Viewed at full size, this frame shows no smearing and no double edges. That is one frame of one clip. The guide says that in a frame of its own test clip moving numerals were smeared and small fast squares showed double edges, that fast motion and anything covered or uncovered between two source frames give such artifacts, and that dalcy makes no promise of quality and <code>verify</code> does not measure it: look at a sheet or a still. This page makes no promise about other clips.</p>
+
+  <h2 id="scene-detection">Scene detection at a cut</h2>
+  <p class="prose">The guide says the filter detects a cut between two source frames by frame difference, at the <code>scd_threshold</code> in the filter text (10). In its run on a clip with a hard cut at speed 0.5, the frame made between the last frame of one shot and the first of the next repeated the last frame of the first shot, and with detection off it was a blend of the two shots. It adds that a cut under the threshold is blended. The guide&rsquo;s list of clip fields has no setting for the threshold or for turning detection off, and this page used none.</p>
+  <p class="prose">This page ran the same comparison. <code>src/cut.mp4</code> is 1 second of the bridge shot followed by 1 second of a second <cite>Tears of Steel</cite> shot (<code>media/ship.mp4</code>), both scaled to 640x266 by ffmpeg, so its hard cut is between frames 23 and 24. The clip plays source frames 12 to 35 at <code>speed: 0.5</code> (<code>in: 0.5s</code>, <code>out: 1.5s</code>, <code>smooth: true</code>), 48 output frames. Output frame 22 is source frame 23, the last of the first shot. Output frame 24 is source frame 24, the first of the second. Output frame 23 is made from the two.</p>
+  <pre><code>dalcy check -p cut.dalcy.yaml
+dalcy render -p cut.dalcy.yaml</code></pre>
+  <p class="prose"><code>check</code> printed <code>cut.dalcy.yaml: ok: 1 clips, 48 frames (2s) at 640x266, 24 fps</code> and the render passed its checks. The guide&rsquo;s field list has no switch for detection, so the build took the first chain of the render&rsquo;s <code>.dalcy/graph.txt</code>, changed <code>scd=fdiff:scd_threshold=10</code> to <code>scd=none</code> and nothing else, and ran it with ffmpeg on the same source. It then compared the decoded pictures of output frames 22, 23 and 24 by md5:</p>
+  <pre><code>by dalcy, scene detection on: frame 23 is frame 22            yes
+by dalcy, scene detection on: frame 23 is frame 24            no
+by ffmpeg, scd=none: frame 23 is frame 22                     no
+by ffmpeg, scd=none: frame 23 is frame 24                     no
+the two runs: frame 22 is the same picture                    yes
+the two runs: frame 24 is the same picture                    yes</code></pre>
+  <p class="prose">With detection on, frame 23 repeats frame 22, the last frame of the first shot. With detection off it is a third picture that matches neither neighbour.</p>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Slowed by dalcy, frames saved and tiled by ffmpeg.</p>
+    <img src="media/smooth-slow-motion/cut-compare.jpg" width="960" height="268" alt="Six pictures in two rows of three. In the upper row the first two pictures show the same man beside a lamp post in front of a railing, and the third shows a different shot: a dark figure at the upper right, small lit lights near the top and dark crumpled material in the lower half. The lower row has the same first and third pictures; its middle picture is a streaked, ghosted mix in which the street scene is smeared sideways.">
+    <figcaption>Output frames 22, 23 and 24, left to right. Upper row: dalcy&rsquo;s render, with detection on. Lower row: the ffmpeg run with <code>scd=none</code>. Frame 23 repeats the street picture in the upper row and is a smeared mix in the lower row.</figcaption>
+  </figure>
+  <p class="prose">This page did not run a cut under the threshold, or a different threshold.</p>
+
+  <h2>What it refuses</h2>
+  <p class="prose">Each refusal below is the smooth project above with one change, made by the build. Each project was run with <code>dalcy check</code>, and each exited with 1 and printed the line shown. The build stops if a run exits with another status or prints nothing, and the logs write <code>clip</code> for the clip&rsquo;s id.</p>
+
+  <h3 id="speed">Speed and seek: five of the guide&rsquo;s rules</h3>
+  <p class="prose">The five projects change the clip&rsquo;s speed lines, in this order: <code>speed: 1.5</code> (rule <em>speed below 1</em>), <code>speed: 0.2</code> (<em>slowest speed</em>), <code>speed: 0.333</code> (<em>speed step</em>), a list of two keys, 0.5 at frame 0 and 0.25 at frame 24, with <code>in: 0s</code> (<em>constant speed</em>), and <code>speed: 0.25</code> with <code>seek: true</code> (<em>seek</em>).
+  Exit codes: <span class="exit" data-exit="1" data-cmd="dalcy check -p bad-fast.dalcy.yaml">exit code 1</span>, <span class="exit" data-exit="1" data-cmd="dalcy check -p bad-slow.dalcy.yaml">exit code 1</span>, <span class="exit" data-exit="1" data-cmd="dalcy check -p bad-step.dalcy.yaml">exit code 1</span>, <span class="exit" data-exit="1" data-cmd="dalcy check -p bad-keyed.dalcy.yaml">exit code 1</span> and <span class="exit" data-exit="1" data-cmd="dalcy check -p bad-seek.dalcy.yaml">exit code 1</span>.</p>
+  <pre><code>dalcy check -p bad-fast.dalcy.yaml
+dalcy check -p bad-slow.dalcy.yaml
+dalcy check -p bad-step.dalcy.yaml
+dalcy check -p bad-keyed.dalcy.yaml
+dalcy check -p bad-seek.dalcy.yaml</code></pre>
+  <pre><code>bad-fast.dalcy.yaml:21:17: error: tracks[0].clips[0].smooth: smooth needs a `speed` below 1, such as 0.25 or 0.5; this clip plays at the source speed or faster
+bad-slow.dalcy.yaml:21:17: error: tracks[0].clips[0].smooth: smooth needs a `speed` of at least 0.25, a slowdown of 4 times at most
+bad-step.dalcy.yaml:21:17: error: tracks[0].clips[0].smooth: smooth needs a `speed` with at most 2 decimal places, such as 0.25 or 0.4
+bad-keyed.dalcy.yaml:23:17: error: tracks[0].clips[0].smooth: smooth needs one constant `speed`; a keyed speed is not interpolated
+bad-seek.dalcy.yaml:22:17: error: tracks[0].clips[0].smooth: smooth does not work with `seek`</code></pre>
+
+  <h3 id="format">A 10-bit file: <em>pixel format</em></h3>
+  <p class="prose"><code>src/tenbit.mp4</code> is <code>walk.mp4</code> re-encoded by ffmpeg as yuv420p10le, and the project plays it with the smooth project&rsquo;s clip (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-tenbit.dalcy.yaml">exit code 1</span>):</p>
+  <pre><code>dalcy check -p bad-tenbit.dalcy.yaml</code></pre>
+  <pre><code>bad-tenbit.dalcy.yaml:21:17: error: tracks[0].clips[0].smooth: smooth works on 8-bit planar video only, and clip plays yuv420p10le</code></pre>
+
+  <h3 id="length">A clip over 1800 output frames: <em>length</em></h3>
+  <p class="prose">The source is <code>src/long.mp4</code>, a 19-second 160x66 ffmpeg test video (<code>testsrc2</code>), and the clip plays all 19 seconds at <code>speed: 0.25</code>, 1824 output frames (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-length.dalcy.yaml">exit code 1</span>):</p>
+  <pre><code>dalcy check -p bad-length.dalcy.yaml</code></pre>
+  <pre><code>bad-length.dalcy.yaml:21:17: error: tracks[0].clips[0].smooth: smooth takes a clip that lasts at most 1800 output frames; clip lasts 1824</code></pre>
+
+  <h3 id="scan">A file of more than 3600 frames: <em>scan length</em></h3>
+  <p class="prose">The guide says <code>smooth</code> decodes every frame of the file to compare its picture, which is why the file may have at most 3600 frames. The source is <code>src/scan.mp4</code>, a 154.2-second 64x48 ffmpeg test video at 24 fps. The clip plays 1 second of it at <code>speed: 0.5</code>, so the clip itself is short (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-scan.dalcy.yaml">exit code 1</span>):</p>
+  <pre><code>dalcy check -p bad-scan.dalcy.yaml</code></pre>
+  <pre><code>bad-scan.dalcy.yaml:21:17: error: tracks[0].clips[0].smooth: smooth needs a video file of at most 3600 frames, to scan its picture for a change of size; src has about 3701; cut the file shorter first</code></pre>
+  <p class="prose">The limit is on the whole file, not on the clip. The message says <code>about 3701</code>: the build did not decode this file frame by frame, so the page has no exact count for it. This check comes before dalcy scans the pictures of the file, and it is a separate step. This page ran no file of exactly 3600 frames.</p>
+
+  <h3 id="fitted">The 32-pixel minimum on each side: <em>fitted size</em></h3>
+  <p class="prose">The guide measures the size after the picture is fitted to the output size, so it can be smaller than the output. The first project plays <code>walk.mp4</code>, 640x266, into an output of <code>size: 64x48</code>. The fit gives 64x26: the width is over 32 and the height is not (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-fit.dalcy.yaml">exit code 1</span>).</p>
+  <pre><code>dalcy check -p bad-fit.dalcy.yaml</code></pre>
+  <pre><code>bad-fit.dalcy.yaml:21:17: error: tracks[0].clips[0].smooth: smooth needs a picture of at least 32 pixels on each side after it is fitted to the output size; clip fits to 64x26</code></pre>
+  <p class="prose">Two more projects find the edge. <code>src/square.mp4</code> is a 64x64 ffmpeg test video, and the clip plays 1 second of it at <code>speed: 0.5</code>. With <code>size: 32x32</code> the fit is 32x32, and <code>check</code> and <code>render</code> took it. The render printed all checks passing and 48 frames, which the build counted with ffprobe. With <code>size: 30x30</code> it is refused (<span class="exit" data-exit="1" data-cmd="dalcy check -p fit30.dalcy.yaml">exit code 1</span>).</p>
+  <pre><code>dalcy check -p fit32.dalcy.yaml
+dalcy render -p fit32.dalcy.yaml
+dalcy check -p fit30.dalcy.yaml</code></pre>
+  <pre><code>fit32.dalcy.yaml: ok: 1 clips, 48 frames (2s) at 32x32, 24 fps
+./fit32.mp4: 48 frames in 0.1s
+./.dalcy/graph.txt
+pass video_length: picture is 2.000s; the timeline is 2.000s
+pass audio_length: sound is 2.000s; the timeline's mix is 2.000s
+pass frame_count: 48 frames; the timeline has 48
+pass format: file is 32x32 24 fps h264, aac 48000 Hz 2 ch; output says 32x32 24 fps h264, aac 48000 Hz 2 ch
+pass container: file is "mov,mp4,m4a,3gp,3g2,mj2"; .mp4 should be "mov,mp4,m4a,3gp,3g2,mj2"
+pass black: no black picture of 0.5s or more under a clip
+pass silence: no silence where a source has sound
+pass cuts: a cut is seen at every change of media that was checked
+fit30.dalcy.yaml:21:17: error: tracks[0].clips[0].smooth: smooth needs a picture of at least 32 pixels on each side after it is fitted to the output size; clip fits to 30x30</code></pre>
+  <p class="prose">This page ran no picture of 32 on one side and a different number on the other, and no pixel aspect ratio or rotation. It also ran no refusal for <em>video</em> (an audio or image clip) or <em>opaque</em> (an alpha channel).</p>
+
+  <h3 id="picture">A picture that changes inside the file: <em>constant picture</em></h3>
+  <p class="prose">The guide gives the reason. When one of the five measured members changes between frames of a file, FFmpeg rebuilds its filters and counts frames again. The guide names the five: picture size, pixel format, color matrix, color range and chroma location. Its runs used real MP4 files whose frames changed at frame 48. A smooth clip ending at frame 48 came out 81 frames for 80, a clip across the change rendered 50 of 96 frames, and a clip from the change on rendered 0 of 48 (5 of 48 for the range change, which starts 2 frames early), the same for every measured member, and a plain clip behaves the same way. So <code>smooth</code> compares every member on every frame and refuses the clip at the first change of any of them that comes before 2 frames past the clip&rsquo;s end.</p>
+  <p class="prose">The guide sorts the ten members of its <em>constant picture</em> rule into two groups. Five are <strong>measured</strong>: a run changed the member and the render lost frames. The other five are <strong>refused as a precaution, not measured</strong>: no run lost frames from a change of them. They are color primaries, color transfer, pixel aspect ratio, field order and rotation. It adds that a change of pixel aspect ratio did not lose frames in an earlier run and is compared anyway.</p>
+  <p class="prose">This page made its own files. Each is 96 frames: ffmpeg encoded 2 seconds of <code>walk.mp4</code> with one setting, 2 more seconds with another, and joined them with <code>-c copy</code>. The build then asked ffprobe for the member in every decoded frame, and stopped unless the member had one value in frames 0 to 47 and another in frames 48 to 95. This is what ffprobe reported:</p>
+  <pre><code>size                 frames 0-47: 640x266 frames 48-95: 320x134
+pixfmt               frames 0-47: yuv420p frames 48-95: yuv444p
+matrix               frames 0-47: bt709 frames 48-95: smpte170m
+range                frames 0-47: tv    frames 48-95: pc
+chroma               frames 0-47: left  frames 48-95: topleft
+primaries            frames 0-47: bt709 frames 48-95: bt2020
+transfer             frames 0-47: bt709 frames 48-95: smpte2084</code></pre>
+  <p class="prose">The first five are the guide&rsquo;s measured members, the last two are two of its precaution members. For each file the project plays source frames 24 to 71 (<code>in: 1s</code>, <code>out: 3s</code>) at <code>speed: 0.5</code> with <code>smooth: true</code>, so the clip spans the change at frame 48. Each <code>check</code> exited with 1: <span class="exit" data-exit="1" data-cmd="dalcy check -p chg-size.dalcy.yaml">exit code 1</span>, <span class="exit" data-exit="1" data-cmd="dalcy check -p chg-pixfmt.dalcy.yaml">exit code 1</span>, <span class="exit" data-exit="1" data-cmd="dalcy check -p chg-matrix.dalcy.yaml">exit code 1</span>, <span class="exit" data-exit="1" data-cmd="dalcy check -p chg-range.dalcy.yaml">exit code 1</span>, <span class="exit" data-exit="1" data-cmd="dalcy check -p chg-chroma.dalcy.yaml">exit code 1</span>, <span class="exit" data-exit="1" data-cmd="dalcy check -p chg-primaries.dalcy.yaml">exit code 1</span> and <span class="exit" data-exit="1" data-cmd="dalcy check -p chg-transfer.dalcy.yaml">exit code 1</span>.
+  Each printed the same sentence, ending in the member and the frame. This is the whole line for the size change:</p>
+  <pre><code>dalcy check -p chg-size.dalcy.yaml</code></pre>
+  <pre><code>chg-size.dalcy.yaml:21:17: error: tracks[0].clips[0].smooth: smooth needs the same picture in every frame from the start of its file to 2 frames after the clip's end, because a change of size, pixel format, color matrix, color range or chroma location makes FFmpeg rebuild its filters and count frames again, and the other members are refused as a precaution, not measured; clip: its picture size is "640x266" at frame 0 and "320x134" from frame 48</code></pre>
+  <p class="prose">The other six lines are the same up to the colon after <code>clip</code>. They end:</p>
+  <pre><code>dalcy check -p chg-pixfmt.dalcy.yaml
+dalcy check -p chg-matrix.dalcy.yaml
+dalcy check -p chg-range.dalcy.yaml
+dalcy check -p chg-chroma.dalcy.yaml
+dalcy check -p chg-primaries.dalcy.yaml
+dalcy check -p chg-transfer.dalcy.yaml</code></pre>
+  <pre><code>clip: its pixel format is "yuv420p" at frame 0 and "yuv444p" from frame 48
+clip: its color matrix is "bt709" at frame 0 and "smpte170m" from frame 48
+clip: its color range is "tv" at frame 0 and "pc" from frame 48
+clip: its chroma location is "left" at frame 0 and "topleft" from frame 48
+clip: its color primaries is "bt709" at frame 0 and "bt2020" from frame 48
+clip: its color transfer is "bt709" at frame 0 and "smpte2084" from frame 48</code></pre>
+  <p class="prose">These runs show that dalcy refuses a clip across a change of each of the seven members. They do not measure the guide&rsquo;s frame losses, and they say nothing new about primaries or transfer beyond the refusal: this page did not render a clip across a change of either, so those two stay <strong>refused as a precaution, not measured</strong>. The page ran no pixel aspect ratio, field order or rotation file. A first try at a changing pixel aspect ratio left the ratio at 1:1 in every frame that ffprobe reported, so there is no run for it. Rotation and field order were not tried.</p>
+
+  <h3 id="where">Where the change falls</h3>
+  <p class="prose">The guide says the clip is refused when the first change comes before 2 frames past the clip&rsquo;s end, and that a change after that leaves the clip right in its runs. Four projects play the size-change file at <code>speed: 0.5</code>. Three start at <code>in: 0s</code> and end at <code>out: 46f</code> (<code>at46</code>), <code>out: 47f</code> (<code>at47</code>) and <code>out: 1s</code>, frame 24 (<code>end24</code>). The fourth, <code>from48</code>, plays <code>in: 2s</code> to <code>out: 3s</code>, so it starts at the change. The change is at frame 48, which is 2 frames past the end of <code>at46</code> and 1 frame past the end of <code>at47</code>.
+  Exit codes of the two refusals: <span class="exit" data-exit="1" data-cmd="dalcy check -p at47.dalcy.yaml">exit code 1</span> and <span class="exit" data-exit="1" data-cmd="dalcy check -p from48.dalcy.yaml">exit code 1</span>.</p>
+  <pre><code>dalcy check -p at46.dalcy.yaml
+dalcy render -p at46.dalcy.yaml
+dalcy check -p at47.dalcy.yaml
+dalcy check -p from48.dalcy.yaml
+dalcy check -p end24.dalcy.yaml
+dalcy render -p end24.dalcy.yaml</code></pre>
+  <p class="prose"><code>at46</code> and <code>end24</code> were taken, and the build counted the frames of each render with ffprobe. <code>at47</code> and <code>from48</code> were refused with the same sentence as above, ending <code>its picture size is "640x266" at frame 0 and "320x134" from frame 48</code>.</p>
+  <pre><code>smooth clip out 46f, speed 0.5: output frames (92 wanted)                   92
+smooth clip out 1s (frame 24), speed 0.5: output frames (48 wanted)         48
+plain clip 1s to 3s across the change, speed 1: output frames (48 wanted)   26</code></pre>
+  <p class="prose">Both taken clips rendered the frames they were asked for. The third line is a plain clip with no <code>smooth</code> and no <code>speed</code>: source frames 24 to 71 of the same file. <code>check</code> accepted it and printed <code>ok: 1 clips, 48 frames (2s)</code>. The render exited with 3 and printed (<span class="exit" data-exit="3" data-cmd="dalcy render -p plainspan.dalcy.yaml">exit code 3</span>):</p>
+  <pre><code>dalcy check -p plainspan.dalcy.yaml
+dalcy render -p plainspan.dalcy.yaml</code></pre>
+  <pre><code>render 54%
+./plainspan.mp4: error: picture is 1.083s; the timeline is 2.000s
+./plainspan.mp4: error: sound is 2.896s; the timeline's mix is 2.000s
+./plainspan.mp4: error: 26 frames; the timeline has 48</code></pre>
+  <p class="prose">The sound length on the second line changes from build to build: three builds of this page printed 2.939 s, 2.917 s and 2.896 s. The 26 frames did not change. The render of a plain clip across a change of size gave 26 of 48 frames in this run. That is one clip and one member. It agrees with the guide&rsquo;s statement that a plain clip behaves the same way, and it is why a smooth clip across such a change is refused instead of rendered.</p>
+
+  <h2>The commands</h2>
+  <p class="prose">The sources were made with these ffmpeg lines. <code>media/thom.mp4</code> and <code>media/ship.mp4</code> are the two <cite>Tears of Steel</cite> shots, <code>src/long.mp4</code>, <code>src/scan.mp4</code> and <code>src/square.mp4</code> are ffmpeg&rsquo;s <code>testsrc2</code> test pattern, and no picture of them is shown on this page.</p>
+  <pre><code>ffmpeg -hide_banner -loglevel error -y -i media/thom.mp4 -ss 1 -t 4 -an -vf scale=640:266,setsar=1 -c:v libx264 -crf 18 -g 24 -pix_fmt yuv420p src/walk.mp4
+ffmpeg -hide_banner -loglevel error -y -i media/thom.mp4 -ss 1 -t 1 -an -vf scale=640:266,setsar=1 -c:v libx264 -crf 18 -g 24 -pix_fmt yuv420p src/shot1.mp4
+ffmpeg -hide_banner -loglevel error -y -i media/ship.mp4 -ss 1 -t 1 -an -vf scale=640:266,setsar=1 -c:v libx264 -crf 18 -g 24 -pix_fmt yuv420p src/shot2.mp4
+ffmpeg -hide_banner -loglevel error -y -i src/shot1.mp4 -i src/shot2.mp4 -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0" -c:v libx264 -crf 18 -g 24 -pix_fmt yuv420p src/cut.mp4
+ffmpeg -hide_banner -loglevel error -y -i src/walk.mp4 -c:v libx264 -crf 18 -pix_fmt yuv420p10le src/tenbit.mp4
+ffmpeg -hide_banner -loglevel error -y -f lavfi -i "testsrc2=s=160x66:r=24:d=19" -c:v libx264 -crf 30 -pix_fmt yuv420p src/long.mp4
+ffmpeg -hide_banner -loglevel error -y -f lavfi -i "testsrc2=s=64x48:r=24:d=154.2" -c:v libx264 -crf 35 -preset ultrafast -pix_fmt yuv420p src/scan.mp4
+ffmpeg -hide_banner -loglevel error -y -f lavfi -i "testsrc2=s=64x64:r=24:d=2" -c:v libx264 -crf 18 -pix_fmt yuv420p src/square.mp4</code></pre>
+  <p class="prose">Each of the seven change files was made by two segment encodes and one join. In the first line, <code>NAME</code> is the file&rsquo;s name (<code>size</code>, <code>pixfmt</code>, <code>matrix</code>, <code>range</code>, <code>chroma</code>, <code>primaries</code> or <code>transfer</code>), the start is 0 for segment <code>a</code> and 2 for segment <code>b</code>, and <code>VF</code> and <code>FLAGS</code> come from the table. <code>VF</code> is <code>scale=640:266,setsar=1</code> unless the table says otherwise.</p>
+  <pre><code>ffmpeg -hide_banner -loglevel error -y -i src/walk.mp4 -ss START -t 2 -an -vf VF -c:v libx264 -crf 24 -g 24 FLAGS src/NAME-a.mp4
+ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i src/NAME.txt -c copy src/chg-NAME.mp4</code></pre>
+  <pre><code>NAME        segment a                                  segment b
+size        VF, no FLAGS                               VF=scale=320:134,setsar=1, no FLAGS
+pixfmt      FLAGS=-pix_fmt yuv420p                     FLAGS=-pix_fmt yuv444p
+matrix      FLAGS=-colorspace bt709                    FLAGS=-colorspace smpte170m
+range       FLAGS=-color_range tv                      FLAGS=-color_range pc
+chroma      FLAGS=-chroma_sample_location left         FLAGS=-chroma_sample_location topleft
+primaries   VF=scale=640:266,setsar=1,setparams=color_primaries=bt709   VF=scale=640:266,setsar=1,setparams=color_primaries=bt2020
+transfer    VF=scale=640:266,setsar=1,setparams=color_trc=bt709         VF=scale=640:266,setsar=1,setparams=color_trc=smpte2084</code></pre>
+  <p class="prose">The <code>scd=none</code> run is the first chain of the cut render&rsquo;s <code>.dalcy/graph.txt</code>, in the file <code>media/smooth-slow-motion/graph-cut-scd-none.txt</code> with the change described above, run as:</p>
+  <pre><code>ffmpeg -hide_banner -loglevel error -y -i src/cut.mp4 -filter_complex "$G" -map '[v0_0]' -c:v libx264 -crf 0 -preset ultrafast cut-none.mp4</code></pre>
+  <p class="prose">The dalcy commands are in the order the build ran them. The scripts are in <code>media-src/smooth-slow-motion/make.sh</code>.</p>
+  <pre><code>dalcy check -p plain.dalcy.yaml
+dalcy check -p smooth.dalcy.yaml
+dalcy render -p plain.dalcy.yaml
+dalcy render -p smooth.dalcy.yaml
+dalcy check -p cut.dalcy.yaml
+dalcy render -p cut.dalcy.yaml
+dalcy check -p bad-fast.dalcy.yaml
+dalcy check -p bad-slow.dalcy.yaml
+dalcy check -p bad-step.dalcy.yaml
+dalcy check -p bad-keyed.dalcy.yaml
+dalcy check -p bad-seek.dalcy.yaml
+dalcy check -p bad-fit.dalcy.yaml
+dalcy check -p bad-tenbit.dalcy.yaml
+dalcy check -p bad-length.dalcy.yaml
+dalcy check -p bad-scan.dalcy.yaml
+dalcy check -p fit32.dalcy.yaml
+dalcy render -p fit32.dalcy.yaml
+dalcy check -p fit30.dalcy.yaml
+dalcy check -p chg-size.dalcy.yaml
+dalcy check -p chg-pixfmt.dalcy.yaml
+dalcy check -p chg-matrix.dalcy.yaml
+dalcy check -p chg-range.dalcy.yaml
+dalcy check -p chg-chroma.dalcy.yaml
+dalcy check -p chg-primaries.dalcy.yaml
+dalcy check -p chg-transfer.dalcy.yaml
+dalcy check -p at46.dalcy.yaml
+dalcy render -p at46.dalcy.yaml
+dalcy check -p at47.dalcy.yaml
+dalcy check -p from48.dalcy.yaml
+dalcy check -p end24.dalcy.yaml
+dalcy render -p end24.dalcy.yaml
+dalcy check -p plainspan.dalcy.yaml
+dalcy render -p plainspan.dalcy.yaml</code></pre>
+  <p class="prose">The project files of these runs are in <code>media/smooth-slow-motion/</code>, each named as in the commands.</p>
+
+  <h2>What to know</h2>
+  <ul class="prose">
+    <li><code>smooth: true</code> needs one constant <code>speed</code> from 0.25 up to, not including, 1 with at most 2 decimal places, no <code>seek</code>, a clip of at most 1800 output frames, and a video file of at most 3600 frames. The guide lists two more conditions this page did not run: <em>video</em> and <em>opaque</em>.</li>
+    <li>The picture fitted to the output size must be at least 32 pixels on each side. The run above took 32x32 and refused 30x30, and refused a fit of 64x26.</li>
+    <li>At a hard cut, the frame made between the two shots repeated the last frame of the first shot in the run above. With detection off it was a smeared mix. The guide says a cut under the threshold is blended; this page did not run one.</li>
+    <li>A file whose picture changes before 2 frames past the clip&rsquo;s end is refused. dalcy scans the whole file for it, so a long file with a change after the clip is still read in full and must be 3600 frames or fewer. The guide measured frame loss for size, pixel format, color matrix, color range and chroma location, and refuses color primaries, color transfer, pixel aspect ratio, field order and rotation as a precaution, not measured.</li>
+    <li>The one interpolated frame viewed at full size shows no smearing. The guide says interpolation guesses, that dalcy makes no promise of quality, and that <code>verify</code> does not measure it. Look at a sheet or a still.</li>
+    <li>Without <code>smooth</code>, a slowed clip repeats frames (<a href="speed.html">Speed</a>).</li>
+  </ul>

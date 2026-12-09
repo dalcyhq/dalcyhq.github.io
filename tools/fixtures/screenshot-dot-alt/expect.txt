@@ -1,1 +1,0 @@
-index.html: screenshot ./media/ui/shot.png has empty alt text

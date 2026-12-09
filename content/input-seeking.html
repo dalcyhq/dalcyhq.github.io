@@ -1,0 +1,77 @@
+---
+title: "Input seeking"
+description: "Start reading a long source near the clip instead of at its first frame."
+group: "handoff"
+weight: 20
+card:
+  image: "media/input-seeking/poster.jpg"
+  width: 640
+  height: 360
+  alt: "A woman in a yellow top speaking in an armchair"
+  text: "Start reading a long source near the clip."
+  credit: "royal-society"
+---
+  <h1>Input seeking</h1>
+  <p class="lead">Start reading a long source near the clip instead of at its first frame.</p>
+
+  <p class="prose">dalcy decodes a source from its first frame, so a cut 30 minutes into a file first decodes those 30 minutes. <code>seek: true</code> on a clip lets dalcy start reading shortly before the clip instead, when a set of checks passes. If a check fails, the clip is decoded from the start as before, and dalcy says why. It is never an error.</p>
+
+  <h2>A clip that seeks</h2>
+  <p class="prose">The clip below starts 60 s into a 75 s interview. <code>seek: true</code> is the only difference from a plain clip:</p>
+  <pre><code>tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: late, media: talk, in: 60s, out: 64s, seek: true}</code></pre>
+  <figure>
+    <p class="credit">Interview: &ldquo;Interview on extreme weather with physical geographer Hannah Cloke&rdquo;, &copy; The Royal Society, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> (<a href="https://commons.wikimedia.org/wiki/File:Interview_on_extreme_weather_with_physical_geographer_Hannah_Cloke_%E2%80%93_The_Royal_Society.webm">source</a>), shortened and re-encoded; cut with dalcy.</p>
+    <video controls preload="none" width="640" height="360" poster="media/input-seeking/poster.jpg" src="media/input-seeking/clip.mp4"></video>
+    <figcaption>A woman with lilac hair and glasses, in a bright yellow top, speaks and gestures in an armchair, with a bookshelf and a lit lamp behind her. This is the 4 second clip rendered from the project above. This copy on the site has no sound.</figcaption>
+  </figure>
+  <p class="prose"><code>graph</code> prints one note per video clip. These are the notes without and with <code>--full-decode</code>:</p>
+  <pre><code>dalcy graph
+dalcy graph --full-decode</code></pre>
+  <pre><code># clip late: seek to frame 1392 (58.000 s)
+# clip late: full decode (--full-decode)</code></pre>
+  <p class="prose">The seek point is at least 2 s before the clip's first frame, here frame 1392 at 58 s, exactly 2 s before. dalcy then drops the frames before the clip in the same way as before, so the picture of every frame stays where it was. Rendering the clip both ways, with the same encoder settings, gave:</p>
+  <pre><code>frames: 96 seeked, 96 full decode
+picture hashes identical: yes
+sound identical: yes</code></pre>
+
+  <h2>What it saves</h2>
+  <p class="prose">The interview is only 75 s long, so it shows nothing about speed. To time a long source, the build made a 30 minute test pattern with ffmpeg's <code>testsrc2</code> (640x360, 25 fps) and cut 3.75 s starting at 29:00.25, where the seek point is 2.25 s ahead of the clip, the nearest frame the two rates share. No footage is shown from it. The timings, on the machine that built this page:</p>
+  <pre><code>first seeked render, with the one-time seek check: 12.3 s
+seeked render, median of 3 after that: 0.6 s
+full decode render, median of 3: 11.9 s</code></pre>
+  <p class="prose">The first seeked render pays for the seek check, which decodes the file up to the clip and through it once. The check's result is kept in <code>.dalcy/probe</code> for the same file, project and clip, so the renders after it skip it. The note for that clip:</p>
+  <pre><code># clip deep: seek to frame 41712 (1738.000 s)</code></pre>
+  <p class="prose">The gain shows when the same clip is rendered again and again while editing. One render of a clip you never touch again gains nothing.</p>
+
+  <h2>When a clip does not seek</h2>
+  <p class="prose">A clip decodes from the start, with the reason in its note, when any of these holds:</p>
+  <ul class="prose">
+    <li>the clip starts less than 12 s into its file, because the seek point is 2 s before the clip and at least 10 s in;</li>
+    <li>the container is not MP4 or Matroska;</li>
+    <li>the frame rate is not constant, the first picture frame is not at time 0, or the time base cannot hold each frame time exactly. Matroska's millisecond time base cannot hold 24 fps;</li>
+    <li>the frame at the seek point does not have the time that the rate gives;</li>
+    <li>the seek check fails: five frames of the clip (its first, quarter, middle, three-quarter and last), made by the clip's own filters, must have the same hashes when decoded from the seek point and from the start. The note then says <code>seek check failed</code>.</li>
+  </ul>
+  <p class="prose">The five-frame check is a safeguard, not proof. On a source whose format changes in the middle it can miss a short flash. Set <code>seek: true</code> only for a file known to have one frame format and a constant rate from its first frame.</p>
+
+  <h2>What to know</h2>
+  <ul class="prose">
+    <li>The sound of a seeking clip comes from a second input of the same file, which is not seeked.</li>
+    <li>A stabilized clip keeps its analysis pass, which always decodes the clip's range from the start once and is kept. Only the second pass seeks.</li>
+    <li><code>render</code>, <code>graph</code>, <code>still</code> and <code>sheet</code> take <code>--full-decode</code>, which turns seeking off.</li>
+    <li>Every command that reads the project runs the checks before a clip seeks.</li>
+  </ul>
+
+  <h2>The commands</h2>
+  <pre><code>dalcy check
+dalcy graph
+dalcy graph --full-decode
+dalcy render --json
+dalcy render --full-decode --json
+dalcy render -p long.dalcy.yaml --json
+dalcy render -p long.dalcy.yaml --full-decode --json
+dalcy graph -p long.dalcy.yaml</code></pre>

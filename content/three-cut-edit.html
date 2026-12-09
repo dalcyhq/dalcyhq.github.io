@@ -1,0 +1,77 @@
+---
+title: "Three-cut edit"
+description: "One project file, three shots, one render: dalcy cuts the shots in order and writes the video."
+group: "assemble"
+weight: 10
+card:
+  image: "media/three-cut-edit/poster.jpg"
+  width: 960
+  height: 400
+  alt: "A man lying down with an armed figure behind him, the first shot of the cut"
+  text: "One project file, three shots, one render."
+  credit: "tears-of-steel"
+---
+  <h1>Three-cut edit</h1>
+  <p class="lead">One project file, three shots, one render: dalcy cuts the shots in order and writes the video.</p>
+
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <video controls preload="none" width="960" height="400" poster="media/three-cut-edit/poster.jpg" src="media/three-cut-edit/cut.mp4"></video>
+    <figcaption>The finished cut, 9 seconds. The shots change at 3 s and 6 s: a man lying down with an armed figure behind him, then Thom facing Celia, then Thom walking across a bridge. <code>dalcy render</code> made it from the project file below; the render has sound, and this copy on the site has none.</figcaption>
+  </figure>
+
+  <h2>The project file</h2>
+  <p class="prose">The whole edit is one YAML file. Each clip names a media file, an <code>in</code> point and an
+  <code>out</code> point in that file. <code>out</code> is not included, so <code>ship</code> lasts 3 s. A clip with no
+  <code>at</code> starts where the one before it ends.</p>
+  <pre><code>version: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  ship: media/ship.mp4
+  celia: media/celia.mp4
+  thom: media/thom.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: ship
+        media: ship
+        in: 0.5s
+        out: 3.5s
+      - id: celia
+        media: celia
+        in: 1s
+        out: 4s
+      - id: thom
+        media: thom
+        in: 2s
+        out: 5s</code></pre>
+
+  <h2>The commands</h2>
+  <p class="prose"><code>check</code> loads the project and reports every problem with its place in the file.
+  <code>render</code> writes <code>out.mp4</code> and its filter graph in <code>.dalcy/graph.txt</code>. With
+  <code>--report</code> it also writes the exact ffmpeg command in <code>.dalcy/render.sh</code>, and the verify report
+  and contact sheet described on the <a href="checks.html#report">checks page</a>.</p>
+  <pre><code>dalcy probe media/ship.mp4 media/celia.mp4 media/thom.mp4
+dalcy check
+dalcy render --report --json
+dalcy graph</code></pre>
+  <p class="prose">For this project <code>check</code> printed:</p>
+  <pre><code>edit.dalcy.yaml: ok: 3 clips, 216 frames (9s) at 960x400, 24 fps</code></pre>
+
+  <h2>What to know</h2>
+  <ul class="prose">
+    <li>A time is written <code>2.5s</code> or <code>60f</code>. A bare number is an error, because it could mean either.</li>
+    <li>dalcy rounds every time to a whole frame at <code>output.fps</code>, and <code>check</code> warns when it had to round.</li>
+    <li>Each clip is decoded from the start of its file and cut by frame number, so a cut late in a long file
+    decodes everything before it.</li>
+    <li>An unknown field is an error. A misspelled key stops <code>check</code> instead of being ignored.</li>
+    <li>The sources here are 1920x800, so the project sets <code>output.size</code> to 960x400 to keep the clip small.</li>
+  </ul>

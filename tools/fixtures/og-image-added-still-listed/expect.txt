@@ -1,1 +1,0 @@
-media/og.png: the file exists now; remove it from FILES_NOT_YET_ADDED

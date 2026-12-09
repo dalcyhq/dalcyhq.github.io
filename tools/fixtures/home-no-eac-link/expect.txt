@@ -1,1 +1,0 @@
-index.html: does not link editing-as-code.html from the visible text of its <main>

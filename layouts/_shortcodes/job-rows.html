@@ -1,0 +1,7 @@
+{{- /* Home page: one row per job group, linking each feature page in it. */}}  <ul class="jobs">
+{{ range hugo.Data.groups }}{{ with .home }}    <li>{{ partial "credit.html" . }}
+      <img src="{{ .image }}" width="{{ .width }}" height="{{ .height }}" alt="{{ .alt }}" loading="lazy">
+{{ end }}      <div class="job"><h3><a href="features.html#{{ .id }}">{{ .name }}</a></h3>
+      <p>{{ .home.text | safeHTML }}</p>
+      <p class="links">{{ range $k, $p := (where site.RegularPages "Params.group" .id).ByWeight }}{{ if $k }} {{ end }}<a href="{{ partial "href.html" $p }}">{{ $p.Title }}</a>{{ end }}</p></div></li>
+{{ end }}  </ul>

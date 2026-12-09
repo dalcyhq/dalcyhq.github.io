@@ -1,2 +1,0 @@
-0 dalcy check
-1 dalcy render --json

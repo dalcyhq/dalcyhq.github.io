@@ -1,0 +1,18 @@
+{{- $title := .Params.html_title | default (printf "%s | dalcy" .Title) -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ .Description }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dalcy">
+<meta property="og:url" content="{{ if .IsHome }}{{ site.BaseURL }}{{ else }}{{ .Permalink }}{{ end }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ .Description }}">
+<meta property="og:image" content="https://dalcyhq.github.io/media/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ .Description }}">
+<meta name="twitter:image" content="https://dalcyhq.github.io/media/og.png">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">

@@ -1,1 +1,0 @@
-index.html: the header logo must be <img src="logo/dalcy-logo-256.png"> inside the <a class="name" href="index.html"> link

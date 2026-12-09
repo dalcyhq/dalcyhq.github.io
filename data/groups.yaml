@@ -1,0 +1,51 @@
+# Job groups in order: features.html sections and home-page rows. Pages join a group by front matter.
+- id: "assemble"
+  name: "Assemble"
+  intro: "Cut shots into a timeline, start from a folder of footage, and add tracks, transitions, keyframes and speed changes."
+  home:
+    image: "media/home/cards/transitions.jpg"
+    width: 960
+    height: 400
+    alt: "Thom and Celia with the first shot showing through them"
+    credit: "tears-of-steel"
+    text: "Cut shots and add tracks, transitions, keyframes and speed changes."
+- id: "look"
+  name: "Look and check"
+  intro: "Look at an edit without playing it, find pauses and scene changes, and verify a render."
+  home:
+    image: "media/footage-understanding/poster.jpg"
+    width: 960
+    height: 540
+    alt: "A woman in a white T-shirt seated in a blue armchair in front of a bookshelf"
+    credit: "royal-society"
+    text: "See an edit without playing it, find pauses and scene changes, and verify a render."
+- id: "picture"
+  name: "Picture"
+  intro: "Grade a shot and title it, push its colors or darken its corners, blur or sharpen it, limit a grade with masks that can move, follow a tracker or follow a matte file, key out a color or a brightness, cut a clip to a moving shape, remove camera shake, remove grain, and mix tracks with blend modes."
+  home:
+    image: "media/keying/poster.jpg"
+    width: 1280
+    height: 360
+    alt: "A green-screen shot beside the same shot keyed over a balcony"
+    credit: "tears-of-steel"
+    text: "Grade and title a shot, mask it, key it, steady it, remove grain and blend tracks."
+- id: "sound"
+  name: "Sound and captions"
+  intro: "Remove hum and noise, even out the level, pan the sound, shift its pitch, duck music under speech, set the loudness of the mix, look at a span of sound as a waveform and a spectrum, caption spoken Japanese, and burn in captions made elsewhere."
+  home:
+    image: "media/japanese-captions/poster.jpg"
+    width: 640
+    height: 360
+    alt: "A seaside street with a line of Japanese captions below"
+    credit: "suit-travel"
+    text: "Remove hum and noise, even out the level, pan the sound, shift its pitch, set the loudness of the mix, draw a span of sound as pictures, and burn in captions."
+- id: "handoff"
+  name: "Hand off and scale"
+  intro: "Write the edit as an OpenTimelineIO file, start reading a long source near the clip, render a long project in parts, choose the video and sound codecs and the container of the output, encode the video on an NVIDIA GPU, and cut one clip without re-encoding it."
+  home:
+    image: "media/input-seeking/poster.jpg"
+    width: 640
+    height: 360
+    alt: "A woman in a yellow top speaking in an armchair"
+    credit: "royal-society"
+    text: "Write the edit as an OpenTimelineIO file, render a long project in parts, pick the output codecs, encode on an NVIDIA GPU, and cut one clip without re-encoding it."

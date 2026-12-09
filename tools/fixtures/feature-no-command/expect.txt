@@ -1,1 +1,0 @@
-other.html: a feature page must show at least one dalcy command in a <pre> that a build logged

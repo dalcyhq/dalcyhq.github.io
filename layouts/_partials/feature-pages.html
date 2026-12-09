@@ -1,0 +1,8 @@
+{{- /* Feature pages in features.html order: group order from data/groups.yaml, then weight. */ -}}
+{{- $list := slice -}}
+{{- range hugo.Data.groups -}}
+  {{- range (where site.RegularPages "Params.group" .id).ByWeight -}}
+    {{- $list = $list | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $list -}}

@@ -1,1 +1,0 @@
-index.html: <img alt> has Japanese or Chinese text and not tagged with its language; tag it with the right language (ja, zh-Hans, ...)
