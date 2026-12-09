@@ -50,12 +50,21 @@ header.site {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 24px;
-  align-items: baseline;
-  padding-top: 16px;
-  padding-bottom: 16px;
+  align-items: center;
+  padding-top: 12px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
-header.site .name { font-weight: 700; font-size: 1.3rem; color: var(--fg); text-decoration: none; }
+header.site .name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--fg);
+  text-decoration: none;
+}
+header.site .logo { height: 44px; width: auto; }
 header.site nav a { margin-right: 16px; }
 footer.site {
   margin-top: 3rem;
