@@ -1,0 +1,29 @@
+dalcy: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  ship: media/ship.mp4
+  celia: media/celia.mp4
+  thom: media/thom.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: ship
+        media: ship
+        in: 0.5s
+        out: 3.5s
+      - id: celia
+        media: celia
+        in: 1s
+        out: 4s
+      - id: thom
+        media: thom
+        in: 2s
+        out: 5s

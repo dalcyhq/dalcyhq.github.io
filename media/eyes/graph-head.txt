@@ -1,0 +1,3 @@
+[0:v:0]setpts=PTS-STARTPTS,fps=24,trim=start_frame=12:end_frame=84,setpts=PTS-STARTPTS,scale=960:400:force_original_aspect_ratio=decrease:force_divisible_by=2:reset_sar=1,pad=960:400:-1:-1:black,setsar=1,format=yuv420p[v0_0];
+[1:v:0]setpts=PTS-STARTPTS,fps=24,trim=start_frame=24:end_frame=96,setpts=PTS-STARTPTS,scale=960:400:force_original_aspect_ratio=decrease:force_divisible_by=2:reset_sar=1,pad=960:400:-1:-1:black,setsar=1,format=yuv420p[v0_1];
+[2:v:0]setpts=PTS-STARTPTS,fps=24,trim=start_frame=48:end_frame=120,setpts=PTS-STARTPTS,scale=960:400:force_original_aspect_ratio=decrease:force_divisible_by=2:reset_sar=1,pad=960:400:-1:-1:black,setsar=1,format=yuv420p[v0_2];

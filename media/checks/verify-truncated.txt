@@ -1,0 +1,4 @@
+short.mp4: error: picture is 8.125s; the timeline is 9.000s
+short.mp4: error: sound is 8.000s; the timeline's mix is 9.000s
+short.mp4: error: 194 frames; the timeline has 216
+exit 3
