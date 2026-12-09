@@ -1,0 +1,24 @@
+dalcy: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  ship: media/ship.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: ship
+        media: ship
+        in: 0.5s
+        out: 3.5s
+        effects:
+          - color:
+              exposure: 0.7
+              mask:
+                window: {shape: ellipse, x: 0, y: 120, w: 440, h: 280, feather: 60}

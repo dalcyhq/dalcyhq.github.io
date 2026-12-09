@@ -46,12 +46,12 @@
   brightness profile with the one before it, so it is a rough measure, good enough to compare the two clips.</p>
 
   <h2>How it works</h2>
-  <p class="prose">Stabilizing takes two passes. Pass 1 plays the clip's whole range through <code>vidstabdetect</code> and keeps the
+  <p class="prose">Stabilizing takes two passes and needs an ffmpeg with both the <code>vidstabdetect</code> and <code>vidstabtransform</code> filters. Pass 1 plays the clip's whole range through <code>vidstabdetect</code> and keeps the
   motion in <code>.dalcy/stab/</code>. Pass 2 is <code>vidstabtransform</code>, placed before the other picture effects. A piece
   that a <code>range.cut</code> leaves moves as it did in the whole clip. <code>graph</code>, <code>still</code>, <code>sheet</code> and
   <code>render</code> run pass 1 when the motion file is missing. <code>check</code> does not.</p>
   <ul class="prose">
-    <li><code>smoothing</code> is the time on each side of a frame over which the camera path is averaged. The default is 0.5 s, the most is 5 s. A longer time keeps slow pans and removes slower shake.</li>
+    <li><code>smoothing</code> is the time on each side of a frame over which the camera path is averaged. The default is 0.5 s. The most is 5 s or 1000 frames, whichever is smaller. A longer time keeps slow pans and removes slower shake.</li>
     <li><code>zoom: auto</code> zooms in by the least amount that keeps the moving picture inside the frame. A number from 0 to 50 zooms in by that percent. The edge a move uncovers shows the previous picture.</li>
   </ul>
 
@@ -70,7 +70,7 @@
   <pre><code>dalcy check
 dalcy sheet
 dalcy render</code></pre>
-  <nav class="pager" aria-label="Feature pages"><a href="footage-understanding.html">&larr; Footage understanding</a><a href="index.html#features">All features</a><span></span></nav>
+  <nav class="pager" aria-label="Feature pages"><a href="footage-understanding.html">&larr; Footage understanding</a><a href="index.html#features">All features</a><a href="masks.html">Masks and qualifiers &rarr;</a></nav>
   <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>
 </main>
 <footer class="site">dalcy website. No scripts, no tracking, no external fonts.</footer>
