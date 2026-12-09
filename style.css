@@ -109,3 +109,36 @@ footer.site { color: var(--muted); font-size: 0.9rem; padding-top: 24px; padding
 
 table { border-collapse: collapse; margin: 1rem 0; display: block; overflow-x: auto; max-width: 100%; }
 th, td { border: 1px solid var(--line); padding: 0.3rem 0.6rem; text-align: left; vertical-align: top; }
+
+.hero { display: grid; gap: 16px 24px; grid-template-columns: minmax(0, 1fr); align-items: start; margin: 1.5rem 0; }
+.hero > * { min-width: 0; }
+.hero figure { order: -1; }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .hero figure { order: 0; }
+}
+.hero figure { margin: 0; }
+.hero pre { margin: 0 0 12px; }
+.hero-label { color: var(--muted); font-size: 0.95rem; margin: 0 0 4px; }
+.steps li { margin-bottom: 0.5rem; }
+.jobs { list-style: none; padding: 0; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.jobs li > * { min-width: 0; }
+.jobs li {
+  display: grid;
+  gap: 8px 16px;
+  grid-template-columns: 1fr;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px 12px;
+}
+@media (min-width: 720px) {
+  .jobs li { grid-template-columns: 240px 1fr; }
+  .jobs .credit { grid-column: 1 / -1; }
+}
+.jobs img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; }
+.jobs h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.jobs .job p { margin: 0 0 6px; }
+.jobs .links a { margin-right: 12px; white-space: nowrap; }
+.hero-check { grid-column: 1 / -1; }
+.grid img.whole, .jobs img.whole { object-fit: contain; background: #000; }

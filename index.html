@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dalcy: a video editor for agents and shells</title>
-<meta name="description" content="dalcy is a headless video editor. A project file describes the timeline and dalcy renders it with ffmpeg.">
+<meta name="description" content="dalcy is a video editor with no window. You or your agent write the edit as a text file, and dalcy renders it with ffmpeg and shows the result as stills, contact sheets and checks.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,48 +12,118 @@
 <header class="site">
   <a class="name" href="index.html">dalcy</a>
   <nav aria-label="Site">
-    <a href="index.html#features">Features</a>
-    <a href="index.html#start">Quick start</a>
+    <a href="features.html">Features</a>
+    <a href="index.html#start">Try it</a>
     <a href="credits.html">Credits</a>
   </nav>
 </header>
 <main id="main">
   <h1>dalcy</h1>
-  <p class="lead">dalcy is a headless video editor. An AI agent, or a person at a shell, edits a project file that
-  describes the timeline, and dalcy renders it with ffmpeg.</p>
-  <p class="prose">dalcy has no window and no live preview. It gives the editor stills, contact sheets, measurements
-  and checks instead, so each cut can be looked at and verified before it is delivered.</p>
+  <p class="lead">dalcy is a video editor with no window. You or your agent write the edit as a text file, and dalcy
+  renders it with ffmpeg and shows you the result as stills, contact sheets and checks.</p>
 
-  <h2 id="features">Features</h2>
-  <p class="prose">Each feature has one page with a clip or still that dalcy made, the project file that made it, and
-  the command that ran it. A feature gets a page once it is merged into dalcy's main branch. More pages follow.</p>
-  <ul class="grid">
-    <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><a class="card" href="three-cut-edit.html"><img src="media/three-cut-edit/poster.jpg" width="960" height="400" alt="A man lying down with an armed figure behind him, the first shot of the cut" loading="lazy"><span class="body"><h3>Three-cut edit</h3><p>One project file, three shots, one render.</p></span></a></li>
-    <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><a class="card" href="eyes.html"><img src="media/eyes/draft-poster.jpg" width="960" height="400" alt="Thom facing Celia, whose hair fills the right edge" loading="lazy"><span class="body"><h3>Eyes</h3><p>Stills, sheets, drafts and scopes: look at an edit without playing it.</p></span></a></li>
-    <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><a class="card" href="checks.html"><img src="media/checks/poster.jpg" width="960" height="400" alt="Thom walking across a bridge" loading="lazy"><span class="body"><h3>Checks</h3><p>Measure a render, then verify it against the project.</p></span></a></li>
-    <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><a class="card" href="tracks.html"><img src="media/tracks/poster.jpg" width="960" height="400" alt="The first shot with a dalcy logo box in the upper right corner" loading="lazy"><span class="body"><h3>More tracks</h3><p>A logo over the picture, music under it.</p></span></a></li>
-    <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><a class="card" href="transitions.html"><img src="media/transitions/dissolve-2.75s.png" width="960" height="400" alt="Thom and Celia with the first shot showing through them" loading="lazy"><span class="body"><h3>Transitions</h3><p>Dissolves and wipes between shots.</p></span></a></li>
-    <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><a class="card" href="keyframes.html"><img src="media/keyframes/title-1.25s.png" width="960" height="400" alt="The title Tears of Steel across the middle of the first shot" loading="lazy"><span class="body"><h3>Keyframes</h3><p>Move, fade and change level over time.</p></span></a></li>
-    <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><a class="card" href="color-and-titles.html"><img src="media/color-and-titles/ship-graded.png" width="960" height="400" alt="The first shot with the title, graded" loading="lazy"><span class="body"><h3>Color and titles</h3><p>Grade a shot, put a title over it.</p></span></a></li>
-    <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><a class="card" href="project-setup.html"><img src="media/project-setup/poster.jpg" width="960" height="400" alt="Thom facing Celia, whose hair fills the right edge" loading="lazy"><span class="body"><h3>Project setup</h3><p>Start from a folder of footage, then edit with operations.</p></span></a></li>
-    <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><a class="card" href="ordered-edits.html"><img src="media/ordered-edits/poster-effect-first.jpg" width="960" height="400" alt="Thom walking in color in front of brick houses" loading="lazy"><span class="body"><h3>Ordered edits</h3><p>Gray a range then cut it, or the other way round.</p></span></a></li>
-    <li><p class="credit">Interview, &copy; The Royal Society (<a href="https://commons.wikimedia.org/wiki/File:Interview_on_extreme_weather_with_physical_geographer_Hannah_Cloke_%E2%80%93_The_Royal_Society.webm">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><a class="card" href="footage-understanding.html"><img src="media/footage-understanding/poster.jpg" width="960" height="400" alt="A woman in a white T-shirt seated in a blue armchair in front of a bookshelf" loading="lazy"><span class="body"><h3>Footage understanding</h3><p>Find pauses and scene changes, cut them, caption the result.</p></span></a></li>
-    <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><a class="card" href="stabilizing.html"><img src="media/stabilizing/poster.jpg" width="960" height="400" alt="Two copies of one shot side by side, Thom and a robot hand at the left, Celia from behind at the right" loading="lazy"><span class="body"><h3>Stabilizing</h3><p>Remove camera shake from opaque video. The demo shake is synthetic.</p></span></a></li>
-    <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><a class="card" href="masks.html"><img src="media/masks/both-1s.png" width="960" height="400" alt="The first shot, dark on the right half and pale blue on the left" loading="lazy"><span class="body"><h3>Masks and qualifiers</h3><p>Limit a grade to a color range, a window, or both.</p></span></a></li>
-    <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><a class="card" href="speed.html"><img src="media/speed/poster.jpg" width="960" height="400" alt="Thom walking right across a bridge past a railing and a lamp post" loading="lazy"><span class="body"><h3>Speed</h3><p>Play a clip faster or slower; each frame keeps its source identity.</p></span></a></li>
-    <li><p class="credit">Interview, &copy; The Royal Society (<a href="https://commons.wikimedia.org/wiki/File:Interview_on_extreme_weather_with_physical_geographer_Hannah_Cloke_%E2%80%93_The_Royal_Society.webm">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><a class="card" href="audio-finishing.html"><img src="media/audio-finishing/poster.jpg" width="960" height="400" alt="A woman in a white T-shirt in a blue armchair in front of a bookshelf" loading="lazy"><span class="body"><h3>Audio finishing</h3><p>Duck music under speech and set the loudness of the mix.</p></span></a></li>
-    <li><p class="credit">Video: <span lang="ja">安房鴨川を日帰り観光</span>, <span lang="ja">スーツ 旅行</span> / Suit Travel (<a href="https://www.youtube.com/watch?v=H2k-c8Pj5A8">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited: trimmed, captions added by the dalcy site team.</p><a class="card" href="japanese-captions.html"><img src="media/japanese-captions/poster.jpg" width="960" height="400" alt="A seaside street with a line of Japanese captions below" loading="lazy"><span class="body"><h3>Japanese captions</h3><p>Caption spoken Japanese, with line breaks that suit Japanese.</p></span></a></li>
-    <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><a class="card" href="keying.html"><img src="media/keying/poster.jpg" width="960" height="400" alt="A green-screen shot beside the same shot keyed over a balcony" loading="lazy"><span class="body"><h3>Keying</h3><p>Key out a color or a brightness, and check the key found something.</p></span></a></li>
-    <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><a class="card" href="otio-export.html"><img src="media/otio-export/poster.jpg" width="960" height="400" alt="Nine frames of a three-shot cut" loading="lazy"><span class="body"><h3>OpenTimelineIO export</h3><p>Write the edit as an OpenTimelineIO file.</p></span></a></li>
-    <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><a class="card" href="input-seeking.html"><img src="media/input-seeking/poster.jpg" width="960" height="400" alt="A woman in a yellow top speaking in an armchair" loading="lazy"><span class="body"><h3>Input seeking</h3><p>Start reading a long source near the clip.</p></span></a></li>
-    <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><a class="card" href="captions-import.html"><img src="media/captions-import/poster.jpg" width="960" height="400" alt="A seaside street with English captions below" loading="lazy"><span class="body"><h3>Captions import</h3><p>Burn in captions that were made elsewhere.</p></span></a></li>
+  <div class="hero">
+    <div>
+      <p class="hero-label">The clips in <code>edit.dalcy.yaml</code>: three shots, 3 seconds each.</p>
+<pre><code>tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: ship
+        media: ship
+        in: 0.5s
+        out: 3.5s
+      - id: celia
+        media: celia
+        in: 1s
+        out: 4s
+      - id: thom
+        media: thom
+        in: 2s
+        out: 5s</code></pre>
+    </div>
+    <figure>
+      <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut with dalcy.</p>
+      <img src="media/home/sheet.jpg" width="960" height="469" alt="A contact sheet of nine frames in three rows, labelled 0.00s to 2.00s ship, 3.00s to 5.00s celia, and 6.00s to 8.00s thom">
+      <figcaption><code>dalcy sheet</code> drew one frame a second from the same project, each labelled with its time
+      and clip, so the cut can be checked without playing it. The <a href="three-cut-edit.html">three-cut edit</a>
+      page shows the whole project and the render.</figcaption>
+    </figure>
+    <div class="hero-check">
+      <p class="hero-label"><code>check</code> loads the file before anything is rendered:</p>
+<pre><code>dalcy check
+edit.dalcy.yaml: ok: 3 clips, 216 frames (9s) at 960x400, 24 fps</code></pre>
+    </div>
+  </div>
+
+  <h2 id="how">How an edit goes</h2>
+  <ol class="prose steps">
+    <li><strong>Write the edit.</strong> A YAML file names the media, the clips and the output. Start from a folder of
+    footage with <code>init</code>, or change a project with a list of operations.
+    (<a href="three-cut-edit.html">Three-cut edit</a>, <a href="project-setup.html">project setup</a>)</li>
+    <li><strong>Check it.</strong> <code>check</code> loads the file and reports problems with their place in the file
+    where it can. An unknown field is an error. (<a href="three-cut-edit.html">Three-cut edit</a>)</li>
+    <li><strong>Look at it.</strong> One frame, a contact sheet, a short draft, or a scope, without a full
+    render. (<a href="eyes.html">Eyes</a>)</li>
+    <li><strong>Render and verify.</strong> <code>render</code> writes the video, a contact sheet and a verify file
+    with pass or fail for each check and any warnings. (<a href="checks.html">Checks</a>)</li>
+  </ol>
+
+  <h2 id="features">What dalcy can do</h2>
+  <p class="prose">Each feature has its own page with a clip or still that dalcy made, the project file and the
+  commands. <a href="features.html">All 19 features with pictures</a> are on the features page.</p>
+  <ul class="jobs">
+    <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+      <img src="media/home/cards/transitions.jpg" width="960" height="400" alt="Thom and Celia with the first shot showing through them" loading="lazy">
+      <div class="job"><h3><a href="features.html#assemble">Assemble</a></h3>
+      <p>Cut shots into a timeline, start from a folder of footage, and add tracks, transitions, keyframes and speed
+      changes.</p>
+      <p class="links"><a href="three-cut-edit.html">Three-cut edit</a> <a href="project-setup.html">Project setup</a>
+      <a href="ordered-edits.html">Ordered edits</a> <a href="tracks.html">More tracks</a>
+      <a href="transitions.html">Transitions</a> <a href="keyframes.html">Keyframes</a> <a href="speed.html">Speed</a></p></div></li>
+    <li><p class="credit">Interview, &copy; The Royal Society (<a href="https://commons.wikimedia.org/wiki/File:Interview_on_extreme_weather_with_physical_geographer_Hannah_Cloke_%E2%80%93_The_Royal_Society.webm">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+      <img src="media/footage-understanding/poster.jpg" width="960" height="400" alt="A woman in a white T-shirt seated in a blue armchair in front of a bookshelf" loading="lazy">
+      <div class="job"><h3><a href="features.html#look">Look and check</a></h3>
+      <p>Look at an edit without playing it, find pauses and scene changes, and verify a render.</p>
+      <p class="links"><a href="eyes.html">Eyes</a> <a href="checks.html">Checks</a>
+      <a href="footage-understanding.html">Footage understanding</a></p></div></li>
+    <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+      <img class="whole" src="media/keying/poster.jpg" width="960" height="400" alt="A green-screen shot beside the same shot keyed over a balcony" loading="lazy">
+      <div class="job"><h3><a href="features.html#picture">Picture</a></h3>
+      <p>Grade a shot and title it, limit a grade with masks, key out a color or a brightness, and remove camera
+      shake.</p>
+      <p class="links"><a href="color-and-titles.html">Color and titles</a> <a href="masks.html">Masks and qualifiers</a>
+      <a href="keying.html">Keying</a> <a href="stabilizing.html">Stabilizing</a></p></div></li>
+    <li><p class="credit">Video: <span lang="ja">安房鴨川を日帰り観光</span>, <span lang="ja">スーツ 旅行</span> / Suit Travel (<a href="https://www.youtube.com/watch?v=H2k-c8Pj5A8">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited: trimmed, captions added by the dalcy site team.</p>
+      <img src="media/japanese-captions/poster.jpg" width="960" height="400" alt="A seaside street with a line of Japanese captions below" loading="lazy">
+      <div class="job"><h3><a href="features.html#sound">Sound and captions</a></h3>
+      <p>Duck music under speech, set the loudness of the mix, caption spoken Japanese, and burn in captions made
+      elsewhere.</p>
+      <p class="links"><a href="audio-finishing.html">Audio finishing</a> <a href="japanese-captions.html">Japanese captions</a>
+      <a href="captions-import.html">Captions import</a></p></div></li>
+    <li><p class="credit">Interview, &copy; The Royal Society (<a href="https://commons.wikimedia.org/wiki/File:Interview_on_extreme_weather_with_physical_geographer_Hannah_Cloke_%E2%80%93_The_Royal_Society.webm">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+      <img src="media/input-seeking/poster.jpg" width="960" height="400" alt="A woman in a yellow top speaking in an armchair" loading="lazy">
+      <div class="job"><h3><a href="features.html#handoff">Hand off and scale</a></h3>
+      <p>Write the edit as an OpenTimelineIO file, and start reading a long source near the clip.</p>
+      <p class="links"><a href="otio-export.html">OpenTimelineIO export</a> <a href="input-seeking.html">Input seeking</a></p></div></li>
   </ul>
 
-  <h2 id="start">Quick start</h2>
+  <h2 id="agents">For agent builders</h2>
+  <ul class="prose">
+    <li>Every command in dalcy's usage list takes <code>--json</code> and prints its result as JSON.</li>
+    <li><code>edit plan</code> takes a JSON list of operations and the project revision they were written for, checks
+    the result, and keeps it as a plan without changing the project file. <code>edit apply</code> writes the plan to
+    the project. (<a href="project-setup.html">Project setup</a>)</li>
+    <li>After a full render, an agent reads <code>out.verify.json</code> and opens <code>out.sheet.png</code>.
+    (<a href="checks.html">Checks</a>)</li>
+  </ul>
+
+  <h2 id="start">Try it</h2>
   <p class="prose">dalcy needs Go 1.26 and FFmpeg 9.1 or newer. It finds <code>ffmpeg</code> on
   <code>PATH</code>, or through <code>DALCY_FFMPEG</code>. There is no release yet: build it from a clone of the
   <a href="https://github.com/dalcyhq/dalcy">dalcy repository</a>, which is private for now, so cloning needs access
-  to it.</p>
+  to it. Until then, the <a href="three-cut-edit.html">three-cut edit</a> page walks through one edit from the
+  project file to the render.</p>
 <pre><code>examples/tos/fetch.sh
 go run ./cmd/dalcy check  -p examples/tos/edit.dalcy.yaml
 go run ./cmd/dalcy render -p examples/tos/edit.dalcy.yaml</code></pre>

@@ -1,0 +1,2 @@
+dalcy check
+dalcy sheet --json
