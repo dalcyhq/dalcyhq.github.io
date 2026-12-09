@@ -73,7 +73,7 @@ source frames shown by output frames 44-53: [104, 108, 112, 116, 120, 124, 128, 
     <li>A ramp must last at least 4 output frames, and its first two keys must be at least 2 frames apart. <code>check</code> refuses a shorter one.</li>
     <li>A key may be at most 50,000 output frames from the clip's start. <code>check</code> refuses a later one.</li>
     <li>Sound on a ramp is built in groups of 6 output frames, each at that group's constant ratio, so its pitch steps with the speed. The site copy has no sound, and this page did not measure it.</li>
-    <li>Keys may lie past the clip's end. They are not used.</li>
+    <li>A key may lie after the clip's last frame. It still sets the line that the speed follows toward it, so the clip can end before it reaches that key's speed.</li>
   </ul>
 
   <h2>What to know</h2>
