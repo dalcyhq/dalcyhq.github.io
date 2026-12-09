@@ -50,7 +50,7 @@ dalcy export otio -p cut.dalcy.yaml</code></pre>
   <p class="prose"><code>--force</code> replaces the file only when an earlier dalcy export wrote it. Any other file at that path is left alone.</p>
 
   <h2>What OTIO cannot hold</h2>
-  <p class="prose">OTIO has no field for color, masks, <code>transform</code>, <code>opacity</code>, fades, keyframes, <code>volume</code>, <code>audio_eq</code>, <code>denoise</code>, <code>stabilize</code> and keys. The export keeps those settings in the file's <code>metadata.dalcy</code> and prints a warning for each clip that has some. It adds no OTIO effect. A dissolve becomes an OTIO <code>SMPTE_Dissolve</code> transition. The wipes become <code>Custom_Transition</code>, with the kind in the metadata and a warning. This project adds a color grade to the first clip, and keeps the dissolve and the wipe from the transitions page:</p>
+  <p class="prose">OTIO has generic effect objects but no standard ones for dalcy's own effects: color, masks, <code>transform</code>, <code>opacity</code>, fades, keyframes, <code>volume</code>, <code>audio_eq</code>, <code>denoise</code>, <code>stabilize</code> and keys. The export preserves those settings, as parsed, in the file's <code>metadata.dalcy</code> and prints a warning for each clip that has some. It adds no OTIO effect. A dissolve becomes an OTIO <code>SMPTE_Dissolve</code> transition. The wipes become <code>Custom_Transition</code>, with the kind in the metadata and a warning. This project adds a color grade to the first clip, and keeps the dissolve and the wipe from the transitions page:</p>
   <pre><code>tracks:
   - name: main
     kind: video
@@ -70,11 +70,11 @@ dalcy export otio -p cut.dalcy.yaml</code></pre>
   <pre><code>clip ship: color kept in metadata.dalcy, not as OTIO effects
 clip thom: wiperight is written as Custom_Transition with the kind in metadata.dalcy; OTIO has no standard wipe</code></pre>
   <p class="prose">The first track of the file holds these items, in order:</p>
-  <pre><code>Clip.1 ship 
+  <pre><code>Clip.1 ship
 Transition.1 celia dissolve SMPTE_Dissolve
-Clip.1 celia 
+Clip.1 celia
 Transition.1 thom wiperight Custom_Transition
-Clip.1 thom </code></pre>
+Clip.1 thom</code></pre>
   <p class="prose">A transition sits between two clips. dalcy starts the clip after a transition early, but OTIO items keep their own lengths. So the export ends the outgoing clip where the incoming clip starts, and the transition covers the next frames of the outgoing clip, which are its handle.</p>
 
   <h2>The commands</h2>

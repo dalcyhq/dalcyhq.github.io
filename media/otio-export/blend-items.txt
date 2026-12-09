@@ -1,5 +1,5 @@
-Clip.1 ship 
+Clip.1 ship
 Transition.1 celia dissolve SMPTE_Dissolve
-Clip.1 celia 
+Clip.1 celia
 Transition.1 thom wiperight Custom_Transition
-Clip.1 thom 
+Clip.1 thom
