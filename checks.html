@@ -87,10 +87,11 @@ short.mp4: error: 194 frames; the timeline has 216
 exit 3</code></pre>
 
   <h2 id="report">Report files: <code>dalcy render --report</code></h2>
-  <p class="prose">A full <code>render</code> writes only its output file unless you pass <code>--report</code>. With
-  <code>--report</code> it also writes <code>out.verify.json</code>, <code>out.sheet.png</code> and
-  <code>.dalcy/render.sh</code>, the ffmpeg command that repeats the render. Both runs below render the project above
-  in a new folder, so no file comes from an earlier render.</p>
+  <p class="prose">A full <code>render</code> always writes its output file and working files in <code>.dalcy</code>: the filter
+  graph, the ffmpeg log, measurement data and probe data. Three report files are opt-in and are written only with
+  <code>--report</code>: <code>out.verify.json</code>, <code>out.sheet.png</code> and <code>.dalcy/render.sh</code>,
+  the ffmpeg command that repeats the render. Both runs below render the project above in a new folder, so no file
+  comes from an earlier render.</p>
   <pre><code>dalcy render</code></pre>
   <pre><code>out.mp4: 216 frames in 3.5s
 .dalcy/graph.txt
@@ -101,7 +102,7 @@ pass format: file is 960x400 24 fps h264, aac 48000 Hz; output says 960x400 24 f
 pass black: no black picture of 0.5s or more under a clip
 pass silence: no silence where a source has sound
 pass cuts: a cut is seen at every visible change of media</code></pre>
-  <p class="prose">The folder held these files afterwards, the folder first and then <code>.dalcy</code>:</p>
+  <p class="prose">Afterwards the folder held these files, the folder first and then <code>.dalcy</code>. They are the output and working files, with no report file:</p>
   <pre><code>.:
 .dalcy
 edit.dalcy.yaml
@@ -114,6 +115,7 @@ graph.txt
 measure.frames.txt
 measure.log
 probe</code></pre>
+  <p class="prose">With <code>--report</code> the same render also wrote the three report files:</p>
   <pre><code>dalcy render --report</code></pre>
   <pre><code>out.mp4: 216 frames in 3.4s
 .dalcy/graph.txt
@@ -157,7 +159,7 @@ render.sh</code></pre>
     <li>A <code>loudness</code> check is added only when <code>output.loudness</code> is set, which this project does not do.</li>
     <li>A render with <code>--range</code> or <code>--draft</code> is not verified.</li>
     <li>A failed check makes <code>render</code> exit with code 3 with or without <code>--report</code>.</li>
-    <li>A render without <code>--report</code> does not touch <code>out.verify.json</code>, <code>out.sheet.png</code> or <code>.dalcy/render.sh</code> from an earlier render, so they can describe an older output.</li>
+    <li>Both modes write the working files in <code>.dalcy</code>. A render without <code>--report</code> does not touch <code>out.verify.json</code>, <code>out.sheet.png</code> or <code>.dalcy/render.sh</code> from an earlier render, so they can describe an older output.</li>
     <li>An agent that drives dalcy must read <code>out.verify.json</code> and open <code>out.sheet.png</code> after every render made with <code>--report</code>.</li>
   </ul>
   <nav class="pager" aria-label="Feature pages"><a href="eyes.html">&larr; Eyes</a><a href="features.html">All features</a><a href="footage-understanding.html">Footage understanding &rarr;</a></nav>
