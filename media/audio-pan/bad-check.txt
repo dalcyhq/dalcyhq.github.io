@@ -1,0 +1,2 @@
+bad.dalcy.yaml:22:18: error: tracks[0].clips[0].effects[0].pan: invalid value 2; write a number from -1 (left) to 1 (right)
+bad.dalcy.yaml:28:18: error: tracks[0].clips[1].effects[0].pan: the clip plays no sound to pan

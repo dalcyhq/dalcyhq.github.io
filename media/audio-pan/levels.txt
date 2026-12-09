@@ -1,0 +1,7 @@
+source, 0 s to 6 s       left -15.9 dB  right -16.0 dB
+source, 0 s to 1 s       left -14.0 dB  right -14.1 dB
+source, 5 s to 6 s       left -20.3 dB  right -20.4 dB
+pan -1, 0 s to 6 s       left -15.9 dB  right -inf dB
+pan 0.5, 0 s to 6 s      left -21.9 dB  right -16.0 dB
+sweep, 0 s to 1 s        left -14.0 dB  right -29.4 dB
+sweep, 5 s to 6 s        left -35.7 dB  right -20.4 dB

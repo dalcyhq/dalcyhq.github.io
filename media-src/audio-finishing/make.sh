@@ -1,15 +1,19 @@
-set -eu
+set -euo pipefail
 cd "$WORK"
 run check | tee check.txt
 cp check.txt "$OUT/check.txt"
 run render --json > render.json
 cp out.mp4 "$OUT/mix.mp4"
-run verify --json out.mp4 > verify.json || true
+# The page says every check passes, so verify must exit 0; any other status stops the build.
+run verify --json out.mp4 > verify.json
 jq -r '.checks[] | "\(.status)  \(.name): \(.message)"' verify.json > "$OUT/verify.txt"
 jq -r '.pass' verify.json > "$OUT/verify-pass.txt"
+[ "$(cat "$OUT/verify-pass.txt")" = true ] || { echo "verify did not pass" >&2; exit 1; }
+[ "$(grep -c '^pass  ' "$OUT/verify.txt")" -eq "$(grep -c . "$OUT/verify.txt")" ] && [ "$(grep -c . "$OUT/verify.txt")" -eq 10 ] || { echo "verify.txt does not hold ten passing checks" >&2; exit 1; }
 # What the finished file measures, with ffmpeg's own meter.
 ffmpeg -hide_banner -nostats -i out.mp4 -af ebur128=peak=true -f null - 2>&1 | awk '/Summary:/{s=1} s' > ebur.txt
 awk '/I:/{print "integrated loudness " $2 " LUFS"} /Peak:/{print "true peak " $2 " dBFS"}' ebur.txt > "$OUT/measured.txt"
+[ "$(grep -c '^integrated loudness -\?[0-9.]* LUFS$' "$OUT/measured.txt")" -eq 1 ] && [ "$(grep -c '^true peak -\?[0-9.]* dBFS$' "$OUT/measured.txt")" -eq 1 ] || { echo "measured.txt lacks the loudness or the peak" >&2; exit 1; }
 cat "$OUT/measured.txt"
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out.mp4)
 # WebVTT for the speech, from the SRT dalcy wrote for the same cuts, plus one cue for the music.

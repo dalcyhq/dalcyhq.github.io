@@ -1,0 +1,3 @@
+0 dalcy check
+0 dalcy render --json
+0 dalcy verify --json out.mp4

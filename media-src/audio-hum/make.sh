@@ -53,3 +53,11 @@ after=$(level out.mp4)
 echo "white noise  $before dB"
 echo "nlm, 1       $after dB"
 } | tee "$OUT/noise-levels.txt"
+# Every log the page cites must hold exactly the lines it should, none of them blank. A log that is empty or short stops the build.
+logged() { # file lines
+  [ "$(wc -l < "$1")" -eq "$2" ] && [ "$(grep -c . "$1")" -eq "$2" ] || { echo "$1 does not hold $2 non-empty lines" >&2; return 1; }
+}
+logged "$OUT/hum-run.txt" 2
+logged "$OUT/nlm-run.txt" 1
+logged "$OUT/bands.txt" 2
+logged "$OUT/noise-levels.txt" 2

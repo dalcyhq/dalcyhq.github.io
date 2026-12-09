@@ -62,3 +62,13 @@ status=0
 run export otio -o out.otio > /dev/null 2> export.txt || status=$?
 [ "$status" -eq 0 ] || { echo "export exited $status, want 0" >&2; exit 1; }
 cp export.txt "$OUT/export.txt"
+# Every log the page cites must hold exactly the lines it should, none of them blank. A log that is empty or short stops the build.
+logged() { # file lines
+  [ "$(wc -l < "$1")" -eq "$2" ] && [ "$(grep -c . "$1")" -eq "$2" ] || { echo "$1 does not hold $2 non-empty lines" >&2; return 1; }
+}
+logged "$OUT/compress-run.txt" 2
+logged "$OUT/levels.txt" 3
+logged "$OUT/weak-verify.txt" 1
+logged "$OUT/track-run.txt" 2
+logged "$OUT/refusals.txt" 3
+logged "$OUT/export.txt" 1
