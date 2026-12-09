@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Title styling | dalcy</title>
+<meta name="description" content="Give a title an outline, a shadow or a box, and put it in a corner or an edge of the picture.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="name" href="index.html"><img class="logo" src="logo/dalcy-logo-256.png" alt="" width="37" height="44">dalcy</a>
+  <nav aria-label="Site">
+    <a href="agents.html">With an agent</a>
+    <a href="features.html">Features</a>
+    <a href="index.html#start">Try it</a>
+    <a href="credits.html">Credits</a>
+  </nav>
+</header>
+<main id="main">
+  <h1>Title styling</h1>
+  <p class="lead">Give a title an outline, a shadow or a box, and put it in a corner or an edge of the picture.</p>
+
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <video controls preload="none" width="960" height="400" poster="media/title-style/poster.jpg" src="media/title-style/cut.mp4"></video>
+    <figcaption>One shot, five seconds, with a new title every second: plain, outlined, shadowed, boxed, and all three at the top right. This copy on the site has no sound.</figcaption>
+  </figure>
+
+  <h2>The project file</h2>
+  <p class="prose">A text clip&rsquo;s <code>style</code> still takes <code>font</code>, <code>size</code> and <code>color</code>
+  (<a href="color-and-titles.html">Color and titles</a>). It also takes <code>outline</code>, <code>shadow</code>,
+  <code>box</code>, <code>position</code> and <code>margin</code>. All are optional, and a title that sets none of them is
+  drawn as before. The project below has five titles on one track.
+  <code>dalcy guide project</code> lists the same fields for an agent (<a href="guide.html">Guide for agents</a>).</p>
+  <pre><code>dalcy: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  thom: media/thom.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: thom
+        media: thom
+        in: 0s
+        out: 5s
+  - name: titles
+    kind: video
+    clips:
+      - id: plain
+        text: "PLAIN TITLE"
+        style: {font: "DejaVu Sans:bold", size: 56, color: white}
+        at: 0s
+        length: 1s
+      - id: outline
+        text: "OUTLINE"
+        style:
+          font: "DejaVu Sans:bold"
+          size: 56
+          color: white
+          outline: {width: 4, color: black}
+        at: 1s
+        length: 1s
+      - id: shadow
+        text: "SHADOW"
+        style:
+          font: "DejaVu Sans:bold"
+          size: 56
+          color: white
+          shadow: {x: 4, y: 4, color: "#000000C0"}
+          position: bottom-left
+          margin: 32
+        at: 2s
+        length: 1s
+      - id: box
+        text: "BOX UNDER THE TEXT"
+        style:
+          font: "DejaVu Sans:bold"
+          size: 48
+          color: white
+          box: {color: "#000000A0", padding: 16}
+          position: bottom-center
+          margin: 32
+        at: 3s
+        length: 1s
+      - id: all
+        text: "ALL THREE"
+        style:
+          font: "DejaVu Sans:bold"
+          size: 48
+          color: "#FFE066"
+          outline: {width: 3, color: black}
+          shadow: {x: 3, y: 3, color: "#000000A0"}
+          box: {color: "#00000070", padding: 14}
+          position: top-right
+          margin: 32
+        at: 4s
+        length: 1s</code></pre>
+
+  <h2>The five titles</h2>
+  <p class="prose">Each picture is a still from the project above, made with <code>dalcy still</code> at the time shown.</p>
+  <figure class="pair">
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <div class="pair-grid">
+      <div><img src="media/title-style/plain.png" width="960" height="400" alt="A man in a dark jacket walks across a bridge; the white title PLAIN TITLE sits across his chest in the middle of the picture" loading="lazy"><p>No decoration, 0.5 s. The white letters run over a light railing and are harder to read there.</p></div>
+      <div><img src="media/title-style/outline.png" width="960" height="400" alt="The same man on the bridge with the white title OUTLINE in the middle, each letter edged in black" loading="lazy"><p><code>outline: {width: 4, color: black}</code>, 1.5 s. A black edge, 4 pixels wide, goes round each letter.</p></div>
+    </div>
+  </figure>
+  <figure class="pair">
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <div class="pair-grid">
+      <div><img src="media/title-style/shadow.png" width="960" height="400" alt="The man on the bridge, with the white title SHADOW at the bottom left and a dark copy of the letters just below and to the right of them" loading="lazy"><p><code>shadow: {x: 4, y: 4, color: "#000000C0"}</code> and <code>position: bottom-left</code>, 2.5 s. The shadow is a dark copy of the letters moved 4 pixels right and 4 down.</p></div>
+      <div><img src="media/title-style/box.png" width="960" height="400" alt="The man on the bridge, with the white title BOX UNDER THE TEXT in a dark, see-through rectangle across the bottom of the picture" loading="lazy"><p><code>box: {color: "#000000A0", padding: 16}</code> and <code>position: bottom-center</code>, 3.5 s. One dark rectangle sits behind the text, and the picture shows through it.</p></div>
+    </div>
+  </figure>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/title-style/all.png" width="960" height="400" alt="The man on the bridge, with the yellow title ALL THREE at the top right inside a dark box, each letter edged in black with a shadow" loading="lazy">
+    <figcaption>Outline, shadow and box together, with <code>position: top-right</code> and <code>margin: 32</code>, 4.5 s. The letters are yellow.</figcaption>
+  </figure>
+
+  <h2>Where the title goes</h2>
+  <p class="prose"><code>position</code> is a vertical word (<code>top</code>, <code>middle</code> or <code>bottom</code>), a
+  <code>-</code>, and a horizontal word (<code>left</code>, <code>center</code> or <code>right</code>). The default is
+  <code>middle-center</code>. <code>margin</code> is the gap from the picture edge, in pixels.</p>
+
+  <h2>Limits</h2>
+  <p class="prose">These are the limits <code>dalcy guide project</code> prints. Sizes are in output pixels.</p>
+  <ul class="prose">
+    <li><code>outline.width</code> is 1 to 50.</li>
+    <li><code>shadow.x</code> and <code>shadow.y</code> are -50 to 50, and not both 0.</li>
+    <li><code>box.padding</code> is 0 to 200, and 12 if unset.</li>
+    <li><code>margin</code> is 0 to 1000.</li>
+    <li>The three colors take <code>#RRGGBB</code>, <code>#RRGGBBAA</code> (alpha last), <code>white</code> or <code>black</code>. The default is <code>#000000</code>.</li>
+  </ul>
+  <p class="prose">A copy of the project with three values out of range, checked:</p>
+  <pre><code>dalcy check -p bad.dalcy.yaml</code></pre>
+  <pre><code>bad.dalcy.yaml:34:28: error: tracks[1].clips[1].style.outline.width: outline width is in pixels, from 1 to 50
+bad.dalcy.yaml:43:19: error: tracks[1].clips[2].style.shadow: a shadow needs `x` or `y` other than 0, in pixels
+bad.dalcy.yaml:55:21: error: tracks[1].clips[3].style.position: invalid position "center-bottom"; write two words joined by `-`: top, middle, bottom, then left, center, right, such as bottom-left</code></pre>
+  <p class="prose"><code>check</code> refused all three. A copy with a margin of 130 and a box padding of 60 is accepted with a warning for each title that has them:</p>
+  <pre><code>dalcy check -p crowded.dalcy.yaml</code></pre>
+  <pre><code>crowded.dalcy.yaml:45:19: warning: tracks[1].clips[2].style.margin: margin and decoration take 134 pixels from the edge; the title may be pushed off the picture
+crowded.dalcy.yaml:56:19: warning: tracks[1].clips[3].style.margin: margin and decoration take 190 pixels from the edge; the title may be pushed off the picture
+crowded.dalcy.yaml:69:19: warning: tracks[1].clips[4].style.margin: margin and decoration take 147 pixels from the edge; the title may be pushed off the picture
+crowded.dalcy.yaml: ok: 6 clips, 120 frames (5s) at 960x400, 24 fps</code></pre>
+
+  <h2>The commands</h2>
+  <pre><code>dalcy check
+dalcy render --json
+dalcy still --at 0.5s --json
+dalcy still --at 1.5s --json
+dalcy still --at 2.5s --json
+dalcy still --at 3.5s --json
+dalcy still --at 4.5s --json</code></pre>
+  <p class="prose"><code>check</code> printed:</p>
+  <pre><code>edit.dalcy.yaml: ok: 6 clips, 120 frames (5s) at 960x400, 24 fps</code></pre>
+
+  <h2>What to know</h2>
+  <ul class="prose">
+    <li>In the stills the shadow is a hard copy of the letters with no blur, and the box has square corners.</li>
+    <li>The outline, shadow and box are part of the title layer. A grade effect on the clip changes their colors along with the letters.</li>
+    <li>A font name that fontconfig does not know is replaced with another font and <code>check</code> says nothing. A font file is checked.</li>
+    <li>When the margin and the decoration take too much of the picture, <code>check</code> warns that the title may be pushed off it, as above. It does not refuse the project.</li>
+  </ul>
+  <nav class="pager" aria-label="Feature pages"><a href="color-and-titles.html">&larr; Color and titles</a><a href="features.html">All features</a><a href="masks.html">Masks and qualifiers &rarr;</a></nav>
+  <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>
+</main>
+<footer class="site">
+  <nav aria-label="Footer">
+    <a href="features.html">Features</a>
+    <a href="agents.html">With an agent</a>
+    <a href="credits.html">Credits</a>
+    <a href="credits.html#license">License</a>
+    <a href="https://github.com/dalcyhq">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>

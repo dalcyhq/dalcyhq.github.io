@@ -41,7 +41,8 @@ commands	every command with its flags</code></pre>
   <ul class="prose">
     <li><code>workflow</code> is the editing loop. It is shown below.</li>
     <li><code>project</code> is the project file: a short example project, then every field, effect, transition kind
-    and op. The topic says the lists are printed from the loader&rsquo;s own tables.</li>
+    and op, then a section on <a href="title-style.html">title styling</a>. The topic says the lists are printed from the
+    loader&rsquo;s own tables.</li>
     <li><code>checks</code> lists every check that <code>verify</code> runs with the status a problem gives it, then
     says how to compare the contact sheet with the request.</li>
     <li><code>commands</code> lists every command with its flags and exit codes.</li>
@@ -77,6 +78,14 @@ and `dalcy export`.</code></pre>
   <p class="prose">Two of its steps are the ones the <a href="agents.html">agent page</a> relies on. After every full
   render the agent reads <code>&lt;out&gt;.verify.json</code> and opens <code>&lt;out&gt;.sheet.png</code>
   (<a href="checks.html">Checks</a>). It must not deliver a render whose verify check failed.</p>
+
+  <h2>A section of the project topic</h2>
+  <p class="prose">The <code>project</code> topic is long. This is its section on title styling, cut out of what
+  <code>dalcy guide project</code> printed. <a href="title-style.html">Title styling</a> shows what each field does.</p>
+  <pre><code>dalcy guide project</code></pre>
+  <pre><code>## Title style
+
+A text clip's `style` takes the fields above. Sizes are in output pixels. `outline.width` is 1 to 50. `shadow.x` and `shadow.y` are -50 to 50, not both 0. `box.padding` is 0 to 200 (default 12). `margin` is 0 to 1000, the gap from the picture edge. The three colors take `#RRGGBB`, `#RRGGBBAA`, `white` or `black` (default #000000). `position` is a vertical word (`top`, `middle`, `bottom`), `-`, then a horizontal word (`left`, `center`, `right`); the default is `middle-center`. The outline, shadow and box are part of the title layer, so a grade effect on the clip changes them with the letters.</code></pre>
 
   <h2>An unknown topic</h2>
   <p class="prose">A name that is not a topic is refused. dalcy printed the topics that exist and exited with code 1:</p>

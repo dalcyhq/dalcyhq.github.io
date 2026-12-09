@@ -1,3 +1,4 @@
 dalcy guide --list
 dalcy guide workflow
 dalcy guide nosuch
+dalcy guide project
