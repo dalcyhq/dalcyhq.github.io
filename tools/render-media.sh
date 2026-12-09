@@ -3,8 +3,7 @@
 # Runs media-src/<page>/make.sh under CPU and memory limits, with these variables set:
 #   DALCY  the dalcy binary          WORK  a scratch project directory for the page
 #   OUT    media/<page>/             SRC   directory of source footage (not committed)
-# Environment: DALCY (default .tmp/bin/dalcy), SRC (default .tmp/src/tos/media), DALCY_COMMIT (the dalcy
-# commit the binary was built from, recorded in PROVENANCE.txt).
+# Environment: DALCY (default .tmp/bin/dalcy), SRC (default .tmp/src/tos/media).
 set -eu
 page=${1:?usage: render-media.sh <page>}
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -15,12 +14,6 @@ export OUT=${OUT_DIR:-$root/media/$page}   # OUT_DIR: write somewhere else, to c
 rm -rf "$WORK"; mkdir -p "$WORK" "$OUT"
 cp "$root/media-src/$page/"* "$WORK/"
 ln -s "$SRC" "$WORK/media"
-{
-  echo "page: $page"
-  echo "dalcy: ${DALCY_COMMIT:-unknown}"
-  echo "ffmpeg: $(ffmpeg -version | head -1)"
-  echo "made: $(date -u +%Y-%m-%d)"
-} > "$OUT/PROVENANCE.txt"
 # run: make.sh calls "run <dalcy args>". It writes the command to $OUT/commands.txt, which the pages show, and runs it.
 : > "$OUT/commands.txt"
 run() { echo "dalcy $*" >> "$OUT/commands.txt"; "$DALCY" "$@"; }
