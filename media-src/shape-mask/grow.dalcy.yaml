@@ -1,0 +1,32 @@
+version: 1
+
+output:
+  file: grow.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  ship: media/ship.mp4
+  thom: media/thom.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: thom, media: thom, in: 0.5s, out: 3.5s, audio: false}
+  - name: over
+    kind: video
+    clips:
+      - id: ship
+        media: ship
+        in: 0.5s
+        out: 3.5s
+        audio: false
+        effects:
+          - shape_mask:
+              shape: ellipse
+              x: [{at: 0s, value: 480}, {at: 2s, value: 0}]
+              y: [{at: 0s, value: 200}, {at: 2s, value: 0}]
+              w: [{at: 0s, value: 1}, {at: 2s, value: 960}]
+              h: [{at: 0s, value: 1}, {at: 2s, value: 400}]

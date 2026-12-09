@@ -92,7 +92,7 @@ pass format: file is 960x400 24 fps h264, aac 48000 Hz 2 ch; output says 960x400
 pass container: file is "mov,mp4,m4a,3gp,3g2,mj2"; .mp4 should be "mov,mp4,m4a,3gp,3g2,mj2"
 pass black: no black picture of 0.5s or more under a clip
 pass silence: no silence where a source has sound
-pass cuts: a cut is seen at every visible change of media</code></pre>
+pass cuts: a cut is seen at every change of media that was checked</code></pre>
   <p class="prose">To see a failure, the same render was cut to its first 8 seconds with
   <code>ffmpeg -t 8 -c copy</code> and verified. dalcy ended with <span class="exit" data-exit="3" data-cmd="dalcy verify short.mp4">exit code 3</span>:</p>
   <pre><code>dalcy verify short.mp4</code></pre>
@@ -117,7 +117,7 @@ pass format: file is 960x400 24 fps h264, aac 48000 Hz 2 ch; output says 960x400
 pass container: file is "mov,mp4,m4a,3gp,3g2,mj2"; .mp4 should be "mov,mp4,m4a,3gp,3g2,mj2"
 pass black: no black picture of 0.5s or more under a clip
 pass silence: no silence where a source has sound
-pass cuts: a cut is seen at every visible change of media</code></pre>
+pass cuts: a cut is seen at every change of media that was checked</code></pre>
   <p class="prose">Afterwards the folder held these files, the folder first and then <code>.dalcy</code>. They are the output and working files, with no report file:</p>
   <pre><code>.:
 .dalcy
@@ -145,7 +145,7 @@ pass format: file is 960x400 24 fps h264, aac 48000 Hz 2 ch; output says 960x400
 pass container: file is "mov,mp4,m4a,3gp,3g2,mj2"; .mp4 should be "mov,mp4,m4a,3gp,3g2,mj2"
 pass black: no black picture of 0.5s or more under a clip
 pass silence: no silence where a source has sound
-pass cuts: a cut is seen at every visible change of media</code></pre>
+pass cuts: a cut is seen at every change of media that was checked</code></pre>
   <pre><code>.:
 .dalcy
 edit.dalcy.yaml
@@ -179,7 +179,7 @@ render.sh</code></pre>
     <li>A <code>blend</code> check is added only for a track with <code>blend</code>, and it warns; see <a href="blend-modes.html">Blend modes</a>.</li>
     <li>A <code>codec_tag</code> check is added only for <code>h265</code> in a <code>.mp4</code> file, and it warns; see <a href="delivery-codecs.html">Delivery codecs</a>.</li>
     <li>A <code>loudness</code> check is added only when <code>output.loudness</code> is set, which this project does not do.</li>
-    <li>A <code>window_motion</code> check is added only when a clip has a mask window with keys, which this project does not have (<a href="window-keys.html">Moving windows</a>).</li>
+    <li>A <code>window_motion</code> check is added only when a clip has a mask or <code>shape_mask</code> window with keys, which this project does not have (<a href="window-keys.html">Moving windows</a>, <a href="shape-mask.html">Shape mask</a>).</li>
     <li>A render with <code>--range</code> or <code>--draft</code> is not verified.</li>
     <li>A failed check makes <code>render</code> exit with code 3 with or without <code>--report</code>.</li>
     <li>Both modes write the working files in <code>.dalcy</code>. A render without <code>--report</code> does not touch <code>out.verify.json</code>, <code>out.sheet.png</code> or <code>.dalcy/render.sh</code> from an earlier render, so they can describe an older output.</li>

@@ -158,7 +158,7 @@ without it	54.6	53.6	52.4	51.2	50.1	49.6</code></pre>
   <h2>Checking the render</h2>
   <p class="prose">After the render, <code>verify</code> runs a <code>window_motion</code> check on a project with a keyed window. It draws the matte
   from the expression the render uses, not from the footage. At the clip&rsquo;s first, middle and last shown frame it compares the matte&rsquo;s
-  position (the middle of its box) and size with what the keys give, and warns when they differ by more than the raster step. For this project it passed
+  position (the middle of its box) and size with what the keys give, and warns when they differ by more than 1 pixel plus half the feather, as the guide says. For this project it passed
   with the other checks:</p>
   <pre><code>dalcy verify out.mp4</code></pre>
   <pre><code>pass video_length: picture is 3.000s; the timeline is 3.000s
@@ -168,8 +168,8 @@ pass format: file is 960x400 24 fps h264, aac 48000 Hz 2 ch; output says 960x400
 pass container: file is "mov,mp4,m4a,3gp,3g2,mj2"; .mp4 should be "mov,mp4,m4a,3gp,3g2,mj2"
 pass black: no black picture of 0.5s or more under a clip
 pass silence: no silence where a source has sound
-pass cuts: a cut is seen at every visible change of media
-pass window_motion: every keyed window's matte has the position and size its keys give</code></pre>
+pass cuts: a cut is seen at every change of media that was checked
+pass window_motion: All measured positions and sizes match the keys. clip ship: size not measured at frame 0: feathered ellipse; clip ship: size not measured at frame 36: feathered ellipse; clip ship: size not measured at frame 71: feathered ellipse</code></pre>
   <p class="prose">The check also warns when every key of a window has one value, because then the window does not move. In a copy of the project whose second
   <code>x</code> key is 0, <code>check</code> accepted the project, and <code>verify</code> warned and still ended with <span class="exit" data-exit="0" data-cmd="dalcy verify -p still.dalcy.yaml out.mp4">exit code 0</span>.
   Read the warning line even when the exit code is 0:</p>
@@ -181,10 +181,11 @@ pass format: file is 960x400 24 fps h264, aac 48000 Hz 2 ch; output says 960x400
 pass container: file is "mov,mp4,m4a,3gp,3g2,mj2"; .mp4 should be "mov,mp4,m4a,3gp,3g2,mj2"
 pass black: no black picture of 0.5s or more under a clip
 pass silence: no silence where a source has sound
-pass cuts: a cut is seen at every visible change of media
+pass cuts: a cut is seen at every change of media that was checked
 warn window_motion: clip ship: the keys of its window all have the same value, so the window does not change</code></pre>
-  <p class="prose">Size is judged only where the window is at least 8 pixels on both sides. A thinner window reports
-  &ldquo;size not measured: window too thin&rdquo; and only its position is judged.</p>
+  <p class="prose">Size is judged only where the window is at least 8 pixels on both sides, and not for a feathered ellipse. A thinner window reports
+  &ldquo;size not measured: window too thin&rdquo;, and its size is skipped. Position is checked only where the render holds enough of the matte to locate it; at a frame where it does not, the check measures nothing. This project's window is a feathered ellipse, so the line above says
+  &ldquo;size not measured: feathered ellipse&rdquo; at each of the three frames. The same check judges the window of a <code>shape_mask</code> (<a href="shape-mask.html">Shape mask</a>).</p>
 
   <h2>The commands</h2>
   <pre><code>dalcy check

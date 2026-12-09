@@ -1,0 +1,1 @@
+withkey.dalcy.yaml:27:11: error: tracks[1].clips[0].effects: clip ship has a key and a shape_mask; give the key a `garbage` matte instead

@@ -1,0 +1,1 @@
+pass  window_motion: All measured positions and sizes match the keys. clip ship: size not measured at frame 0: window too thin

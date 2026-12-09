@@ -1,0 +1,1 @@
+empty.dalcy.yaml:32:24: error: tracks[1].clips[0].effects[0].chroma_key.garbage: garbage takes the fields of a window and invert

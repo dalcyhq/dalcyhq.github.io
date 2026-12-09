@@ -143,7 +143,7 @@ tracks:
 
   <h2>Check that the mode shows</h2>
   <p class="prose"><code>verify</code> has a <code>blend</code> check. It runs only for a track with <code>blend</code>. The guide says it warns when a clip&rsquo;s middle shown frame
-  differs from the same frame stacked normally by under 1 of 255. A clip under 5% opaque there, a frame the clip does not show, or a picture under 16 by 16 pixels is reported as
+  differs from the same frame stacked normally by under 1 of 255. A clip under 5% opaque there, a frame the clip does not show, a clip with a <code>shape_mask</code> (<a href="shape-mask.html">Shape mask</a>), or a picture under 16 by 16 pixels is reported as
   &ldquo;not measured&rdquo;. The commands were:</p>
   <pre><code>dalcy verify --json out.mp4
 dalcy render -p weak.dalcy.yaml --json
