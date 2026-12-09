@@ -1,0 +1,6 @@
+warning: track multiply: blend multiply kept in metadata.dalcy, not as an OTIO effect
+warning: track screen: blend screen kept in metadata.dalcy, not as an OTIO effect
+warning: track overlay: blend overlay kept in metadata.dalcy, not as an OTIO effect
+warning: track difference: blend difference kept in metadata.dalcy, not as an OTIO effect
+warning: clip wash-half: opacity kept in metadata.dalcy, not as OTIO effects
+warning: track half: blend multiply kept in metadata.dalcy, not as an OTIO effect

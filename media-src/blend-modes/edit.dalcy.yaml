@@ -1,0 +1,52 @@
+dalcy: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  celia: media/celia.mp4
+  wash: wash.png                # a 960x400 picture, orange at the left shading to blue at the right
+
+tracks:
+  - name: main                  # the first video track has nothing below it, so it takes no blend
+    kind: video
+    clips:
+      - {id: plain, media: celia, in: 1s, out: 3s, audio: false}
+      - {id: multiply, media: celia, in: 1s, out: 3s, audio: false}
+      - {id: screen, media: celia, in: 1s, out: 3s, audio: false}
+      - {id: overlay, media: celia, in: 1s, out: 3s, audio: false}
+      - {id: difference, media: celia, in: 1s, out: 3s, audio: false}
+      - {id: half, media: celia, in: 1s, out: 3s, audio: false}
+  - name: multiply
+    kind: video
+    blend: multiply
+    clips:
+      - {id: wash-multiply, media: wash, at: 2s, length: 2s}
+  - name: screen
+    kind: video
+    blend: screen
+    clips:
+      - {id: wash-screen, media: wash, at: 4s, length: 2s}
+  - name: overlay
+    kind: video
+    blend: overlay
+    clips:
+      - {id: wash-overlay, media: wash, at: 6s, length: 2s}
+  - name: difference
+    kind: video
+    blend: difference
+    clips:
+      - {id: wash-difference, media: wash, at: 8s, length: 2s}
+  - name: half
+    kind: video
+    blend: multiply
+    clips:
+      - id: wash-half
+        media: wash
+        at: 10s
+        length: 2s
+        effects:
+          - opacity: 0.5
