@@ -1,0 +1,1 @@
+ramp.dalcy.yaml: ok: 1 clips, 104 frames (4.333333333333333s) at 640x360, 24 fps

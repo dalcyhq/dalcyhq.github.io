@@ -1,0 +1,1 @@
+bad-rate.dalcy.yaml:23:20: error: tracks[0].clips[0].effects[0].pitch: pitch needs an audio rate of at least 44100 Hz; the output's is 32000

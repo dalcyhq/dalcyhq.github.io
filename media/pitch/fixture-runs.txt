@@ -1,0 +1,3 @@
+the 440 Hz burst, as made         starts 1.000042 s, peak -7.960656 dBFS
+speed 1, semitones 5              starts 0.986833 s (the speed puts it at 1.000 s, -13 ms), peak 1.34 times the source's
+speed 1.5, keep                   starts 0.671375 s (the speed puts it at 0.667 s, +5 ms), peak 1.09 times the source's

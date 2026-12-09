@@ -1,0 +1,1 @@
+bad-fast.dalcy.yaml:23:20: error: tracks[0].clips[0].effects[0].pitch: pitch works on a clip whose speed is from 0.7 to 2, a ramp's keys included

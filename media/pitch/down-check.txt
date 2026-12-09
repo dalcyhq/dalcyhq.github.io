@@ -1,0 +1,1 @@
+down.dalcy.yaml: ok: 1 clips, 144 frames (6s) at 640x360, 24 fps
