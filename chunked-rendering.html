@@ -22,7 +22,7 @@
   <h1>Chunked rendering</h1>
   <p class="lead">Render a long project in parts, so a restart redoes only the parts that did not finish.</p>
 
-  <p class="prose">The <code>--chunks N</code> option of <code>dalcy render</code> splits the picture into N parts of near-equal length, renders each part with the project's encoder settings, renders the sound of the whole project in one pass, and joins the parts without encoding the picture again. <code>--jobs J</code> runs up to J parts at the same time (default 1). The output file, the <code>verify</code> report and the contact sheet are the same as for a single render.</p>
+  <p class="prose">The <code>--chunks N</code> option of <code>dalcy render</code> splits the picture into N parts of near-equal length, renders each part with the project's encoder settings, renders the sound of the whole project in one pass, and joins the parts without encoding the picture again. <code>--jobs J</code> runs up to J parts at the same time (default 1). A chunked render writes the same kinds of output as a single render: the output file, the <code>verify</code> report and the contact sheet, with the same checks. Compressed bytes and measured values can differ.</p>
 
   <h2>What it does</h2>
   <ul class="prose">
@@ -30,7 +30,7 @@
     <li>A rerun with the same project skips each part whose file exists and renders only the others. A successful run deletes the parts.</li>
     <li>Transitions and captions are cut exactly. A dissolve or wipe that straddles a join, and a caption that straddles one, give the same frames as one pass.</li>
     <li>The join is written to a staged file and renamed over the output only after dalcy checks the packet count and the duration (to within one frame) against the parts. When the check fails, dalcy exits with 2 and the earlier output stays.</li>
-    <li>A lock file, <code>.dalcy/chunks.lock</code>, refuses a second chunked render in the same work directory.</li>
+    <li>A lock file, <code>.dalcy/chunks.lock</code>, refuses a second chunked render in the same work directory. A run that ends without removing it leaves it, and the next run is refused until you check that the process named in the refusal is gone and delete the file.</li>
   </ul>
 
   <h2>A 13 second example</h2>
@@ -71,8 +71,7 @@ captions:
   <p class="prose">The commands were:</p>
   <pre><code>dalcy check
 dalcy render --chunks 3 --jobs 2 --json
-dalcy verify --json out.mp4
-dalcy sheet --json</code></pre>
+dalcy verify --json out.mp4</code></pre>
   <p class="prose"><code>verify</code> passed every check on the joined file:</p>
   <pre><code>pass  video_length: picture is 13.000s; the timeline is 13.000s
 pass  audio_length: sound is 13.000s; the timeline's mix is 13.000s
@@ -83,8 +82,8 @@ pass  silence: no silence where a source has sound
 pass  cuts: a cut is seen at every visible change of media</code></pre>
   <figure>
     <p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
-    <img src="media/chunked-rendering/sheet.png" width="1280" height="625" alt="A contact sheet of 13 stills, one per second, each labeled with its time and clip: a man lying down with an armed figure behind him, then a man facing a woman whose hair fills the right edge, then the man walking across a bridge. Small white caption text is near the bottom edge of the stills at 1, 2, 4, 5, 6, 7, 8, 9 and 10 seconds.">
-    <figcaption>The contact sheet of the chunked render, written by <code>dalcy sheet</code>. The stills at 4 s to 7 s show the second caption across the first join, and the stills at 8 s to 10 s show the third caption across the second.</figcaption>
+    <img src="media/chunked-rendering/sheet.png" width="1280" height="625" alt="A contact sheet of 13 stills, one per second, each labeled with its time and clip: a man lying down with an armed figure behind him, then a man facing a woman whose hair fills the right edge, then the man walking across a bridge. Small white caption text is near the bottom edge of the stills at 1, 2, 4, 5, 6, 8, 9 and 10 seconds.">
+    <figcaption>A timeline preview of the project, written by <code>dalcy render --chunks</code> as <code>out.sheet.png</code>. It is drawn from the project, not sampled from the joined file. The stills at 4 s to 6 s carry the second caption, which crosses the first join at 4.33 s, and the stills at 8 s to 10 s carry the third, which crosses the second join at 8.67 s. The still at 7 s is after the second caption ends at 6.5 s.</figcaption>
   </figure>
   <figure>
     <p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
@@ -111,7 +110,7 @@ sound identical: yes</code></pre>
       <tr><td><code>--chunks 4 --jobs 2</code></td><td>9:24</td><td>547 MB</td></tr>
     </tbody>
   </table>
-  <p class="prose">Under a 2-core cap chunking is not faster. It used less than half the memory. Frame count, duration and the sound hash matched the single pass, and <code>verify</code> passed 7 of 7. In a separate run the ffmpeg process of part 2 was killed. The next run started two part renders and the join, and ended with the same frame count and sound hash.</p>
+  <p class="prose">In this run, under a 2-core cap, chunking was not faster. It used less than half the memory. The run does not show how it behaves with more cores. Frame count, duration and the sound hash matched the single pass, and <code>verify</code> passed 7 of 7. In a separate run the ffmpeg process of part 2 was killed. The next run started two part renders and the join, and ended with the same frame count and sound hash.</p>
 
   <h2>What it refuses</h2>
   <p class="prose">These refusals exit with 1 before any part is rendered:</p>
@@ -140,7 +139,6 @@ dalcy render -p single.dalcy.yaml --json
 dalcy render -p chunked.dalcy.yaml --chunks 3 --jobs 2 --json
 dalcy render --chunks 3 --jobs 2 --json
 dalcy verify --json out.mp4
-dalcy sheet --json
 dalcy render --chunks 8
 dalcy render --chunks 2 --range 0-5</code></pre>
   <nav class="pager" aria-label="Feature pages"><a href="input-seeking.html">&larr; Input seeking</a><a href="features.html">All features</a></nav>

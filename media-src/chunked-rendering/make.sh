@@ -14,18 +14,21 @@ done
 { echo "frames: $(wc -l < single.frames) in one pass, $(wc -l < chunked.frames) in 3 parts"
   echo "picture hashes identical: $(cmp -s single.frames chunked.frames && echo yes || echo no)"
   echo "sound identical: $(cmp -s single.audio chunked.audio && echo yes || echo no)"; } > "$OUT/identity.txt"
+grep -q 'picture hashes identical: yes' "$OUT/identity.txt" && grep -q 'sound identical: yes' "$OUT/identity.txt" \
+  || { echo "lossless comparison differs" >&2; exit 1; }
 # The page's own render: the project as written, in 3 parts.
 run render --chunks 3 --jobs 2 --json > render.json
 run verify --json out.mp4 > verify.json
-jq -r '.checks[]? | "\(.status)  \(.name): \(.detail // .message // "")"' verify.json > "$OUT/verify.txt" || true
+jq -r '.checks[] | "\(.status)  \(.name): \(.detail // .message)"' verify.json > "$OUT/verify.txt"
+[ "$(grep -c '^pass' "$OUT/verify.txt")" = 7 ] || { echo "verify did not pass 7 of 7" >&2; exit 1; }
 ffmpeg -hide_banner -loglevel error -y -i out.mp4 -c copy -an "$OUT/cut.mp4"   # the site copy has no sound track
 ffmpeg -hide_banner -loglevel error -y -ss 5 -i out.mp4 -frames:v 1 -q:v 4 "$OUT/poster.jpg"
-run sheet --json > sheet.json
-cp "$(jq -r .output sheet.json)" sheet-full.png
-ffmpeg -hide_banner -loglevel error -y -i sheet-full.png -vf scale=1280:-1 "$OUT/sheet.png"
+# The sheet the chunked render itself wrote, from the joined output.
+ffmpeg -hide_banner -loglevel error -y -i out.sheet.png -vf scale=1280:-1 "$OUT/sheet.png"
 # Two refusals, each printed with its exit status.
 { for args in "--chunks 8" "--chunks 2 --range 0-5"; do
     echo "\$ dalcy render $args"
     run render $args > refuse.out 2>&1 && rc=0 || rc=$?
     cat refuse.out; echo "exit $rc"
+    [ "$rc" = 1 ] || { echo "expected exit 1, got $rc" >&2; exit 1; }
   done; } > "$OUT/refusals.txt"
