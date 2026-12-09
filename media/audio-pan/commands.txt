@@ -1,0 +1,6 @@
+dalcy check
+dalcy render --json
+dalcy render -p half.dalcy.yaml --json
+dalcy check -p sweep.dalcy.yaml
+dalcy render -p sweep.dalcy.yaml --json
+dalcy check -p bad.dalcy.yaml

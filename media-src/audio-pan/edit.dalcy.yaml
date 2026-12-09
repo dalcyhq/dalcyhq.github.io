@@ -1,0 +1,21 @@
+version: 1
+
+output:
+  file: out.mp4
+  size: 640x360
+  fps: 24
+  video: {codec: h264, crf: 30, preset: slow}
+
+media:
+  interview: media/interview.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: interview
+        media: interview
+        in: 0s
+        out: 6s
+        effects:
+          - pan: -1

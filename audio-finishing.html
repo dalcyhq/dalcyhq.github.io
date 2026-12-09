@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Audio finishing | dalcy</title>
-<meta name="description" content="Equalize, remove mains hum, denoise, compress the level, duck music under speech, and set the loudness of the mix.">
+<meta name="description" content="Equalize, remove mains hum, denoise, compress the level, pan, duck music under speech, and set the loudness of the mix.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dalcy">
 <meta property="og:url" content="https://dalcyhq.github.io/audio-finishing.html">
 <meta property="og:title" content="Audio finishing | dalcy">
-<meta property="og:description" content="Equalize, remove mains hum, denoise, compress the level, duck music under speech, and set the loudness of the mix.">
+<meta property="og:description" content="Equalize, remove mains hum, denoise, compress the level, pan, duck music under speech, and set the loudness of the mix.">
 <meta property="og:image" content="https://dalcyhq.github.io/media/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Audio finishing | dalcy">
-<meta name="twitter:description" content="Equalize, remove mains hum, denoise, compress the level, duck music under speech, and set the loudness of the mix.">
+<meta name="twitter:description" content="Equalize, remove mains hum, denoise, compress the level, pan, duck music under speech, and set the loudness of the mix.">
 <meta name="twitter:image" content="https://dalcyhq.github.io/media/og.png">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
@@ -34,7 +34,7 @@
 </header>
 <main id="main">
   <h1>Audio finishing</h1>
-  <p class="lead">Equalize, remove mains hum, denoise, compress the level, duck music under speech, and set the loudness of the mix.</p>
+  <p class="lead">Equalize, remove mains hum, denoise, compress the level, pan, duck music under speech, and set the loudness of the mix.</p>
 
   <p class="prose">Sound effects work on a clip's sound. Settings on a track and on the output finish the mix: music that lowers itself under speech, a compressor on a track, and a loudness target
   with a peak limiter. The project below puts the first 20 seconds of an interview (the three <code>range.cut</code> operations at the end remove three pauses, so it lasts 18.3 s) over quiet music.</p>
@@ -113,6 +113,7 @@ pass  loudness: integrated loudness is -15.9 LUFS; output.loudness is -16, withi
     <li><strong><code>hum</code></strong> takes <code>freq</code> (50 or 60, the mains frequency), <code>harmonics</code> (1 to 8, default 4) and <code>width</code> as a Q (5 to 100, default 30). It puts <code>harmonics</code> notches, at <code>freq</code> and then at its multiples, so the base counts as the first. Any other tone is removed with <code>audio_eq</code>. The notches are fixed, so hum that drifts is not followed, and a notch also takes a little of any real sound near it: a low voice has energy at 120 Hz, and a lower <code>width</code> takes more of it. The <a href="#hum">hum section</a> below runs it.</li>
     <li><strong><code>denoise</code></strong> takes <code>strength</code> (0.01 to 1), <code>method</code> (<code>fft</code>, the default, or <code>nlm</code>) and, with <code>fft</code> only, <code>floor</code> in dB (-80 to -20, default -50). The <code>fft</code> method removes only noise near its <code>floor</code>, so set <code>floor</code> to the noise level of the recording. The default of -50 dB leaves louder noise alone. The <code>nlm</code> method has no noise level, and <code>floor</code> is refused with it. The <a href="#nlm">nlm section</a> below runs it. <code>denoise</code> works on sound only; the picture&rsquo;s effect is <code>video_denoise</code> (<a href="video-denoise.html">Video noise reduction</a>).</li>
     <li><strong><code>compress</code></strong> takes <code>threshold</code> in dB (-60 to 0) and <code>ratio</code> (1.1 to 20), both required, and <code>attack</code> in ms (1 to 2000, default 20), <code>release</code> in ms (10 to 9000, default 250) and <code>makeup</code> in dB (0 to 36, default 0). It is a clip effect and a track field, and both take these values. The <a href="#compress">compress section</a> below runs it.</li>
+    <li><strong><code>pan</code></strong> takes a number from -1 (left) to 1 (right) or keyframes, and is refused on a clip that plays no sound. 0 changes nothing. The side it is panned toward keeps its level and the other side is lowered. The <a href="#pan">pan section</a> below runs it.</li>
     <li><strong><code>duck</code></strong> on a track lowers its sound by about <code>amount</code> dB (1 to 40) while the <code>key</code> track plays sound, with <code>attack</code> (default 20 ms) and <code>release</code> (default 400 ms). The key is another track that has no <code>duck</code>, and it stays at its own level. A stretch where the key or the ducked track has no sound is not ducked.</li>
     <li><strong><code>output.loudness</code></strong> (LUFS, -70 to -5) sets the loudness of a full render in two passes. The first pass measures the mix, and the render applies one constant gain, so the dynamics do not change. If that gain would take the true peak over -1.5 dBTP, dalcy stops with exit 1 and the numbers, and renders nothing.</li>
     <li><strong><code>output.limiter: true</code></strong> runs a peak limiter last on every render. With it the gain is not refused, and <code>verify</code> adds a <code>true_peak</code> check that fails when the file passes -1.5 dBTP.</li>
@@ -251,6 +252,93 @@ dalcy verify -p track.dalcy.yaml --json track.mp4</code></pre>
   <p class="prose">The OTIO export keeps a clip's <code>compress</code> in <code>metadata.dalcy</code> and prints this warning on stderr (<a href="otio-export.html">OTIO export</a>):</p>
   <pre><code>dalcy export otio -o out.otio</code></pre>
   <pre><code>warning: clip interview: compress kept in metadata.dalcy, not as OTIO effects</code></pre>
+
+  <h2 id="pan">Pan the sound</h2>
+  <p class="prose">The <code>pan</code> effect places a clip's sound between the left and the right speaker. It takes a number from -1 (left) to 1 (right), or keyframes
+  (<a href="keyframes.html">Keyframes</a>). The guide says 0 changes nothing, and that the side the sound is panned toward keeps its level while the other side is
+  lowered, so a pan of -1 gives the left side gain 1 and the right side gain 0. The project sets <code>pan: -1</code> on the first 6 seconds of the interview:</p>
+  <pre><code>version: 1
+
+output:
+  file: out.mp4
+  size: 640x360
+  fps: 24
+  video: {codec: h264, crf: 30, preset: slow}
+
+media:
+  interview: media/interview.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: interview
+        media: interview
+        in: 0s
+        out: 6s
+        effects:
+          - pan: -1</code></pre>
+  <p class="prose">Interview: &ldquo;Interview on extreme weather with physical geographer Hannah Cloke&rdquo;, &copy; The Royal Society, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> (<a href="https://commons.wikimedia.org/wiki/File:Interview_on_extreme_weather_with_physical_geographer_Hannah_Cloke_%E2%80%93_The_Royal_Society.webm">source</a>), shortened and re-encoded.</p>
+  <pre><code>dalcy check
+dalcy render --json</code></pre>
+  <p class="prose"><code>check</code> printed <code>edit.dalcy.yaml: ok: 1 clips, 144 frames (6s) at 640x360, 24 fps</code>. Two more projects are copies of this one with
+  only the <code>pan</code> line changed. <code>half.dalcy.yaml</code> has <code>pan: 0.5</code>. <code>sweep.dalcy.yaml</code> has
+  <code>pan: [{at: 0s, value: -1}, {at: 6s, value: 1}]</code>, and <code>check</code> printed <code>sweep.dalcy.yaml: ok: 1 clips, 144 frames (6s) at 640x360, 24 fps</code>.</p>
+  <pre><code>dalcy render -p half.dalcy.yaml --json
+dalcy check -p sweep.dalcy.yaml
+dalcy render -p sweep.dalcy.yaml --json</code></pre>
+  <p class="prose">ffmpeg's <code>astats</code> filter gave the RMS level of each side (<code>-af astats=measure_overall=none:measure_perchannel=RMS_level</code>), over the span named
+  in each line, on the source and on each render. The two sides of the source are within 0.1 dB of each other.</p>
+  <pre><code>source, 0 s to 6 s       left -15.9 dB  right -16.0 dB
+source, 0 s to 1 s       left -14.0 dB  right -14.1 dB
+source, 5 s to 6 s       left -20.3 dB  right -20.4 dB
+pan -1, 0 s to 6 s       left -15.9 dB  right -inf dB
+pan 0.5, 0 s to 6 s      left -21.9 dB  right -16.0 dB
+sweep, 0 s to 1 s        left -14.0 dB  right -29.4 dB
+sweep, 5 s to 6 s        left -35.7 dB  right -20.4 dB</code></pre>
+  <ul class="prose">
+    <li>With <code>pan: -1</code> the left side measures the same as the source (-15.9 dB). The meter found no level on the right side (<code>-inf</code>).</li>
+    <li>With <code>pan: 0.5</code> the right side measures the same as the source (-16.0 dB). The left side is 6.0 dB lower than the source's -15.9 dB.</li>
+    <li>In the sweep, the first second has the left side at the source's level and the right side 15.3 dB under it. The last second has the right side at the
+    source's level and the left side 15.4 dB under it.</li>
+  </ul>
+  <p class="prose">These are one clip of one interview, rendered once each. The page does not measure other sources.</p>
+
+  <h3>Limits</h3>
+  <p class="prose">A second project has two clips on the video track: the interview with <code>pan: 2</code>, and 6 seconds of gray picture with no sound track
+  (made by ffmpeg, <code>src/silent.mp4</code>) with <code>pan: 0.5</code>. <code>check</code> refused both, and dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p bad.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>version: 1
+
+output:
+  file: bad.mp4
+  size: 640x360
+  fps: 24
+  video: {codec: h264, crf: 30, preset: slow}
+
+media:
+  interview: media/interview.mp4
+  silent: src/silent.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: interview
+        media: interview
+        in: 0s
+        out: 6s
+        effects:
+          - pan: 2
+      - id: silent
+        media: silent
+        in: 0s
+        out: 6s
+        effects:
+          - pan: 0.5</code></pre>
+  <pre><code>dalcy check -p bad.dalcy.yaml</code></pre>
+  <pre><code>bad.dalcy.yaml:22:18: error: tracks[0].clips[0].effects[0].pan: invalid value 2; write a number from -1 (left) to 1 (right)
+bad.dalcy.yaml:28:18: error: tracks[0].clips[1].effects[0].pan: the clip plays no sound to pan</code></pre>
+  <p class="prose">The range was run here on a single value only. The page did not run a keyframed <code>pan</code> past the range.</p>
 
   <h2>The commands</h2>
   <pre><code>dalcy check
