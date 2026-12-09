@@ -98,6 +98,8 @@ class Page(HTMLParser):
         self.in_title = False
         self.lang = False
         self.refs = []   # (kind, url) kind: "res" or "nav"
+        self.built_pre = 0     # lines of <pre> blocks that a build logged in commands.txt
+        self.is_feature = False   # the page has the feature pager
         self.stack = []        # open <figure>/<li> containers: [credit_seen]
         self.credit_tag = None   # tag name of the open credit element
         self.credit_depth = 0
@@ -195,6 +197,8 @@ class Page(HTMLParser):
                             self.refs.append(("res", part.split()[0]))
                 else:
                     self.refs.append(("res", a[k]))
+        if tag == "nav" and a.get("class") == "pager":
+            self.is_feature = True
         if tag == "a" and a.get("href"):
             self.refs.append(("nav", a["href"]))
         if "style" in a:
@@ -223,6 +227,8 @@ class Page(HTMLParser):
                     # Why the two differ: a <pre> block is a command to copy, so it must be exactly what a build ran.
                     # Prose inside <code> names a command, such as `dalcy scope`, so it may be the start of a logged
                     # line. Prose that names a command no build ran must drop the "dalcy " prefix.
+                    if kind == "pre" and line in BUILT:
+                        self.built_pre += 1
                     if line.startswith("dalcy ") and line not in BUILT and not (
                             kind == "code" and any(b == line or b.startswith(line + " ") for b in BUILT)):
                         err(f"{self.path}: command not in any media/*/commands.txt, so no build ran it: {line[:60]!r}")
@@ -332,6 +338,11 @@ for p, pg in pages.items():
 
 def home_path(h): return os.path.join(ROOT, h.path)
 
+
+# The features and home leads promise every feature page shows the commands that ran, so each one must show one.
+for p, pg in pages.items():
+    if pg.is_feature and pg.built_pre == 0:
+        err(f"{pg.path}: a feature page must show at least one dalcy command in a <pre> that a build logged")
 
 for p, pg in pages.items():
     if len(pg.footers) != 1:
