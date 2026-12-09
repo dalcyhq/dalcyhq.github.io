@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Check a built site for what the Hugo build does not. Run as: python3 -I tools/check-site.py public
 
-- Every local link and resource (href, src, srcset, poster, data, and url() or @import in CSS) points at a file in the
-  build, and a #fragment names an id in the target page.
+- Every local link and resource (href, src, srcset, poster, data, and url() or @import in a stylesheet, <style> block
+  or style attribute) points at a file in the build, and a #fragment names an id in the target page. A site-root path
+  (/guide.html) and a link to SITE_HOST count as local.
 - No page or stylesheet loads a resource from another host (scripts, styles, icons, images, media, frames, fonts).
   Plain <a href> links to other sites are fine.
 - No file is over its size cap (SIZE_CAPS: the dalcy-ui screenshots, then every other file).
@@ -17,6 +18,8 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
 TAGLINE = "Agentic Video Editing. Editing as Code."
+SITE_HOST = "dalcyhq.github.io"
+CSS_URL = re.compile(r"""url\(\s*['"]?([^'")]+)|@import\s+['"]([^'"]+)""", re.I)
 # First matching path prefix wins.
 SIZE_CAPS = [("media/ui/", 200 * 1024), ("", 2 * 1024 * 1024)]
 LINK_ATTRS = {"href", "src", "srcset", "poster", "data"}
@@ -36,6 +39,7 @@ class Page(HTMLParser):
         self.stack = []  # open tags; the index of an open tagline element is kept in self.open_tagline
         self.open_tagline = None
         self.in_title = False
+        self.in_style = False
 
     def handle_starttag(self, tag, attrs):
         a = {k: v or "" for k, v in attrs}
@@ -49,9 +53,11 @@ class Page(HTMLParser):
                 self.urls += [(tag, k, c.split()[0]) for c in v.split(",") if c.strip()]
             else:
                 self.urls.append((tag, k, v))
+        self.urls += [(tag, "style", u) for u in css_urls(a.get("style", ""))]
         if tag == "meta" and a.get("name") == "description":
             self.description = a.get("content", "")
         self.in_title = tag == "title"
+        self.in_style = tag == "style"
         if tag in VOID:
             return
         self.stack.append(tag)
@@ -60,7 +66,7 @@ class Page(HTMLParser):
             self.taglines.append("")
 
     def handle_endtag(self, tag):
-        self.in_title = False
+        self.in_title = self.in_style = False
         if tag in self.stack:
             while self.stack and self.stack.pop() != tag:
                 pass
@@ -70,12 +76,20 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if self.in_title:
             self.title += data
+        if self.in_style:
+            self.urls += [("style", "css", u) for u in css_urls(data)]
         if self.open_tagline is not None:
             self.taglines[-1] += data
 
 
+def css_urls(text):
+    return [a or b for a, b in CSS_URL.findall(re.sub(r"/\*.*?\*/", "", text, flags=re.S))]
+
+
 def external(url):
     u = urlsplit(url)
+    if u.netloc == SITE_HOST and u.scheme in ("http", "https", ""):
+        return False
     return bool(u.scheme or u.netloc)
 
 
@@ -93,11 +107,10 @@ def main(root):
                 pages[rel] = p
             elif f.endswith(".css"):
                 with open(os.path.join(d, f), encoding="utf-8") as fh:
-                    text = re.sub(r"/\*.*?\*/", "", fh.read(), flags=re.S)
-                css[rel] = re.findall(r"""url\(\s*['"]?([^'")]+)|@import\s+['"]([^'"]+)""", text, re.I)
+                    css[rel] = css_urls(fh.read())
 
     refs = [(src, tag, attr, url) for src, p in pages.items() for tag, attr, url in p.urls]
-    refs += [(src, "css", "url", a or b) for src, found in css.items() for a, b in found]
+    refs += [(src, "css", "url", u) for src, found in css.items() for u in found]
     for src, tag, attr, url in refs:
         where = f"{src}: <{tag} {attr}={url!r}>"
         if url.startswith(("mailto:", "tel:")):
@@ -110,7 +123,12 @@ def main(root):
         path = unquote(u.path)
         if path.endswith("/"):
             path += "index.html"
-        target = posixpath.normpath(posixpath.join(posixpath.dirname(src), path)) if path else src
+        if path.startswith("/"):
+            target = posixpath.normpath(path).lstrip("/")
+        elif path:
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(src), path))
+        else:
+            target = src
         if target not in sizes:
             errors.append(f"{where} points at a missing file {target}")
         elif u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:

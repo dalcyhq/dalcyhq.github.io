@@ -1,0 +1,4 @@
+page.html#gone'>: page.html has no id 'gone'
+'https://dalcyhq.github.io/gone.html'> points at a missing file gone.html
+<span style='https://example.invalid/a.jpg'> loads a resource from another host
+<style css='https://example.invalid/b.jpg'> loads a resource from another host
