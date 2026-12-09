@@ -1,0 +1,3 @@
+frame 36: matte white 53828 px between x 89 and x 806, black 328658 px
+  black px within 30 luma levels of the clip with no effect: 328466 of 328658
+  mean luma over the white px: 72.2 with no effect, 25.9 with the grade

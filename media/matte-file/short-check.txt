@@ -1,0 +1,1 @@
+matte-short.dalcy.yaml:28:29: error: tracks[1].clips[0].effects[0].shape_mask.matte.file: matte file short.mp4 has 48 frames at 24 fps; the clip needs 72, counted from the clip's first frame

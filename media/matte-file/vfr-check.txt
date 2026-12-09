@@ -1,0 +1,1 @@
+matte-vfr.dalcy.yaml:28:29: error: tracks[1].clips[0].effects[0].shape_mask.matte.file: matte file vfr.mp4 has a variable frame rate, so the number of frames the render makes of it is not known; convert it to a constant frame rate

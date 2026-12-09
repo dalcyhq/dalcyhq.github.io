@@ -1,0 +1,1 @@
+matte-empty.dalcy.yaml:28:29: error: tracks[1].clips[0].effects[0].shape_mask.matte.file: matte file empty.mp4 is empty

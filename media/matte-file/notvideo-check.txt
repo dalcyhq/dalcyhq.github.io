@@ -1,0 +1,2 @@
+matte-notvideo.dalcy.yaml:28:29: error: tracks[1].clips[0].effects[0].shape_mask.matte.file: cannot read matte file notvideo.mp4: ffprobe notvideo.mp4: [mov,mp4,m4a,3gp,3g2,mj2 @ 0x59e7b3115f40] moov atom not found
+notvideo.mp4: Invalid data found when processing input

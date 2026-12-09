@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matte file | dalcy</title>
+<meta name="description" content="Use a video made elsewhere, by an editor or a tracker, as the mask of a grade or of a shape mask.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dalcy">
+<meta property="og:url" content="https://dalcyhq.github.io/matte-file.html">
+<meta property="og:title" content="Matte file | dalcy">
+<meta property="og:description" content="Use a video made elsewhere, by an editor or a tracker, as the mask of a grade or of a shape mask.">
+<meta property="og:image" content="https://dalcyhq.github.io/media/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Matte file | dalcy">
+<meta name="twitter:description" content="Use a video made elsewhere, by an editor or a tracker, as the mask of a grade or of a shape mask.">
+<meta name="twitter:image" content="https://dalcyhq.github.io/media/og.png">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="name" href="index.html"><img class="logo" src="logo/dalcy-logo-256.png" alt="" width="37" height="44">dalcy</a>
+  <nav aria-label="Site">
+    <a href="agents.html">Agentic editing</a>
+    <a href="guide.html">Guide</a>
+    <a href="editing-as-code.html">Editing as code</a>
+    <a href="features.html">Features</a>
+    <a href="index.html#start">Try it</a>
+    <a href="credits.html">Credits</a>
+  </nav>
+</header>
+<main id="main">
+  <h1>Matte file</h1>
+  <p class="lead">Use a video made elsewhere, by an editor or a tracker, as the mask of a grade or of a shape mask.</p>
+
+  <p class="prose">dalcy does not cut out a subject. The guide says a matte file does what dalcy cannot do: an outside model that cuts out a subject
+  writes a video of it, and <code>matte: {file: person.mp4}</code> makes that video the mask (<a href="guide.html">Guide for agents</a>).
+  This page makes a matte with ffmpeg, uses it in a <code>shape_mask</code> and in a grade, measures the result, and shows what dalcy refuses.</p>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy. The matte was made with ffmpeg.</p>
+    <video controls preload="none" width="960" height="400" poster="media/matte-file/poster.jpg" src="media/matte-file/cut.mp4"></video>
+    <figcaption>Three seconds. The word MATTE in capital letters moves to the right. Inside the letters is a bridge shot with green railings. Outside them is a second shot, of a man lying at the left and a soldier with a rifle at the right. This copy on the site has no sound.</figcaption>
+  </figure>
+
+  <h2>What the guide says</h2>
+  <p class="prose">These are the rules of <code>matte</code>, in the guide's words where it gives numbers:</p>
+  <ul class="prose">
+    <li><code>matte: {file}</code> replaces <code>window</code> and <code>qualifier</code> in the <code>mask</code> of a grade, and replaces the window of a <code>shape_mask</code>. <code>invert: true</code> swaps inside and outside in both.</li>
+    <li>White shows the effect or the picture and black does not. The video's brightness is the matte, in the range the file says it is coded in. Its alpha is ignored.</li>
+    <li>The matte is in the clip's fitted picture: the picture after the clip is scaled to the output and before any bars. Make it from a render of the clip, not from the output with bars, since dalcy scales the file to that picture and does not place it.</li>
+    <li>Frame 0 of the file is the clip's first frame as it plays, so a speed change or a cut does not shift it. The file is resampled to the project's frame rate, so the guide says it must have a constant frame rate of its own. dalcy's design notes give the test: dalcy refuses a matte when ffprobe's nominal and average frame rates differ. A Matroska file can report equal rates even when its timestamps vary, and when a file stores no frame count, dalcy estimates its coverage from the picture duration at the project rate.</li>
+    <li>The file must have the clip's shape within 1%, at least as many frames as the clip, counted at the project's frame rate, at most 8294400 pixels a frame and 1073741824 bytes, and the clip may have at most 100000 frames.</li>
+    <li>A layer effect's mask takes no matte, and a matte stands alone in its mask.</li>
+    <li><code>verify</code> runs the <code>matte</code> check.</li>
+  </ul>
+
+  <h2>Make a matte</h2>
+  <p class="prose">The matte on this page stands for a file from an editor or a tracker. It is the word MATTE in white on black, 960 by 400 pixels, 3 seconds at 24 fps,
+  and the word moves right at 40 pixels a second. It has the same shape as the 960 by 400 output. The command was:</p>
+  <pre><code>ffmpeg -f lavfi -i "color=c=black:s=960x400:r=24:d=3" -vf "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text=MATTE:fontsize=200:fontcolor=white:x=10+t*40:y=(h-text_h)/2" -c:v libx264 -pix_fmt yuv420p -crf 12 -an matte.mp4</code></pre>
+  <p class="prose">The command needs an ffmpeg with <code>drawtext</code> and the DejaVu Sans Bold font at that path. Then <code>ffprobe</code> read the file:</p>
+  <pre><code>ffprobe -v error -select_streams v:0 -show_entries stream=width,height,pix_fmt,r_frame_rate,avg_frame_rate,nb_frames,color_range -of default=noprint_wrappers=1 matte.mp4</code></pre>
+  <pre><code>width=960
+height=400
+pix_fmt=yuv420p
+color_range=unknown
+r_frame_rate=24/1
+avg_frame_rate=24/1
+nb_frames=72</code></pre>
+  <p class="prose">The file has 72 frames at 24 fps, and the clips below are 3 seconds, which <code>check</code> counted as 72 frames.</p>
+
+  <h2>A shape mask from a matte</h2>
+  <p class="prose">The second shot is on the first track. The bridge shot is on an upper track, and its <code>shape_mask</code> takes the matte in place of a window. Both clips run from 0.5 s to 3.5 s of their files.</p>
+  <pre><code>version: 1
+
+output:
+  file: cut.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  ship: media/ship.mp4
+  thom: media/thom.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: ship, media: ship, in: 0.5s, out: 3.5s, audio: false}
+  - name: over
+    kind: video
+    clips:
+      - id: thom
+        media: thom
+        in: 0.5s
+        out: 3.5s
+        audio: false
+        effects:
+          - shape_mask:
+              matte: {file: matte.mp4}</code></pre>
+  <p class="prose">The commands were:</p>
+  <pre><code>dalcy check -p matte-cut.dalcy.yaml
+dalcy render -p matte-cut.dalcy.yaml --json
+dalcy still --at 0s -p matte-cut.dalcy.yaml --json
+dalcy still --at 1.5s -p matte-cut.dalcy.yaml --json
+dalcy still --at 2.9s -p matte-cut.dalcy.yaml --json</code></pre>
+  <p class="prose"><code>check</code> printed:</p>
+  <pre><code>matte-cut.dalcy.yaml: ok: 2 clips, 72 frames (3s) at 960x400, 24 fps</code></pre>
+  <p class="prose">The three stills returned frames 0, 36 and 70.</p>
+
+  <h2>Three frames</h2>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/matte-file/cut-start.png" width="960" height="400" alt="The letters MATTE across the middle of the picture at the left. Inside them are green railings, a stone wall and a man in a dark jacket. Outside them are a man lying at the lower left, a twisted rope at the middle and a soldier with a rifle at the upper right.">
+    <figcaption>Frame 0. The letters start at the left of the picture.</figcaption>
+  </figure>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/matte-file/cut-middle.png" width="960" height="400" alt="The letters MATTE across the middle of the picture, a little to the right of where they were in frame 0. Inside them are green railings and tree leaves. Outside them are a man lying at the lower left, a twisted rope and a soldier with a rifle at the upper right.">
+    <figcaption>Frame 36. The letters have moved right.</figcaption>
+  </figure>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/matte-file/cut-end.png" width="960" height="400" alt="The letters MATTE further right than in frame 36. The face and white hair of the lying man are now outside the letters at the left. Inside the letters are green railings and a pale wall.">
+    <figcaption>Frame 70. The letters are near the right of the picture, and the lying man's face shows at the left.</figcaption>
+  </figure>
+
+  <h2>Measured against the matte</h2>
+  <p class="prose">Two more renders gave each clip alone: <code>matte-lower.dalcy.yaml</code> is the second shot alone on the first track, and <code>matte-plain.dalcy.yaml</code> is the bridge shot alone, both for 0.5 s to 3.5 s with no effect.</p>
+  <pre><code>dalcy render -p matte-lower.dalcy.yaml --json
+dalcy render -p matte-plain.dalcy.yaml --json</code></pre>
+  <p class="prose">A small script that is not part of dalcy, <code>measure.py</code>, then read frames 0, 36 and 70 of four files: the matte, <code>cut.mp4</code>, <code>lower.mp4</code> and <code>plain.mp4</code>. It counted the pixels where the matte is white (luma above 200) and where it is black (luma below 40), and in each group the pixels
+  where the render's luma was within 30 levels of one clip alone. Edge pixels of the letters are in neither group. It printed:</p>
+  <pre><code>frame 0: matte white 53828 px between x 29 and x 746, black 328656 px
+  white px within 30 luma levels of the upper clip alone: 53798 of 53828
+  black px within 30 luma levels of the lower clip alone: 328623 of 328656
+frame 36: matte white 53828 px between x 89 and x 806, black 328658 px
+  white px within 30 luma levels of the upper clip alone: 53721 of 53828
+  black px within 30 luma levels of the lower clip alone: 328603 of 328658
+frame 70: matte white 53922 px between x 145 and x 863, black 328818 px
+  white px within 30 luma levels of the upper clip alone: 53788 of 53922
+  black px within 30 luma levels of the lower clip alone: 328701 of 328818</code></pre>
+  <p class="prose">At the three frames, the render matched the bridge shot where the matte was white and the second shot where it was black, for all but 30 to 134 of the white pixels and 33 to 117 of the black ones.
+  The white of the matte moved from x 29 to 746 at frame 0 to x 145 to 863 at frame 70, and the stills show the letters at those places. The numbers cover these three frames only.</p>
+
+  <h2>A grade through a matte</h2>
+  <p class="prose">The same file limits a grade. This project has the bridge shot alone, with <code>color</code> at an exposure of &minus;1.5 and the matte as its mask. Its output file is <code>grade.mp4</code>, and the clip is alone on the first track. The clip's effects are:</p>
+  <pre><code>        effects:
+          - color:
+              exposure: -1.5
+              mask:
+                matte: {file: matte.mp4}</code></pre>
+  <p class="prose">The commands were:</p>
+  <pre><code>dalcy check -p matte-grade.dalcy.yaml
+dalcy render -p matte-grade.dalcy.yaml --json
+dalcy still --at 1.5s -p matte-grade.dalcy.yaml --json</code></pre>
+  <p class="prose"><code>check</code> printed:</p>
+  <pre><code>matte-grade.dalcy.yaml: ok: 1 clips, 72 frames (3s) at 960x400, 24 fps</code></pre>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/matte-file/grade-middle.png" width="960" height="400" alt="A man in a dark jacket on a bridge with green railings. The letters MATTE across the middle of the picture are dark, and the rest of the picture has its normal brightness.">
+    <figcaption>Frame 36. The grade darkens the picture inside the letters.</figcaption>
+  </figure>
+  <p class="prose"><code>measure.py</code> read frame 36 of the matte, of a render of the clip with no effect, and of <code>grade.mp4</code>:</p>
+  <pre><code>frame 36: matte white 53828 px between x 89 and x 806, black 328658 px
+  black px within 30 luma levels of the clip with no effect: 328466 of 328658
+  mean luma over the white px: 72.2 with no effect, 25.9 with the grade</code></pre>
+  <p class="prose">At frame 36 the grade left all but 192 of the black pixels within 30 levels of the clip with no effect, and lowered the mean luma under the white from 72.2 to 25.9.</p>
+
+  <h2>Check the render</h2>
+  <p class="prose">The <code>matte</code> check reads the matte at its file's own size through the graph the render uses. The guide says it warns when the matte is black in every frame of the clip that the program shows, and passes when any shown frame has light in it, without judging where the light falls.
+  The command was <code>dalcy verify -p matte-cut.dalcy.yaml cut.mp4</code>, which ended with exit code 0. Its <code>matte</code> line:</p>
+  <pre><code>dalcy verify -p matte-cut.dalcy.yaml cut.mp4</code></pre>
+  <pre><code>pass matte: Every matte has light in at least one shown frame, measured at the file's own size.</code></pre>
+  <p class="prose">An all-black matte passes <code>check</code> and <code>render</code>. In a copy of the project that names <code>blank.mp4</code>, a black 960 by 400 video of 3 seconds with no word in it, and writes <code>blank-out.mp4</code>, the commands were:</p>
+  <pre><code>ffmpeg -f lavfi -i "color=c=black:s=960x400:r=24:d=3" -c:v libx264 -pix_fmt yuv420p -crf 12 -an blank.mp4
+dalcy check -p matte-blank.dalcy.yaml
+dalcy render -p matte-blank.dalcy.yaml --json
+dalcy verify -p matte-blank.dalcy.yaml blank-out.mp4</code></pre>
+  <p class="prose"><code>check</code> printed:</p>
+  <pre><code>matte-blank.dalcy.yaml: ok: 2 clips, 72 frames (3s) at 960x400, 24 fps</code></pre>
+  <p class="prose"><code>verify</code> also ended with exit code 0, and its <code>matte</code> line was a warning:</p>
+  <pre><code>warn matte: clip thom: the matte blank.mp4 is black in every shown frame, so the mask clears the whole picture</code></pre>
+
+  <h2>Limits</h2>
+  <p class="prose">Each refusal below came from <code>dalcy check</code> on a copy of <code>matte-cut.dalcy.yaml</code> or <code>matte-grade.dalcy.yaml</code> with one line changed. The two window examples change a project field and use no new file. Each other example uses a file that differs from <code>matte.mp4</code> as follows: <code>gone.mp4</code> does not exist, <code>empty.mp4</code> has zero bytes, <code>notvideo.mp4</code> is a text file, <code>square.mp4</code> is a plain black 400 by 400 video, <code>short.mp4</code> is the same word for 2 seconds, and <code>vfr.mp4</code> is cut from a 48 fps source of 4 seconds with a different pattern of frame times. These are the commands that made the files:</p>
+  <pre><code>ffmpeg -f lavfi -i "color=c=black:s=400x400:r=24:d=3" -c:v libx264 -pix_fmt yuv420p -crf 12 -an square.mp4
+ffmpeg -f lavfi -i "color=c=black:s=960x400:r=24:d=2" -vf "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text=MATTE:fontsize=200:fontcolor=white:x=10+t*40:y=(h-text_h)/2" -c:v libx264 -pix_fmt yuv420p -crf 12 -an short.mp4
+ffmpeg -f lavfi -i "color=c=black:s=960x400:r=48:d=4" -vf "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text=MATTE:fontsize=200:fontcolor=white:x=10+t*40:y=(h-text_h)/2,select='not(mod(n,3))+not(mod(n,5))'" -fps_mode vfr -c:v libx264 -pix_fmt yuv420p -crf 12 -an vfr.mp4
+ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate,avg_frame_rate -of default=noprint_wrappers=1 vfr.mp4
+true > empty.mp4
+echo "not a video" > notvideo.mp4</code></pre>
+  <p class="prose">A file that is not there. The copy names <code>gone.mp4</code>, and dalcy ended with
+  <span class="exit" data-exit="1" data-cmd="dalcy check -p matte-gone.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>dalcy check -p matte-gone.dalcy.yaml</code></pre>
+  <pre><code>matte-gone.dalcy.yaml:28:29: error: tracks[1].clips[0].effects[0].shape_mask.matte.file: matte file gone.mp4 is not a readable file</code></pre>
+  <p class="prose">A file of zero bytes. The copy names <code>empty.mp4</code>, and dalcy ended with
+  <span class="exit" data-exit="1" data-cmd="dalcy check -p matte-empty.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>dalcy check -p matte-empty.dalcy.yaml</code></pre>
+  <pre><code>matte-empty.dalcy.yaml:28:29: error: tracks[1].clips[0].effects[0].shape_mask.matte.file: matte file empty.mp4 is empty</code></pre>
+  <p class="prose">A file that is not a video. The copy names <code>notvideo.mp4</code>, a text file, and dalcy ended with
+  <span class="exit" data-exit="1" data-cmd="dalcy check -p matte-notvideo.dalcy.yaml">exit code 1</span>. The message carries the <code>ffprobe</code> error, and the file's full path in it has been cut back to its name here:</p>
+  <pre><code>dalcy check -p matte-notvideo.dalcy.yaml</code></pre>
+  <pre><code>matte-notvideo.dalcy.yaml:28:29: error: tracks[1].clips[0].effects[0].shape_mask.matte.file: cannot read matte file notvideo.mp4: ffprobe notvideo.mp4: [mov,mp4,m4a,3gp,3g2,mj2 @ 0x59e7b3115f40] moov atom not found
+notvideo.mp4: Invalid data found when processing input</code></pre>
+  <p class="prose">A file of the wrong shape. The copy names <code>square.mp4</code>, a black 400 by 400 video, and dalcy ended with
+  <span class="exit" data-exit="1" data-cmd="dalcy check -p matte-square.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>dalcy check -p matte-square.dalcy.yaml</code></pre>
+  <pre><code>matte-square.dalcy.yaml:28:29: error: tracks[1].clips[0].effects[0].shape_mask.matte.file: matte file square.mp4 is 400x400, which is not the shape of the clip's 1920x800 picture; the matte is scaled to the fitted picture, so make it from a render of the clip</code></pre>
+  <p class="prose">A file with too few frames. The copy names <code>short.mp4</code>, which is the word MATTE for 2 seconds, and dalcy ended with
+  <span class="exit" data-exit="1" data-cmd="dalcy check -p matte-short.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>dalcy check -p matte-short.dalcy.yaml</code></pre>
+  <pre><code>matte-short.dalcy.yaml:28:29: error: tracks[1].clips[0].effects[0].shape_mask.matte.file: matte file short.mp4 has 48 frames at 24 fps; the clip needs 72, counted from the clip's first frame</code></pre>
+  <p class="prose">A file of variable frame rate. The copy names <code>vfr.mp4</code>, made from a 48 fps source by keeping every frame whose number is a multiple of 3 or of 5. <code>ffprobe</code> printed
+  <code>r_frame_rate=48/1</code> and <code>avg_frame_rate=45/2</code> for it. dalcy ended with
+  <span class="exit" data-exit="1" data-cmd="dalcy check -p matte-vfr.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>dalcy check -p matte-vfr.dalcy.yaml</code></pre>
+  <pre><code>matte-vfr.dalcy.yaml:28:29: error: tracks[1].clips[0].effects[0].shape_mask.matte.file: matte file vfr.mp4 has a variable frame rate, so the number of frames the render makes of it is not known; convert it to a constant frame rate</code></pre>
+  <p class="prose">A window beside the matte. This copy adds <code>x: 10</code> to the <code>shape_mask</code>, and dalcy ended with
+  <span class="exit" data-exit="1" data-cmd="dalcy check -p matte-shapebeside.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>dalcy check -p matte-shapebeside.dalcy.yaml</code></pre>
+  <pre><code>matte-shapebeside.dalcy.yaml:29:18: error: tracks[1].clips[0].effects[0].shape_mask.x: a shape_mask with a `matte` takes only `invert` beside it; the matte gives the shape</code></pre>
+  <p class="prose">In a grade, a window beside the matte. The copy is <code>matte-grade.dalcy.yaml</code> with <code>window: {shape: rect, w: 100, h: 100}</code> added to the mask, and dalcy ended with
+  <span class="exit" data-exit="1" data-cmd="dalcy check -p matte-windowbeside.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>dalcy check -p matte-windowbeside.dalcy.yaml</code></pre>
+  <pre><code>matte-windowbeside.dalcy.yaml:25:24: error: tracks[0].clips[0].effects[0].color.mask.matte: a matte is the whole mask; leave the `qualifier` and the `window` out</code></pre>
+  <p class="prose">This page did not run a matte on a layer effect's mask, a file over the byte or pixel limits, a clip of more than 100000 frames, or a matte with an alpha channel, so it shows no output for them.</p>
+
+  <nav class="pager" aria-label="Feature pages"><a href="follow-track.html">&larr; Follow a tracker</a><a href="features.html">All features</a><a href="keying.html">Keying &rarr;</a></nav>
+  <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>
+</main>
+<footer class="site">
+  <nav aria-label="Footer">
+    <a href="features.html">Features</a>
+    <a href="agents.html">Agentic editing</a>
+    <a href="guide.html">Guide for agents</a>
+    <a href="credits.html">Credits</a>
+    <a href="credits.html#license">License</a>
+    <a href="https://github.com/dalcyhq">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>

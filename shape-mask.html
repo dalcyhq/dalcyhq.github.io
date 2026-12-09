@@ -38,7 +38,7 @@
 
   <p class="prose"><code>shape_mask</code> is a clip effect. It cuts the clip's own picture to a window and shows the layers below everywhere else.
   It works on a video file on an upper track. The window takes the fields of a key's <code>garbage</code> matte
-  (<a href="keying.html#garbage">Keying</a>), and <code>x</code>, <code>y</code>, <code>w</code> and <code>h</code> take keyframes, counted in the clip's frames
+  (<a href="keying.html#garbage">Keying</a>). A <code>matte</code> file takes the window's place (<a href="matte-file.html">Matte file</a>). The <code>x</code>, <code>y</code>, <code>w</code> and <code>h</code> take keyframes, counted in the clip's frames
   (<a href="window-keys.html">Moving windows</a>).</p>
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
@@ -109,7 +109,7 @@ dalcy still --at 2.9s -p grow.dalcy.yaml --json</code></pre>
   </figure>
 
   <h2>The fields</h2>
-  <p class="prose"><code>shape_mask</code> takes <code>shape</code>, <code>x</code>, <code>y</code>, <code>w</code>, <code>h</code>, <code>feather</code> and <code>invert</code>,
+  <p class="prose"><code>shape_mask</code> takes <code>shape</code>, <code>x</code>, <code>y</code>, <code>w</code>, <code>h</code>, <code>feather</code>, <code>follow</code>, <code>invert</code> and <code>matte</code>,
   as <code>dalcy guide project</code> lists them (<a href="guide.html">Guide for agents</a>). The window is placed in output pixels. The guide says the effect runs after the clip's grades and before the bars,
   and that <code>invert: true</code> cuts the inside out instead of the outside. This project cuts out an ellipse of the second shot, in a box 300 by 280 pixels at x 330, y 60, and has no keys. By those numbers the box is centred at x 480, y 200, the middle of the 960 by 400 picture:</p>
   <pre><code>        effects:
