@@ -1,0 +1,4 @@
+slow: output frame j shows source frame floor(j/2) for all 96 frames
+fast: output frame j shows source frame 2j for all 24 frames
+slow frames 0-5 are source frames [0, 0, 1, 1, 2, 2]
+fast frames 0-5 are source frames [0, 2, 4, 6, 8, 10]

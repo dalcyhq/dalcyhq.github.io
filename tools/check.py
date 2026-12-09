@@ -222,7 +222,9 @@ def home_path(h): return os.path.join(ROOT, h.path)
 
 
 home = pages.get(os.path.join(ROOT, "index.html"))
-if home is not None:
+if home is None:
+    err("index.html: the site has no home page")
+else:
     linked = {os.path.normpath(os.path.join(ROOT, unquote(urlsplit(u).path)))
               for k, u in home.refs if k == "nav" and not is_external(u.strip()) and urlsplit(u).path}
     for p in pages:
