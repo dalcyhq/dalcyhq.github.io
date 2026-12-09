@@ -1,0 +1,1 @@
+index.html: screenshot media/ui/shot.png is not a valid PNG: IHDR colour type 2 with bit depth 0 is not allowed

@@ -98,8 +98,14 @@ while read -r name raw crop want; do
   step "probe-$name" 0 stdout ffprobe -v error -select_streams v:0 -show_entries stream=width,height \
     -of csv=p=0:s=x "$OUT/$name.png"
   same "$LOG/probe-$name.out" "$want"
-  step "decode-$name" 0 stdout ffmpeg -hide_banner -v error -i "$OUT/$name.png" -f framemd5 -
+  # The decode must give exactly one frame record, of the bytes a want-sized RGB picture holds.
+  step "decode-$name" 0 stdout ffmpeg -hide_banner -v error -i "$OUT/$name.png" -pix_fmt rgb24 -f framemd5 -
   [ ! -s "$LOG/decode-$name.err" ] || fail "$name decodes with errors: $(head -c 400 "$LOG/decode-$name.err")"
+  step "records-$name" 0 stdout grep -cv '^#' "$LOG/decode-$name.out"
+  same "$LOG/records-$name.out" 1
+  frame_bytes=$(( ${want%x*} * ${want#*x} * 3 ))
+  step "record-$name" 0 stdout grep -cE "^0, +0, +0, +1, +$frame_bytes, [0-9a-f]{32}\$" "$LOG/decode-$name.out"
+  same "$LOG/record-$name.out" 1
   step "bytes-$name" 0 stdout stat -c %s "$OUT/$name.png"
   read -r bytes < "$LOG/bytes-$name.out"
   [[ "$bytes" =~ ^[1-9][0-9]*$ ]] && [ "$bytes" -le 204800 ] || fail "$name: '$bytes' bytes, want 1 to 204800"

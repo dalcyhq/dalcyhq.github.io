@@ -51,7 +51,8 @@ tools/og-tags.py writes the tags.
 Every local resource path (src, srcset, poster, link href, ...) is canonical: relative, with no "./", "..", "//" or
 backslash (canonical()).
 Every <img> whose src resolves into SCREENSHOT_DIR (dalcy-ui screenshots) has non-empty alt text, is a whole valid PNG
-(read_png: signature, IHDR first, chunk CRCs, IDAT that inflates completely, IEND last) of at most SCREENSHOT_MAX
+(read_png: signature, chunk CRCs, IEND last, IHDR values the PNG specification allows, chunk order, and image data
+that inflates to exactly the scanlines needed, each with a filter type of 0 to 4) of at most SCREENSHOT_MAX
 bytes, and has width and height attributes equal to the PNG's pixel size.
 Files over 2 MB fail.
 """
@@ -712,13 +713,20 @@ for rel in sorted(FILES_NOT_YET_ADDED):
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 PNG_CHANNELS = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}   # colour type -> samples per pixel
+# colour type -> the bit depths the PNG specification allows for it (section 11.2.2, table 11.1)
+PNG_DEPTHS = {0: (1, 2, 4, 8, 16), 2: (8, 16), 3: (1, 2, 4, 8), 4: (8, 16), 6: (8, 16)}
+# The Adam7 interlace passes: (first column, first row, column step, row step).
+ADAM7 = [(0, 0, 8, 8), (4, 0, 8, 8), (0, 4, 4, 8), (2, 0, 4, 4), (0, 2, 2, 4), (1, 0, 2, 2), (0, 1, 1, 2)]
 
 
 def read_png(path):
     """Validate a whole PNG file and return ((width, height), None), or (None, the reason it is not a valid PNG).
-    It checks the signature, that IHDR comes first and is well formed, every chunk's length and CRC, that IDAT is
-    present and its data inflates completely (to exactly the bytes a non-interlaced image needs), and that the file
-    ends with IEND."""
+    It checks the signature, every chunk's length and CRC, that the file ends with IEND, and IHDR: first, 13 bytes,
+    a size of 1 to 2**31-1, a colour type and bit depth the PNG specification allows together (PNG_DEPTHS),
+    compression 0, filter 0 and interlace 0 or 1. IHDR, PLTE and IEND appear once at most, IDAT chunks are
+    consecutive, a palette image has a PLTE before IDAT that fits its bit depth, and a gray image has none. The image
+    data must inflate completely to exactly the scanlines the image needs (each Adam7 pass for an interlaced one), and
+    every scanline's filter type must be 0 to 4."""
     with open(path, "rb") as fh:
         data = fh.read()
     if data[:8] != PNG_SIGNATURE:
@@ -741,14 +749,34 @@ def read_png(path):
             break
     if pos != len(data):
         return None, f"{len(data) - pos} bytes after IEND"
-    if chunks[0] != b"IHDR" or len(body := data[16:29]) != 13:
+    if chunks[0] != b"IHDR":
         return None, "IHDR is not the first chunk"
+    if int.from_bytes(data[8:12], "big") != 13:
+        return None, "IHDR is not 13 bytes long"
+    body = data[16:29]
     w, h = int.from_bytes(body[0:4], "big"), int.from_bytes(body[4:8], "big")
-    depth, ctype, interlace = body[8], body[9], body[12]
-    if not w or not h or ctype not in PNG_CHANNELS or interlace not in (0, 1):
-        return None, "IHDR has a zero size, an unknown colour type or an unknown interlace method"
+    depth, ctype, compression, filtering, interlace = body[8], body[9], body[10], body[11], body[12]
+    if not 0 < w < 2 ** 31 or not 0 < h < 2 ** 31:
+        return None, f"IHDR size {w}x{h} is out of range"
+    if depth not in PNG_DEPTHS.get(ctype, ()):
+        return None, f"IHDR colour type {ctype} with bit depth {depth} is not allowed"
+    if compression != 0 or filtering != 0 or interlace not in (0, 1):
+        return None, f"IHDR compression {compression}, filter {filtering} or interlace {interlace} is not allowed"
+    if chunks.count(b"IHDR") != 1 or chunks.count(b"IEND") != 1 or chunks.count(b"PLTE") > 1:
+        return None, "IHDR, IEND or PLTE appears more than once"
     if b"IDAT" not in chunks:
         return None, "no IDAT chunk"
+    first, last = chunks.index(b"IDAT"), len(chunks) - 1 - chunks[::-1].index(b"IDAT")
+    if any(c != b"IDAT" for c in chunks[first:last + 1]):
+        return None, "IDAT chunks are not consecutive"
+    if ctype == 3 and b"PLTE" not in chunks[:first]:
+        return None, "a palette image has no PLTE before its IDAT"
+    if ctype in (0, 4) and b"PLTE" in chunks:
+        return None, f"colour type {ctype} may not have a PLTE"
+    if b"PLTE" in chunks:
+        plte = plte_len(data)
+        if plte % 3 or not 3 <= plte <= 768 or (ctype == 3 and plte // 3 > 2 ** depth):
+            return None, f"PLTE of {plte} bytes does not fit colour type {ctype} at bit depth {depth}"
     d = zlib.decompressobj()
     try:
         raw = d.decompress(idat) + d.flush()
@@ -756,9 +784,32 @@ def read_png(path):
         return None, f"image data does not inflate: {e}"
     if not d.eof:
         return None, "image data is cut short"
-    if interlace == 0 and len(raw) != h * (1 + (w * PNG_CHANNELS[ctype] * depth + 7) // 8):
-        return None, f"image data is {len(raw)} bytes, not what a {w}x{h} image needs"
+    # The scanlines: one pass for a plain image, the seven Adam7 passes for an interlaced one. Each row is a filter
+    # type byte (0 to 4) and the row's pixels.
+    passes = [(0, 0, 1, 1)] if interlace == 0 else ADAM7
+    pos = 0
+    for xs, ys, dx, dy in passes:
+        pw, ph = max(0, (w - xs + dx - 1) // dx), max(0, (h - ys + dy - 1) // dy)
+        if not pw or not ph:
+            continue
+        row = 1 + (pw * PNG_CHANNELS[ctype] * depth + 7) // 8
+        for y in range(ph):
+            if pos + row > len(raw):
+                return None, f"image data is {len(raw)} bytes, too short for a {w}x{h} image"
+            if raw[pos] > 4:
+                return None, f"a row has filter type {raw[pos]}, above 4"
+            pos += row
+    if pos != len(raw):
+        return None, f"image data is {len(raw)} bytes, not the {pos} a {w}x{h} image needs"
     return (w, h), None
+
+
+def plte_len(data):
+    """The length of the PLTE chunk of a PNG whose chunks were already walked."""
+    pos = 8
+    while data[pos + 4:pos + 8] != b"PLTE":
+        pos += 12 + int.from_bytes(data[pos:pos + 4], "big")
+    return int.from_bytes(data[pos:pos + 4], "big")
 
 
 SHOT_ROOT = os.path.join(ROOT, SCREENSHOT_DIR.rstrip("/"))
