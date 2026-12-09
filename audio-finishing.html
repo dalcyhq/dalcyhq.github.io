@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio finishing | dalcy</title>
+<meta name="description" content="Equalize, denoise, duck music under speech, and set the loudness of the mix.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="name" href="index.html">dalcy</a>
+  <nav aria-label="Site">
+    <a href="index.html#features">Features</a>
+    <a href="index.html#start">Quick start</a>
+    <a href="credits.html">Credits</a>
+  </nav>
+</header>
+<main id="main">
+  <h1>Audio finishing</h1>
+  <p class="lead">Equalize, denoise, duck music under speech, and set the loudness of the mix.</p>
+
+  <p class="prose">Sound effects work on a clip's sound. Two track and output settings finish the mix: music that lowers itself under speech, and a loudness target
+  with a peak limiter. The project below puts the first 20 seconds of an interview (with three pauses cut by operations, so 18.3 s) over quiet music.</p>
+  <pre><code>dalcy: 1
+
+output:
+  file: out.mp4
+  size: 640x360
+  fps: 24
+  video: {codec: h264, crf: 30, preset: slow}
+  loudness: -16
+  limiter: true
+
+media:
+  interview: media/interview.mp4
+  music: media/music.mp3
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: interview
+        media: interview
+        in: 0s
+        out: 20s
+        effects:
+          - audio_eq: {bands: [{type: highpass, freq: 80}]}
+  - name: music
+    kind: audio
+    duck: {key: main, amount: 14, attack: 30, release: 600}
+    clips:
+      - id: music
+        media: music
+        in: 0s
+        out: 20s
+        volume: -4dB
+        effects:
+          - fade_out: {length: 3s}
+</code></pre>
+  <figure>
+    <p class="credit">Interview: &ldquo;Interview on extreme weather with physical geographer Hannah Cloke&rdquo;, &copy; The Royal Society, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> (<a href="https://commons.wikimedia.org/wiki/File:Interview_on_extreme_weather_with_physical_geographer_Hannah_Cloke_%E2%80%93_The_Royal_Society.webm">source</a>), shortened and re-encoded. Music: &ldquo;Local Forecast - Elevator&rdquo;, Kevin MacLeod (<a href="https://incompetech.com">source</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Mixed with dalcy.</p>
+    <video controls preload="none" width="640" height="360" poster="media/audio-finishing/poster.jpg" src="media/audio-finishing/mix.mp4"><track kind="captions" src="media/audio-finishing/captions.vtt" srclang="en" label="English"></video>
+    <figcaption>A woman in a white T-shirt with colored stripes sits in a blue armchair in front of a bookshelf and talks about water. Music plays under her voice and fades out at the end. The caption track has her words, which come from the same transcript as the footage page, and a line for the music.</figcaption>
+  </figure>
+  <p class="prose"><code>check</code> printed <code>edit.dalcy.yaml: ok: 2 clips, 440 frames (18.333333333333332s) at 640x360, 24 fps</code>. Nothing else is set on the picture.</p>
+
+  <h2>What the finished file measures</h2>
+  <p class="prose">ffmpeg's loudness meter, run on the finished file:</p>
+  <pre><code>integrated loudness -15.9 LUFS
+true peak -4.0 dBFS</code></pre>
+  <p class="prose"><code>dalcy verify</code> on the same file, with every check passing:</p>
+  <pre><code>pass  video_length: picture is 18.333s; the timeline is 18.333s
+pass  audio_length: sound is 18.333s; the timeline's mix is 18.333s
+pass  frame_count: 440 frames; the timeline has 440
+pass  format: file is 640x360 24 fps h264, aac 48000 Hz; output says 640x360 24 fps h264, aac 48000 Hz
+pass  black: no black picture of 0.5s or more under a clip
+pass  silence: no silence where a source has sound
+pass  cuts: a cut is seen at every visible change of media
+pass  true_peak: true peak is -4.0 dBTP; output.limiter holds it under -1.5
+pass  loudness: integrated loudness is -15.9 LUFS; output.loudness is -16, within 1 LU</code></pre>
+
+  <h2>The settings</h2>
+  <ul class="prose">
+    <li><strong><code>audio_eq</code></strong> takes up to 8 <code>bands</code> of <code>type</code> (<code>highpass</code>, <code>lowpass</code> or <code>peak</code>), <code>freq</code> in Hz, and for <code>peak</code> a <code>gain</code> in dB and a <code>q</code>. The project above cuts the rumble below 80 Hz from the voice.</li>
+    <li><strong><code>denoise</code></strong> takes <code>strength</code> (0.01 to 1) and <code>floor</code> in dB (-80 to -20, default -50). It removes only noise near its <code>floor</code>, so set <code>floor</code> to the noise level that <code>dalcy measure</code> reports on a quiet part. The default leaves louder noise alone. This page does not show it.</li>
+    <li>Both work on a video clip's own sound or an audio clip, and are refused on a clip that plays none. They run on the source from the start of the file, in this order: <code>audio_eq</code>, <code>denoise</code>, fades, then <code>volume</code>, before the clip is cut to its range.</li>
+    <li><strong><code>duck</code></strong> on a track lowers its sound by about <code>amount</code> dB (1 to 40) while the <code>key</code> track plays sound, with <code>attack</code> (default 20 ms) and <code>release</code> (default 400 ms). The key is another track that has no <code>duck</code>, and it stays at its own level. A stretch where the key or the ducked track has no sound is not ducked.</li>
+    <li><strong><code>output.loudness</code></strong> (LUFS, -70 to -5) sets the loudness of a full render in two passes. The first pass measures the mix, and the render applies one constant gain, so the dynamics do not change. If that gain would take the true peak over -1.5 dBTP, dalcy stops with exit 1 and the numbers, and renders nothing.</li>
+    <li><strong><code>output.limiter: true</code></strong> runs a peak limiter last on every render. With it the gain is not refused, and <code>verify</code> adds a <code>true_peak</code> check that fails when the file passes -1.5 dBTP.</li>
+    <li>A draft or a <code>--range</code> render is not set to the loudness target.</li>
+  </ul>
+
+  <h2>The commands</h2>
+  <pre><code>dalcy check
+dalcy render
+dalcy verify out.mp4</code></pre>
+  <nav class="pager" aria-label="Feature pages"><a href="speed.html">&larr; Speed</a><a href="index.html#features">All features</a><span></span></nav>
+  <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>
+</main>
+<footer class="site">dalcy website. No scripts, no tracking, no external fonts.</footer>
+</body>
+</html>

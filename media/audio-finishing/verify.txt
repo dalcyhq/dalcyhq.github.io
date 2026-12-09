@@ -1,0 +1,9 @@
+pass  video_length: picture is 18.333s; the timeline is 18.333s
+pass  audio_length: sound is 18.333s; the timeline's mix is 18.333s
+pass  frame_count: 440 frames; the timeline has 440
+pass  format: file is 640x360 24 fps h264, aac 48000 Hz; output says 640x360 24 fps h264, aac 48000 Hz
+pass  black: no black picture of 0.5s or more under a clip
+pass  silence: no silence where a source has sound
+pass  cuts: a cut is seen at every visible change of media
+pass  true_peak: true peak is -4.0 dBTP; output.limiter holds it under -1.5
+pass  loudness: integrated loudness is -15.9 LUFS; output.loudness is -16, within 1 LU

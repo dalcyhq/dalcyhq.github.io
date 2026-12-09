@@ -1,0 +1,46 @@
+dalcy: 1
+
+output:
+  file: out.mp4
+  size: 640x360
+  fps: 24
+  video: {codec: h264, crf: 30, preset: slow}
+  loudness: -16
+  limiter: true
+
+media:
+  interview: media/interview.mp4
+  music: media/music.mp3
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: interview
+        media: interview
+        in: 0s
+        out: 20s
+        effects:
+          - audio_eq: {bands: [{type: highpass, freq: 80}]}
+  - name: music
+    kind: audio
+    duck: {key: main, amount: 14, attack: 30, release: 600}
+    clips:
+      - id: music
+        media: music
+        in: 0s
+        out: 20s
+        volume: -4dB
+        effects:
+          - fade_out: {length: 3s}
+
+ops:
+- op: range.cut
+  from: 362f
+  to: 381f
+- op: range.cut
+  from: 194f
+  to: 209f
+- op: range.cut
+  from: 126f
+  to: 132f
