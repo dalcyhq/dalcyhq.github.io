@@ -90,6 +90,13 @@ pre {
 :not(pre) > code { background: var(--code); padding: 1px 5px; border-radius: 3px; }
 figure { margin: 1rem 0; }
 figure video, figure img { max-width: 100%; height: auto; border: 1px solid var(--line); background: #000; }
+/* The picture is a flat dark image; round it like the cards and soften its hard edge. */
+figure.workflow img {
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  outline: 1px solid rgba(255, 255, 255, 0.1);
+  outline-offset: -3px;
+}
 figcaption { color: var(--muted); font-size: 0.95rem; max-width: 44rem; }
 .grid {
   list-style: none;
