@@ -106,8 +106,19 @@ About 1.7 km further
 We have arrived. First, this.</code></pre>
 
   <h2>Import and burn in</h2>
-  <p class="prose">There is one project file per language. They differ only in the name of the caption file and in <code>language</code>:</p>
-  <pre><code>tracks:
+  <p class="prose">There is one project file per language. They differ in <code>output.file</code>, the name of the caption file and <code>language</code>:</p>
+  <pre><code>dalcy: 1
+
+output:
+  file: ja.mp4
+  size: 640x360
+  fps: 24
+  video: {codec: h264, crf: 30, preset: slow}
+
+media:
+  speech: clip.mp4
+
+tracks:
   - name: main
     kind: video
     clips:
@@ -124,7 +135,7 @@ dalcy check -p ja.dalcy.yaml
 dalcy render -p ja.dalcy.yaml --json
 dalcy verify -p ja.dalcy.yaml --json ja.mp4
 dalcy still -p ja.dalcy.yaml --at 8s --json</code></pre>
-  <p class="prose"><code>captions import</code> printed this for the Japanese file:</p>
+  <p class="prose"><code>captions import --json</code> printed JSON for the Japanese file. These are its fields:</p>
   <pre><code>file: captions-ja.srt
 cues: 11
 first cue starts: 1.483 s
@@ -168,7 +179,7 @@ pass  cuts: a cut is seen at every visible change of media</code></pre>
     <li>a cue ends at or before its start, starts before the previous cue ends, or ends after the end of the program;</li>
     <li>there is any markup other than <code>&lt;i&gt;</code>, <code>&lt;b&gt;</code> and <code>&lt;u&gt;</code>, including <code>&lt;v&gt;</code>, <code>&lt;c&gt;</code>, <code>&lt;font&gt;</code>, timestamps, <code>{\an8}</code> overrides, WebVTT cue settings, and <code>STYLE</code> and <code>REGION</code> blocks;</li>
     <li>WebVTT text has an <code>&amp;</code>, since SubRip has no character references;</li>
-    <li>a character is not printable (controls, a byte order mark, bidi marks, unassigned characters) or the file is not valid UTF-8.</li>
+    <li>a character is not printable (controls, a byte order mark in cue text, bidi marks, unassigned characters; one UTF-8 byte order mark before the file header is accepted) or the file is not valid UTF-8.</li>
   </ul>
 
   <h2>What to know</h2>

@@ -10,7 +10,7 @@ for l in ja en; do
   cp check-$l.txt "$OUT/check-$l.txt"
   run render -p $l.dalcy.yaml --json > render-$l.json
   ffmpeg -hide_banner -loglevel error -y -i $l.mp4 -c copy "$OUT/$l.mp4"
-  run verify -p $l.dalcy.yaml --json $l.mp4 > verify-$l.json || true
+  run verify -p $l.dalcy.yaml --json $l.mp4 > verify-$l.json
   jq -r '.checks[] | "\(.status)  \(.name): \(.message)"' verify-$l.json > "$OUT/verify-$l.txt"
   run still -p $l.dalcy.yaml --at 8s --json > still-$l.json
   cp "$(jq -r .output still-$l.json)" "$OUT/still-$l-8s.png"
@@ -34,5 +34,9 @@ PY
 sed -i -e :a -e '/^\n*$/{$d;N;ba' -e '}' "$OUT/captions-$l.vtt"
 done
 # A file that import refuses: WebVTT voice markup. Nothing is written.
-run captions import -p ja.dalcy.yaml bad.vtt > refused.txt 2>&1 || true
+cp captions-ja.srt before.srt
+rc=0
+run captions import -p ja.dalcy.yaml bad.vtt > refused.txt 2>&1 || rc=$?
+[ "$rc" = 1 ] || { echo "expected exit 1 from the refused import, got $rc" >&2; exit 1; }
+cmp captions-ja.srt before.srt || { echo "the refused import changed captions-ja.srt" >&2; exit 1; }
 cp refused.txt "$OUT/refused.txt"
