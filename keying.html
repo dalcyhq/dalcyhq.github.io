@@ -102,7 +102,7 @@
   <h2 id="garbage">Garbage matte</h2>
   <p class="prose">Both keys take a <code>garbage</code> field. It is a garbage matte: a window, placed like a <code>mask</code> window in output pixels, whose outside the key clears.
   <code>invert: true</code> clears the inside instead. Its fields are those of a mask window, <code>shape</code>, <code>x</code>, <code>y</code>, <code>w</code>, <code>h</code> and <code>feather</code>, and <code>invert</code>.
-  <code>x</code>, <code>y</code>, <code>w</code> and <code>h</code> take keyframes (<a href="window-keys.html">Moving windows</a>), and <code>feather</code> softens the edge inside the window.
+  <code>x</code>, <code>y</code>, <code>w</code> and <code>h</code> take keyframes (<a href="window-keys.html">Moving windows</a>), <code>follow</code> takes the place of <code>x</code> and <code>y</code> (<a href="follow-track.html">Follow a tracker</a>), and <code>feather</code> softens the edge inside the window.
   The guide says the matte runs after the key's own filters and sets the alpha (<a href="guide.html">Guide for agents</a>).</p>
   <p class="prose">The green-screen shot carries more than the man: flecks in the air, a small black mark at the top, and an amber ball and light scraps at the right. The chroma key above leaves them.
   This project adds a rectangle, 280 by 330 pixels at x 40, y 30 of the 640 by 360 picture. In the frame at 1 s the man is inside it:</p>
@@ -193,7 +193,7 @@ dalcy check -p wrong.dalcy.yaml
 dalcy render -p wrong.dalcy.yaml --json
 dalcy check -p luma.dalcy.yaml
 dalcy render -p luma.dalcy.yaml --json</code></pre>
-  <nav class="pager" aria-label="Feature pages"><a href="window-keys.html">&larr; Moving windows</a><a href="features.html">All features</a><a href="shape-mask.html">Shape mask &rarr;</a></nav>
+  <nav class="pager" aria-label="Feature pages"><a href="follow-track.html">&larr; Follow a tracker</a><a href="features.html">All features</a><a href="shape-mask.html">Shape mask &rarr;</a></nav>
   <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>
 </main>
 <footer class="site">

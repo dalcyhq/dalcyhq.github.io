@@ -79,7 +79,7 @@
   <p class="prose"><code>shape</code> is <code>rect</code>, or <code>ellipse</code> filling the same box. <code>feather</code> (pixels, 0 to half the smaller side,
   default 0) is how far inside the edge the matte takes to rise from 0 to 1. <code>invert: true</code> swaps inside and outside. The window sits in
   the output picture, so bars from fitting do not move it. On a clip's effect, <code>x</code>, <code>y</code>, <code>w</code> and <code>h</code> may also be lists of keys, so the window moves
-  (<a href="window-keys.html">Moving windows</a>).</p>
+  (<a href="window-keys.html">Moving windows</a>). A window may also take <code>follow</code> in place of <code>x</code> and <code>y</code>, and move with the points of a tracker file (<a href="follow-track.html">Follow a tracker</a>).</p>
 
   <h2>Both together</h2>
   <p class="prose">A qualifier and a window multiply, so a pixel must be in both. Here the blue darkening is limited to the right half.</p>

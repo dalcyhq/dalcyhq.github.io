@@ -1,0 +1,1 @@
+jagged.dalcy.yaml:20:23: error: tracks[0].clips[0].effects[0].transform.follow: the track in jagged.track.json needs 4748 keys to stay within 0.5px of its points; the most is 1000. Smooth the track or use a shorter clip

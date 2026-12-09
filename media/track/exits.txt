@@ -1,0 +1,21 @@
+0 dalcy check -p follow.dalcy.yaml
+0 dalcy render -p follow.dalcy.yaml --json
+0 dalcy verify -p follow.dalcy.yaml out.mp4
+0 dalcy still --at 0s -p follow.dalcy.yaml --json
+0 dalcy still --at 0s -p base.dalcy.yaml --json
+0 dalcy still --at 1s -p follow.dalcy.yaml --json
+0 dalcy still --at 1s -p base.dalcy.yaml --json
+0 dalcy still --at 2s -p follow.dalcy.yaml --json
+0 dalcy still --at 2s -p base.dalcy.yaml --json
+0 dalcy still --at 2.9s -p follow.dalcy.yaml --json
+0 dalcy still --at 2.9s -p base.dalcy.yaml --json
+0 dalcy graph -p follow.dalcy.yaml
+0 dalcy graph -p frames.dalcy.yaml
+1 dalcy check -p missing.dalcy.yaml
+1 dalcy check -p empty.dalcy.yaml
+1 dalcy check -p broken.dalcy.yaml
+1 dalcy check -p many.dalcy.yaml
+1 dalcy check -p outside.dalcy.yaml
+1 dalcy check -p withx.dalcy.yaml
+1 dalcy check -p long.dalcy.yaml
+1 dalcy check -p jagged.dalcy.yaml
