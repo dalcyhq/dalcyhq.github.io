@@ -1,0 +1,22 @@
+0 dalcy check -p matte-cut.dalcy.yaml
+0 dalcy render -p matte-cut.dalcy.yaml --json
+0 dalcy check -p matte-grade.dalcy.yaml
+0 dalcy render -p matte-grade.dalcy.yaml --json
+0 dalcy render -p matte-lower.dalcy.yaml --json
+0 dalcy render -p matte-plain.dalcy.yaml --json
+0 dalcy still --at 0s -p matte-cut.dalcy.yaml --json
+0 dalcy still --at 1.5s -p matte-cut.dalcy.yaml --json
+0 dalcy still --at 2.9s -p matte-cut.dalcy.yaml --json
+0 dalcy still --at 1.5s -p matte-grade.dalcy.yaml --json
+0 dalcy verify -p matte-cut.dalcy.yaml cut.mp4
+0 dalcy check -p matte-blank.dalcy.yaml
+0 dalcy render -p matte-blank.dalcy.yaml --json
+0 dalcy verify -p matte-blank.dalcy.yaml blank-out.mp4
+1 dalcy check -p matte-gone.dalcy.yaml
+1 dalcy check -p matte-empty.dalcy.yaml
+1 dalcy check -p matte-notvideo.dalcy.yaml
+1 dalcy check -p matte-square.dalcy.yaml
+1 dalcy check -p matte-short.dalcy.yaml
+1 dalcy check -p matte-vfr.dalcy.yaml
+1 dalcy check -p matte-shapebeside.dalcy.yaml
+1 dalcy check -p matte-windowbeside.dalcy.yaml

@@ -1,0 +1,1 @@
+matte-shapebeside.dalcy.yaml:29:18: error: tracks[1].clips[0].effects[0].shape_mask.x: a shape_mask with a `matte` takes only `invert` beside it; the matte gives the shape

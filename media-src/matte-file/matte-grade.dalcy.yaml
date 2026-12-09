@@ -1,0 +1,25 @@
+version: 1
+
+output:
+  file: grade.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  thom: media/thom.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: thom
+        media: thom
+        in: 0.5s
+        out: 3.5s
+        audio: false
+        effects:
+          - color:
+              exposure: -1.5
+              mask:
+                matte: {file: matte.mp4}

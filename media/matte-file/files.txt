@@ -1,0 +1,9 @@
+ffmpeg -f lavfi -i "color=c=black:s=960x400:r=24:d=3" -vf "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text=MATTE:fontsize=200:fontcolor=white:x=10+t*40:y=(h-text_h)/2" -c:v libx264 -pix_fmt yuv420p -crf 12 -an matte.mp4
+ffprobe -v error -select_streams v:0 -show_entries stream=width,height,pix_fmt,r_frame_rate,avg_frame_rate,nb_frames,color_range -of default=noprint_wrappers=1 matte.mp4 > matte-probe.txt
+ffmpeg -f lavfi -i "color=c=black:s=400x400:r=24:d=3" -c:v libx264 -pix_fmt yuv420p -crf 12 -an square.mp4
+ffmpeg -f lavfi -i "color=c=black:s=960x400:r=24:d=2" -vf "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text=MATTE:fontsize=200:fontcolor=white:x=10+t*40:y=(h-text_h)/2" -c:v libx264 -pix_fmt yuv420p -crf 12 -an short.mp4
+ffmpeg -f lavfi -i "color=c=black:s=960x400:r=24:d=3" -c:v libx264 -pix_fmt yuv420p -crf 12 -an blank.mp4
+ffmpeg -f lavfi -i "color=c=black:s=960x400:r=48:d=4" -vf "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text=MATTE:fontsize=200:fontcolor=white:x=10+t*40:y=(h-text_h)/2,select='not(mod(n,3))+not(mod(n,5))'" -fps_mode vfr -c:v libx264 -pix_fmt yuv420p -crf 12 -an vfr.mp4
+ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate,avg_frame_rate -of default=noprint_wrappers=1 vfr.mp4 > vfr-probe.txt
+true > empty.mp4
+echo "not a video" > notvideo.mp4

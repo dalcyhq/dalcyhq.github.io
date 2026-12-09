@@ -1,0 +1,9 @@
+frame 0: matte white 53828 px between x 29 and x 746, black 328656 px
+  white px within 30 luma levels of the upper clip alone: 53798 of 53828
+  black px within 30 luma levels of the lower clip alone: 328623 of 328656
+frame 36: matte white 53828 px between x 89 and x 806, black 328658 px
+  white px within 30 luma levels of the upper clip alone: 53721 of 53828
+  black px within 30 luma levels of the lower clip alone: 328603 of 328658
+frame 70: matte white 53922 px between x 145 and x 863, black 328818 px
+  white px within 30 luma levels of the upper clip alone: 53788 of 53922
+  black px within 30 luma levels of the lower clip alone: 328701 of 328818

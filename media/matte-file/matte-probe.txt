@@ -1,0 +1,7 @@
+width=960
+height=400
+pix_fmt=yuv420p
+color_range=unknown
+r_frame_rate=24/1
+avg_frame_rate=24/1
+nb_frames=72

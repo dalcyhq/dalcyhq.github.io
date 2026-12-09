@@ -1,0 +1,1 @@
+matte-windowbeside.dalcy.yaml:25:24: error: tracks[0].clips[0].effects[0].color.mask.matte: a matte is the whole mask; leave the `qualifier` and the `window` out

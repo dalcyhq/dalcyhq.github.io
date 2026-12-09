@@ -1,0 +1,1 @@
+pass matte: Every matte has light in at least one shown frame, measured at the file's own size.

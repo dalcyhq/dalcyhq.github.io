@@ -1,0 +1,1 @@
+matte-square.dalcy.yaml:28:29: error: tracks[1].clips[0].effects[0].shape_mask.matte.file: matte file square.mp4 is 400x400, which is not the shape of the clip's 1920x800 picture; the matte is scaled to the fitted picture, so make it from a render of the clip

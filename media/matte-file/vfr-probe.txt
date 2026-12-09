@@ -1,0 +1,2 @@
+r_frame_rate=48/1
+avg_frame_rate=45/2

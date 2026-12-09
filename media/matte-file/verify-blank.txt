@@ -1,0 +1,1 @@
+warn matte: clip thom: the matte blank.mp4 is black in every shown frame, so the mask clears the whole picture
