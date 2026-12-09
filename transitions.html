@@ -227,8 +227,8 @@ tracks:
   </ul>
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
-    <img src="media/transitions-custom/reveal-2.75s.png" width="960" height="400" alt="Thom looking down in front of trees on the left half of the frame, an armed figure lying on a balcony behind a balustrade on the right half, with a straight edge between them">
-    <figcaption>The <code>reveal</code> frame. Thom, from the new clip, fills the left half. The armed figure on the balcony, from the previous clip, fills the right half. The edge between them is straight and sits near the middle of the picture.</figcaption>
+    <img src="media/transitions-custom/reveal-2.75s.png" width="960" height="400" alt="Thom looking down in front of trees on the left half of the frame, an armed figure crouched behind a railing on the right half, with a straight edge between them">
+    <figcaption>The <code>reveal</code> frame. Thom, from the new clip, fills the left half. The armed figure crouched behind the railing, from the previous clip, fills the right half. The edge between them is straight and sits near the middle of the picture.</figcaption>
   </figure>
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
@@ -299,13 +299,13 @@ dalcy render -p m-direction.dalcy.yaml</code></pre>
     </tbody>
   </table>
   <p class="prose">So <code>X</code> and <code>Y</code> step by 2 per column and row of the colour plane, and <code>W</code> and <code>H</code> are the luma
-  size in both. <code>X/W</code> and <code>Y/H</code> give a ramp from 0 to nearly 255 in both planes. The guide says they give the same picture in every plane, so write <code>X/W</code> and <code>Y/H</code>. In this run the two ramps were close but not identical: the colour plane&rsquo;s <code>Y/H*255</code> differed from the luma&rsquo;s by 2 or 3 at the rows above,
+  size in both. <code>X/W*255</code> and <code>Y/H*255</code> give a ramp from 0 to nearly 255 in both planes. The guide says they give the same picture in every plane, so write <code>X/W</code> and <code>Y/H</code>. In this run the two ramps were close but not identical: the colour plane&rsquo;s <code>Y/H*255</code> differed from the luma&rsquo;s by 2 or 3 at the rows above,
   and its <code>X/W*255</code> matched at the first four columns and was 4 lower at the last.
   The other colour plane was not read for <code>X</code>, <code>Y</code>, <code>W</code> or <code>H</code>, and a 10-bit source was not tried.</p>
 
   <h3 id="custom-refused">What dalcy refuses</h3>
   <p class="prose">Each formula below was put in a project of two solid clips on one video track, as the second clip&rsquo;s transition.
-  The projects differ only in that <code>transition</code> line. This is one of them, <code>r-var.dalcy.yaml</code>:</p>
+  The projects differ only in that <code>transition</code> line and in the output file name, which is the project&rsquo;s own name. This is one of them, <code>r-var.dalcy.yaml</code>:</p>
   <pre><code>version: 1
 
 output:

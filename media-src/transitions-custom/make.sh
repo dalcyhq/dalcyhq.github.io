@@ -73,7 +73,7 @@ mrender() { # name expr
 # --- P: its direction, measured on a luma of P*200+20 -------------------------------------------------------------
 mrender m-direction 'P*200+20'
 ffprobe -v error -select_streams v:0 -show_entries stream=pix_fmt,nb_frames -of csv=p=0 m-direction.mp4 > m-direction-probe.txt
-[ -s m-direction-probe.txt ]
+[ "$(cat m-direction-probe.txt)" = "yuv420p,43" ] || { echo "m-direction.mp4 is not yuv420p with 43 frames: $(cat m-direction-probe.txt)" >&2; exit 1; }
 {
   for n in 18 19 20 21 22 23 24; do plane m-direction.mp4 y $n 64 48 0 0,63; done
 } > "$OUT/direction.txt"
