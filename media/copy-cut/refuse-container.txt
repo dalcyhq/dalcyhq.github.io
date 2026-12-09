@@ -1,0 +1,1 @@
+dalcy: output.copy cannot copy this project (copy_container): output file "copy.mkv" is not an .mp4 file (measured: a copy into Matroska started its sound 80 ms before its picture); name an .mp4 output file, and use a source whose codecs MP4 holds

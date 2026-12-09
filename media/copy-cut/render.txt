@@ -1,0 +1,8 @@
+./copy.mp4: 84 frames copied in 0.0s
+./.dalcy/graph.txt
+pass frame_count: 86 frames; the copy holds 84 to 86 (84 from the keyframe at frame 96 to frame 180, plus up to 2 the source delays)
+pass audio_length: sound is 3.465s; the copy's span is 3.500s
+pass format: file is 640x266 24 fps h264 aac 48000 Hz; the source is 640x266 24 fps h264 aac 48000 Hz
+pass container: file is "mov,mp4,m4a,3gp,3g2,mj2"; .mp4 should be "mov,mp4,m4a,3gp,3g2,mj2"
+pass copy_cut: the first 32 picture packets written have the source's Adler-32 data hashes from frame 96: true
+pass copy_cut: picture h264 High level 21 yuv420p 640x266 (source h264 High level 21 yuv420p 640x266), first picture is a keyframe: true, sound starts 0.000s from the picture; the plan copies source frames 96 to 180, which this check does not compare picture by picture

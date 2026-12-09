@@ -141,6 +141,7 @@ dalcy render --chunks 2 --range 0-5</code></pre>
   <ul class="prose">
     <li>A project with <code>ops</code> is refused, because the ops count frames from the start of the program and every part would have to compose all of it.</li>
     <li><code>--range</code> and <code>--draft</code> cannot be combined with <code>--chunks</code>.</li>
+    <li>A project with <code>output.copy</code> is refused with <code>--chunks</code>: a copy cut takes no <code>--chunks</code> (<a href="copy-cut.html#render">Copy cut</a>).</li>
     <li>A project whose <code>output.video.codec</code> is <code>av1</code> or <code>vp9</code> is refused. <code>h264</code> and <code>h265</code> can be joined (<a href="delivery-codecs.html">Delivery codecs</a>).</li>
     <li>A count below 1, a count above the frame count, a <code>--jobs</code> below 1, and a count that makes any part shorter than 2 seconds are refused.</li>
     <li>The length check of the join does not compare the time of each frame, so the join can differ from the nominal frame grid by a few ticks of a 90 kHz clock.</li>

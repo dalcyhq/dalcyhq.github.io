@@ -1,0 +1,1 @@
+dalcy: output.copy cannot copy this project (copy_tracks): it has 1 tracks and 2 clips; copy one clip, or render normally to join clips
