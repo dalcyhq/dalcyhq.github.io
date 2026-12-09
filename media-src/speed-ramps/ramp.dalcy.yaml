@@ -1,0 +1,22 @@
+dalcy: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  thom: media/thom.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: ramp
+        media: thom
+        in: 0s
+        out: 6s
+        speed:
+          - {at: 0f, value: 1}
+          - {at: 48f, value: 4}
