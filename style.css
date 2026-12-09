@@ -143,3 +143,7 @@ th, td { border: 1px solid var(--line); padding: 0.3rem 0.6rem; text-align: left
 .jobs .job p { margin: 0 0 6px; }
 .jobs .links a { margin-right: 12px; white-space: nowrap; }
 .hero-check { grid-column: 1 / -1; }
+
+blockquote { margin: 1rem 0; padding: 0 0 0 16px; border-left: 3px solid var(--line); color: var(--muted); }
+blockquote p { margin: 0; }
+.agent-line { color: var(--fg); }
