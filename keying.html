@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keying | dalcy</title>
+<meta name="description" content="Make part of a clip transparent by color or by brightness, and check that the key found something.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="name" href="index.html">dalcy</a>
+  <nav aria-label="Site">
+    <a href="index.html#features">Features</a>
+    <a href="index.html#start">Quick start</a>
+    <a href="credits.html">Credits</a>
+  </nav>
+</header>
+<main id="main">
+  <h1>Keying</h1>
+  <p class="lead">Make part of a clip transparent by color or by brightness, and check that the key found something.</p>
+
+  <p class="prose"><code>chroma_key</code> and <code>luma_key</code> are clip effects that make part of a clip's picture transparent, so the tracks below show through.
+  A key goes on a clip on an upper video track. The project below puts a green-screen shot of a man on an upper track over a shot of a soldier on a balcony.</p>
+  <pre><code>tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: balcony, media: balcony, in: 0f, out: 72f, audio: false}
+  - name: over
+    kind: video
+    clips:
+      - id: actor
+        media: actor
+        in: 0f
+        out: 72f
+        audio: false
+        effects:
+          - chroma_key: {color: "#3f9649", similarity: 0.06, softness: 0.02, spill: 0.5}</code></pre>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. The green-screen shot is from the film's original footage (<a href="https://media.xiph.org/tearsofsteel/tearsofsteel-footage-exr/">media.xiph.org</a>) and the other shot is from the film. Keyed and cut with dalcy.</p>
+    <video controls preload="none" width="1280" height="360" poster="media/keying/poster.jpg" src="media/keying/chroma-compare.mp4"></video>
+    <figcaption>Left, the green-screen shot as it was filmed: a grey-haired man in a patterned vest stands against a green screen, with a few small specks in the air and a dark panel at the lower right. Right, the same shot after <code>chroma_key</code> over the balcony shot: the man stands in front of a stone wall, a rope and a railing, with a soldier aiming a rifle at the right. This copy on the site has no sound.</figcaption>
+  </figure>
+  <p class="prose"><code>check</code> printed <code>chroma.dalcy.yaml: ok: 2 clips, 72 frames (3s) at 640x360, 24 fps</code>.</p>
+
+  <h2>Chroma key</h2>
+  <p class="prose"><code>chroma_key</code> clears the pixels that are near one color. The distance is measured in the picture's chroma alone, so a darker or lighter shade of the key color is cleared too and a dark pixel with no color is kept.</p>
+  <table>
+    <thead><tr><th>Field</th><th>Range</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>color</code></td><td><code>#RRGGBB</code>, required</td><td>none</td></tr>
+      <tr><td><code>similarity</code></td><td>0.01 to 0.5, how far from <code>color</code> a pixel is still cleared</td><td>0.1</td></tr>
+      <tr><td><code>softness</code></td><td>0 to 0.5, the width of the ramp from cleared to kept</td><td>0.05</td></tr>
+      <tr><td><code>spill</code></td><td>0 to 1, how much of the key color's cast to take out of the kept pixels</td><td>0</td></tr>
+    </tbody>
+  </table>
+  <p class="prose"><code>spill</code> needs a key color that is mainly green or blue. A default applies only to a field that is left out.</p>
+
+  <h2>Luma key</h2>
+  <p class="prose"><code>luma_key</code> clears the pixels whose brightness is near <code>luma</code>, where 0 is the black and 1 the white of the source, whether the file is coded in limited or full range. <code>luma: 1</code> clears the highlights of a shot and <code>luma: 0</code> the shadows. Here the balcony shot is on the upper track over the green-screen shot, and its pale sky is keyed:</p>
+  <pre><code>  - name: over
+    kind: video
+    clips:
+      - id: balcony
+        media: balcony
+        in: 0f
+        out: 72f
+        audio: false
+        effects:
+          - luma_key: {luma: 1, tolerance: 0.3, softness: 0.1}</code></pre>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. The green-screen shot is from the film's original footage (<a href="https://media.xiph.org/tearsofsteel/tearsofsteel-footage-exr/">media.xiph.org</a>) and the other shot is from the film. Keyed and cut with dalcy.</p>
+    <img src="media/keying/luma-1s.png" width="640" height="360" alt="The balcony shot with its pale sky replaced by bright green, and the candle flame and the paper at the lower left also replaced. The wall, the rope, the railing and the soldier are as before.">
+    <figcaption>The frame at 1 s, written by <code>dalcy still --at 1s</code>. The sky, the railing against it, the candle flames and a sheet of paper let the green shot show through, because they are bright.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>Field</th><th>Range</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>luma</code></td><td>0 to 1, required</td><td>none</td></tr>
+      <tr><td><code>tolerance</code></td><td>0 to 1, how far from <code>luma</code> a pixel is still cleared</td><td>0.1</td></tr>
+      <tr><td><code>softness</code></td><td>0 to 1, the width of the ramp past the tolerance</td><td>0.05</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Check that the key found something</h2>
+  <p class="prose"><code>verify</code> has a <code>key_coverage</code> check. It measures how much of the picture the key clears at the first, middle and last frame the program still shows. It warns below 2%, because the key found nothing, and above 98%, because the key removed the shot. It only warns. The commands were:</p>
+  <pre><code>dalcy verify -p chroma.dalcy.yaml --json chroma.mp4
+dalcy verify -p luma.dalcy.yaml --json luma.mp4
+dalcy verify -p wrong.dalcy.yaml --json wrong.mp4</code></pre>
+  <p class="prose">The <code>key_coverage</code> lines of the chroma key and the luma key:</p>
+  <pre><code>pass  key_coverage: every key clears between 2% and 98% of the picture
+pass  key_coverage: every key clears between 2% and 98% of the picture</code></pre>
+  <p class="prose">A key color that is not in the picture shows what the warning is for. This clip keys magenta, <code>#ff00ff</code>, from the same shot:</p>
+  <pre><code>        effects:
+          - chroma_key: {color: "#ff00ff", similarity: 0.06, softness: 0.02}</code></pre>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. The green-screen shot is from the film's original footage (<a href="https://media.xiph.org/tearsofsteel/tearsofsteel-footage-exr/">media.xiph.org</a>) and the other shot is from the film. Keyed and cut with dalcy.</p>
+    <img src="media/keying/wrong-1s.png" width="640" height="360" alt="The green-screen shot as it was filmed, with the man in front of the green screen. Nothing is cleared, and the balcony shows only in a thin strip at the top edge.">
+    <figcaption>The frame at 1 s. The key cleared nothing, so the green-screen shot looks as it did before.</figcaption>
+  </figure>
+  <p class="prose">The <code>key_coverage</code> line of that key:</p>
+  <pre><code>warn  key_coverage: clip actor clears 0%, 0%, 0% of the picture at its first, middle and last frame; a key should clear part of the picture, between 2% and 98%</code></pre>
+
+  <h2>What to know</h2>
+  <ul class="prose">
+    <li>The key values are constants. A list of keyframes or an explicit <code>null</code> is refused.</li>
+    <li>A key works with constant speed and speed ramps. A transition on a keyed clip blends its transparency.</li>
+    <li>The key acts on the clip's fitted picture, before the bars and the grades, so the grades, <code>transform</code>, <code>opacity</code> and fades act on the picture that is left.</li>
+    <li>The source must be YUV, with its color matrix tagged <code>smpte170m</code>, <code>bt470bg</code> or <code>bt709</code> and its range tagged <code>tv</code> or <code>pc</code>. A BT.2020 or untagged file is refused, so tag files when you encode them. <code>probe</code> shows the tags.</li>
+  </ul>
+  <p class="prose"><code>check</code> refuses a key on:</p>
+  <ul class="prose">
+    <li>a clip on the first video track, because nothing is below it;</li>
+    <li>an image, text or color clip, or an audio track;</li>
+    <li>a file with an alpha channel;</li>
+    <li>a clip that also has <code>stabilize</code> or a masked grade;</li>
+    <li>a clip that already has a key, because a clip takes one key;</li>
+    <li>a <code>layer.add</code> operation, which takes no key.</li>
+  </ul>
+  <p class="prose"><code>spill</code> is refused when the key color is neither mainly green nor mainly blue.</p>
+
+  <h2>The commands</h2>
+  <pre><code>dalcy check -p plate.dalcy.yaml
+dalcy render -p plate.dalcy.yaml --json
+dalcy check -p chroma.dalcy.yaml
+dalcy render -p chroma.dalcy.yaml --json
+dalcy check -p wrong.dalcy.yaml
+dalcy render -p wrong.dalcy.yaml --json
+dalcy check -p luma.dalcy.yaml
+dalcy render -p luma.dalcy.yaml --json</code></pre>
+  <nav class="pager" aria-label="Feature pages"><a href="japanese-captions.html">&larr; Japanese captions</a><a href="index.html#features">All features</a><span></span></nav>
+  <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>
+</main>
+<footer class="site">dalcy website. No scripts, no tracking, no external fonts.</footer>
+</body>
+</html>

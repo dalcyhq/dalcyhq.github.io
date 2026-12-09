@@ -88,7 +88,7 @@ tracks:
   {"op": "range.cut", "from": "84f", "to": "99f"},
   {"op": "range.cut", "from": "0f", "to": "12f"}
 ]</code></pre>
-  <p class="prose">Save the list above as <code>ops.json</code> in the project folder, then run:</p>
+  <p class="prose">Save the list above as <code>ops.json</code> in the project folder, then run the commands below. The revision after <code>--base</code> and the plan ID after <code>--plan</code> are the ones from this page's run. With other footage, use the revision that <code>check --json</code> prints and the plan ID that <code>edit plan</code> reports.</p>
   <pre><code>dalcy check --json
 dalcy edit plan --base 06a168ab499c64078c1e96ef3cc3ac8dbb3c871ab954556d424d891f8f95f7c0 --ops ops.json --json
 dalcy edit apply --plan f710d472d200c470 --json</code></pre>

@@ -1,0 +1,17 @@
+dalcy: 1
+
+output:
+  file: plate.mp4
+  size: 640x360
+  fps: 24
+  video: {codec: h264, crf: 28, preset: slow}
+
+media:
+  balcony: media/balcony.mp4
+  actor: media/actor.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: actor, media: actor, in: 0f, out: 72f, audio: false}
