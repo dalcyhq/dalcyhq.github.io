@@ -15,7 +15,8 @@ For every .html file under the repository (outside .git, .worktrees, .tmp, tools
     (class "credit") comes before the media and holds a link to a creativecommons.org license.
 Every top-level page other than index.html must be linked from index.html.
 Every page links the favicon and the apple-touch icon (FAVICON, TOUCH_ICON) from its head, and its <header class="site">
-holds the logo: one <img> (LOGO_SRC, an alt attribute (empty is right, since the name text sits beside it), numeric width and height) inside the <a class="name"> link.
+holds the logo: one <img> (LOGO_SRC, an alt attribute (empty is right, since the name text sits beside it), numeric width and height) inside the <a class="name" href="index.html"> link.
+The icon links count only inside <head>.
 That header image is the only <img> that needs no credit.
 Every page has exactly one parsed <footer> element (a commented-out one is not an element), and it has exactly the form
 in FOOTER_LINKS: class "site" and no other attribute, holding one <nav aria-label="Footer"> of those links in that order.
@@ -77,6 +78,7 @@ FOOTER_CLASS = "site"
 FAVICON = "logo/favicon-32.png"
 TOUCH_ICON = "logo/apple-touch-icon.png"
 LOGO_SRC = "logo/dalcy-logo-256.png"
+HOME_HREF = "index.html"
 FOOTER_TOKENS = [("<", "nav", (("aria-label", "Footer"),))]
 for _href, _text in FOOTER_LINKS:
     FOOTER_TOKENS += [("<", "a", (("href", _href),)), _text, (">", "a")]
@@ -105,9 +107,10 @@ class Page(HTMLParser):
         self.footers = []      # every parsed <footer>: (class attribute, its content as tokens); comments are not parsed
         self.foot = None       # tokens of the open <footer>
         self.in_header = False   # inside <header class="site">
-        self.in_name = False     # inside <a class="name"> of that header
-        self.header_imgs = []    # every <img> in the header: (inside the name link, attributes)
-        self.icons = []          # every <link> whose rel has "icon" in it: (rel tokens, href)
+        self.in_name = None      # attributes of the open <a class="name"> of that header, else None
+        self.in_head = False     # inside <head>
+        self.header_imgs = []    # every <img> in the header: (attributes of the name link it is in or None, attributes)
+        self.icons = []          # every <link> whose rel has "icon" in it: (rel tokens, href, inside <head>)
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -116,14 +119,16 @@ class Page(HTMLParser):
         if tag == "footer":
             self.foot = []
             self.footers.append((attrs, self.foot))
+        if tag == "head":
+            self.in_head = True
         if tag == "header" and "site" in (a.get("class") or "").split():
             self.in_header = True
         if self.in_header and tag == "a" and "name" in (a.get("class") or "").split():
-            self.in_name = True
+            self.in_name = a
         if self.in_header and tag == "img":
             self.header_imgs.append((self.in_name, a))
         if tag == "link" and any("icon" in r for r in (a.get("rel") or "").lower().split()):
-            self.icons.append((tuple((a.get("rel") or "").lower().split()), (a.get("href") or "").strip()))
+            self.icons.append((tuple((a.get("rel") or "").lower().split()), (a.get("href") or "").strip(), self.in_head))
         if tag == "html":
             self.page_lang = (a.get("lang") or "").lower()
         lang = (a.get("lang") or (self.langs[-1][1] if self.langs else self.page_lang)).lower()
@@ -190,10 +195,12 @@ class Page(HTMLParser):
             err(f"{self.path}: has a style attribute")
 
     def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
         if tag == "header":
             self.in_header = False
         if tag == "a":
-            self.in_name = False
+            self.in_name = None
         if tag == "footer":
             self.foot = None
         elif self.foot is not None:
@@ -328,15 +335,15 @@ for p, pg in pages.items():
 
 for p, pg in pages.items():
     for rel, want in ((("icon",), FAVICON), (("apple-touch-icon",), TOUCH_ICON)):
-        if sum(1 for r, h in pg.icons if r == rel and h == want) != 1 or len(pg.icons) != 2:
-            err(f"{pg.path}: the head must hold exactly one <link rel=\"{rel[0]}\" href=\"{want}\"> and no other icon link")
+        if sum(1 for r, h, in_head in pg.icons if r == rel and h == want and in_head) != 1 or len(pg.icons) != 2:
+            err(f"{pg.path}: the <head> must hold exactly one <link rel=\"{rel[0]}\" href=\"{want}\"> and no other icon link anywhere")
     imgs = pg.header_imgs
     if len(imgs) != 1:
         err(f"{pg.path}: {len(imgs)} <img> elements in <header class=\"site\">, want 1 (the logo)")
     else:
         in_name, a = imgs[0]
-        if not in_name or a.get("src") != LOGO_SRC:
-            err(f"{pg.path}: the header logo must be <img src=\"{LOGO_SRC}\"> inside the <a class=\"name\"> link")
+        if in_name is None or in_name.get("href") != HOME_HREF or a.get("src") != LOGO_SRC:
+            err(f"{pg.path}: the header logo must be <img src=\"{LOGO_SRC}\"> inside the <a class=\"name\" href=\"{HOME_HREF}\"> link")
         if a.get("alt") is None:
             err(f"{pg.path}: the header logo has no alt attribute (use alt=\"\": the name text sits beside it)")
         if not ((a.get("width") or "").isdigit() and (a.get("height") or "").isdigit()):
