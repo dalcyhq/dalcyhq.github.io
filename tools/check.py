@@ -13,6 +13,7 @@ For every .html file under the repository (outside .git, .worktrees, .tmp, tools
     a failed probe is an error);
   - every <video> and <img> inside <main> or a card sits in a <figure> or <li> whose credit element
     (class "credit") comes before the media and holds a link to a creativecommons.org license.
+A .dalcy directory anywhere fails (dalcy's scratch files; /.dalcy/ is ignored by git).
 Files over 2 MB fail.
 """
 import os
@@ -214,6 +215,8 @@ for p in walk(".css"):
 
 for d, dirs, files in os.walk(ROOT):
     dirs[:] = [x for x in dirs if x not in SKIP and os.path.join(d, x) not in SKIP_PATHS]
+    if ".dalcy" in dirs:
+        err(f"{os.path.relpath(os.path.join(d, '.dalcy'), ROOT)}: dalcy scratch directory; delete it")
     for f in files:
         fp = os.path.join(d, f)
         if os.path.getsize(fp) > 2 * 1024 * 1024:

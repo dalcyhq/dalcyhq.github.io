@@ -58,7 +58,7 @@ tracks:
     kind: video
     clips:
       - {id: logo, media: logo, length: 9s}
-  - name: music                 # an audio track, mixed with the sound of the video clips
+  - name: music                 # an audio track, mixed with the sound of any video clip that plays sound
     kind: audio
     clips:
       - {id: music, media: music, in: 10s, out: 19s, volume: -14dB}</code></pre>
@@ -67,8 +67,8 @@ tracks:
   <pre><code>dalcy check
 dalcy render</code></pre>
   <p class="prose">For this project <code>check</code> printed <code>ok: 5 clips, 216 frames (9s) at 960x400, 24 fps</code>.
-  The finished file has the same 216 frames. Each shot has <code>audio: false</code>, so the mix is the music alone. <code>dalcy measure</code> on it reports an integrated loudness of
-  -23.1 LUFS.</p>
+  The finished file has the same 216 frames. Each shot has <code>audio: false</code>, so the mix is the music alone. <code>dalcy measure</code> on the shipped clip reports an integrated loudness of
+  -36.8 LUFS.</p>
 
   <h2>What to know</h2>
   <ul class="prose">
