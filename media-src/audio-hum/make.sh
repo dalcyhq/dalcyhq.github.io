@@ -1,4 +1,4 @@
-set -eu
+set -euo pipefail
 cd "$WORK"
 # The source: the first 8 s of the interview with 60 Hz hum added by ffmpeg (sines at 60 and 120 Hz, amplitude 0.125
 # each), because the interview as recorded has none.
@@ -13,21 +13,22 @@ ffmpeg -hide_banner -loglevel error -y -f lavfi -i "color=c=gray:s=640x360:r=24:
 # Level of the sound in a narrow band (Q 10) around a frequency, with ffmpeg's band meter.
 band() { # file freq
   ffmpeg -hide_banner -nostats -i "$1" -vn -af "bandpass=f=$2:t=q:w=10,astats=measure_overall=RMS_level:measure_perchannel=none" -f null - 2>&1 |
-    awk '/RMS level dB/{print $NF; exit}'
+    awk '/RMS level dB/{print $NF; found=1; exit} END{exit !found}'
 }
 report() { # file label
   printf '%s' "$2"; for f in 60 120; do printf '  %s Hz %.1f dB' "$f" "$(band "$1" "$f")"; done; echo
 }
 level() { # file: overall RMS level in dB
   ffmpeg -hide_banner -nostats -i "$1" -vn -af astats=measure_overall=RMS_level:measure_perchannel=none -f null - 2>&1 |
-    awk '/RMS level dB/{printf "%.1f", $NF; exit}'
+    awk '/RMS level dB/{printf "%.1f", $NF; found=1; exit} END{exit !found}'
 }
 cp edit-hum.dalcy.yaml edit.dalcy.yaml
 {
 run check
 run render --json > render.json
 cp out.mp4 hum.mp4
-run verify --json out.mp4 > verify.json || true
+run verify --json out.mp4 > verify.json
+jq -e '.pass == true and ([.checks[] | select(.name=="hum" and .status=="pass")] | length) == 1' verify.json > /dev/null
 jq -r '.checks[] | select(.name=="hum") | "\(.status)  \(.name): \(.message)"' verify.json
 } | tee "$OUT/hum-run.txt"
 cp edit-nlm.dalcy.yaml edit.dalcy.yaml
