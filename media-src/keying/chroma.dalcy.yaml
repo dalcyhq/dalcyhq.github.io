@@ -1,0 +1,27 @@
+dalcy: 1
+
+output:
+  file: chroma.mp4
+  size: 640x360
+  fps: 24
+  video: {codec: h264, crf: 28, preset: slow}
+
+media:
+  balcony: media/balcony.mp4
+  actor: media/actor.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: balcony, media: balcony, in: 0f, out: 72f, audio: false}
+  - name: over
+    kind: video
+    clips:
+      - id: actor
+        media: actor
+        in: 0f
+        out: 72f
+        audio: false
+        effects:
+          - chroma_key: {color: "#3f9649", similarity: 0.06, softness: 0.02, spill: 0.5}

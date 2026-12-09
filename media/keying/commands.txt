@@ -1,0 +1,13 @@
+dalcy check -p plate.dalcy.yaml
+dalcy render -p plate.dalcy.yaml --json
+dalcy check -p chroma.dalcy.yaml
+dalcy render -p chroma.dalcy.yaml --json
+dalcy check -p wrong.dalcy.yaml
+dalcy render -p wrong.dalcy.yaml --json
+dalcy check -p luma.dalcy.yaml
+dalcy render -p luma.dalcy.yaml --json
+dalcy still --at 1s -p luma.dalcy.yaml --json
+dalcy still --at 1s -p wrong.dalcy.yaml --json
+dalcy verify -p chroma.dalcy.yaml --json chroma.mp4
+dalcy verify -p luma.dalcy.yaml --json luma.mp4
+dalcy verify -p wrong.dalcy.yaml --json wrong.mp4

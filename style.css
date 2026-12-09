@@ -106,3 +106,6 @@ footer.site { color: var(--muted); font-size: 0.9rem; padding-top: 24px; padding
 @media (min-width: 640px) { .pair-grid { grid-template-columns: 1fr 1fr; } }
 .pair-grid img { max-width: 100%; height: auto; border: 1px solid var(--line); }
 .pair-grid p { color: var(--muted); font-size: 0.95rem; margin: 4px 0 0; }
+
+table { border-collapse: collapse; margin: 1rem 0; display: block; overflow-x: auto; max-width: 100%; }
+th, td { border: 1px solid var(--line); padding: 0.3rem 0.6rem; text-align: left; vertical-align: top; }

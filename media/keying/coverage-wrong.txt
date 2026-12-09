@@ -1,0 +1,1 @@
+warn  key_coverage: clip actor clears 0%, 0%, 0% of the picture at its first, middle and last frame; a key should clear part of the picture, between 2% and 98%
