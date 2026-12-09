@@ -1,0 +1,1 @@
+tall.dalcy.yaml: ok: 1 clips, 96 frames (4s) at 200x1000, 24 fps

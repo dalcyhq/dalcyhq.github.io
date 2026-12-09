@@ -1,0 +1,19 @@
+version: 1
+
+output:
+  file: h265.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h265, hardware: nvenc}
+
+media:
+  ship: media/ship.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: shot
+        media: ship
+        in: 0s
+        out: 4s

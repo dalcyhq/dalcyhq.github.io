@@ -1,0 +1,11 @@
+./h265.mp4: 96 frames in 1.3s
+./.dalcy/graph.txt
+pass video_length: picture is 4.000s; the timeline is 4.000s
+pass audio_length: sound is 4.000s; the timeline's mix is 4.000s
+pass frame_count: 96 frames; the timeline has 96
+pass format: file is 960x400 24 fps hevc, aac 48000 Hz 2 ch; output says 960x400 24 fps hevc, aac 48000 Hz 2 ch
+pass container: file is "mov,mp4,m4a,3gp,3g2,mj2"; .mp4 should be "mov,mp4,m4a,3gp,3g2,mj2"
+pass codec_tag: video tag is "hvc1"; h265 in MP4 needs "hvc1" to play in QuickTime and Safari
+pass black: no black picture of 0.5s or more under a clip
+pass silence: no silence where a source has sound
+pass cuts: a cut is seen at every change of media that was checked

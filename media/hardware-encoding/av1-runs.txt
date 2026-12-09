@@ -1,0 +1,14 @@
+date: 2026-12-09T21:32:47Z
+gpu, driver: NVIDIA GeForce RTX 4070 SUPER, 610.88
+kernel: 6.6.87.2-microsoft-standard-WSL2
+ffmpeg version n9.1-16-gc287508-whisper-20261209 Copyright (c) 2000-2026 the FFmpeg developers
+run 1: ffmpeg one-frame av1_nvenc encode exit 0
+run 1: dalcy check -p av1.dalcy.yaml exit 0
+run 2: ffmpeg one-frame av1_nvenc encode exit 0
+run 2: dalcy check -p av1.dalcy.yaml exit 0
+run 3: ffmpeg one-frame av1_nvenc encode exit 0
+run 3: dalcy check -p av1.dalcy.yaml exit 0
+run 4: ffmpeg one-frame av1_nvenc encode exit 0
+run 4: dalcy check -p av1.dalcy.yaml exit 0
+run 5: ffmpeg one-frame av1_nvenc encode exit 0
+run 5: dalcy check -p av1.dalcy.yaml exit 0

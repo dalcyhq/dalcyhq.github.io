@@ -1,0 +1,1 @@
+bad-name.dalcy.yaml:7:34: error: output.video.hardware: hardware encoder "vaapi" is not supported; use nvenc

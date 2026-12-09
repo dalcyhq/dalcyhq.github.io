@@ -1,0 +1,1 @@
+dalcy: --chunks cannot be used with output.video.hardware: parts encoded by h264_nvenc are not shown to join exactly; render in one pass or remove hardware
