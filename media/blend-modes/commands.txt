@@ -1,0 +1,15 @@
+dalcy check
+dalcy render --json
+dalcy still --at 1s --json
+dalcy still --at 3s --json
+dalcy still --at 5s --json
+dalcy still --at 7s --json
+dalcy still --at 9s --json
+dalcy still --at 11s --json
+dalcy verify --json out.mp4
+dalcy render -p weak.dalcy.yaml --json
+dalcy verify -p weak.dalcy.yaml --json weak.mp4
+dalcy check -p bad-mode.dalcy.yaml
+dalcy check -p normal-first.dalcy.yaml
+dalcy check -p bad-first.dalcy.yaml
+dalcy export otio -o out.otio

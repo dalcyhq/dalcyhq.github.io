@@ -1,0 +1,1 @@
+bad-mode.dalcy.yaml:25:12: error: tracks[1].blend: blend "colorize" is not supported; use normal, add, multiply, screen, overlay, softlight, hardlight, difference, exclusion, darken, lighten, dodge, burn, linearlight, vividlight, subtract, divide
