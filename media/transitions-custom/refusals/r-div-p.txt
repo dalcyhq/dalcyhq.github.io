@@ -1,0 +1,1 @@
+r-div-p.dalcy.yaml:22:54: error: tracks[0].clips[1].transition.expr: column 4: a divisor must be W, H or a number of at least 1, so that the formula cannot divide by zero

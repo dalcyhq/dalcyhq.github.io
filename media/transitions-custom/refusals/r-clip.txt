@@ -1,0 +1,1 @@
+r-clip.dalcy.yaml:22:54: error: tracks[0].clips[1].transition.expr: column 5: "clip" is not a function a formula may call; use if, gt, gte, lt, lte, eq, between, min, max, abs, floor, ceil, round, trunc, lerp, sin, cos, hypot

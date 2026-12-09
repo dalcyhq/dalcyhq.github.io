@@ -1,0 +1,1 @@
+r-onkind.dalcy.yaml:22:56: error: tracks[0].clips[1].transition.expr: only the `custom` kind takes `expr`

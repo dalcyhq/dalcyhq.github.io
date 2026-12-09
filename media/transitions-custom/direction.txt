@@ -1,0 +1,7 @@
+y frame 18: min 98 max 98 row 0: 0=98 63=98
+y frame 19: min 220 max 220 row 0: 0=220 63=220
+y frame 20: min 180 max 180 row 0: 0=180 63=180
+y frame 21: min 140 max 140 row 0: 0=140 63=140
+y frame 22: min 99 max 99 row 0: 0=99 63=99
+y frame 23: min 59 max 59 row 0: 0=59 63=59
+y frame 24: min 181 max 181 row 0: 0=181 63=181

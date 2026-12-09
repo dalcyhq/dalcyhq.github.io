@@ -1,0 +1,1 @@
+r-dot.dalcy.yaml:22:54: error: tracks[0].clips[1].transition.expr: column 1: unexpected '.'; a formula has numbers, X Y W H P PLANE A B, the functions if, gt, gte, lt, lte, eq, between, min, max, abs, floor, ceil, round, trunc, lerp, sin, cos, hypot, and + - * / and brackets

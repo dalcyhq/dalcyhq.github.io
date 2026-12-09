@@ -1,0 +1,1 @@
+r-trail.dalcy.yaml:22:54: error: tracks[0].clips[1].transition.expr: column 3: unexpected 'B'

@@ -1,0 +1,1 @@
+reveal.dalcy.yaml: ok: 2 clips, 132 frames (5.5s) at 960x400, 24 fps

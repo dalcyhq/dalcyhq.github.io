@@ -1,0 +1,30 @@
+X
+y frame 21: min 0 max 63 row 0: 0=0 1=1 2=2 3=3 62=62 63=63
+u frame 21: min 0 max 62 row 0: 0=0 1=2 2=4 3=6 30=60 31=62
+Y
+y frame 21: min 0 max 47 row 5: 0=5
+u frame 21: min 1 max 47 row 5: 0=10
+W
+y frame 21: min 64 max 64 row 0: 0=64
+u frame 21: min 64 max 64 row 0: 0=64
+H
+y frame 21: min 48 max 48 row 0: 0=48
+u frame 21: min 48 max 48 row 0: 0=48
+PLANE*50
+y frame 21: min 0 max 0 row 0: 0=0
+u frame 21: min 50 max 50 row 0: 0=50
+v frame 21: min 100 max 100 row 0: 0=100
+X/W*255
+y frame 21: min 0 max 251 row 0: 0=0 16=63 32=127 48=191 63=251
+u frame 21: min 0 max 247 row 0: 0=0 8=63 16=127 24=191 31=247
+Y/H*255, rows 0 12 24 36 47 (luma) and 0 6 12 18 23 (colour) in column 0
+y frame 21: min 0 max 249 row 0: 0=0
+y frame 21: min 0 max 249 row 12: 0=63
+y frame 21: min 0 max 249 row 24: 0=127
+y frame 21: min 0 max 249 row 36: 0=191
+y frame 21: min 0 max 249 row 47: 0=249
+u frame 21: min 3 max 247 row 0: 0=3
+u frame 21: min 3 max 247 row 6: 0=66
+u frame 21: min 3 max 247 row 12: 0=130
+u frame 21: min 3 max 247 row 18: 0=193
+u frame 21: min 3 max 247 row 23: 0=247

@@ -1,0 +1,1 @@
+r-var.dalcy.yaml:22:54: error: tracks[0].clips[1].transition.expr: column 4: "Z" is not a variable; use X, Y, W, H, P, PLANE, A, B

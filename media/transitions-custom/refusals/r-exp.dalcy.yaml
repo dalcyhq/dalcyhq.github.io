@@ -1,0 +1,22 @@
+version: 1
+
+output:
+  file: r-exp.mp4
+  size: 64x48
+  fps: 24
+  video: {codec: h264, crf: 0, preset: ultrafast}
+
+media:
+  a: solid-a.mp4
+  b: solid-b.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: a, media: a, in: 0s, out: 1s}
+      - id: b
+        media: b
+        in: 0s
+        out: 1s
+        transition: {kind: custom, length: 5f, expr: "A*1e3"}

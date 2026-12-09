@@ -1,0 +1,12 @@
+if(eq(PLANE,0),A*3,A)
+y frame 18: min 98 max 98 row 0: 0=98 63=98
+y frame 19: min 255 max 255 row 0: 0=255 63=255
+y frame 21: min 255 max 255 row 0: 0=255 63=255
+y frame 23: min 255 max 255 row 0: 0=255 63=255
+y frame 24: min 181 max 181 row 0: 0=181 63=181
+A-B
+y frame 18: min 98 max 98 row 0: 0=98 63=98
+y frame 19: min 0 max 0 row 0: 0=0 63=0
+y frame 21: min 0 max 0 row 0: 0=0 63=0
+y frame 23: min 0 max 0 row 0: 0=0 63=0
+y frame 24: min 181 max 181 row 0: 0=181 63=181
