@@ -4,8 +4,11 @@
   "size": "960x400",
   "fps": 24,
   "video_codec": "h264",
+  "video_tag": "avc1",
+  "container": "mov,mp4,m4a,3gp,3g2,mj2",
   "audio_codec": "aac",
   "sample_rate": 48000,
+  "channels": 2,
   "audio_duration_s": 9,
   "loudness": {
     "integrated_lufs": -23.3,

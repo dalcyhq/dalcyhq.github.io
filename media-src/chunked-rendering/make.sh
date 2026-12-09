@@ -20,8 +20,8 @@ grep -q 'picture hashes identical: yes' "$OUT/identity.txt" && grep -q 'sound id
 run render --chunks 3 --jobs 2 --report --json > render.json
 run verify --json out.mp4 > verify.json
 jq -r '.checks[] | "\(.status)  \(.name): \(.detail // .message)"' verify.json > "$OUT/verify.txt"
-[ "$(jq '.checks | length' verify.json)" = 7 ] && [ "$(jq '[.checks[] | select(.status == "pass")] | length' verify.json)" = 7 ] \
-  || { echo "verify must give exactly 7 checks, all pass" >&2; exit 1; }
+[ "$(jq '.checks | length' verify.json)" = 8 ] && [ "$(jq '[.checks[] | select(.status == "pass")] | length' verify.json)" = 8 ] \
+  || { echo "verify must give exactly 8 checks, all pass" >&2; exit 1; }
 ffmpeg -hide_banner -loglevel error -y -i out.mp4 -c copy -an "$OUT/cut.mp4"   # the site copy has no sound track
 ffmpeg -hide_banner -loglevel error -y -ss 5 -i out.mp4 -frames:v 1 -q:v 4 "$OUT/poster.jpg"
 # The contact sheet the chunked render wrote.

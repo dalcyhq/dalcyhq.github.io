@@ -20,7 +20,12 @@
     {
       "name": "format",
       "status": "pass",
-      "message": "file is 960x400 24 fps h264, aac 48000 Hz; output says 960x400 24 fps h264, aac 48000 Hz"
+      "message": "file is 960x400 24 fps h264, aac 48000 Hz 2 ch; output says 960x400 24 fps h264, aac 48000 Hz 2 ch"
+    },
+    {
+      "name": "container",
+      "status": "pass",
+      "message": "file is \"mov,mp4,m4a,3gp,3g2,mj2\"; .mp4 should be \"mov,mp4,m4a,3gp,3g2,mj2\""
     },
     {
       "name": "black",
@@ -44,8 +49,11 @@
     "size": "960x400",
     "fps": 24,
     "video_codec": "h264",
+    "video_tag": "avc1",
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
     "audio_codec": "aac",
     "sample_rate": 48000,
+    "channels": 2,
     "audio_duration_s": 9,
     "loudness": {
       "integrated_lufs": -23.3,

@@ -1,0 +1,12 @@
+dalcy check
+dalcy render -p h264.dalcy.yaml --json
+dalcy render -p h265.dalcy.yaml --json
+dalcy render -p av1.dalcy.yaml --json
+dalcy render -p vp9.dalcy.yaml --json
+dalcy render -p mkv.dalcy.yaml --json
+dalcy render -p h265-chunks.dalcy.yaml --chunks 2 --json
+dalcy check -p opus-44100.dalcy.yaml
+dalcy check -p webm-h264.dalcy.yaml
+dalcy check -p h265-crf.dalcy.yaml
+dalcy render -p av1.dalcy.yaml --chunks 2
+dalcy verify -p hev1.dalcy.yaml --json hev1.mp4
