@@ -64,7 +64,7 @@ commands	every command with its flags</code></pre>
     <li><code>checks</code> lists every check that <code>verify</code> runs with the status a problem gives it, then
     says how to compare the contact sheet with the request. The <code>hum</code> check on its list runs only for a clip
     with the <code>hum</code> effect (<a href="audio-finishing.html#hum">Audio finishing</a>), <code>compress</code> only for a clip with <code>compress</code> (<a href="audio-finishing.html#compress">Audio finishing</a>), and <code>grade_effect</code>
-    only for a <code>balance</code> or <code>vignette</code> (<a href="balance-vignette.html">Balance and vignette</a>), <code>noise</code> only for a clip with <code>video_denoise</code> (<a href="video-denoise.html">Video noise reduction</a>), <code>sharpness</code> only for a clip of a video file with <code>blur</code> or <code>sharpen</code> (<a href="blur-sharpen.html">Blur and sharpen</a>), <code>blend</code> only for a track with <code>blend</code> (<a href="blend-modes.html">Blend modes</a>), <code>window_motion</code> only for a clip whose <code>mask</code> or <code>shape_mask</code> window has keys (<a href="window-keys.html">Moving windows</a>, <a href="shape-mask.html">Shape mask</a>), and <code>codec_tag</code> only for <code>h265</code> in a <code>.mp4</code> file (<a href="delivery-codecs.html">Delivery codecs</a>).</li>
+    only for a <code>balance</code> or <code>vignette</code> (<a href="balance-vignette.html">Balance and vignette</a>), <code>noise</code> only for a clip with <code>video_denoise</code> (<a href="video-denoise.html">Video noise reduction</a>), <code>sharpness</code> only for a clip of a video file with <code>blur</code> or <code>sharpen</code> (<a href="blur-sharpen.html">Blur and sharpen</a>), <code>blend</code> only for a track with <code>blend</code> (<a href="blend-modes.html">Blend modes</a>), <code>window_motion</code> only for a clip whose <code>mask</code> or <code>shape_mask</code> window has keys (<a href="window-keys.html">Moving windows</a>, <a href="shape-mask.html">Shape mask</a>), and <code>codec_tag</code> only for <code>h265</code> in a <code>.mp4</code> file (<a href="delivery-codecs.html">Delivery codecs</a>). The topic also has a section on the <code>sound</code> command, which draws pictures of a span of sound and is not a check (<a href="sound-pictures.html">Sound pictures</a>).</li>
     <li><code>commands</code> lists every command with its flags and exit codes.</li>
   </ul>
 
@@ -94,7 +94,7 @@ command with its flags and exit codes. The `project` topic lists every field.
 To change a project that exists, use `dalcy edit plan`, look at the candidate with the same commands, then use
 `dalcy edit apply`.
 
-Other commands: `dalcy graph`, `dalcy scope`, `dalcy measure`, `dalcy verify`, `dalcy captions`, `dalcy captions import`
+Other commands: `dalcy graph`, `dalcy scope`, `dalcy sound`, `dalcy measure`, `dalcy verify`, `dalcy captions`, `dalcy captions import`
 and `dalcy export`.</code></pre>
   <p class="prose">Two of its steps are the ones the <a href="agents.html">agent page</a> relies on. After every
   render made with <code>--report</code> the agent reads <code>&lt;out&gt;.verify.json</code> and opens

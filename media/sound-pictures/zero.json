@@ -1,0 +1,24 @@
+{
+  "source": "zero.wav",
+  "from_s": 1,
+  "to_s": 3,
+  "top_hz": 8000,
+  "waveform": "./.dalcy/preview/sound-zero.wav-1-3-wave.png",
+  "spectrum": "./.dalcy/preview/sound-zero.wav-1-3-top8000-spectrum.png",
+  "scale": "dBFS",
+  "measured": false,
+  "channels": [
+    {
+      "channel": 1,
+      "peak_dbfs": null,
+      "rms_dbfs": null
+    },
+    {
+      "channel": 2,
+      "peak_dbfs": null,
+      "rms_dbfs": null
+    }
+  ],
+  "summary": "not measured: the span 1s-3s of zero.wav is silent (peak at or under -90 dBFS in every channel)",
+  "diagnostics": []
+}
