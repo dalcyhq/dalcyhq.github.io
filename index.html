@@ -61,12 +61,12 @@ edit.dalcy.yaml: ok: 3 clips, 216 frames (9s) at 960x400, 24 fps</code></pre>
     <li><strong>Write the edit.</strong> A YAML file names the media, the clips and the output. Start from a folder of
     footage with <code>init</code>, or change a project with a list of operations.
     (<a href="three-cut-edit.html">Three-cut edit</a>, <a href="project-setup.html">project setup</a>)</li>
-    <li><strong>Check it.</strong> <code>check</code> reports every problem with its place in the file. An unknown
-    field is an error. (<a href="three-cut-edit.html">Three-cut edit</a>)</li>
+    <li><strong>Check it.</strong> <code>check</code> loads the file and reports problems with their place in the file
+    where it can. An unknown field is an error. (<a href="three-cut-edit.html">Three-cut edit</a>)</li>
     <li><strong>Look at it.</strong> One frame, a contact sheet, a short draft, or a scope, without a full
     render. (<a href="eyes.html">Eyes</a>)</li>
     <li><strong>Render and verify.</strong> <code>render</code> writes the video, a contact sheet and a verify file
-    with pass or fail for each check. (<a href="checks.html">Checks</a>)</li>
+    with pass or fail for each check and any warnings. (<a href="checks.html">Checks</a>)</li>
   </ol>
 
   <h2 id="features">What dalcy can do</h2>
@@ -88,7 +88,7 @@ edit.dalcy.yaml: ok: 3 clips, 216 frames (9s) at 960x400, 24 fps</code></pre>
       <p class="links"><a href="eyes.html">Eyes</a> <a href="checks.html">Checks</a>
       <a href="footage-understanding.html">Footage understanding</a></p></div></li>
     <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
-      <img src="media/keying/poster.jpg" width="960" height="400" alt="A green-screen shot beside the same shot keyed over a balcony" loading="lazy">
+      <img class="whole" src="media/keying/poster.jpg" width="960" height="400" alt="A green-screen shot beside the same shot keyed over a balcony" loading="lazy">
       <div class="job"><h3><a href="features.html#picture">Picture</a></h3>
       <p>Grade a shot and title it, limit a grade with masks, key out a color or a brightness, and remove camera
       shake.</p>
@@ -110,7 +110,7 @@ edit.dalcy.yaml: ok: 3 clips, 216 frames (9s) at 960x400, 24 fps</code></pre>
 
   <h2 id="agents">For agent builders</h2>
   <ul class="prose">
-    <li>Every command takes <code>--json</code> and prints its result as JSON.</li>
+    <li>Every command in dalcy's usage list takes <code>--json</code> and prints its result as JSON.</li>
     <li><code>edit plan</code> takes a JSON list of operations and the project revision they were written for, checks
     the result, and keeps it as a plan without changing the project file. <code>edit apply</code> writes the plan to
     the project. (<a href="project-setup.html">Project setup</a>)</li>

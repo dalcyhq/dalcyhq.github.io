@@ -141,3 +141,4 @@ th, td { border: 1px solid var(--line); padding: 0.3rem 0.6rem; text-align: left
 .jobs .job p { margin: 0 0 6px; }
 .jobs .links a { margin-right: 12px; white-space: nowrap; }
 .hero-check { grid-column: 1 / -1; }
+.grid img.whole, .jobs img.whole { object-fit: contain; background: #000; }
