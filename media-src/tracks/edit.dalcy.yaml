@@ -1,0 +1,30 @@
+dalcy: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  ship: media/ship.mp4
+  celia: media/celia.mp4
+  thom: media/thom.mp4
+  logo: logo.png                # a 960x400 transparent picture with the logo in the corner
+  music: media/music.mp3
+
+tracks:
+  - name: main                  # the first video track is the bottom layer
+    kind: video
+    clips:
+      - {id: ship, media: ship, in: 0.5s, out: 3.5s, audio: false}
+      - {id: celia, media: celia, in: 1s, out: 4s, audio: false}
+      - {id: thom, media: thom, in: 2s, out: 5s, audio: false}
+  - name: logo                  # later video tracks sit on top; gaps are transparent
+    kind: video
+    clips:
+      - {id: logo, media: logo, length: 9s}
+  - name: music                 # an audio track, mixed with the sound of the video clips
+    kind: audio
+    clips:
+      - {id: music, media: music, in: 10s, out: 19s, volume: -14dB}
