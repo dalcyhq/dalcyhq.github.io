@@ -34,3 +34,9 @@ status=0
 run check -p bad.dalcy.yaml > bad-check.txt 2>&1 || status=$?
 [ "$status" -eq 1 ] || { echo "check of bad.dalcy.yaml exited $status, want 1" >&2; exit 1; }
 cp bad-check.txt "$OUT/bad-check.txt"
+# The even size on its own: the amount is valid (3), so check reaches the size. Exit code 1 again.
+sed -e 's/amount: 3, size: 7/amount: 3, size: 8/' edit.dalcy.yaml > bad-size.dalcy.yaml
+status=0
+run check -p bad-size.dalcy.yaml > bad-size-check.txt 2>&1 || status=$?
+[ "$status" -eq 1 ] || { echo "check of bad-size.dalcy.yaml exited $status, want 1" >&2; exit 1; }
+cp bad-size-check.txt "$OUT/bad-size-check.txt"

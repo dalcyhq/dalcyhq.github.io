@@ -104,7 +104,7 @@ tracks:
   <figure class="pair">
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
     <div class="pair-grid">
-      <div><img src="media/blur-sharpen/plain.png" width="960" height="400" alt="A man in a dark jacket looks at the back of a woman's head; green trees and a canal behind them, all sharp" loading="lazy"><p>No effect, at 1 s. The frame as it was filmed.</p></div>
+      <div><img src="media/blur-sharpen/plain.png" width="960" height="400" alt="A man in a dark jacket looks at the back of a woman's head; trees and a canal behind them, the background already soft" loading="lazy"><p>No effect, at 1 s. The shot fitted to 960 by 400 pixels, with the background already soft.</p></div>
       <div><img src="media/blur-sharpen/blur.png" width="960" height="400" alt="The same frame, soft all over: the faces, the trees and the jacket are smeared" loading="lazy"><p><code>blur: {radius: 8}</code>, at 3 s. Nothing in the frame has a clear edge.</p></div>
     </div>
   </figure>
@@ -126,8 +126,8 @@ tracks:
   amount of 1. It is constant, because the <code>unsharp</code> filter takes no commands, so it has no keyframes.</p>
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
-    <img src="media/blur-sharpen/sharpen.png" width="960" height="400" alt="The same frame as the first, with harder edges on the hair, the jacket and the print on the shirt" loading="lazy">
-    <figcaption><code>sharpen: {amount: 3, size: 7}</code>, at 5 s. Edges are harder than in the first still, and the hair and the print on the shirt show more fine detail.</figcaption>
+    <img src="media/blur-sharpen/sharpen.png" width="960" height="400" alt="The same frame as the first, with more pronounced edges on the hair, the jacket and the print on the shirt" loading="lazy">
+    <figcaption><code>sharpen: {amount: 3, size: 7}</code>, at 5 s. The edges of the hair, the jacket and the print on the shirt are more pronounced than in the first still.</figcaption>
   </figure>
 
   <h2>Masks</h2>
@@ -141,12 +141,17 @@ tracks:
   </figure>
 
   <h2>Limits</h2>
-  <p class="prose">A copy of the project with a radius of 300, a <code>sharpen</code> amount of 9 (and an even size of 8), and a <code>blur</code> whose
+  <p class="prose">A copy of the project with a radius of 300, a <code>sharpen</code> amount of 9 (with an even size of 8), and a <code>blur</code> whose
   two keys are both 0. <code>check</code> refused all three, and dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p bad.dalcy.yaml">exit code 1</span>:</p>
   <pre><code>dalcy check -p bad.dalcy.yaml</code></pre>
   <pre><code>bad.dalcy.yaml:25:28: error: tracks[0].clips[1].effects[0].blur.radius: invalid value 300; write a blur radius in pixels from 0 to 200
 bad.dalcy.yaml:31:31: error: tracks[0].clips[2].effects[0].sharpen.amount: write an amount from 0.1 to 5
 bad.dalcy.yaml:38:23: error: tracks[0].clips[3].effects[0].blur.radius: every radius is 0, so the blur changes nothing</code></pre>
+
+  <p class="prose">The amount is diagnosed before the size, so that log does not show the size refused. A copy of the project with the
+  amount back at 3 and only the size changed to 8 ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p bad-size.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>dalcy check -p bad-size.dalcy.yaml</code></pre>
+  <pre><code>bad-size.dalcy.yaml:31:40: error: tracks[0].clips[2].effects[0].sharpen.size: write an odd whole size from 3 to 23</code></pre>
 
   <h2>Check that the effect shows</h2>
   <p class="prose"><code>verify</code> has a <code>sharpness</code> check. It runs only for a clip of a video file with a <code>blur</code> or
