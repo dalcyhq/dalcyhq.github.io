@@ -1,0 +1,4 @@
+0 dalcy guide --list
+0 dalcy guide workflow
+1 dalcy guide nosuch
+0 dalcy guide project

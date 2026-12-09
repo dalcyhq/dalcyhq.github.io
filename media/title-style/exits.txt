@@ -1,0 +1,9 @@
+0 dalcy check
+0 dalcy render --json
+0 dalcy still --at 0.5s --json
+0 dalcy still --at 1.5s --json
+0 dalcy still --at 2.5s --json
+0 dalcy still --at 3.5s --json
+0 dalcy still --at 4.5s --json
+1 dalcy check -p bad.dalcy.yaml
+0 dalcy check -p crowded.dalcy.yaml

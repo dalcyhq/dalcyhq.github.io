@@ -12,3 +12,6 @@ want='dalcy: unknown topic "nosuch"; use workflow, project, checks, commands'
 [ "$(cat refused.txt)" = "$want" ] || { echo "guide nosuch printed: $(cat refused.txt)" >&2; exit 1; }
 cp refused.txt "$OUT/refused.txt"
 echo "exit $status" > "$OUT/refused-exit.txt"
+# The project topic is long; the page quotes its "Title style" section, cut out here without editing it.
+run guide project > project.txt
+sed -n '/^## Title style$/,/^## Transition kinds$/p' project.txt | sed '$d' | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}' > "$OUT/project-title-style.txt"

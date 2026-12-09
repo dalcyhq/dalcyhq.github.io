@@ -24,6 +24,9 @@ resources. Open `index.html` from a file or serve the repository root.
 - Media comes from `media-src/<page>/make.sh`, run by `tools/render-media.sh <page>`. Do not edit files in `media/` by hand.
   Call dalcy in `make.sh` as `run <args>`, not `"$DALCY" <args>`: `run` writes each command to `media/<page>/commands.txt`,
   and a page shows commands only from that file. The checker fails a `dalcy ...` line in a `<pre>` that no `commands.txt` holds.
+  `run` also writes each command's exit status to `media/<page>/exits.txt`. A page that shows a command that did not
+  exit 0 marks it with `<span class="exit" data-exit="N" data-cmd="...">exit code N</span>`; the checker compares N with
+  `exits.txt`. A `make.sh` that expects a nonzero status checks it itself and stops the build on any other.
 - Credit before media: each `<video>` and `<img>` sits in a `<figure>` (or a home card `<li>`) that starts with a
   `<p class="credit">` naming the work, its author, a source link and a link to the license (title, author, license,
   link). The credit comes before the media, not in the footer, and `credits.html` keeps the full list.

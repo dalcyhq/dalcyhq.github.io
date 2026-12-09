@@ -23,6 +23,8 @@ Every page has exactly one parsed <footer> element (a commented-out one is not a
 in FOOTER_LINKS: class "site" and no other attribute, holding one <nav aria-label="Footer"> of those links in that order.
 In the text of every <pre> and <code> element (tags stripped, spaces collapsed), every line that starts with "dalcy " must be a line of some media/*/commands.txt, which
 media-src/*/make.sh writes through tools/render-media.sh, so that no shown command is typed by hand.
+A shown <pre> command whose build exit status in media/*/exits.txt is not 0 needs a <span class="exit" data-exit="N" data-cmd="...">exit code N</span> on the page,
+and every such span must name a logged command and the status the build logged.
 On a page whose language is English, Han, Hiragana and Katakana characters (text, alt, title, label)
 must sit in an element with a lang attribute that is not English (ja, zh-Hans, ...).
 A literal backslash followed by n inside <pre> or <code> fails.
@@ -74,6 +76,18 @@ for _d, _dirs, _files in os.walk(os.path.join(ROOT, "media")):
             BUILT.update(l.strip() for l in _fh if l.strip())
 
 
+# media/*/exits.txt: one line per command a build ran, "<exit status> <command line>". A page that shows a command
+# that did not exit 0 must say so with <span class="exit" data-exit="N" data-cmd="...">exit code N</span>.
+EXITS = {}
+for _d, _dirs, _files in os.walk(os.path.join(ROOT, "media")):
+    if "exits.txt" in _files:
+        with open(os.path.join(_d, "exits.txt"), encoding="utf-8") as _fh:
+            for _l in _fh:
+                _st, _, _cmd = _l.strip().partition(" ")
+                if _cmd:
+                    EXITS.setdefault(_cmd, set()).add(_st)
+
+
 FOOTER_LINKS = [("features.html", "Features"), ("agents.html", "With an agent"),
                 ("guide.html", "Guide for agents"), ("credits.html", "Credits"), ("credits.html#license", "License"), ("https://github.com/dalcyhq", "GitHub")]
 FOOTER_CLASS = "site"
@@ -100,6 +114,9 @@ class Page(HTMLParser):
         self.lang = False
         self.refs = []   # (kind, url) kind: "res" or "nav"
         self.built_pre = 0     # lines of <pre> blocks that a build logged in commands.txt
+        self.pre_cmds = set()  # lines of <pre> blocks that a build logged
+        self.exit_spans = []   # (data-cmd, data-exit, text) of every <span class="exit">
+        self.exit_span = None  # the open one: [data-cmd, data-exit, text so far]
         self.is_feature = False   # the page has the feature pager
         self.stack = []        # open <figure>/<li> containers: [credit_seen]
         self.credit_tag = None   # tag name of the open credit element
@@ -198,6 +215,8 @@ class Page(HTMLParser):
                             self.refs.append(("res", part.split()[0]))
                 else:
                     self.refs.append(("res", a[k]))
+        if tag == "span" and "exit" in (a.get("class") or "").split():
+            self.exit_span = [a.get("data-cmd", ""), a.get("data-exit", ""), ""]
         if tag == "nav" and a.get("class") == "pager":
             self.is_feature = True
         if tag == "a" and a.get("href"):
@@ -206,6 +225,9 @@ class Page(HTMLParser):
             err(f"{self.path}: has a style attribute")
 
     def handle_endtag(self, tag):
+        if tag == "span" and self.exit_span is not None:
+            self.exit_spans.append(tuple(self.exit_span))
+            self.exit_span = None
         if tag == "head":
             self.in_head = False
         if tag == "header":
@@ -230,6 +252,7 @@ class Page(HTMLParser):
                     # line. Prose that names a command no build ran must drop the "dalcy " prefix.
                     if kind == "pre" and line in BUILT:
                         self.built_pre += 1
+                        self.pre_cmds.add(line)
                     if line.startswith("dalcy ") and line not in BUILT and not (
                             kind == "code" and any(b == line or b.startswith(line + " ") for b in BUILT)):
                         err(f"{self.path}: command not in any media/*/commands.txt, so no build ran it: {line[:60]!r}")
@@ -246,6 +269,8 @@ class Page(HTMLParser):
             self.in_title = False
 
     def handle_data(self, data):
+        if self.exit_span is not None:
+            self.exit_span[2] += data
         if self.foot is not None and data.strip():
             self.foot.append(" ".join(data.split()))
         for item in self.code_stack:
@@ -344,6 +369,20 @@ def home_path(h): return os.path.join(ROOT, h.path)
 for p, pg in pages.items():
     if pg.is_feature and pg.built_pre == 0:
         err(f"{pg.path}: a feature page must show at least one dalcy command in a <pre> that a build logged")
+
+# A command a build ran and that did not exit 0 is shown with its exit status, and the status is the one logged.
+for p, pg in pages.items():
+    for cmd, want, text in pg.exit_spans:
+        if cmd not in EXITS:
+            err(f"{pg.path}: exit status given for a command no build logged in exits.txt: {cmd[:60]!r}")
+        elif EXITS[cmd] != {want}:
+            err(f"{pg.path}: {cmd[:60]!r} says exit {want}, but the build logged {sorted(EXITS[cmd])}")
+        if " ".join(text.split()) != f"exit code {want}":
+            err(f"{pg.path}: the exit span for {cmd[:60]!r} must read 'exit code {want}', not {text!r}")
+    given = {cmd for cmd, want, text in pg.exit_spans}
+    for cmd in sorted(pg.pre_cmds):
+        if EXITS.get(cmd, {"0"}) != {"0"} and cmd not in given:
+            err(f"{pg.path}: shows {cmd[:60]!r}, which exited {sorted(EXITS[cmd])} in the build; add <span class=\"exit\" ...>")
 
 for p, pg in pages.items():
     if len(pg.footers) != 1:

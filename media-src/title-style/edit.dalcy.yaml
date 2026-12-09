@@ -1,0 +1,71 @@
+dalcy: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  thom: media/thom.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: thom
+        media: thom
+        in: 0s
+        out: 5s
+  - name: titles
+    kind: video
+    clips:
+      - id: plain
+        text: "PLAIN TITLE"
+        style: {font: "DejaVu Sans:bold", size: 56, color: white}
+        at: 0s
+        length: 1s
+      - id: outline
+        text: "OUTLINE"
+        style:
+          font: "DejaVu Sans:bold"
+          size: 56
+          color: white
+          outline: {width: 4, color: black}
+        at: 1s
+        length: 1s
+      - id: shadow
+        text: "SHADOW"
+        style:
+          font: "DejaVu Sans:bold"
+          size: 56
+          color: white
+          shadow: {x: 4, y: 4, color: "#000000C0"}
+          position: bottom-left
+          margin: 32
+        at: 2s
+        length: 1s
+      - id: box
+        text: "BOX UNDER THE TEXT"
+        style:
+          font: "DejaVu Sans:bold"
+          size: 48
+          color: white
+          box: {color: "#000000A0", padding: 16}
+          position: bottom-center
+          margin: 32
+        at: 3s
+        length: 1s
+      - id: all
+        text: "ALL THREE"
+        style:
+          font: "DejaVu Sans:bold"
+          size: 48
+          color: "#FFE066"
+          outline: {width: 3, color: black}
+          shadow: {x: 3, y: 3, color: "#000000A0"}
+          box: {color: "#00000070", padding: 14}
+          position: top-right
+          margin: 32
+        at: 4s
+        length: 1s

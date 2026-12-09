@@ -1,0 +1,3 @@
+bad.dalcy.yaml:34:28: error: tracks[1].clips[1].style.outline.width: outline width is in pixels, from 1 to 50
+bad.dalcy.yaml:43:19: error: tracks[1].clips[2].style.shadow: a shadow needs `x` or `y` other than 0, in pixels
+bad.dalcy.yaml:55:21: error: tracks[1].clips[3].style.position: invalid position "center-bottom"; write two words joined by `-`: top, middle, bottom, then left, center, right, such as bottom-left

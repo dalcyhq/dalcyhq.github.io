@@ -1,0 +1,4 @@
+crowded.dalcy.yaml:45:19: warning: tracks[1].clips[2].style.margin: margin and decoration take 134 pixels from the edge; the title may be pushed off the picture
+crowded.dalcy.yaml:56:19: warning: tracks[1].clips[3].style.margin: margin and decoration take 190 pixels from the edge; the title may be pushed off the picture
+crowded.dalcy.yaml:69:19: warning: tracks[1].clips[4].style.margin: margin and decoration take 147 pixels from the edge; the title may be pushed off the picture
+crowded.dalcy.yaml: ok: 6 clips, 120 frames (5s) at 960x400, 24 fps
