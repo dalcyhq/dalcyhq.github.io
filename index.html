@@ -22,21 +22,18 @@
   <p class="lead">dalcy is a headless video editor. An AI agent, or a person at a shell, edits a project file that
   describes the timeline, and dalcy renders it with ffmpeg.</p>
   <p class="prose">dalcy has no window and no live preview. It gives the editor stills, contact sheets, measurements
-  and checks instead, so each cut can be looked at and verified before it is delivered. Every feature below has
-  one page with a clip or still that dalcy made, the project file that made it, and the command that ran it.</p>
+  and checks instead, so each cut can be looked at and verified before it is delivered.</p>
 
   <h2 id="features">Features</h2>
-  <p class="prose">Pages appear here as they are written. A feature is listed only once it is in the current
-  release of dalcy.</p>
-  <ul class="grid">
-    <li><div class="body"><h3>Three-cut edit</h3><p>The project file, and the first render. Page in progress.</p></div></li>
-    <li><div class="body"><h3>Eyes</h3><p>Stills, sheets, graphs, ranges and drafts. Page in progress.</p></div></li>
-    <li><div class="body"><h3>Checks</h3><p>Measure a render and verify it against the project. Page in progress.</p></div></li>
-  </ul>
+  <p class="prose">This site is being built. Each feature will get one page with a clip or still that dalcy made, the
+  project file that made it, and the command that ran it. Only features merged into dalcy's main branch get a page,
+  and a page is linked here only once it exists. No pages exist yet.</p>
 
   <h2 id="start">Quick start</h2>
   <p class="prose">dalcy needs Go 1.26 and FFmpeg 9.1 or newer. It finds <code>ffmpeg</code> on
-  <code>PATH</code>, or through <code>DALCY_FFMPEG</code>. From a clone of the dalcy repository:</p>
+  <code>PATH</code>, or through <code>DALCY_FFMPEG</code>. There is no release yet: build it from a clone of the
+  <a href="https://github.com/dalcyhq/dalcy">dalcy repository</a>, which is private for now, so cloning needs access
+  to it.</p>
 <pre><code>examples/tos/fetch.sh
 go run ./cmd/dalcy check  -p examples/tos/edit.dalcy.yaml
 go run ./cmd/dalcy render -p examples/tos/edit.dalcy.yaml</code></pre>
@@ -44,11 +41,13 @@ go run ./cmd/dalcy render -p examples/tos/edit.dalcy.yaml</code></pre>
   <code>examples/tos/media/</code>. The render is <code>examples/tos/out.mp4</code>. It also writes
   <code>out.verify.json</code> and <code>out.sheet.png</code>.</p>
 
-  <h2 id="license">Licence</h2>
-  <p class="prose">dalcy is source-available under the
+  <h2 id="license">License</h2>
+  <p class="prose">dalcy is source-available, not open source. It is under the
   <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial License 1.0.0</a>.
-  Personal, research, educational and nonprofit use cost nothing. Commercial use needs a separate licence.
-  The example footage keeps its own licences, listed on the <a href="credits.html">credits page</a>.</p>
+  The license lists the permitted purposes and conditions, and the license terms control. Noncommercial uses it
+  permits, such as personal, research, educational and nonprofit use, cost nothing. Commercial use needs a separate
+  license from the author. The example footage keeps its own licenses, listed on the
+  <a href="credits.html">credits page</a>.</p>
 </main>
 <footer class="site">dalcy website. No scripts, no tracking, no external fonts.</footer>
 </body>
