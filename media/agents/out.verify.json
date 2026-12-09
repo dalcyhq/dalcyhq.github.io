@@ -1,0 +1,75 @@
+{
+  "file": "/home/lestrrat/dev/src/github.com/dalcyhq/dalcyhq.github.io/.worktrees/feat-page-agents/.tmp/work/agents/out.mp4",
+  "pass": true,
+  "checks": [
+    {
+      "name": "video_length",
+      "status": "pass",
+      "message": "picture is 10.000s; the timeline is 10.000s"
+    },
+    {
+      "name": "audio_length",
+      "status": "pass",
+      "message": "sound is 10.000s; the timeline's mix is 10.000s"
+    },
+    {
+      "name": "frame_count",
+      "status": "pass",
+      "message": "240 frames; the timeline has 240"
+    },
+    {
+      "name": "format",
+      "status": "pass",
+      "message": "file is 1920x800 24 fps h264, aac 48000 Hz; output says 1920x800 24 fps h264, aac 48000 Hz"
+    },
+    {
+      "name": "black",
+      "status": "pass",
+      "message": "no black picture of 0.5s or more under a clip"
+    },
+    {
+      "name": "silence",
+      "status": "pass",
+      "message": "no silence where a source has sound"
+    },
+    {
+      "name": "cuts",
+      "status": "pass",
+      "message": "a cut is seen at every visible change of media"
+    }
+  ],
+  "measured": {
+    "duration_s": 9.999999666666666,
+    "frames": 240,
+    "size": "1920x800",
+    "fps": 24,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "sample_rate": 48000,
+    "audio_duration_s": 10,
+    "loudness": {
+      "integrated_lufs": -33.3,
+      "true_peak_db": -17.3
+    },
+    "silence": [
+      {
+        "from": 8.75625,
+        "to": 10
+      }
+    ],
+    "black": [],
+    "cuts": [],
+    "luma_per_s": [
+      86.4,
+      86.2,
+      84.4,
+      88.9,
+      103.3,
+      103.2,
+      102.1,
+      103.7,
+      109.2,
+      120.5
+    ]
+  }
+}

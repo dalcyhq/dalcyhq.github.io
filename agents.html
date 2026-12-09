@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work with an agent | dalcy</title>
+<meta name="description" content="dalcy is made to be driven by an agent: you give it dalcy and your footage, say in plain words what you want to see, and it edits until the render matches.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="name" href="index.html">dalcy</a>
+  <nav aria-label="Site">
+    <a href="agents.html">With an agent</a>
+    <a href="features.html">Features</a>
+    <a href="index.html#start">Try it</a>
+    <a href="credits.html">Credits</a>
+  </nav>
+</header>
+<main id="main">
+  <h1>Work with an agent</h1>
+  <p class="lead">dalcy is made to be driven by an agent. You give the agent dalcy and your footage, tell it in plain
+  words what you want to see, and it edits until the render matches.</p>
+
+  <h2>The workflow</h2>
+  <ol class="prose steps">
+    <li><strong>Give an agent dalcy and your media.</strong> The agent needs the <code>dalcy</code> program, your clips
+    and music in a folder, and dalcy's <code>AGENTS.md</code>, which tells it how to edit.</li>
+    <li><strong>Say what you want to see.</strong> Write it as you would to an editor: which shots, in what order,
+    what goes over them, how the sound should behave.</li>
+    <li><strong>The agent edits and looks.</strong> It writes the project file, renders it, then looks at the stills,
+    contact sheets and checks dalcy makes. When a picture or a check does not match your request, it fixes the
+    project file and renders again.</li>
+  </ol>
+  <p class="prose">dalcy never opens a window. Everything the agent knows about the picture comes from files dalcy
+  writes: stills, contact sheets and a <code>verify.json</code> with a pass or fail for each check. The
+  <code>AGENTS.md</code> rules say that after every full render the agent must read that file and open the sheet,
+  because passing checks do not show that the right shot is on screen.</p>
+
+  <h2>One real run</h2>
+  <p class="prose">This run was done on 2026-12-09 with dalcy at commit 201be90, on three shots and a music track.
+  The agent was a Claude Code subagent set to the <code>sonnet</code> model. It was given the
+  <code>dalcy</code> program, read-only access to dalcy's <code>AGENTS.md</code>, <code>README.md</code> and
+  <code>docs/design.md</code>, and a work folder holding the footage. It was also told to keep each version of the
+  project file and each output it looked at. The request, word for word:</p>
+  <blockquote class="prose"><p>Here is dalcy and some footage from Tears of Steel: ship.mp4, celia.mp4 and thom.mp4,
+  plus music.mp3. Make me a short cut of about 10 seconds. Open on the ship, then Celia, then Thom, and dissolve
+  between the shots. Put the words TEARS OF STEEL over the first two seconds. Start the music quietly and fade it out
+  by the end. I want to see it before you call it done.</p></blockquote>
+
+  <h3>What the agent did</h3>
+  <ol class="prose">
+    <li>It probed the four files and made a contact sheet of each shot, and saw an old man lying under a newspaper
+    with a soldier aiming a rifle behind him (ship), a young man talking with the back of a woman's head in front
+    (celia), and the same young man walking along a bridge (thom).</li>
+    <li>It ran <code>init</code> to write a starter project that plays each file whole, then rewrote that file as
+    the project below. <code>check</code> reported no problems.</li>
+    <li>Before rendering, it made stills at 1 s, 3.75 s and 6.5 s. At 1 s the title sat in the middle of the ship
+    shot. At 3.75 s the ship and celia shots were half blended. At 6.5 s the celia shot was clean, with no title.
+    It saw nothing to change.</li>
+    <li>It made the full contact sheet and rendered. All seven checks passed, and it opened the sheet: the title on
+    the first two frames, then ship, celia and thom in the order asked for.</li>
+  </ol>
+  <p class="prose">In this run the agent made one edit to the starter and no later fixes, because every still matched
+  the request. Two choices were its own. It turned off the sound of the three shots so that only the music plays,
+  and it kept the footage's 1920x800 size. It did not listen to the result. It judged the sound only from the
+  numbers dalcy measured, and said the mix is quiet at -33.3 LUFS.</p>
+
+  <h3>The project file it wrote</h3>
+  <p class="prose">The agent wrote this file. It is copied here unchanged. The shots overlap by the 0.5 s of each
+  dissolve, so the cut lasts 10 s.</p>
+  <pre><code>dalcy: 1
+
+output:
+  file: out.mp4
+  size: 1920x800
+  fps: 24
+
+media:
+  ship: media/ship.mp4
+  celia: media/celia.mp4
+  thom: media/thom.mp4
+  music: media/music.mp3
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: ship, media: ship, in: 0s, out: 4s, audio: false}
+      - {id: celia, media: celia, in: 0.5s, out: 4s, audio: false, transition: {kind: dissolve, length: 0.5s}}
+      - {id: thom, media: thom, in: 2s, out: 5.5s, audio: false, transition: {kind: dissolve, length: 0.5s}}
+  - name: titles
+    kind: video
+    clips:
+      - id: title
+        text: "TEARS OF STEEL"
+        at: 0s
+        length: 2s
+        style: {font: "DejaVu Sans:bold", size: 96, color: white}
+  - name: music
+    kind: audio
+    clips:
+      - id: music
+        media: music
+        in: 0s
+        out: 10s
+        volume:
+          - {at: 0s, value: -24dB}
+          - {at: 2s, value: -14dB}
+          - {at: 7.5s, value: -14dB}
+          - {at: 10s, value: -60dB}</code></pre>
+
+  <h3>What dalcy showed it</h3>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Music: &ldquo;Local Forecast - Elevator&rdquo;, Kevin MacLeod (<a href="https://incompetech.com">source</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Stills made by dalcy from the agent&rsquo;s project.</p>
+    <img src="media/agents/still-1s.jpg" width="960" height="400" alt="An old man lying under a newspaper, with a soldier aiming a rifle behind him, and TEARS OF STEEL in white across the middle">
+    <figcaption><code>dalcy still --at 1s</code>: the title is on the first shot.</figcaption>
+  </figure>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Music: &ldquo;Local Forecast - Elevator&rdquo;, Kevin MacLeod (<a href="https://incompetech.com">source</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Stills made by dalcy from the agent&rsquo;s project.</p>
+    <img src="media/agents/still-3.75s.jpg" width="960" height="400" alt="The young man from the celia shot faintly overlaid with the old man and the soldier from the ship shot">
+    <figcaption><code>dalcy still --at 3.75s</code>: the dissolve from the ship shot to the celia shot is half done. The
+    contact sheet below does not land on a dissolve, so this still is how the agent saw one.</figcaption>
+  </figure>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Music: &ldquo;Local Forecast - Elevator&rdquo;, Kevin MacLeod (<a href="https://incompetech.com">source</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Contact sheet made by dalcy from the agent&rsquo;s project.</p>
+    <img src="media/agents/sheet.jpg" width="1280" height="470" alt="A contact sheet of ten frames labelled 0.00s to 9.00s: ship with the title at 0 s and 1 s, ship at 2 s and 3 s, celia at 4 s to 6 s, thom at 7 s to 9 s">
+    <figcaption><code>dalcy sheet</code>: one frame a second, each labelled with its time and clip.</figcaption>
+  </figure>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Music: &ldquo;Local Forecast - Elevator&rdquo;, Kevin MacLeod (<a href="https://incompetech.com">source</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cut by an agent with dalcy.</p>
+    <video controls preload="none" width="960" height="400" poster="media/agents/poster.jpg" src="media/agents/cut.mp4"></video>
+    <figcaption>The render, 10 seconds. The render has music, and this copy on the site has no sound.</figcaption>
+  </figure>
+
+  <h3>The commands</h3>
+  <p class="prose">These are the commands this page's media ran on the agent's project file. <code>check</code> printed:</p>
+  <pre><code>edit.dalcy.yaml: ok: 5 clips, 240 frames (10s) at 1920x800, 24 fps</code></pre>
+  <pre><code>dalcy probe media/ship.mp4 media/celia.mp4 media/thom.mp4 media/music.mp3
+dalcy check
+dalcy still --at 1s --json
+dalcy still --at 3.75s --json
+dalcy sheet --json
+dalcy render --json</code></pre>
+  <p class="prose">The agent ran the same commands, plus <code>init</code> and one contact sheet per shot, in its own
+  work folder. The pictures above were made again from its project file, and the checks in <code>out.verify.json</code>
+  all passed on that second render too.</p>
+
+  <h2>What to know</h2>
+  <ul class="prose">
+    <li>dalcy does not judge the edit. The agent compares each still with your request. A render can pass every
+    check and still show the wrong shot.</li>
+    <li>The agent sees the picture only through stills and sheets, and the sound only as numbers. If sound matters,
+    listen to the render yourself.</li>
+    <li>A check that fails makes <code>render</code> exit with code 3, and <code>AGENTS.md</code> tells the agent
+    not to hand over that render.</li>
+    <li>Every command takes <code>--json</code>, so an agent can read results without parsing text.</li>
+    <li>You can also run every command yourself at a shell. See <a href="index.html#start">Try it</a>.</li>
+  </ul>
+  <p class="prose">Each feature page shows what the agent can ask dalcy for, from <a href="three-cut-edit.html">cuts</a>
+  and <a href="transitions.html">transitions</a> to <a href="color-and-titles.html">color and titles</a> and
+  <a href="checks.html">checks</a>. All of them are on the <a href="features.html">features page</a>.</p>
+  <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>
+</main>
+<footer class="site">dalcy website. No scripts, no tracking, no external fonts.</footer>
+</body>
+</html>
