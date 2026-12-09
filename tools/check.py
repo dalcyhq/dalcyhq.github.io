@@ -17,7 +17,8 @@ Every top-level page other than index.html must be linked from index.html.
 Every page links the favicon and the apple-touch icon (FAVICON, TOUCH_ICON) from its head, and its <header class="site">
 holds the logo: one <img> (LOGO_SRC, an alt attribute (empty is right, since the name text sits beside it), numeric width and height) inside the <a class="name" href="index.html"> link.
 The icon links count only inside <head>.
-That header image is the only <img> that needs no credit.
+That header image and the images listed in NO_CREDIT_IMAGES (the owner's own artwork, which has no CC license to cite;
+srcset candidates are not exempt on their own) are the only <img> elements that need no credit.
 Every page has exactly one parsed <footer> element (a commented-out one is not an element), and it has exactly the form
 in FOOTER_LINKS: class "site" and no other attribute, holding one <nav aria-label="Footer"> of those links in that order.
 In the text of every <pre> and <code> element (tags stripped, spaces collapsed), every line that starts with "dalcy " must be a line of some media/*/commands.txt, which
@@ -26,6 +27,7 @@ On a page whose language is English, Han, Hiragana and Katakana characters (text
 must sit in an element with a lang attribute that is not English (ja, zh-Hans, ...).
 A literal backslash followed by n inside <pre> or <code> fails.
 A .dalcy directory anywhere fails (dalcy's scratch files; /.dalcy/ is ignored by git).
+Every <img> outside the header has an alt attribute and numeric width and height.
 Files over 2 MB fail.
 """
 import os
@@ -78,6 +80,7 @@ FOOTER_CLASS = "site"
 FAVICON = "logo/favicon-32.png"
 TOUCH_ICON = "logo/apple-touch-icon.png"
 LOGO_SRC = "logo/dalcy-logo-256.png"
+NO_CREDIT_IMAGES = {"media/home/agentic-workflow-1200.png"}
 HOME_HREF = "index.html"
 FOOTER_TOKENS = [("<", "nav", (("aria-label", "Footer"),))]
 for _href, _text in FOOTER_LINKS:
@@ -152,9 +155,12 @@ class Page(HTMLParser):
         elif "credit" in (a.get("class") or "").lower().split():
             self.credit_tag = tag
             self.credit_depth = 1
-        if tag in ("img", "video") and not (tag == "img" and self.in_header):
+        if tag in ("img", "video") and not (tag == "img" and (self.in_header or a.get("src") in NO_CREDIT_IMAGES)):
             if not self.stack or not self.stack[-1][0]:
                 err(f"{self.path}: <{tag}> has no credit with a license link before it in its figure")
+        if tag == "img" and not self.in_header:
+            if a.get("alt") is None or not ((a.get("width") or "").isdigit() and (a.get("height") or "").isdigit()):
+                err(f"{self.path}: <img src=\"{a.get('src')}\"> needs an alt attribute and numeric width and height")
         if tag == "video":
             self.video = [[a["src"]] if a.get("src") else [], False]
         if tag == "source" and self.video is not None and a.get("src"):
