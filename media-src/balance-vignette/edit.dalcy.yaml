@@ -1,0 +1,42 @@
+dalcy: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  celia: media/celia.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: plain
+        media: celia
+        in: 1s
+        out: 3s
+      - id: balance
+        media: celia
+        in: 1s
+        out: 3s
+        effects:
+          - balance:
+              shadows: {blue: 0.25, red: -0.1}
+              highlights: {red: 0.2, blue: -0.15}
+      - id: balance-keep
+        media: celia
+        in: 1s
+        out: 3s
+        effects:
+          - balance:
+              shadows: {blue: 0.25, red: -0.1}
+              highlights: {red: 0.2, blue: -0.15}
+              keep_lightness: true
+      - id: vignette
+        media: celia
+        in: 1s
+        out: 3s
+        effects:
+          - vignette: {strength: 0.8}

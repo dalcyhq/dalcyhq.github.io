@@ -1,0 +1,1 @@
+warn  grade_effect: clip vignette: the vignette leaves the corners at 79% of the centre, was 80%

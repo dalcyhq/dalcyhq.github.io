@@ -25,8 +25,8 @@
   <h1>Masks and qualifiers</h1>
   <p class="lead">Limit a grade to a color range, to a window, or to both.</p>
 
-  <p class="prose">A grade can be limited to part of the picture. The <code>color</code>, <code>curves</code> and <code>lut</code>
-  effects take a <code>mask</code> field. A mask has a <code>qualifier</code>, a <code>window</code> or both, and an optional
+  <p class="prose">A grade can be limited to part of the picture. The <code>color</code>, <code>curves</code>, <code>lut</code>,
+  <code>balance</code> and <code>vignette</code> effects take a <code>mask</code> field. A mask has a <code>qualifier</code>, a <code>window</code> or both, and an optional
   <code>invert</code>. All the stills below are the frame at 1 s of the same shot, written by <code>dalcy still --at 1s</code>.
   The shot shows a man lying at the left, a pale blue backdrop with a stone railing, a lit candle, and a soldier aiming a rifle at the right.</p>
   <figure>
@@ -89,13 +89,13 @@
     <li>The merge is done in 4:2:0, the format the picture is encoded in. A chroma sample covers 2 by 2 pixels, so a pixel beside a hard edge on an odd pixel can show its neighbour's color. Put an edge on an even pixel to keep it exact.</li>
     <li>A mask works on video and color clips. <code>check</code> refuses it on an image or text clip.</li>
     <li>A draft scales the finished picture, so its edges are the full picture's edges scaled.</li>
-    <li><code>curves</code> takes <code>master</code>, <code>red</code>, <code>green</code> and <code>blue</code> point lists, and <code>lut</code> takes a <code>file</code> of the <code>.cube</code> kind that <code>lut3d</code> reads. Both take the same <code>mask</code>. This page does not show them.</li>
+    <li><code>curves</code> takes <code>master</code>, <code>red</code>, <code>green</code> and <code>blue</code> point lists, and <code>lut</code> takes a <code>file</code> of the <code>.cube</code> kind that <code>lut3d</code> reads. Both take the same <code>mask</code>, as do <code>balance</code> and <code>vignette</code> (<a href="balance-vignette.html">Balance and vignette</a>). This page does not show them.</li>
   </ul>
 
   <h2>The commands</h2>
   <pre><code>dalcy check -p both.dalcy.yaml
 dalcy still --at 1s -p both.dalcy.yaml --json</code></pre>
-  <nav class="pager" aria-label="Feature pages"><a href="title-style.html">&larr; Title styling</a><a href="features.html">All features</a><a href="keying.html">Keying &rarr;</a></nav>
+  <nav class="pager" aria-label="Feature pages"><a href="balance-vignette.html">&larr; Balance and vignette</a><a href="features.html">All features</a><a href="keying.html">Keying &rarr;</a></nav>
   <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>
 </main>
 <footer class="site">
