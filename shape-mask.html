@@ -135,7 +135,7 @@ dalcy still --at 1s -p hole.dalcy.yaml --json</code></pre>
   (<a href="window-keys.html">Moving windows</a>). It draws a separate matte from the expression the render uses, not from the rendered footage, and compares that matte with the keys. The command was <code>dalcy verify -p grow.dalcy.yaml --json grow.mp4</code>, which ended with
   exit code 0. Its <code>window_motion</code> line:</p>
   <pre><code>pass  window_motion: All measured positions and sizes match the keys. clip ship: size not measured at frame 0: window too thin</code></pre>
-  <p class="prose">The line says size was not measured at frame 0, where the window is one pixel wide. The guide says size is judged only where the window is at least 8 pixels on both sides, and not for a feathered ellipse. Position is checked only where the render holds enough of the matte to locate it.
+  <p class="prose">The line says size was not measured at frame 0, where the window is one pixel wide. The guide says size is judged only where the window is at least 8 pixels on both sides, and not for a feathered ellipse. The passing line covers only the positions and sizes the check measured, as its first words say, &ldquo;All measured positions and sizes match the keys.&rdquo;
   For a clip with a <code>shape_mask</code> the guide also says the <code>blend</code> check reports &ldquo;not measured&rdquo;.</p>
 
   <h2>Limits</h2>
