@@ -1,0 +1,1 @@
+fit30.dalcy.yaml:21:17: error: tracks[0].clips[0].smooth: smooth needs a picture of at least 32 pixels on each side after it is fitted to the output size; clip fits to 30x30

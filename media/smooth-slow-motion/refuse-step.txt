@@ -1,0 +1,1 @@
+bad-step.dalcy.yaml:21:17: error: tracks[0].clips[0].smooth: smooth needs a `speed` with at most 2 decimal places, such as 0.25 or 0.4

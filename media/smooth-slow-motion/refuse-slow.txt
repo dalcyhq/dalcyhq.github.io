@@ -1,0 +1,1 @@
+bad-slow.dalcy.yaml:21:17: error: tracks[0].clips[0].smooth: smooth needs a `speed` of at least 0.25, a slowdown of 4 times at most

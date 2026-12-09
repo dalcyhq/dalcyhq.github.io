@@ -1,0 +1,21 @@
+version: 1
+
+output:
+  file: fit32.mp4
+  size: 32x32
+  fps: 24
+  video: {codec: h264, crf: 0, preset: ultrafast}
+
+media:
+  src: src/square.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: clip
+        media: src
+        in: 0s
+        out: 1s
+        speed: 0.5
+        smooth: true

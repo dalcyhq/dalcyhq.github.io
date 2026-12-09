@@ -1,0 +1,1 @@
+at46.dalcy.yaml: ok: 1 clips, 92 frames (3.8333333333333335s) at 640x266, 24 fps

@@ -1,0 +1,1 @@
+bad-length.dalcy.yaml:21:17: error: tracks[0].clips[0].smooth: smooth takes a clip that lasts at most 1800 output frames; clip lasts 1824

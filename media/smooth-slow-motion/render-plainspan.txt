@@ -1,0 +1,4 @@
+render 54%
+./plainspan.mp4: error: picture is 1.083s; the timeline is 2.000s
+./plainspan.mp4: error: sound is 2.896s; the timeline's mix is 2.000s
+./plainspan.mp4: error: 26 frames; the timeline has 48

@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Speed | dalcy</title>
-<meta name="description" content="Play a clip faster, slower or with a ramp, with every frame keeping its source identity.">
+<meta name="description" content="Play a clip faster, slower or with a ramp. Unless the clip is smooth, every frame keeps its source identity.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dalcy">
 <meta property="og:url" content="https://dalcyhq.github.io/speed.html">
 <meta property="og:title" content="Speed | dalcy">
-<meta property="og:description" content="Play a clip faster, slower or with a ramp, with every frame keeping its source identity.">
+<meta property="og:description" content="Play a clip faster, slower or with a ramp. Unless the clip is smooth, every frame keeps its source identity.">
 <meta property="og:image" content="https://dalcyhq.github.io/media/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Speed | dalcy">
-<meta name="twitter:description" content="Play a clip faster, slower or with a ramp, with every frame keeping its source identity.">
+<meta name="twitter:description" content="Play a clip faster, slower or with a ramp. Unless the clip is smooth, every frame keeps its source identity.">
 <meta name="twitter:image" content="https://dalcyhq.github.io/media/og.png">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
@@ -34,7 +34,7 @@
 </header>
 <main id="main">
   <h1>Speed</h1>
-  <p class="lead">Play a clip faster, slower or with a ramp, with every frame keeping its source identity.</p>
+  <p class="lead">Play a clip faster, slower or with a ramp. Unless the clip is smooth, every frame keeps its source identity.</p>
 
   <p class="prose"><code>speed</code> on a media clip plays its <code>in</code> to <code>out</code> range faster (above 1) or slower
   (below 1). The project below uses one 2-second stretch of a shot three times: at normal speed, at 0.5 and at 2.</p>
@@ -51,7 +51,7 @@
 
   <h2>Which frame shows when</h2>
   <p class="prose">The speed is a decimal from 0.1 to 16 with at most three places, so it is an exact fraction p/q. Output frame j of a clip shows
-  source frame floor(j &times; p/q) of the range. Slow motion repeats frames and fast motion skips them. Nothing is blended. The clip lasts the
+  source frame floor(j &times; p/q) of the range. Slow motion repeats frames and fast motion skips them. Nothing is blended, unless the clip has <code>smooth: true</code>, which fills the repeats with interpolated frames (<a href="smooth-slow-motion.html">Smooth slow motion</a>). The clip lasts the
   fewest frames that reach the end of the range, ceil(F &times; q/p) for F source frames, and placement, transitions, effects and keyframes use that length.</p>
   <p class="prose">The site build checked this on a lossless render of the same project, by comparing the checksum of every frame. This is what it printed:</p>
   <pre><code>slow: output frame j shows source frame floor(j/2) for all 96 frames
@@ -93,7 +93,7 @@ source frames shown by output frames 44-53: [104, 108, 112, 116, 120, 124, 128, 
 
   <h2>What to know</h2>
   <ul class="prose">
-    <li>A clip's speed is part of the program before any operation, so a <code>layer.add</code> and a <code>range.cut</code> count the retimed frames, and each frame keeps its source identity.</li>
+    <li>A clip's speed is part of the program before any operation, so a <code>layer.add</code> and a <code>range.cut</code> count the retimed frames, and each frame keeps its source identity. A <code>smooth: true</code> clip makes the frames between its source frames (<a href="smooth-slow-motion.html">Smooth slow motion</a>).</li>
     <li>An image, color or text clip takes no <code>speed</code>.</li>
     
     <li><code>stabilize</code> is refused on a retimed clip, that is, for any <code>speed</code> other than 1. A <code>speed</code> of 1 does not retime a clip, and <code>check</code> accepts <code>stabilize</code> on it.</li>
@@ -103,7 +103,7 @@ source frames shown by output frames 44-53: [104, 108, 112, 116, 120, 124, 128, 
   <pre><code>dalcy check
 dalcy render --json
 dalcy render -p lossless.dalcy.yaml --json</code></pre>
-  <nav class="pager" aria-label="Feature pages"><a href="keyframes.html">&larr; Keyframes</a><a href="features.html">All features</a><a href="eyes.html">Eyes &rarr;</a></nav>
+  <nav class="pager" aria-label="Feature pages"><a href="keyframes.html">&larr; Keyframes</a><a href="features.html">All features</a><a href="smooth-slow-motion.html">Smooth slow motion &rarr;</a></nav>
   <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>
 </main>
 <footer class="site">

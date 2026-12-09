@@ -1,0 +1,21 @@
+version: 1
+
+output:
+  file: bad-length.mp4
+  size: 160x66
+  fps: 24
+  video: {codec: h264, crf: 0, preset: ultrafast}
+
+media:
+  src: src/long.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: clip
+        media: src
+        in: 0s
+        out: 19s
+        speed: 0.25
+        smooth: true

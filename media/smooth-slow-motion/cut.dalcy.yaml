@@ -1,0 +1,21 @@
+version: 1
+
+output:
+  file: cut.mp4
+  size: 640x266
+  fps: 24
+  video: {codec: h264, crf: 0, preset: ultrafast}
+
+media:
+  src: src/cut.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: clip
+        media: src
+        in: 0.5s
+        out: 1.5s
+        speed: 0.5
+        smooth: true

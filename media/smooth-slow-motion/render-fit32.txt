@@ -1,0 +1,10 @@
+./fit32.mp4: 48 frames in 0.1s
+./.dalcy/graph.txt
+pass video_length: picture is 2.000s; the timeline is 2.000s
+pass audio_length: sound is 2.000s; the timeline's mix is 2.000s
+pass frame_count: 48 frames; the timeline has 48
+pass format: file is 32x32 24 fps h264, aac 48000 Hz 2 ch; output says 32x32 24 fps h264, aac 48000 Hz 2 ch
+pass container: file is "mov,mp4,m4a,3gp,3g2,mj2"; .mp4 should be "mov,mp4,m4a,3gp,3g2,mj2"
+pass black: no black picture of 0.5s or more under a clip
+pass silence: no silence where a source has sound
+pass cuts: a cut is seen at every change of media that was checked
