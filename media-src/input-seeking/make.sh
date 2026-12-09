@@ -1,4 +1,4 @@
-set -eu
+set -eu -o pipefail
 cd "$WORK"
 run check | tee check.txt
 cp check.txt "$OUT/check.txt"
@@ -6,7 +6,7 @@ run graph > graph-seek.txt
 run graph --full-decode > graph-full.txt
 grep '^# clip' graph-seek.txt > "$OUT/note-seek.txt" || true
 grep '^# clip' graph-full.txt > "$OUT/note-full.txt" || true
-# The same clip rendered both ways, as lossless files, then compared frame by frame and sample by sample.
+# The same clip rendered both ways with the same settings, then compared frame by frame and sample by sample.
 run render --json > render-seek.json
 cp out.mp4 seek.mp4
 run render --full-decode --json > render-full.json
@@ -41,7 +41,7 @@ tracks:
     clips:
       - {id: deep, media: long, in: 1740.25s, out: 1744s, seek: true}
 YAML
-secs() { local t0 t1; t0=$(date +%s.%N); "$@" > /dev/null; t1=$(date +%s.%N); echo "$t1 - $t0" | bc -l; }
+secs() { local t0 t1; t0=$(date +%s.%N); "$@" > /dev/null || { echo "timed command failed: $*" >&2; exit 1; }; t1=$(date +%s.%N); echo "$t1 - $t0" | bc -l; }
 cold=$(secs run render -p long.dalcy.yaml --json)
 warm=$(for i in 1 2 3; do secs run render -p long.dalcy.yaml --json; done | sort -n | sed -n 2p)
 full=$(for i in 1 2 3; do secs run render -p long.dalcy.yaml --full-decode --json; done | sort -n | sed -n 2p)
