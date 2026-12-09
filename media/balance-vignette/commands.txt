@@ -1,0 +1,10 @@
+dalcy check
+dalcy render --json
+dalcy still --at 1s --json
+dalcy still --at 3s --json
+dalcy still --at 5s --json
+dalcy still --at 7s --json
+dalcy verify --json out.mp4
+dalcy render -p weak.dalcy.yaml --json
+dalcy verify -p weak.dalcy.yaml --json weak.mp4
+dalcy check -p bad.dalcy.yaml

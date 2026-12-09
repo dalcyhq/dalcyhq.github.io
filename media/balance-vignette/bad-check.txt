@@ -1,0 +1,3 @@
+bad.dalcy.yaml:26:31: error: tracks[0].clips[1].effects[0].balance.shadows.blue: write an offset from -1 to 1
+bad.dalcy.yaml:34:22: error: tracks[0].clips[2].effects[0].balance: balance changes nothing; give a shadows, mids or highlights offset other than 0
+bad.dalcy.yaml:42:34: error: tracks[0].clips[3].effects[0].vignette.strength: write a strength from 0.05 to 1

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance and vignette | dalcy</title>
+<meta name="description" content="Push the colors of the shadows, mids and highlights, and darken the corners of a shot.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="name" href="index.html"><img class="logo" src="logo/dalcy-logo-256.png" alt="" width="37" height="44">dalcy</a>
+  <nav aria-label="Site">
+    <a href="agents.html">With an agent</a>
+    <a href="guide.html">Guide</a>
+    <a href="features.html">Features</a>
+    <a href="index.html#start">Try it</a>
+    <a href="credits.html">Credits</a>
+  </nav>
+</header>
+<main id="main">
+  <h1>Balance and vignette</h1>
+  <p class="lead">Push the colors of the shadows, mids and highlights, and darken the corners of a shot.</p>
+
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <video controls preload="none" width="960" height="400" poster="media/balance-vignette/poster.jpg" src="media/balance-vignette/cut.mp4"></video>
+    <figcaption>One two-second shot played four times: as it is, with <code>balance</code>, with <code>balance</code> and <code>keep_lightness</code>, and with <code>vignette</code>. This copy on the site has no sound.</figcaption>
+  </figure>
+
+  <h2>The project file</h2>
+  <p class="prose"><code>balance</code> and <code>vignette</code> are two more effects in a clip&rsquo;s <code>effects</code> list. Like
+  <code>color</code>, <code>curves</code> and <code>lut</code>, they change the clip&rsquo;s own picture, in the order the clip lists
+  them, before bars are added around it and before <code>transform</code>, <code>opacity</code> and fades
+  (<a href="color-and-titles.html">Color and titles</a>). <code>dalcy guide project</code> lists their fields for an agent
+  (<a href="guide.html">Guide for agents</a>). The project below uses one shot four times.</p>
+  <pre><code>dalcy: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  celia: media/celia.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: plain
+        media: celia
+        in: 1s
+        out: 3s
+      - id: balance
+        media: celia
+        in: 1s
+        out: 3s
+        effects:
+          - balance:
+              shadows: {blue: 0.25, red: -0.1}
+              highlights: {red: 0.2, blue: -0.15}
+      - id: balance-keep
+        media: celia
+        in: 1s
+        out: 3s
+        effects:
+          - balance:
+              shadows: {blue: 0.25, red: -0.1}
+              highlights: {red: 0.2, blue: -0.15}
+              keep_lightness: true
+      - id: vignette
+        media: celia
+        in: 1s
+        out: 3s
+        effects:
+          - vignette: {strength: 0.8}</code></pre>
+
+  <h2>Balance</h2>
+  <p class="prose"><code>balance</code> takes <code>shadows</code>, <code>mids</code> and <code>highlights</code>. Each takes
+  <code>red</code>, <code>green</code> and <code>blue</code> offsets from -1 to 1, and an offset left out is 0. An optional
+  <code>keep_lightness</code> is <code>true</code> or <code>false</code>. At least one offset must not be 0. In the stills below,
+  the shadows get more blue and less red, and the highlights more red and less blue.</p>
+  <figure class="pair">
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <div class="pair-grid">
+      <div><img src="media/balance-vignette/plain.png" width="960" height="400" alt="A man in a dark jacket looks at the back of a woman's head; green trees and a canal behind them, in natural colors" loading="lazy"><p>No effect, at 1 s. The frame as it was filmed.</p></div>
+      <div><img src="media/balance-vignette/balance.png" width="960" height="400" alt="The same frame with a warm, yellow-orange cast over the trees, the man&rsquo;s face and the woman&rsquo;s hair" loading="lazy"><p><code>balance</code>, at 3 s. The picture looks warmer. The greens of the trees turn yellow.</p></div>
+    </div>
+  </figure>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/balance-vignette/balance-keep.png" width="960" height="400" alt="The same warm frame as before, a little darker" loading="lazy">
+    <figcaption>The same offsets with <code>keep_lightness: true</code>, at 5 s. The result is a little darker and a little less orange than without it: a pixel on the man&rsquo;s face is RGB (179, 115, 71) without it and (173, 112, 67) with it. The mean brightness is 104 against 106, and the unchanged frame&rsquo;s is 103 (measured on these stills).</figcaption>
+  </figure>
+  <p class="prose">The offsets are not the lift, gamma and gain of a grading suite. An offset is weighed by the lightness of the whole pixel,
+  not by the level of the color it changes, and the zones overlap: the shadows fade out at a quarter of the range, and the highlights
+  are full strength from about 0.4. That is how ffmpeg&rsquo;s <code>colorbalance</code> works, and it is what dalcy uses.</p>
+
+  <h2>Vignette</h2>
+  <p class="prose"><code>vignette</code> darkens the corners. Its one field is <code>strength</code>, from 0.05 to 1. A strength of 1
+  leaves the corners near black. It has no feather, shape or centre field.</p>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/balance-vignette/vignette.png" width="960" height="400" alt="The same frame with the four corners dark and the middle of the frame a little darker than before" loading="lazy">
+    <figcaption><code>vignette: {strength: 0.8}</code>, at 7 s. The corners are much darker. The middle darkens too, only less: a pixel on the face goes from RGB (143, 116, 98) to (121, 99, 81).</figcaption>
+  </figure>
+
+  <h2>Masks</h2>
+  <p class="prose">Both effects take the same <code>mask</code> field as <code>color</code>, <code>curves</code> and <code>lut</code>
+  (<a href="masks.html">Masks and qualifiers</a>). This page does not show a masked one.</p>
+
+  <h2>Limits</h2>
+  <p class="prose">A copy of the project with an offset of 2, a <code>balance</code> whose offsets are all 0, and a vignette strength
+  of 0.01. <code>check</code> refused all three, and dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p bad.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>dalcy check -p bad.dalcy.yaml</code></pre>
+  <pre><code>bad.dalcy.yaml:26:31: error: tracks[0].clips[1].effects[0].balance.shadows.blue: write an offset from -1 to 1
+bad.dalcy.yaml:34:22: error: tracks[0].clips[2].effects[0].balance: balance changes nothing; give a shadows, mids or highlights offset other than 0
+bad.dalcy.yaml:42:34: error: tracks[0].clips[3].effects[0].vignette.strength: write a strength from 0.05 to 1</code></pre>
+
+  <h2>Check that the effect shows</h2>
+  <p class="prose"><code>verify</code> has a <code>grade_effect</code> check. It runs only when a project has a <code>balance</code> or
+  <code>vignette</code> on a media clip, and the guide says it covers an unmasked one. It compares the clip&rsquo;s middle frame with the same
+  frame without the effect. It warns when a vignette lowers the corners&rsquo; share of the centre by under 2%, or when a color a
+  balance offsets moves the wrong way or by under 0.5 of 255. It only warns. The commands were:</p>
+  <pre><code>dalcy verify --json out.mp4
+dalcy render -p weak.dalcy.yaml --json
+dalcy verify -p weak.dalcy.yaml --json weak.mp4</code></pre>
+  <p class="prose">The <code>grade_effect</code> line for the project above:</p>
+  <pre><code>pass  grade_effect: every unmasked balance and vignette moved its clip's middle frame as asked</code></pre>
+  <p class="prose">A copy of the project with <code>strength: 0.05</code>, the weakest the field allows, gives this line:</p>
+  <pre><code>warn  grade_effect: clip vignette: the vignette leaves the corners at 79% of the centre, was 80%</code></pre>
+
+  <h2>The commands</h2>
+  <pre><code>dalcy check
+dalcy render --json
+dalcy still --at 1s --json
+dalcy still --at 3s --json
+dalcy still --at 5s --json
+dalcy still --at 7s --json</code></pre>
+  <p class="prose"><code>check</code> printed:</p>
+  <pre><code>edit.dalcy.yaml: ok: 4 clips, 192 frames (8s) at 960x400, 24 fps</code></pre>
+
+  <h2>What to know</h2>
+  <ul class="prose">
+    <li>The offsets and the strength are constants. They are not keyframed.</li>
+    <li>A vignette has its dither turned off, because dither&rsquo;s random numbers carry on from frame to frame and would make parts of a chunked render differ.</li>
+    <li>The before frame came from a copy of the project with the effects removed. dalcy has no flag that turns a clip&rsquo;s effects off for one still.</li>
+  </ul>
+  <nav class="pager" aria-label="Feature pages"><a href="title-style.html">&larr; Title styling</a><a href="features.html">All features</a><a href="masks.html">Masks and qualifiers &rarr;</a></nav>
+  <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>
+</main>
+<footer class="site">
+  <nav aria-label="Footer">
+    <a href="features.html">Features</a>
+    <a href="agents.html">With an agent</a>
+    <a href="guide.html">Guide for agents</a>
+    <a href="credits.html">Credits</a>
+    <a href="credits.html#license">License</a>
+    <a href="https://github.com/dalcyhq">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>
