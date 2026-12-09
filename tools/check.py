@@ -19,7 +19,8 @@ holds the logo: one <img> (LOGO_SRC, an alt attribute (empty is right, since the
 The icon links count only inside <head>.
 That header image and the images listed in NO_CREDIT_IMAGES (the owner's own artwork, which has no CC license to cite;
 srcset candidates are not exempt on their own) are the only <img> elements that need no credit.
-Every <li> in a <ul class="grid"> (a feature card) holds an <img> and no link to GUIDE_PAGE.
+Every <li> in a <ul class="grid"> (a feature card) holds an <img>. No element inside a features list (<ul class="grid">,
+<ul class="jobs">, <nav class="pager">) links GUIDE_PAGE.
 Every page has exactly one parsed <footer> element (a commented-out one is not an element), and it has exactly the form
 in FOOTER_LINKS: class "site" and no other attribute, holding one <nav aria-label="Footer"> of those links in that order.
 In the text of every <pre> and <code> element (tags stripped, spaces collapsed), every line that starts with "dalcy " must be a line of some media/*/commands.txt, which
@@ -93,6 +94,9 @@ FOOTER_LINKS = [("features.html", "Features"), ("agents.html", "With an agent"),
                 ("guide.html", "Guide for agents"), ("credits.html", "Credits"), ("credits.html#license", "License"), ("https://github.com/dalcyhq", "GitHub")]
 FOOTER_CLASS = "site"
 GUIDE_PAGE = "guide.html"
+# The features lists: the features grid, the home page's jobs list and the feature pager. The guide is in none of them.
+FEATURE_LISTS = {"grid", "jobs", "pager"}
+FEATURE_LIST_TAGS = {("ul", "grid"), ("ul", "jobs"), ("nav", "pager")}
 FAVICON = "logo/favicon-32.png"
 TOUCH_ICON = "logo/apple-touch-icon.png"
 LOGO_SRC = "logo/dalcy-logo-256.png"
@@ -137,6 +141,8 @@ class Page(HTMLParser):
         self.icons = []          # every <link> whose rel has "icon" in it: (rel tokens, href, inside <head>)
         self.in_grid = False     # inside <ul class="grid">
         self.cards = []          # every <li> of a grid: [has a picture, hrefs inside it]
+        self.feat_lists = []     # open features lists (<ul class="grid">, <ul class="jobs">, <nav class="pager">): tag names
+        self.feat_hrefs = []     # every href inside a features list
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -168,6 +174,11 @@ class Page(HTMLParser):
             self.code_depth += 1
         if tag in ("pre", "code"):
             self.code_stack.append([tag, ""])
+        if tag in ("ul", "nav") and FEATURE_LISTS & set((a.get("class") or "").split()) and \
+                (tag, next(iter(FEATURE_LISTS & set((a.get("class") or "").split())))) in FEATURE_LIST_TAGS:
+            self.feat_lists.append(tag)
+        if self.feat_lists and tag == "a" and a.get("href"):
+            self.feat_hrefs.append(a["href"])
         if tag == "ul" and "grid" in (a.get("class") or "").split():
             self.in_grid = True
         if self.in_grid and tag == "li":
@@ -242,6 +253,8 @@ class Page(HTMLParser):
             self.exit_span = None
         if tag == "ul":
             self.in_grid = False
+        if self.feat_lists and self.feat_lists[-1] == tag:
+            self.feat_lists.pop()
         if tag == "head":
             self.in_head = False
         if tag == "header":
@@ -435,6 +448,11 @@ for p, pg in pages.items():
             err(f"{pg.path}: a card in a grid links {GUIDE_PAGE}; the guide is not a feature, link it in the text")
         if not has_pic:
             err(f"{pg.path}: a card in a grid has no <img>; every card has a picture like its siblings")
+    for h in pg.feat_hrefs:
+        h = h.strip()
+        if urlsplit(h).path and not is_external(h) and os.path.normpath(
+                os.path.join(os.path.dirname(p), unquote(urlsplit(h).path))) == os.path.join(ROOT, GUIDE_PAGE):
+            err(f"{pg.path}: {GUIDE_PAGE} is linked from a features list (grid, jobs or pager); the guide is not a feature")
 
 home = pages.get(os.path.join(ROOT, "index.html"))
 if home is None:
