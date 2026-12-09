@@ -46,7 +46,7 @@
   <p class="prose"><code>check</code> printed <code>chroma.dalcy.yaml: ok: 2 clips, 72 frames (3s) at 640x360, 24 fps</code>.</p>
 
   <h2>Chroma key</h2>
-  <p class="prose"><code>chroma_key</code> clears the pixels that are near one color. The distance is measured in the picture's chroma alone, so a darker or lighter shade of the key color is cleared too and a dark pixel with no color is kept.</p>
+  <p class="prose"><code>chroma_key</code> clears the pixels that are near one color. The distance is measured in the picture's chroma alone, so a darker or lighter shade of the key color is cleared too, as long as its chroma stays within <code>similarity</code> plus <code>softness</code> of the key color, and a dark pixel with no color is kept.</p>
   <table>
     <thead><tr><th>Field</th><th>Range</th><th>Default</th></tr></thead>
     <tbody>
@@ -72,7 +72,7 @@
           - luma_key: {luma: 1, tolerance: 0.3, softness: 0.1}</code></pre>
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. The green-screen shot is from the film's original footage (<a href="https://media.xiph.org/tearsofsteel/tearsofsteel-footage-exr/">media.xiph.org</a>) and the other shot is from the film. Keyed and cut with dalcy.</p>
-    <img src="media/keying/luma-1s.png" width="640" height="360" alt="The balcony shot with its pale sky replaced by bright green, and the candle flame and the paper at the lower left also replaced. The wall, the rope, the railing and the soldier are as before.">
+    <img src="media/keying/luma-1s.png" width="640" height="360" alt="The balcony shot with its pale sky replaced by bright green, and the candle flame and the paper at the lower left also replaced. The wall, the rope and the soldier are as before, and green shows through parts of the railing and the paper.">
     <figcaption>The frame at 1 s, written by <code>dalcy still --at 1s</code>. The sky, the railing against it, the candle flames and a sheet of paper let the green shot show through, because they are bright.</figcaption>
   </figure>
   <table>
@@ -97,7 +97,7 @@ pass  key_coverage: every key clears between 2% and 98% of the picture</code></p
           - chroma_key: {color: "#ff00ff", similarity: 0.06, softness: 0.02}</code></pre>
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. The green-screen shot is from the film's original footage (<a href="https://media.xiph.org/tearsofsteel/tearsofsteel-footage-exr/">media.xiph.org</a>) and the other shot is from the film. Keyed and cut with dalcy.</p>
-    <img src="media/keying/wrong-1s.png" width="640" height="360" alt="The green-screen shot as it was filmed, with the man in front of the green screen. Nothing is cleared, and the balcony shows only in a thin strip at the top edge.">
+    <img src="media/keying/wrong-1s.png" width="640" height="360" alt="The green-screen shot as it was filmed, with the man in front of the green screen. Nothing is cleared, and the balcony shows only in thin strips at the top and bottom edges.">
     <figcaption>The frame at 1 s. The key cleared nothing, so the green-screen shot looks as it did before.</figcaption>
   </figure>
   <p class="prose">The <code>key_coverage</code> line of that key:</p>
