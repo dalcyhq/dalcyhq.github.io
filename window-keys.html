@@ -142,7 +142,7 @@ without it	54.6	53.6	52.4	51.2	50.1	49.6</code></pre>
   <p class="prose">In both frames every column is either brightened (about 145 to 148 here) or unchanged. No column holds a value between them.
   A hard edge that falls between two pixels does not blur across them. The pixel centre decides: a column is inside when its centre is to the right of the edge, and
   so the edge at 100.33 includes column 100 (centre 100.5) and the edge at 100.67 does not. The edge moves a whole pixel at a time. Only a
-  <code>feather</code> makes a soft edge. These two frames are the only ones tested; a feathered window, an ellipse and the right-hand or horizontal edges were not run on this page.</p>
+  <code>feather</code> makes a soft edge. The comparison above covers only these two frames of a rectangle with no <code>feather</code> and a moving left edge. It did not test other edges or an ellipse with no feather.</p>
 
   <h2>Checking the render</h2>
   <p class="prose">After the render, <code>verify</code> runs a <code>window_motion</code> check on a project with a keyed window. It draws the matte
@@ -185,7 +185,7 @@ dalcy verify out.mp4</code></pre>
 
   <h2>What to know</h2>
   <ul class="prose">
-    <li>With no <code>feather</code>, an edge between two pixels does not blur. See &ldquo;An edge between pixels&rdquo; below. Set a <code>feather</code> for a soft edge, as in the stills above.</li>
+    <li>With no <code>feather</code>, an edge between two pixels does not blur. See &ldquo;An edge between pixels&rdquo; above. Set a <code>feather</code> for a soft edge, as in the stills above.</li>
     <li>A keyed window costs more to render than a fixed one, because the curves are worked out for every pixel. dalcy&rsquo;s design notes put it at about twice the render time of a fixed window at 1920x1080. This page measured no time.</li>
     <li>The window is placed in the output picture, so bars from fitting do not move it.</li>
   </ul>
