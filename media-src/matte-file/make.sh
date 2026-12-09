@@ -69,7 +69,7 @@ still cut-start 0s matte-cut.dalcy.yaml
 still cut-middle 1.5s matte-cut.dalcy.yaml
 still cut-end 2.9s matte-cut.dalcy.yaml
 still grade-middle 1.5s matte-grade.dalcy.yaml
-{ cat cut-start.frame cut-middle.frame cut-end.frame; } | tr '\n' ' ' > cut.frames
+cat cut-start.frame cut-middle.frame cut-end.frame | paste -sd' ' - > cut.frames
 nonempty cut.frames
 cp cut.frames "$OUT/cut-frames.txt"
 

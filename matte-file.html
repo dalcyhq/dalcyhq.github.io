@@ -51,8 +51,8 @@
     <li><code>matte: {file}</code> replaces <code>window</code> and <code>qualifier</code> in the <code>mask</code> of a grade, and replaces the window of a <code>shape_mask</code>. <code>invert: true</code> swaps inside and outside in both.</li>
     <li>White shows the effect or the picture and black does not. The video's brightness is the matte, in the range the file says it is coded in. Its alpha is ignored.</li>
     <li>The matte is in the clip's fitted picture: the picture after the clip is scaled to the output and before any bars. Make it from a render of the clip, not from the output with bars, since dalcy scales the file to that picture and does not place it.</li>
-    <li>Frame 0 of the file is the clip's first frame as it plays, so a speed change or a cut does not shift it. The file is resampled to the project's frame rate, so it must have a constant frame rate of its own.</li>
-    <li>The file must have the clip's shape within 1%, at least as many frames as the clip, at most 8294400 pixels a frame and 1073741824 bytes, and the clip may have at most 100000 frames.</li>
+    <li>Frame 0 of the file is the clip's first frame as it plays, so a speed change or a cut does not shift it. The file is resampled to the project's frame rate, so the guide says it must have a constant frame rate of its own. dalcy's design notes give the test: dalcy refuses a matte when ffprobe's nominal and average frame rates differ. A Matroska file can report equal rates even when its timestamps vary, and when a file stores no frame count, dalcy estimates its coverage from the picture duration at the project rate.</li>
+    <li>The file must have the clip's shape within 1%, at least as many frames as the clip, counted at the project's frame rate, at most 8294400 pixels a frame and 1073741824 bytes, and the clip may have at most 100000 frames.</li>
     <li>A layer effect's mask takes no matte, and a matte stands alone in its mask.</li>
     <li><code>verify</code> runs the <code>matte</code> check.</li>
   </ul>
@@ -187,7 +187,7 @@ dalcy verify -p matte-blank.dalcy.yaml blank-out.mp4</code></pre>
   <pre><code>warn matte: clip thom: the matte blank.mp4 is black in every shown frame, so the mask clears the whole picture</code></pre>
 
   <h2>Limits</h2>
-  <p class="prose">Each refusal below came from <code>dalcy check</code> on a copy of <code>matte-cut.dalcy.yaml</code> or <code>matte-grade.dalcy.yaml</code> with one line changed. The refused file differs from <code>matte.mp4</code> in the one way the refusal names. These are the commands that made the files:</p>
+  <p class="prose">Each refusal below came from <code>dalcy check</code> on a copy of <code>matte-cut.dalcy.yaml</code> or <code>matte-grade.dalcy.yaml</code> with one line changed. The two window examples change a project field and use no new file. Each other example uses a file that differs from <code>matte.mp4</code> as follows: <code>gone.mp4</code> does not exist, <code>empty.mp4</code> has zero bytes, <code>notvideo.mp4</code> is a text file, <code>square.mp4</code> is a plain black 400 by 400 video, <code>short.mp4</code> is the same word for 2 seconds, and <code>vfr.mp4</code> is cut from a 48 fps source of 4 seconds with a different pattern of frame times. These are the commands that made the files:</p>
   <pre><code>ffmpeg -f lavfi -i "color=c=black:s=400x400:r=24:d=3" -c:v libx264 -pix_fmt yuv420p -crf 12 -an square.mp4
 ffmpeg -f lavfi -i "color=c=black:s=960x400:r=24:d=2" -vf "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text=MATTE:fontsize=200:fontcolor=white:x=10+t*40:y=(h-text_h)/2" -c:v libx264 -pix_fmt yuv420p -crf 12 -an short.mp4
 ffmpeg -f lavfi -i "color=c=black:s=960x400:r=48:d=4" -vf "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text=MATTE:fontsize=200:fontcolor=white:x=10+t*40:y=(h-text_h)/2,select='not(mod(n,3))+not(mod(n,5))'" -fps_mode vfr -c:v libx264 -pix_fmt yuv420p -crf 12 -an vfr.mp4
@@ -205,7 +205,7 @@ echo "not a video" > notvideo.mp4</code></pre>
   <p class="prose">A file that is not a video. The copy names <code>notvideo.mp4</code>, a text file, and dalcy ended with
   <span class="exit" data-exit="1" data-cmd="dalcy check -p matte-notvideo.dalcy.yaml">exit code 1</span>. The message carries the <code>ffprobe</code> error, and the file's full path in it has been cut back to its name here:</p>
   <pre><code>dalcy check -p matte-notvideo.dalcy.yaml</code></pre>
-  <pre><code>matte-notvideo.dalcy.yaml:28:29: error: tracks[1].clips[0].effects[0].shape_mask.matte.file: cannot read matte file notvideo.mp4: ffprobe notvideo.mp4: [mov,mp4,m4a,3gp,3g2,mj2 @ 0x60c4a8a2bf40] moov atom not found
+  <pre><code>matte-notvideo.dalcy.yaml:28:29: error: tracks[1].clips[0].effects[0].shape_mask.matte.file: cannot read matte file notvideo.mp4: ffprobe notvideo.mp4: [mov,mp4,m4a,3gp,3g2,mj2 @ 0x59e7b3115f40] moov atom not found
 notvideo.mp4: Invalid data found when processing input</code></pre>
   <p class="prose">A file of the wrong shape. The copy names <code>square.mp4</code>, a black 400 by 400 video, and dalcy ended with
   <span class="exit" data-exit="1" data-cmd="dalcy check -p matte-square.dalcy.yaml">exit code 1</span>:</p>
