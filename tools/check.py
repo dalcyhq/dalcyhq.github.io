@@ -76,6 +76,17 @@ for _d, _dirs, _files in os.walk(os.path.join(ROOT, "media")):
             BUILT.update(l.strip() for l in _fh if l.strip())
 
 
+# Every other line of every media/*/*.txt log: what the commands printed and what the meters measured.
+LOGGED = set()
+for _d, _dirs, _files in os.walk(os.path.join(ROOT, "media")):
+    for _f in _files:
+        if _f.endswith(".txt") and _f not in ("commands.txt", "exits.txt"):
+            with open(os.path.join(_d, _f), encoding="utf-8") as _fh:
+                LOGGED.update(" ".join(l.split()) for l in _fh if l.strip())
+# A <pre> line that gives a check status ("pass  hum: ...") or a level in dB must be a line of such a log.
+OUTPUT_LINE = re.compile(r"^(pass|warn|fail|error) {1,2}[a-z_]+: |\d dB$")
+
+
 # media/*/exits.txt: one line per command a build ran, "<exit status> <command line>". A page that shows a command
 # that did not exit 0 must say so with <span class="exit" data-exit="N" data-cmd="...">exit code N</span>.
 EXITS = {}
@@ -253,6 +264,8 @@ class Page(HTMLParser):
                     if kind == "pre" and line in BUILT:
                         self.built_pre += 1
                         self.pre_cmds.add(line)
+                    if kind == "pre" and OUTPUT_LINE.search(line) and line not in LOGGED:
+                        err(f"{self.path}: a status or meter line that no media/*/*.txt log has, so a build did not print it: {line[:70]!r}")
                     if line.startswith("dalcy ") and line not in BUILT and not (
                             kind == "code" and any(b == line or b.startswith(line + " ") for b in BUILT)):
                         err(f"{self.path}: command not in any media/*/commands.txt, so no build ran it: {line[:60]!r}")

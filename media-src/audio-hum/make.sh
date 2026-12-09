@@ -10,18 +10,25 @@ ffmpeg -hide_banner -loglevel error -y -t 8 -i "$SRC/interview.mp4" \
 # A second source, 8 s of white noise (amplitude 0.05) under a gray picture, for the nlm denoiser.
 ffmpeg -hide_banner -loglevel error -y -f lavfi -i "color=c=gray:s=640x360:r=24:d=8" \
   -f lavfi -i "anoisesrc=d=8:c=white:a=0.05:r=48000:seed=1" -c:v libx264 -crf 30 -c:a aac -shortest src/hiss.mp4
-# Level of the sound in a narrow band (Q 10) around a frequency, with ffmpeg's band meter.
-band() { # file freq
-  ffmpeg -hide_banner -nostats -i "$1" -vn -af "bandpass=f=$2:t=q:w=10,astats=measure_overall=RMS_level:measure_perchannel=none" -f null - 2>&1 |
-    awk '/RMS level dB/{print $NF; found=1; exit} END{exit !found}'
+# meters begin (tools/test-meters.sh runs this part against an ffmpeg that fails)
+# Meters. Each prints one finite RMS level in dB and fails when ffmpeg fails or prints no number. Callers assign the
+# result to a variable first, so that a failure stops the script before anything is printed.
+rms() { # file filter
+  local out v
+  out=$(ffmpeg -hide_banner -nostats -i "$1" -vn -af "$2" -f null - 2>&1)
+  v=$(printf '%s\n' "$out" | awk '/RMS level dB/{print $NF; exit}')
+  [[ $v =~ ^-?[0-9]+(\.[0-9]+)?$ ]] || { echo "no RMS level for $1: '$v'" >&2; return 1; }
+  printf '%.1f' "$v"
 }
+band() { rms "$1" "bandpass=f=$2:t=q:w=10,astats=measure_overall=RMS_level:measure_perchannel=none"; }
+level() { rms "$1" "astats=measure_overall=RMS_level:measure_perchannel=none"; }
 report() { # file label
-  printf '%s' "$2"; for f in 60 120; do printf '  %s Hz %.1f dB' "$f" "$(band "$1" "$f")"; done; echo
+  local a b
+  a=$(band "$1" 60)
+  b=$(band "$1" 120)
+  echo "$2  60 Hz $a dB  120 Hz $b dB"
 }
-level() { # file: overall RMS level in dB
-  ffmpeg -hide_banner -nostats -i "$1" -vn -af astats=measure_overall=RMS_level:measure_perchannel=none -f null - 2>&1 |
-    awk '/RMS level dB/{printf "%.1f", $NF; found=1; exit} END{exit !found}'
-}
+# meters end
 cp edit-hum.dalcy.yaml edit.dalcy.yaml
 {
 run check
@@ -41,6 +48,8 @@ report src/humming.mp4 "source"
 report hum.mp4 "hum   "
 } | tee "$OUT/bands.txt"
 {
-echo "white noise  $(level src/hiss.mp4) dB"
-echo "nlm, 1       $(level out.mp4) dB"
+before=$(level src/hiss.mp4)
+after=$(level out.mp4)
+echo "white noise  $before dB"
+echo "nlm, 1       $after dB"
 } | tee "$OUT/noise-levels.txt"
