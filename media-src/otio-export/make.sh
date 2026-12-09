@@ -15,7 +15,7 @@ run export otio -p cut.dalcy.yaml --force --json > /dev/null
 # Transitions and a color grade: the file keeps them as metadata and says so.
 run export otio -p blend.dalcy.yaml --json > export-blend.json
 jq -r '.warnings[]' export-blend.json > "$OUT/blend-warnings.txt"
-jq -r '.tracks.children[0].children[] | "\(.OTIO_SCHEMA) \(.name) \(.transition_type // "")"' blend.otio > "$OUT/blend-items.txt"
+jq -r '.tracks.children[0].children[] | "\(.OTIO_SCHEMA) \(.name) \(.transition_type // "")"' blend.otio | sed "s/ *$//" > "$OUT/blend-items.txt"
 jq -c '{tracks, clips, transitions, warnings: (.warnings | length)}' export-blend.json > "$OUT/blend-counts.txt"
 run sheet -p cut.dalcy.yaml --json > sheet.json
 ffmpeg -hide_banner -loglevel error -y -i "$(jq -r .output sheet.json)" -vf scale=1280:-1 "$OUT/sheet.png"
