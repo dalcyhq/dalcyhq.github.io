@@ -1,0 +1,3 @@
+frames: 312 in one pass, 312 in 3 parts
+picture hashes identical: yes
+sound identical: yes
