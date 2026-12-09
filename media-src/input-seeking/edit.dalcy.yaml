@@ -1,0 +1,16 @@
+dalcy: 1
+
+output:
+  file: out.mp4
+  size: 640x360
+  fps: 24
+  video: {codec: h264, crf: 28, preset: slow}
+
+media:
+  talk: media/interview.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: late, media: talk, in: 60s, out: 64s, seek: true}
