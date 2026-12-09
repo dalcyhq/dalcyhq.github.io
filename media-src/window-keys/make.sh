@@ -34,3 +34,13 @@ expect 0 still-check.txt run check -p still.dalcy.yaml
 run render --json -p still.dalcy.yaml > still-render.json
 expect 0 still-verify.txt run verify -p still.dalcy.yaml out.mp4
 cp still-verify.txt "$OUT/still-verify.txt"
+# A hard-edged window (no feather) whose edge sits between pixels: x runs from 100 to 124 over 72 frames, a third of a
+# pixel a frame, so clip frame 1 has the edge at 100.33 and frame 2 at 100.67. Column 100 is where the two differ.
+for t in 0.05s 0.09s; do
+  run still --at "$t" -p snap.dalcy.yaml --json > s.json
+  cp "$(jq -r .output s.json)" "snap-$t.png"
+  run still --at "$t" -p plain.dalcy.yaml --json > s.json
+  cp "$(jq -r .output s.json)" "plain-$t.png"
+  python3 -I columns.py "snap-$t.png" "plain-$t.png" > "$OUT/columns-$t.txt"
+  ffmpeg -hide_banner -loglevel error -y -i "snap-$t.png" -vf "crop=12:8:94:196,scale=480:320:flags=neighbor" -frames:v 1 "$OUT/snap-$t.png"
+done

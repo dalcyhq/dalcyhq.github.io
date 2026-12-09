@@ -9,3 +9,7 @@
 0 dalcy check -p still.dalcy.yaml
 0 dalcy render --json -p still.dalcy.yaml
 0 dalcy verify -p still.dalcy.yaml out.mp4
+0 dalcy still --at 0.05s -p snap.dalcy.yaml --json
+0 dalcy still --at 0.05s -p plain.dalcy.yaml --json
+0 dalcy still --at 0.09s -p snap.dalcy.yaml --json
+0 dalcy still --at 0.09s -p plain.dalcy.yaml --json
