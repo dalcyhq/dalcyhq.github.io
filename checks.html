@@ -28,7 +28,7 @@
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
     <img src="media/checks/sheet.png" width="1280" height="626" alt="Contact sheet of the rendered file, nine labelled frames from 0 to 8 seconds">
-    <figcaption>The contact sheet that <code>dalcy render</code> wrote next to <code>out.mp4</code>, taken from the rendered file. Passing checks do not show that the right shot is on screen, so look at the sheet as well.</figcaption>
+    <figcaption>The contact sheet that <code>dalcy render --report</code> wrote next to <code>out.mp4</code>, taken from the rendered file. Passing checks do not show that the right shot is on screen, so look at the sheet as well.</figcaption>
   </figure>
 
   <h2>Measure: <code>dalcy measure</code></h2>
@@ -69,7 +69,7 @@
 
   <h2>Verify: <code>dalcy verify</code></h2>
   <p class="prose"><code>verify</code> compares a render with what the project says it should be, and exits 3 when a check fails.
-  Every full <code>render</code> runs it and writes <code>out.verify.json</code>.</p>
+  Every full <code>render</code> runs it and prints each check. With <code>--report</code> it also writes <code>out.verify.json</code>.</p>
   <pre><code>dalcy verify out.mp4</code></pre>
   <pre><code>pass video_length: picture is 9.000s; the timeline is 9.000s
 pass audio_length: sound is 9.000s; the timeline's mix is 9.000s
@@ -79,12 +79,75 @@ pass black: no black picture of 0.5s or more under a clip
 pass silence: no silence where a source has sound
 pass cuts: a cut is seen at every visible change of media</code></pre>
   <p class="prose">To see a failure, the same render was cut to its first 8 seconds with
-  <code>ffmpeg -t 8 -c copy</code> and verified:</p>
+  <code>ffmpeg -t 8 -c copy</code> and verified. dalcy ended with <span class="exit" data-exit="3" data-cmd="dalcy verify short.mp4">exit code 3</span>:</p>
   <pre><code>dalcy verify short.mp4</code></pre>
   <pre><code>short.mp4: error: picture is 8.125s; the timeline is 9.000s
 short.mp4: error: sound is 8.000s; the timeline's mix is 9.000s
 short.mp4: error: 194 frames; the timeline has 216
 exit 3</code></pre>
+
+  <h2 id="report">Report files: <code>dalcy render --report</code></h2>
+  <p class="prose">A full <code>render</code> writes only its output file unless you pass <code>--report</code>. With
+  <code>--report</code> it also writes <code>out.verify.json</code>, <code>out.sheet.png</code> and
+  <code>.dalcy/render.sh</code>, the ffmpeg command that repeats the render. Both runs below render the project above
+  in a new folder, so no file comes from an earlier render.</p>
+  <pre><code>dalcy render</code></pre>
+  <pre><code>out.mp4: 216 frames in 3.5s
+.dalcy/graph.txt
+pass video_length: picture is 9.000s; the timeline is 9.000s
+pass audio_length: sound is 9.000s; the timeline's mix is 9.000s
+pass frame_count: 216 frames; the timeline has 216
+pass format: file is 960x400 24 fps h264, aac 48000 Hz; output says 960x400 24 fps h264, aac 48000 Hz
+pass black: no black picture of 0.5s or more under a clip
+pass silence: no silence where a source has sound
+pass cuts: a cut is seen at every visible change of media</code></pre>
+  <p class="prose">The folder held these files afterwards, the folder first and then <code>.dalcy</code>:</p>
+  <pre><code>.:
+.dalcy
+edit.dalcy.yaml
+media
+out.mp4
+
+.dalcy:
+ffmpeg.log
+graph.txt
+measure.frames.txt
+measure.log
+probe</code></pre>
+  <pre><code>dalcy render --report</code></pre>
+  <pre><code>out.mp4: 216 frames in 3.4s
+.dalcy/graph.txt
+.dalcy/render.sh
+out.verify.json
+out.sheet.png
+pass video_length: picture is 9.000s; the timeline is 9.000s
+pass audio_length: sound is 9.000s; the timeline's mix is 9.000s
+pass frame_count: 216 frames; the timeline has 216
+pass format: file is 960x400 24 fps h264, aac 48000 Hz; output says 960x400 24 fps h264, aac 48000 Hz
+pass black: no black picture of 0.5s or more under a clip
+pass silence: no silence where a source has sound
+pass cuts: a cut is seen at every visible change of media</code></pre>
+  <pre><code>.:
+.dalcy
+edit.dalcy.yaml
+media
+out.mp4
+out.sheet.png
+out.verify.json
+
+.dalcy:
+ffmpeg.log
+graph.txt
+measure.frames.txt
+measure.log
+preview
+probe
+render.sh</code></pre>
+  <p class="prose"><code>--report</code> only goes with a full render. With <code>--range</code> or <code>--draft</code>
+  dalcy refused it and ended with <span class="exit" data-exit="1" data-cmd="dalcy render --report --range 0s-3s">exit code 1</span>
+  (the same text for <code>--draft</code>):</p>
+  <pre><code>dalcy render --report --range 0s-3s</code></pre>
+  <pre><code>dalcy: --report only goes with a full render: it cannot be used with --range or --draft</code></pre>
 
   <h2>What to know</h2>
   <ul class="prose">
@@ -93,7 +156,9 @@ exit 3</code></pre>
     <li>A <code>grade_effect</code> check is added only when a clip has a <code>balance</code> or <code>vignette</code>; see <a href="balance-vignette.html">Balance and vignette</a>.</li>
     <li>A <code>loudness</code> check is added only when <code>output.loudness</code> is set, which this project does not do.</li>
     <li>A render with <code>--range</code> or <code>--draft</code> is not verified.</li>
-    <li>An agent that drives dalcy must read <code>out.verify.json</code> and open <code>out.sheet.png</code> after every full render.</li>
+    <li>A failed check makes <code>render</code> exit with code 3 with or without <code>--report</code>.</li>
+    <li>A render without <code>--report</code> does not touch <code>out.verify.json</code>, <code>out.sheet.png</code> or <code>.dalcy/render.sh</code> from an earlier render, so they can describe an older output.</li>
+    <li>An agent that drives dalcy must read <code>out.verify.json</code> and open <code>out.sheet.png</code> after every render made with <code>--report</code>.</li>
   </ul>
   <nav class="pager" aria-label="Feature pages"><a href="eyes.html">&larr; Eyes</a><a href="features.html">All features</a><a href="footage-understanding.html">Footage understanding &rarr;</a></nav>
   <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>

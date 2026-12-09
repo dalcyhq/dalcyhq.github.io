@@ -67,11 +67,12 @@ tracks:
 
   <h2>The commands</h2>
   <p class="prose"><code>check</code> loads the project and reports every problem with its place in the file.
-  <code>render</code> writes <code>out.mp4</code>, the exact ffmpeg command in <code>.dalcy/render.sh</code>, and its
-  filter graph in <code>.dalcy/graph.txt</code>.</p>
+  <code>render</code> writes <code>out.mp4</code> and its filter graph in <code>.dalcy/graph.txt</code>. With
+  <code>--report</code> it also writes the exact ffmpeg command in <code>.dalcy/render.sh</code>, and the verify report
+  and contact sheet described on the <a href="checks.html#report">checks page</a>.</p>
   <pre><code>dalcy probe media/ship.mp4 media/celia.mp4 media/thom.mp4
 dalcy check
-dalcy render --json
+dalcy render --report --json
 dalcy graph</code></pre>
   <p class="prose">For this project <code>check</code> printed:</p>
   <pre><code>edit.dalcy.yaml: ok: 3 clips, 216 frames (9s) at 960x400, 24 fps</code></pre>

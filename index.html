@@ -133,7 +133,7 @@ edit.dalcy.yaml: ok: 3 clips, 216 frames (9s) at 960x400, 24 fps</code></pre>
     <li><code>edit plan</code> takes a JSON list of operations and the project revision they were written for, checks
     the result, and keeps it as a plan without changing the project file. <code>edit apply</code> writes the plan to
     the project. (<a href="project-setup.html">Project setup</a>)</li>
-    <li>After a full render, an agent reads <code>out.verify.json</code> and opens <code>out.sheet.png</code>.
+    <li>After a render made with <code>--report</code>, an agent reads <code>out.verify.json</code> and opens <code>out.sheet.png</code>.
     (<a href="checks.html">Checks</a>)</li>
   </ul>
 
@@ -145,10 +145,11 @@ edit.dalcy.yaml: ok: 3 clips, 216 frames (9s) at 960x400, 24 fps</code></pre>
   project file to the render.</p>
 <pre><code>examples/tos/fetch.sh
 go run ./cmd/dalcy check  -p examples/tos/edit.dalcy.yaml
-go run ./cmd/dalcy render -p examples/tos/edit.dalcy.yaml</code></pre>
+go run ./cmd/dalcy render --report -p examples/tos/edit.dalcy.yaml</code></pre>
   <p class="prose"><code>fetch.sh</code> cuts three shots from <cite>Tears of Steel</cite> into
-  <code>examples/tos/media/</code>. The render is <code>examples/tos/out.mp4</code>. It also writes
-  <code>out.verify.json</code> and <code>out.sheet.png</code>.</p>
+  <code>examples/tos/media/</code>. The render is <code>examples/tos/out.mp4</code>. Because the command has
+  <code>--report</code>, it also writes <code>out.verify.json</code>, <code>out.sheet.png</code> and
+  <code>.dalcy/render.sh</code>. Without <code>--report</code> the render writes none of those three files.</p>
 
   <h2 id="license">License</h2>
   <p class="prose">dalcy is source-available, not open source. Noncommercial use is free and commercial use needs a

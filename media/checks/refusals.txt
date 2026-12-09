@@ -1,0 +1,2 @@
+dalcy: --report only goes with a full render: it cannot be used with --range or --draft
+dalcy: --report only goes with a full render: it cannot be used with --range or --draft

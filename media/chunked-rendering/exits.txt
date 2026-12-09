@@ -1,0 +1,7 @@
+0 dalcy check
+0 dalcy render -p single.dalcy.yaml --json
+0 dalcy render -p chunked.dalcy.yaml --chunks 3 --jobs 2 --json
+0 dalcy render --chunks 3 --jobs 2 --report --json
+0 dalcy verify --json out.mp4
+1 dalcy render --chunks 8
+1 dalcy render --chunks 2 --range 0-5

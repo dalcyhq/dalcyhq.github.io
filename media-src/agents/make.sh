@@ -7,7 +7,7 @@ run check > "$OUT/check.txt"
 run still --at 1s --json > still1.json
 run still --at 3.75s --json > still2.json
 run sheet --json > sheet.json
-run render --json > render.json
+run render --report --json > render.json
 cp edit.dalcy.yaml "$OUT/edit.dalcy.yaml"
 cp out.verify.json "$OUT/out.verify.json"
 ffmpeg -hide_banner -loglevel error -y -i "$(jq -r .output sheet.json)" -vf scale=1280:-1 -q:v 4 "$OUT/sheet.jpg"
