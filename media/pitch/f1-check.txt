@@ -1,0 +1,1 @@
+f1.dalcy.yaml: ok: 1 clips, 72 frames (3s) at 640x360, 24 fps

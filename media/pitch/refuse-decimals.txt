@@ -1,0 +1,1 @@
+bad-decimals.dalcy.yaml:22:32: error: tracks[0].clips[0].effects[0].pitch.semitones: write semitones from -12 to 12 with up to 2 decimal places

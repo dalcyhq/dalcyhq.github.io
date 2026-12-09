@@ -1,0 +1,1 @@
+ .. rubberband        A->A       Apply time-stretching and pitch-shifting.

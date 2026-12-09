@@ -1,0 +1,3 @@
+the 15000 Hz burst, as made       peak -7.960656 dBFS
+speed 2, keep, semitones 3        peak 1.03 times the source's
+speed 2, no effect                peak 0.20 times the source's

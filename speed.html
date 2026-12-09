@@ -61,7 +61,7 @@ fast frames 0-5 are source frames [0, 2, 4, 6, 8, 10]</code></pre>
 
   <h2>Sound</h2>
   <p class="prose">A video clip's own sound plays at the same speed, like tape: its pitch follows the speed, and its length is the range's length divided by
-  the speed. dalcy does not keep the pitch. That is a later task. The site copy of the clip has no sound, and this page did not measure the sound.</p>
+  the speed. Without the <code>pitch</code> effect dalcy does not keep the pitch; with <code>pitch: {keep: true}</code> on a constant speed it does (<a href="pitch.html#keep">Pitch</a>). The site copy of the clip has no sound, and this page did not measure the sound.</p>
 
 
   <h2>Speed ramps</h2>
@@ -87,7 +87,7 @@ source frames shown by output frames 44-53: [104, 108, 112, 116, 120, 124, 128, 
   <ul class="prose">
     <li>A ramp must last at least 4 output frames, and its first two keys must be at least 2 frames apart. <code>check</code> refuses a shorter one.</li>
     <li>A key may be at most 50,000 output frames from the clip's start. <code>check</code> refuses a later one.</li>
-    <li>Sound on a ramp is built in groups of 6 output frames, each at that group's constant ratio, so its pitch steps with the speed. The site copy has no sound, and this page did not measure it.</li>
+    <li>Sound on a ramp is built in groups of 6 output frames, each at that group's constant ratio, so its pitch steps with the speed. The guide says a speed ramp keeps tape pitch, and <code>keep</code> on a ramp is refused (<a href="pitch.html#ramp">Pitch</a>). The site copy has no sound, and this page did not measure it.</li>
     <li>A key may lie after the clip's last frame. It still sets the line that the speed follows toward it, so the clip can end before it reaches that key's speed. With the keys above and a 1-second source range (24 frames) instead of 6 seconds, <code>check</code> reports a clip of 16 frames, which ends before the key at frame 48. The shown 6-second clip is 54 frames, so its last key is inside it.</li>
   </ul>
 

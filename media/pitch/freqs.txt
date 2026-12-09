@@ -1,0 +1,5 @@
+the source tone, 1 s to 4 s             440.0 Hz
+semitones 12, 1 s to 4 s                881.2 Hz
+semitones -12, 1 s to 4 s               221.1 Hz
+speed 1.5, no effect, 0.5 s to 3 s      660.0 Hz, 4.000 s long
+speed 1.5 and keep, 0.5 s to 3 s        439.5 Hz, 4.000 s long
