@@ -1,1 +1,0 @@
-index.html: resource path media/ui/../ui/shot.png is not canonical; write it as 'media/ui/shot.png'

@@ -1,1 +1,0 @@
-index.html: has the heading 'Why write the edit as code'

@@ -1,0 +1,3 @@
+{{- /* Credit line for a card or home-row picture: work from data/credits.yaml, plus an optional note. */ -}}
+<p class="credit">{{ index hugo.Data.credits .credit | safeHTML }}{{ with .credit_note }}. {{ . | safeHTML }}{{ end }}</p>
+{{- /**/ -}}

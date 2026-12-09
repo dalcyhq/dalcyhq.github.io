@@ -1,0 +1,402 @@
+---
+title: "Transitions"
+description: "Dissolve, wipe, slide, cover or dip from one shot to the next, with a choice of 58 kinds, or a formula of your own."
+group: "assemble"
+weight: 50
+card:
+  image: "media/home/cards/transitions.jpg"
+  width: 960
+  height: 400
+  alt: "Thom and Celia with the first shot showing through them"
+  text: "58 kinds of transition between shots, from dissolves and wipes to slides and dips, a formula of your own, plus fade in and out."
+  credit: "tears-of-steel"
+---
+  <h1>Transitions</h1>
+  <p class="lead">Dissolve, wipe, slide, cover or dip from one shot to the next, with a choice of 58 kinds, or a formula of your own.</p>
+
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <video controls preload="none" width="960" height="400" poster="media/transitions/poster.jpg" src="media/transitions/cut.mp4"></video>
+    <figcaption>The same three shots, now blended: a dissolve from the man lying down into Thom and Celia at 2.5 s, then a wipe to Thom walking at 5 s. The cut is 8 seconds long, not 9. This copy on the site has no sound; the render blends the shots' sound too.</figcaption>
+  </figure>
+
+  <h2>The project file</h2>
+  <p class="prose"><code>transition</code> on a clip blends it with the clip before it on the same track, over
+  <code>length</code>. The clip starts <code>length</code> earlier, so the track becomes <code>length</code> shorter.</p>
+  <pre><code>version: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  ship: media/ship.mp4
+  celia: media/celia.mp4
+  thom: media/thom.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: ship, media: ship, in: 0.5s, out: 3.5s}
+      - id: celia
+        media: celia
+        in: 1s
+        out: 4s
+        transition: {kind: dissolve, length: 12f}   # blends with the clip before it
+      - id: thom
+        media: thom
+        in: 2s
+        out: 5s
+        transition: {kind: wiperight, length: 12f}</code></pre>
+
+  <h2>Two frames in the middle of the blends</h2>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/transitions/dissolve-2.75s.png" width="960" height="400" alt="Thom's face and Celia's hair, with the lying man and the armed figure showing through them">
+    <figcaption>The frame at 2.75 s, halfway through the dissolve, written by <code>dalcy still --at 2.75s</code>. Thom's face and Celia's hair are on top, and the lying man and the armed figure show through them.</figcaption>
+  </figure>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/transitions/wipe-5.25s.png" width="960" height="400" alt="Thom walking on the left half of the frame, Celia's hair on the right half, with a straight edge between them">
+    <figcaption>The frame at 5.25 s, halfway through the wipe. Thom walking covers the left half and the shot of Celia remains on the right, with a hard edge between them. With <code>wiperight</code> that edge moves to the right.</figcaption>
+  </figure>
+
+  <h2>The commands</h2>
+  <pre><code>dalcy check
+dalcy render --json
+dalcy still --at 2.75s --json
+dalcy still --at 5.25s --json</code></pre>
+  <p class="prose"><code>check</code> printed:</p>
+  <pre><code>edit.dalcy.yaml: ok: 3 clips, 192 frames (8s) at 960x400, 24 fps</code></pre>
+  <p class="prose">That is 192 frames: the three clips have 216, and each 12-frame transition takes 12 away.</p>
+
+  <h2>Dips, slides and circles</h2>
+  <p class="prose">Eight of the kinds are described here, in three groups. Four of them, <code>fadeblack</code>, <code>fadewhite</code>,
+  <code>slideleft</code> and <code>circleopen</code>, have a still of their own. The stills come from one project
+  with five clips and four transitions of 12 frames each, one still at the middle of each blend.
+  <a href="#all-kinds">Every kind has a still further down.</a></p>
+  <ul class="prose">
+    <li><strong>Dip</strong>: <code>fadeblack</code> and <code>fadewhite</code> fade the first clip to that color, then fade the next clip up from it.</li>
+    <li><strong>Slide</strong>: <code>slideleft</code>, <code>slideright</code>, <code>slideup</code> and <code>slidedown</code> push the first clip out of the frame while the next clip moves in behind it. <code>slideleft</code> moves both to the left.</li>
+    <li><strong>Circle</strong>: <code>circleopen</code> grows a soft-edged circle from the centre that shows the next clip. <code>circleclose</code> does the reverse, with the circle shrinking around the first clip.</li>
+  </ul>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/transitions/kinds-2.75s.png" width="960" height="400" alt="Thom looking at Celia, whose hair fills the right edge, both much darker than normal">
+    <figcaption>The frame at 2.75 s, in the middle of <code>fadeblack</code>. Thom and Celia are much darker than in their own shot.</figcaption>
+  </figure>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/transitions/kinds-5.25s.png" width="960" height="400" alt="Thom walking across a bridge past a lamp post and a railing, washed out toward white">
+    <figcaption>The frame at 5.25 s, in the middle of <code>fadewhite</code>. Thom walking is pale and low in contrast, as if a white sheet were laid over him.</figcaption>
+  </figure>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/transitions/kinds-7.75s.png" width="960" height="400" alt="A street with brick houses on the left half of the frame, the lying man reading a newspaper on the right half">
+    <figcaption>The frame at 7.75 s, in the middle of <code>slideleft</code>. A street of brick houses has moved into the left half and the lying man with his newspaper has moved in from the right. The edge between them is hard and sits at the middle of the frame.</figcaption>
+  </figure>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/transitions/kinds-10.25s.png" width="960" height="400" alt="Thom and Celia in the centre, with the lying man and the armed figure showing through at the left and right edges">
+    <figcaption>The frame at 10.25 s, in the middle of <code>circleopen</code>. Thom and Celia fill the centre, and the lying man and the armed figure show through them toward the left and right edges.</figcaption>
+  </figure>
+
+  <h2 id="all-kinds">Every kind</h2>
+  <p class="prose"><code>dalcy guide project</code> lists the kinds under &ldquo;Transition kinds&rdquo;. One build read that
+  list and made a project with a clip per kind: 59 clips at 480x200, each 1 s long and each joined to the one before
+  by a 6-frame transition, and one <code>still</code> at the middle frame of each blend. The build stopped unless the list had 58 names before <code>custom</code>, which is described <a href="#custom">below</a>, and
+  each still reported the frame it was asked for. The names, with the requested time and the returned frame of each still, are in
+  <a href="media/transitions/all-kinds.txt">all-kinds.txt</a>, and the project is
+  <a href="media/transitions/all.dalcy.yaml">all.dalcy.yaml</a>. ffmpeg tiled the 58 stills that dalcy wrote into one sheet and
+  printed each kind&rsquo;s number and name on its tile; the numbers follow the order of the guide&rsquo;s list. This project was
+  checked and still-rendered only: no video render of these 58 blends was made.</p>
+  <pre><code>dalcy guide project
+dalcy check -p all.dalcy.yaml
+dalcy still --at 0.875s -p all.dalcy.yaml --json
+# ... one still per kind, up to
+dalcy still --at 43.625s -p all.dalcy.yaml --json</code></pre>
+  <p class="prose"><code>check</code> printed a warning from dalcy and then its result. The warning is about a render at 1920x1080,
+  and this project is 480x200:</p>
+  <pre><code>all.dalcy.yaml:15:3: warning: tracks: 59 clips and 0 upper video tracks; a render may need more than 3 GB of memory at 1920x1080
+all.dalcy.yaml: ok: 59 clips, 1068 frames (44.5s) at 480x200, 24 fps</code></pre>
+  <p class="prose">The first still, <code>dissolve</code>, is frame 21 (0.875 s). The last, <code>revealdown</code>, is frame 1047 (43.625 s).
+  The same warning is in the <code>--json</code> output of every still.</p>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/transitions/all-kinds.jpg" width="2416" height="2444" alt="A sheet of 58 numbered frames, each from the middle of one transition between shots of Thom, Celia and an armed figure">
+    <figcaption>The middle frame of each of the 58 kinds, numbered in the guide&rsquo;s order, from 1 <code>dissolve</code> to 58 <code>revealdown</code>.
+    Tile 14, <code>scatter</code>, is made of scattered single pixels from both shots. Tile 27, <code>pixelize</code>, is blocks. Tile 36, <code>hblur</code>, is smeared sideways.
+    Tiles 15 and 16, <code>circlecrop</code> and <code>rectcrop</code>, are black at this frame, and tile 44, <code>zoomin</code>, is a flat grey-green.
+    The sheet shows one frame of each kind, not the whole blend.</figcaption>
+  </figure>
+  <p class="prose">The guide says every kind is the FFmpeg <code>xfade</code> transition of the same name, except
+  that <code>dissolve</code> is FFmpeg&rsquo;s <code>fade</code> and <code>scatter</code> is FFmpeg&rsquo;s <code>dissolve</code>. A kind has no settings beyond its name and the <code>length</code>, except <code>custom</code>, which also takes <code>expr</code>, as <a href="#custom">described below</a>.</p>
+
+  <h2>Kinds that a video track above the first refuses</h2>
+  <p class="prose">The guide says <code>circlecrop</code> and <code>rectcrop</code> paint opaque black where a clip is clear, so they are
+  refused on a video track above the first, and an audio track takes any kind. This project puts both on a second video track:</p>
+  <pre><code>dalcy check -p refuse.dalcy.yaml</code></pre>
+  <p class="prose"><code>check</code> printed these two errors and exited <span class="exit" data-exit="1" data-cmd="dalcy check -p refuse.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>refuse.dalcy.yaml:27:28: error: tracks[1].clips[1].transition.kind: rectcrop paints opaque black where a clip is clear, so it is refused on a video track above the first; use another kind there
+refuse.dalcy.yaml:32:28: error: tracks[1].clips[2].transition.kind: circlecrop paints opaque black where a clip is clear, so it is refused on a video track above the first; use another kind there</code></pre>
+  <p class="prose">The same two kinds on the first track passed <code>check</code> in the 59-clip project above. A second project,
+  <a href="media/transitions/allowed.dalcy.yaml">allowed.dalcy.yaml</a>, has <code>fadeblack</code> on a second video track and <code>circlecrop</code> on an audio track:</p>
+  <pre><code>dalcy check -p allowed.dalcy.yaml</code></pre>
+  <pre><code>allowed.dalcy.yaml: ok: 5 clips, 84 frames (3.5s) at 480x200, 24 fps</code></pre>
+  <p class="prose">The guide also says <code>fadeblack</code> and <code>fadewhite</code> paint their colour over a fully transparent base on a track above the first,
+  so a clear clip there is not clear during the blend. This page measured nothing about that and shows no frame of it.
+  Neither of these two projects was rendered; both were only checked.</p>
+
+  <h2 id="custom">A formula of your own</h2>
+  <p class="prose">The kind <code>custom</code> blends the clip with the previous one by a formula in <code>expr</code>. The guide says
+  FFmpeg&rsquo;s <code>xfade</code> evaluates the formula for every pixel of every plane. This project uses the guide&rsquo;s own example,
+  <code>if(lt(X/W, 1-P), B, A)</code>, between two clips of the footage above, with a 12-frame blend:</p>
+  <pre><code>version: 1
+
+output:
+  file: reveal.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: ultrafast}
+
+media:
+  ship: media/ship.mp4
+  celia: media/celia.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: ship, media: ship, in: 0.5s, out: 3.5s}
+      - id: celia
+        media: celia
+        in: 1s
+        out: 4s
+        transition: {kind: custom, length: 12f, expr: "if(lt(X/W, 1-P), B, A)"}</code></pre>
+
+  <h3>What the guide says a formula may hold</h3>
+  <ul class="prose">
+    <li>Numbers up to 1e+06.</li>
+    <li>The variables <code>X</code>, <code>Y</code>, <code>W</code>, <code>H</code>, <code>P</code>, <code>PLANE</code>, <code>A</code> and <code>B</code>.</li>
+    <li>The operators <code>+ - * /</code> and brackets.</li>
+    <li>These functions, with their number of arguments: <code>if</code> (3), <code>gt</code> (2), <code>gte</code> (2), <code>lt</code> (2),
+    <code>lte</code> (2), <code>eq</code> (2), <code>between</code> (3), <code>min</code> (2), <code>max</code> (2), <code>abs</code> (1),
+    <code>floor</code> (1), <code>ceil</code> (1), <code>round</code> (1), <code>trunc</code> (1), <code>lerp</code> (3), <code>sin</code> (1),
+    <code>cos</code> (1) and <code>hypot</code> (2).</li>
+    <li><code>/</code> takes only <code>W</code>, <code>H</code> or a number of at least 1 on its right.</li>
+    <li>At most 256 characters, nested 8 deep, with at most 64 parts. The guide says dalcy refuses anything else before FFmpeg runs.</li>
+  </ul>
+  <p class="prose">The guide gives these meanings. <code>P</code> is 1 on the first frame of the blend and falls by 1/N per frame over its N frames,
+  so <code>1-P</code> is how far the blend has gone. <code>A</code> and <code>B</code> are the pixel of the previous and of the new clip in the plane
+  being computed, from 0 to 255. <code>X</code>, <code>Y</code>, <code>W</code> and <code>H</code> are the column, row, width and height.
+  <code>PLANE</code> is 0 for luma and 1 and 2 for the colour planes. The result is clamped to 0..255. A custom transition is refused on a
+  video track above the first. <code>check</code> validates the formula and does not measure the picture.</p>
+
+  <h3>Three formulas, one frame of each</h3>
+  <p class="prose">Each project differs from the one above in its <code>expr</code> and its output file name. The three stills are the frame at 2.75 s,
+  frame 66, the seventh of the 12 blend frames; by the guide <code>P</code> is 0.5 there. The build stopped unless each still reported frame 66.</p>
+  <ul class="prose">
+    <li><code>reveal</code>: <code>if(lt(X/W, 1-P), B, A)</code></li>
+    <li><code>blinds</code>: <code>if(lt(Y/H*8-floor(Y/H*8), 1-P), B, A)</code></li>
+    <li><code>circle</code>: <code>if(lt(hypot((X/W-0.5)*2.4, Y/H-0.5), (1-P)*1.4), B, A)</code></li>
+  </ul>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/transitions-custom/reveal-2.75s.png" width="960" height="400" alt="Thom looking down in front of trees on the left half of the frame, an armed figure crouched behind a railing on the right half, with a straight edge between them">
+    <figcaption>The <code>reveal</code> frame. Thom, from the new clip, fills the left half. The armed figure crouched behind the railing, from the previous clip, fills the right half. The edge between them is straight and sits near the middle of the picture.</figcaption>
+  </figure>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/transitions-custom/blinds-2.75s.png" width="960" height="400" alt="The frame cut into horizontal bands, alternating between Thom's face and trees and a balustrade with an armed figure">
+    <figcaption>The <code>blinds</code> frame. The picture is cut into eight bands of 50 pixels. In the upper half of each band Thom, the trees and Celia&rsquo;s hair show from the new clip. In the lower half the balustrade, the armed figure and the man lying down show from the previous clip.</figcaption>
+  </figure>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/transitions-custom/circle-2.75s.png" width="960" height="400" alt="A circle in the middle of the frame with Thom's face, a metal arm and the side of Celia's head, cut off by the top and bottom edges; outside it a man lying down on the left and an armed figure on the right">
+    <figcaption>The <code>circle</code> frame. A circle from the new clip, with Thom, a metal arm and Celia&rsquo;s head, fills the middle and is cut off by the top and bottom edges. Around it the previous clip shows the man lying down at the left and the armed figure at the right.</figcaption>
+  </figure>
+  <p class="prose">The commands, run once for each of the three projects:</p>
+  <pre><code>dalcy check -p reveal.dalcy.yaml
+dalcy still --at 2.75s -p reveal.dalcy.yaml --json</code></pre>
+  <p class="prose">For <code>reveal</code>, <code>check</code> printed:</p>
+  <pre><code>reveal.dalcy.yaml: ok: 2 clips, 132 frames (5.5s) at 960x400, 24 fps</code></pre>
+  <p class="prose">The <code>blinds</code> and <code>circle</code> projects printed the same line with their own names. These stills were not rendered to video.
+  <code>dalcy graph -p reveal.dalcy.yaml</code> prints the ffmpeg command and filter graph; its transition line and its sound line were:</p>
+  <pre><code>dalcy graph -p reveal.dalcy.yaml</code></pre>
+  <pre><code>[v0_0_0c][v0_0_1c]xfade=transition=custom:expr='clip(if(lt((X/W),(1-P)),B,A),0,255)':duration=0.500000:offset=2.500000[v0_0_1x];
+[a0_0_0][a0_0_1]acrossfade=ns=24000[a0_0_1x];</code></pre>
+  <p class="prose">dalcy wrote the formula into <code>xfade</code> with brackets around each operation and inside <code>clip(..., 0, 255)</code>.
+  The sound is crossed with <code>acrossfade</code>, as for the other kinds.</p>
+
+  <h3 id="custom-measured">What a build measured on solid clips</h3>
+  <p class="prose">The numbers below were not made by dalcy. They come from two 64x48 clips that ffmpeg made, each one grey, stored losslessly
+  (<code>-crf 0</code>) as yuv420p:</p>
+  <pre><code>ffmpeg -hide_banner -loglevel error -y -f lavfi -i "color=c=0x606060:s=64x48:r=24:d=2" -c:v libx264 -crf 0 -pix_fmt yuv420p solid-a.mp4
+ffmpeg -hide_banner -loglevel error -y -f lavfi -i "color=c=0xc0c0c0:s=64x48:r=24:d=2" -c:v libx264 -crf 0 -pix_fmt yuv420p solid-b.mp4</code></pre>
+  <p class="prose">The luma of <code>solid-a.mp4</code> read back as 98 and that of <code>solid-b.mp4</code> as 181, and the colour planes of the first as 128
+  (<a href="media/transitions-custom/sources.txt">sources.txt</a>). A project joins the two with a 5-frame <code>custom</code> transition and one formula
+  (<a href="media/transitions-custom/m-direction.dalcy.yaml">m-direction.dalcy.yaml</a> is the first; the others differ in <code>expr</code> and the output name).
+  Each was checked and rendered, then ffmpeg&rsquo;s <code>extractplanes</code> filter and <code>media-src/transitions-custom/plane.py</code> read a plane of a frame of the render:</p>
+  <pre><code>dalcy check -p m-direction.dalcy.yaml
+dalcy render -p m-direction.dalcy.yaml</code></pre>
+  <p class="prose">The render has 43 frames: the two clips have 48, and the 5-frame transition takes 5 away. ffprobe reported its pixel format as yuv420p
+  (<a href="media/transitions-custom/direction-probe.txt">direction-probe.txt</a>). Frames 19 to 23 are the blend.</p>
+
+  <h4>P falls from 1 to 0</h4>
+  <p class="prose">With <code>expr</code> set to <code>P*200+20</code>, the luma of frames 18 to 24 was
+  (<a href="media/transitions-custom/direction.txt">direction.txt</a>):</p>
+  <table class="prose">
+    <thead><tr><th>Frame</th><th>18</th><th>19</th><th>20</th><th>21</th><th>22</th><th>23</th><th>24</th></tr></thead>
+    <tbody><tr><td>Luma</td><td>98</td><td>220</td><td>180</td><td>140</td><td>99</td><td>59</td><td>181</td></tr></tbody>
+  </table>
+  <p class="prose">Frame 18 is the first clip alone and frame 24 is the second clip alone. The five blend frames fall from 220 to 59, the values the guide
+  gives for its own five-frame measure. They agree with <code>P</code> being 1 on the first blend frame and falling.</p>
+
+  <h4>The result is clamped to 0..255</h4>
+  <p class="prose">The luma of <code>solid-a.mp4</code> is 98 and that of <code>solid-b.mp4</code> is 181. The formula
+  <code>if(eq(PLANE,0),A*3,A)</code> gives 294 in luma and leaves the colour planes alone, and <code>A-B</code> gives -83 in luma.
+  The luma read back at frames 19, 21 and 23 of each render was 255 for the first formula and 0 for the second
+  (<a href="media/transitions-custom/clamp.txt">clamp.txt</a>). Frames 18 and 24 were 98 and 181 in both.</p>
+
+  <h4>X, Y, W, H and PLANE in each plane</h4>
+  <p class="prose">One formula per row, read at blend frame 21 from the luma plane (64x48) and the first colour plane (32x24)
+  (<a href="media/transitions-custom/planes.txt">planes.txt</a>). The guide says <code>X</code>, <code>Y</code>, <code>W</code> and <code>H</code> count in luma pixels in every plane.</p>
+  <table class="prose">
+    <thead><tr><th>Formula</th><th>Luma plane</th><th>First colour plane</th></tr></thead>
+    <tbody>
+      <tr><td><code>X</code></td><td>row 0, columns 0, 1, 2, 3, 62, 63: 0, 1, 2, 3, 62, 63</td><td>row 0, columns 0, 1, 2, 3, 30, 31: 0, 2, 4, 6, 60, 62</td></tr>
+      <tr><td><code>Y</code></td><td>row 5, column 0: 5</td><td>row 5, column 0: 10</td></tr>
+      <tr><td><code>W</code></td><td>64 everywhere</td><td>64 everywhere</td></tr>
+      <tr><td><code>H</code></td><td>48 everywhere</td><td>48 everywhere</td></tr>
+      <tr><td><code>PLANE*50</code></td><td>0</td><td>50 (the second colour plane: 100)</td></tr>
+      <tr><td><code>X/W*255</code></td><td>row 0, columns 0, 16, 32, 48, 63: 0, 63, 127, 191, 251</td><td>row 0, columns 0, 8, 16, 24, 31: 0, 63, 127, 191, 247</td></tr>
+      <tr><td><code>Y/H*255</code></td><td>column 0, rows 0, 12, 24, 36, 47: 0, 63, 127, 191, 249</td><td>column 0, rows 0, 6, 12, 18, 23: 3, 66, 130, 193, 247</td></tr>
+    </tbody>
+  </table>
+  <p class="prose">So <code>X</code> and <code>Y</code> step by 2 per column and row of the colour plane, and <code>W</code> and <code>H</code> are the luma
+  size in both. <code>X/W*255</code> and <code>Y/H*255</code> give a ramp from 0 to nearly 255 in both planes. The guide says they give the same picture in every plane, so write <code>X/W</code> and <code>Y/H</code>. In this run the two ramps were close but not identical: the colour plane&rsquo;s <code>Y/H*255</code> differed from the luma&rsquo;s by 2 or 3 at the rows above,
+  and its <code>X/W*255</code> matched at the first four columns and was 4 lower at the last.
+  The other colour plane was not read for <code>X</code>, <code>Y</code>, <code>W</code> or <code>H</code>, and a 10-bit source was not tried.</p>
+
+  <h3 id="custom-refused">What dalcy refuses</h3>
+  <p class="prose">Each formula below was put in a project of two solid clips on one video track, as the second clip&rsquo;s transition.
+  The projects differ only in that <code>transition</code> line and in the output file name, which is the project&rsquo;s own name. This is one of them, <code>r-var.dalcy.yaml</code>:</p>
+  <pre><code>version: 1
+
+output:
+  file: r-var.mp4
+  size: 64x48
+  fps: 24
+  video: {codec: h264, crf: 0, preset: ultrafast}
+
+media:
+  a: solid-a.mp4
+  b: solid-b.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: a, media: a, in: 0s, out: 1s}
+      - id: b
+        media: b
+        in: 0s
+        out: 1s
+        transition: {kind: custom, length: 5f, expr: "A+Z"}</code></pre>
+  <pre><code>dalcy check -p r-var.dalcy.yaml</code></pre>
+  <p class="prose"><code>check</code> printed this line and exited <span class="exit" data-exit="1" data-cmd="dalcy check -p r-var.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>r-var.dalcy.yaml:22:54: error: tracks[0].clips[1].transition.expr: column 4: "Z" is not a variable; use X, Y, W, H, P, PLANE, A, B</code></pre>
+  <p class="prose"><code>dalcy render -p r-var.dalcy.yaml</code> printed the same line, exited
+  <span class="exit" data-exit="1" data-cmd="dalcy render -p r-var.dalcy.yaml">exit code 1</span> and wrote no <code>r-var.mp4</code>.</p>
+  <pre><code>dalcy render -p r-var.dalcy.yaml</code></pre>
+  <p class="prose">Every other row ran <code>check</code> on its own project, as <code>-p &lt;name&gt;.dalcy.yaml</code>, and exited 1
+  (<a href="media/transitions-custom/commands.txt">commands.txt</a> and <a href="media/transitions-custom/exits.txt">exits.txt</a> hold each line and status;
+  the projects and their output are in <code>media/transitions-custom/refusals/</code>). Each line began
+  <code>&lt;name&gt;.dalcy.yaml:22:54: error: tracks[0].clips[1].transition.expr: </code>, and the table gives the rest.</p>
+  <table class="prose">
+    <thead><tr><th>Formula</th><th>The rest of the line</th></tr></thead>
+    <tbody>
+      <tr><td><code>A+Z</code></td><td>column 4: "Z" is not a variable; use X, Y, W, H, P, PLANE, A, B</td></tr>
+      <tr><td><code>sqrt(A)</code></td><td>column 5: "sqrt" is not a function a formula may call; use if, gt, gte, lt, lte, eq, between, min, max, abs, floor, ceil, round, trunc, lerp, sin, cos, hypot</td></tr>
+      <tr><td><code>clip(A,0,255)</code></td><td>column 5: "clip" is not a function a formula may call; use if, gt, gte, lt, lte, eq, between, min, max, abs, floor, ceil, round, trunc, lerp, sin, cos, hypot</td></tr>
+      <tr><td><code>if(A,B)</code></td><td>column 8: if takes 3 arguments, not 2</td></tr>
+      <tr><td><code>A/P</code></td><td>column 4: a divisor must be W, H or a number of at least 1, so that the formula cannot divide by zero</td></tr>
+      <tr><td><code>A/0.5</code></td><td>column 6: a divisor must be W, H or a number of at least 1, so that the formula cannot divide by zero</td></tr>
+      <tr><td><code>A/(W)</code></td><td>column 6: a divisor must be W, H or a number of at least 1, so that the formula cannot divide by zero</td></tr>
+      <tr><td><code>A*1e3</code></td><td>column 4: a number is followed by letters; write a number alone, without an exponent</td></tr>
+      <tr><td><code>A*1000001</code></td><td>column 10: 1000001 is over the largest number, 1e+06</td></tr>
+      <tr><td><code>.5*A</code></td><td>column 1: unexpected '.'; a formula has numbers, X Y W H P PLANE A B, the functions if, gt, gte, lt, lte, eq, between, min, max, abs, floor, ceil, round, trunc, lerp, sin, cos, hypot, and + - * / and brackets</td></tr>
+      <tr><td><code>A%2</code></td><td>column 2: unexpected '%'</td></tr>
+      <tr><td><code>(A+B</code></td><td>column 5: a bracket is not closed</td></tr>
+      <tr><td><code>if(A,B,A</code></td><td>column 9: the call of if is not closed</td></tr>
+      <tr><td>an empty <code>expr</code></td><td>column 1: the formula ends where a value is expected</td></tr>
+      <tr><td><code>A B</code></td><td>column 3: unexpected 'B'</td></tr>
+      <tr><td><code>A</code> and 256 spaces, 257 characters</td><td>the formula is 257 characters; at most 256 are allowed</td></tr>
+      <tr><td>33 <code>A</code> added in nested pairs</td><td>column 129: the formula has more than 64 parts</td></tr>
+      <tr><td><code>abs(</code> eight times around <code>A</code></td><td>column 42: the formula is nested more than 8 deep</td></tr>
+    </tbody>
+  </table>
+  <p class="prose">Three more projects were refused with a different location or a different field. Their lines were:</p>
+  <pre><code>r-missing.dalcy.yaml:22:21: error: tracks[0].clips[1].transition.expr: a custom transition needs `expr`, its formula
+r-onkind.dalcy.yaml:22:56: error: tracks[0].clips[1].transition.expr: only the `custom` kind takes `expr`
+r-upper.dalcy.yaml:26:28: error: tracks[1].clips[1].transition.kind: a custom formula acts on each plane of the premultiplied picture on its own, so its result is not exact on a video track above the first; use a built-in kind there</code></pre>
+  <p class="prose"><code>r-missing</code> has <code>{kind: custom, length: 5f}</code> and no <code>expr</code>. <code>r-onkind</code> has <code>{kind: dissolve, length: 5f, expr: "A"}</code>.
+  <code>r-upper</code> puts <code>{kind: custom, length: 5f, expr: "A"}</code> on a second video track named <code>over</code>
+  (<a href="media/transitions-custom/refusals/r-upper.dalcy.yaml">r-upper.dalcy.yaml</a>). This page did not try <code>custom</code> on an audio track.</p>
+
+  <h3>Where each limit stops</h3>
+  <p class="prose">For the limits of length, parts and depth, and for the largest number and the divisors, a formula just inside the limit was checked too. <code>check</code> printed
+  <code>ok: 2 clips, 43 frames (1.7916666666666667s) at 64x48, 24 fps</code> for each of these:</p>
+  <ul class="prose">
+    <li><code>A/W</code>, <code>A/H</code>, <code>A/1</code> and <code>A/2</code>, the right-hand sides of <code>/</code> the guide allows.</li>
+    <li><code>A*1000000</code>, the largest number the guide allows.</li>
+    <li><code>A</code> and 255 spaces, 256 characters.</li>
+    <li>32 <code>A</code> added in nested pairs; 33 was refused.</li>
+    <li><code>abs(</code> seven times around <code>A</code>; eight was refused.</li>
+  </ul>
+  <p class="prose">These accepted formulas were checked only, not rendered. Nothing here says what a formula outside the guide&rsquo;s list does.</p>
+
+  <h2>Fade in and fade out</h2>
+  <p class="prose">A clip can also fade on its own, with no neighbour. The <code>fade_in</code> and <code>fade_out</code> effects
+  take a <code>length</code>. <code>fade_in</code> raises the clip's picture and sound from nothing over its first
+  <code>length</code>, and <code>fade_out</code> lowers them to nothing over its last <code>length</code>. The project
+  above uses both, the first clip rising from black and the last one falling to black:</p>
+  <pre><code>      - id: open
+        media: ship
+        in: 0.5s
+        out: 3.5s
+        effects:
+          - fade_in: {length: 12f}
+      # ...
+      - id: close
+        media: celia
+        in: 1s
+        out: 4s
+        transition: {kind: circleopen, length: 12f}
+        effects:
+          - fade_out: {length: 12f}</code></pre>
+  <p class="prose">The <a href="keyframes.html">keyframes page</a> shows fades that run between keys of your choice.</p>
+
+  <h2>The commands for these stills</h2>
+  <pre><code>dalcy check -p kinds.dalcy.yaml
+dalcy still --at 2.75s -p kinds.dalcy.yaml --json
+dalcy still --at 5.25s -p kinds.dalcy.yaml --json
+dalcy still --at 7.75s -p kinds.dalcy.yaml --json
+dalcy still --at 10.25s -p kinds.dalcy.yaml --json</code></pre>
+  <p class="prose"><code>check</code> printed:</p>
+  <pre><code>kinds.dalcy.yaml: ok: 5 clips, 312 frames (13s) at 960x400, 24 fps</code></pre>
+  <p class="prose">That is 312 frames: the five clips have 360, and each of the four 12-frame transitions takes 12 away.</p>
+
+  <h2>What to know</h2>
+  <ul class="prose">
+    <li><code>kind</code> is one of the 58 names in <a href="media/transitions/all-kinds-list.txt">all-kinds-list.txt</a>, the names <code>dalcy guide project</code> listed in the build above except <code>custom</code>, or <code>custom</code> with an <code>expr</code> (<a href="#custom">formula</a>). <code>dissolve</code> is a crossfade and <code>scatter</code> swaps scattered pixels.</li>
+    <li><code>circlecrop</code> and <code>rectcrop</code> are refused on a video track above the first. An audio track takes any kind. <code>custom</code> is refused on a video track above the first too.</li>
+    <li><code>custom</code> needs <code>expr</code>, and no other kind takes it. A formula is at most 256 characters, nested 8 deep, with at most 64 parts, and a formula outside the list in <a href="#custom">the section above</a> is refused by <code>check</code>.</li>
+    <li>A clip with a transition takes no <code>at</code>. Neither clip may be shorter than <code>length</code>, and <code>length</code> is at most 60 s.</li>
+    <li>The two transitions of one clip may not overlap.</li>
+    <li>The sound is blended too, with ffmpeg's <code>acrossfade</code>, over the same <code>length</code> for every kind.</li>
+    <li>The <a href="guide.html">guide</a> prints the kind list and these notes from the loader&rsquo;s own table (<code>dalcy guide project</code>).</li>
+  </ul>

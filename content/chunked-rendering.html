@@ -1,0 +1,139 @@
+---
+title: "Chunked rendering"
+description: "Render a long project in parts, so a restart redoes only the parts that did not finish."
+group: "handoff"
+weight: 30
+card:
+  image: "media/chunked-rendering/poster.jpg"
+  width: 960
+  height: 400
+  alt: "A man facing a woman whose hair fills the right edge, with a caption near the bottom edge"
+  text: "Render a long project in parts, so a restart redoes only the unfinished parts."
+  credit: "tears-of-steel"
+---
+  <h1>Chunked rendering</h1>
+  <p class="lead">Render a long project in parts, so a restart redoes only the parts that did not finish.</p>
+
+  <p class="prose">The <code>--chunks N</code> option of <code>dalcy render</code> splits the picture into N parts of near-equal length, renders each part with the project's encoder settings, renders the sound of the whole project in one pass, and joins the parts without encoding the picture again. <code>--jobs J</code> runs up to J parts at the same time (default 1). A chunked render writes the same kinds of output as a single render: the output file and the same checks, and with <code>--report</code> the <code>verify</code> report and the contact sheet. Compressed bytes and measured values can differ.</p>
+
+  <h2>What it does</h2>
+  <ul class="prose">
+    <li>A part is a <code>.ts</code> file under <code>.dalcy/chunks/</code>, named by a hash of the project, the loudness settings, the FFmpeg version, the filter graph, the arguments and every file the render reads. A part that finished keeps its name.</li>
+    <li>A rerun with the same project skips each part whose file exists and renders only the others. A successful run deletes the parts.</li>
+    <li>Transitions and captions are cut exactly. A dissolve or wipe that straddles a join, and a caption that straddles one, give the same frames as one pass.</li>
+    <li>The join is written to a staged file and renamed over the output only after dalcy checks the packet count and the duration (to within one frame) against the parts. When the check fails, dalcy exits with 2 and the earlier output stays.</li>
+    <li>A lock file, <code>.dalcy/chunks.lock</code>, refuses a second chunked render in the same work directory. A run that ends without removing it leaves it, and the next run is refused until you check that the process named in the refusal is gone and delete the file.</li>
+  </ul>
+
+  <h2>A 13 second example</h2>
+  <p class="prose">The project has three shots, a dissolve between the first two, a wipe between the next two, and three captions. In 3 parts the joins fall at 4.33 s and 8.67 s, so the second caption crosses the first join and the third crosses the second. The project file:</p>
+  <pre><code>version: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  ship: media/ship.mp4
+  celia: media/celia.mp4
+  thom: media/thom.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: ship, media: ship, in: 0s, out: 4s}
+      - id: celia
+        media: celia
+        in: 0s
+        out: 4s
+        transition: {kind: dissolve, length: 12f}
+      - id: thom
+        media: thom
+        in: 0s
+        out: 6s
+        transition: {kind: wiperight, length: 12f}
+
+captions:
+  file: captions.srt
+  size: 22
+  margin: 30</code></pre>
+  <p class="prose">The commands were:</p>
+  <pre><code>dalcy check
+dalcy render --chunks 3 --jobs 2 --report --json
+dalcy verify --json out.mp4</code></pre>
+  <p class="prose"><code>verify</code> passed every check on the joined file:</p>
+  <pre><code>pass  video_length: picture is 13.000s; the timeline is 13.000s
+pass  audio_length: sound is 13.000s; the timeline's mix is 13.000s
+pass  frame_count: 312 frames; the timeline has 312
+pass  format: file is 960x400 24 fps h264, aac 48000 Hz 2 ch; output says 960x400 24 fps h264, aac 48000 Hz 2 ch
+pass  container: file is "mov,mp4,m4a,3gp,3g2,mj2"; .mp4 should be "mov,mp4,m4a,3gp,3g2,mj2"
+pass  black: no black picture of 0.5s or more under a clip
+pass  silence: no silence where a source has sound
+pass  cuts: a cut is seen at every change of media that was checked</code></pre>
+  <figure>
+    <p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+    <img src="media/chunked-rendering/sheet.png" width="1280" height="625" alt="A contact sheet of 13 stills, one per second, each labeled with its time and clip: a man lying down with an armed figure behind him, then a man facing a woman whose hair fills the right edge, then the man walking across a bridge. Small white caption text is near the bottom edge of the stills at 1, 2, 4, 5, 6, 8, 9 and 10 seconds.">
+    <figcaption>The contact sheet that <code>dalcy render --chunks 3 --jobs 2 --report</code> wrote as <code>out.sheet.png</code>: one still per second, 13 in all, each labeled with its time and clip. The stills at 4 s to 6 s carry the second caption, which crosses the first join at 4.33 s, and the stills at 8 s to 10 s carry the third, which crosses the second join at 8.67 s. The still at 7 s is after the second caption ends at 6.5 s.</figcaption>
+  </figure>
+  <figure>
+    <p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+    <video controls preload="none" width="960" height="400" poster="media/chunked-rendering/poster.jpg" src="media/chunked-rendering/cut.mp4"></video>
+    <figcaption>The 13 second render, joined from 3 parts. The poster frame at 5 s is the man facing the woman, with the caption &ldquo;This caption crosses the first join.&rdquo; near the bottom edge. This copy on the site has no sound.</figcaption>
+  </figure>
+
+  <h2>Same frames as one pass</h2>
+  <p class="prose">To compare the two paths exactly, the same project was rendered with <code>crf: 0</code> (lossless) once in one pass and once with <code>--chunks 3 --jobs 2</code>, and each file's picture was hashed frame by frame and its sound hashed as a whole. The two projects are the one above with <code>crf: 0</code>, <code>preset: ultrafast</code> and a different <code>output.file</code>:</p>
+  <pre><code>dalcy render -p single.dalcy.yaml --json
+dalcy render -p chunked.dalcy.yaml --chunks 3 --jobs 2 --json</code></pre>
+  <p class="prose">The hashes:</p>
+  <pre><code>frames: 312 in one pass, 312 in 3 parts
+picture hashes identical: yes
+sound identical: yes</code></pre>
+  <p class="prose">With another <code>crf</code> the encoder makes different choices at the start of each part, so the bytes differ from a single pass. The frame count, the duration and the sound are still the same.</p>
+
+  <h2>What it costs</h2>
+  <p class="prose">The numbers below come from a render of a generated 25 minute project at 720p with 26 clips, run under a cap of 2 CPU cores. The project is not on this site.</p>
+  <table class="prose">
+    <thead><tr><th>Render</th><th>Time</th><th>Peak memory</th></tr></thead>
+    <tbody>
+      <tr><td>One pass</td><td>8:52</td><td>1.30 GB</td></tr>
+      <tr><td><code>--chunks 4 --jobs 2</code></td><td>9:24</td><td>547 MB</td></tr>
+    </tbody>
+  </table>
+  <p class="prose">In this run, under a 2-core cap, chunking was not faster. It used less than half the memory. The run does not show how it behaves with more cores. Frame count, duration and the sound hash matched the single pass, and <code>verify</code> passed 7 of 7. In a separate run the ffmpeg process of part 2 was killed. The next run started two part renders and the join, and ended with the same frame count and sound hash.</p>
+
+  <h2>What it refuses</h2>
+  <p class="prose">These refusals exit with 1 before any part is rendered: <span class="exit" data-exit="1" data-cmd="dalcy render --chunks 8">exit code 1</span> for the first and <span class="exit" data-exit="1" data-cmd="dalcy render --chunks 2 --range 0-5">exit code 1</span> for the second.</p>
+  <pre><code>$ dalcy render --chunks 8
+dalcy: chunks 8 gives part 0 only 39 frames (1.62 s); each part needs at least 2 seconds, 48 frames
+exit 1
+$ dalcy render --chunks 2 --range 0-5
+dalcy: --chunks takes a count of 1 or more, with --jobs of 1 or more, and only a full render: it cannot be used with --range or --draft
+exit 1</code></pre>
+  <p class="prose">The commands for those two were:</p>
+  <pre><code>dalcy render --chunks 8
+dalcy render --chunks 2 --range 0-5</code></pre>
+  <ul class="prose">
+    <li>A project with <code>ops</code> is refused, because the ops count frames from the start of the program and every part would have to compose all of it.</li>
+    <li><code>--range</code> and <code>--draft</code> cannot be combined with <code>--chunks</code>.</li>
+    <li>A project with <code>output.copy</code> is refused with <code>--chunks</code>: a copy cut takes no <code>--chunks</code> (<a href="copy-cut.html#render">Copy cut</a>).</li>
+    <li>A project with <code>output.video.hardware</code> is refused with <code>--chunks</code> (<a href="hardware-encoding.html#chunks-copy">Hardware encoding</a>).</li>
+    <li>A project whose <code>output.video.codec</code> is <code>av1</code> or <code>vp9</code> is refused. <code>h264</code> and <code>h265</code> can be joined (<a href="delivery-codecs.html">Delivery codecs</a>).</li>
+    <li>A count below 1, a count above the frame count, a <code>--jobs</code> below 1, and a count that makes any part shorter than 2 seconds are refused.</li>
+    <li>The length check of the join does not compare the time of each frame, so the join can differ from the nominal frame grid by a few ticks of a 90 kHz clock.</li>
+    <li>The part names do not cover a media file whose bytes change while its size and time stay the same. Such a change leaves a stale part.</li>
+    <li>Each running part costs the memory of a render of its window, so <code>--jobs</code> multiplies the memory by up to J.</li>
+    <li>There is no distributed rendering. All parts run on one machine.</li>
+  </ul>
+
+  <h2>The commands</h2>
+  <pre><code>dalcy check
+dalcy render -p single.dalcy.yaml --json
+dalcy render -p chunked.dalcy.yaml --chunks 3 --jobs 2 --json
+dalcy render --chunks 3 --jobs 2 --report --json
+dalcy verify --json out.mp4
+dalcy render --chunks 8
+dalcy render --chunks 2 --range 0-5</code></pre>

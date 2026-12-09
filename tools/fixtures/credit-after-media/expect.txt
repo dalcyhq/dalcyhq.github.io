@@ -1,1 +1,0 @@
-index.html: <img> has no credit with a license link before it in its figure

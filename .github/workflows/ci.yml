@@ -4,49 +4,66 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+env:
+  HUGO_VERSION: 0.170.1
+  HUGO_SHA256: 841a5462853aefc9942e4de1e8a5d75584b6a5181941e6ad3f1d745190e03cd8
+
 jobs:
-  check:
+  # Builds the site and checks it. The check to require in branch protection.
+  build:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - name: Install Hugo
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/hugo.tar.gz" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          echo "${HUGO_SHA256}  $RUNNER_TEMP/hugo.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/hugo.tar.gz" -C "$RUNNER_TEMP" hugo
+      - name: Build
+        run: '"$RUNNER_TEMP/hugo" --panicOnWarning -d public'
+      - name: Test the checker on its fixtures
+        run: bash tools/test-check-site.sh
+      - name: Check the build
+        run: python3 -I tools/check-site.py public
+      - name: Upload the site
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
         with:
-          python-version: "3.12"
-      - name: Install ffprobe
-        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-      - name: Check the site
-        run: python3 -I tools/check.py
+          path: public
 
-  check-fixtures:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install ffprobe
-        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-      - name: Run the checker on its fixtures
-        run: bash tools/test-check.sh
-
-  # The one check to require in branch protection.
+  # Old name of the required check. Remove once branch protection requires "build".
   test:
     if: always()
-    needs: [check, check-fixtures]
+    needs: [build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: build passed
+        run: test "${{ needs.build.result }}" = success
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [build]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Both jobs passed
-        run: |
-          test "${{ needs.check.result }}" = success
-          test "${{ needs.check-fixtures.result }}" = success
+      - id: deployment
+        uses: actions/deploy-pages@v5

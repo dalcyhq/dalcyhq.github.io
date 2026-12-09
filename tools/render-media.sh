@@ -16,7 +16,7 @@ cp "$root/media-src/$page/"* "$WORK/"
 ln -s "$SRC" "$WORK/media"
 # run: make.sh calls "run <dalcy args>". It writes the command to $OUT/commands.txt, which the pages show, and runs it.
 : > "$OUT/commands.txt"
-# exits.txt holds "<exit status> <command>" for each run; the checker compares it with what a page says about the exit.
+# exits.txt holds "<exit status> <command>" for each run; review compares it with what a page says about the exit.
 : > "$OUT/exits.txt"
 run() { echo "dalcy $*" >> "$OUT/commands.txt"; local rc=0; "$DALCY" "$@" || rc=$?; echo "$rc dalcy $*" >> "$OUT/exits.txt"; return $rc; }
 export -f run

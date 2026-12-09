@@ -1,0 +1,125 @@
+---
+title: "Japanese captions"
+description: "Caption a spoken Japanese recording, with line breaks that suit Japanese."
+group: "sound"
+weight: 40
+card:
+  image: "media/japanese-captions/poster.jpg"
+  width: 640
+  height: 360
+  alt: "A seaside street with a line of Japanese captions below"
+  text: "Caption spoken Japanese, with line breaks that suit Japanese."
+  credit: "suit-travel"
+---
+  <h1>Japanese captions</h1>
+  <p class="lead">Caption a spoken Japanese recording, with line breaks that suit Japanese.</p>
+
+  <p class="prose">dalcy writes captions in Japanese too. This page uses 24 seconds of a Japanese travel video: a man talking over what the camera sees, a real picture and clear speech.
+  The project below has one clip. dalcy burns the captions into the picture, and the page also has them as a caption track.</p>
+  <pre><code>version: 1
+
+output:
+  file: out.mp4
+  size: 640x360
+  fps: 24
+  video: {codec: h264, crf: 28, preset: slow}
+
+media:
+  speech: clip.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: speech, media: speech, in: 0s, out: 24s}
+
+captions:
+  file: captions.srt
+  language: ja
+  size: 22
+  margin: 40</code></pre>
+  <figure>
+    <p class="credit">Video: &ldquo;<span lang="ja">【千葉】安房鴨川を日帰り観光　気楽で充実　12/16-101</span>&rdquo; (a day trip to Awa-Kamogawa), <span lang="ja">スーツ 旅行</span> / Suit Travel, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> (<a href="https://www.youtube.com/watch?v=H2k-c8Pj5A8">source</a>, <a href="https://commons.wikimedia.org/wiki/File:%E3%80%90%E5%8D%83%E8%91%89%E3%80%91%E5%AE%89%E6%88%BF%E9%B4%A8%E5%B7%9D%E3%82%92%E6%97%A5%E5%B8%B0%E3%82%8A%E8%A6%B3%E5%85%89_%E6%B0%97%E6%A5%BD%E3%81%A7%E5%85%85%E5%AE%9F_12-16-101.webm">Commons file</a>). Edited: 24 s from 2:00, with the sound kept, and captions added by the dalcy site team.</p>
+    <video controls preload="none" width="640" height="360" poster="media/japanese-captions/poster.jpg" src="media/japanese-captions/speech.mp4"><track kind="captions" src="media/japanese-captions/captions.vtt" srclang="ja" lang="ja" label="日本語"></video>
+    <figcaption>A walk through a seaside town: a boat on the water, a street with a taxi van, and shop fronts under a gray sky. A man speaks over it, and a line of white Japanese text near the bottom edge changes with his speech. The same lines are in the caption track.</figcaption>
+  </figure>
+  <p class="prose"><code>check</code> printed <code>edit.dalcy.yaml: ok: 1 clips, 576 frames (24s) at 640x360, 24 fps</code>. <code>verify</code> on the render, every check passing:</p>
+  <pre><code>pass  video_length: picture is 24.000s; the timeline is 24.000s
+pass  audio_length: sound is 24.000s; the timeline's mix is 24.000s
+pass  frame_count: 576 frames; the timeline has 576
+pass  format: file is 640x360 24 fps h264, aac 48000 Hz 2 ch; output says 640x360 24 fps h264, aac 48000 Hz 2 ch
+pass  container: file is "mov,mp4,m4a,3gp,3g2,mj2"; .mp4 should be "mov,mp4,m4a,3gp,3g2,mj2"
+pass  black: no black picture of 0.5s or more under a clip
+pass  silence: no silence where a source has sound
+pass  cuts: a cut is seen at every change of media that was checked</code></pre>
+  <figure>
+    <p class="credit">Video: &ldquo;<span lang="ja">【千葉】安房鴨川を日帰り観光　気楽で充実　12/16-101</span>&rdquo; (a day trip to Awa-Kamogawa), <span lang="ja">スーツ 旅行</span> / Suit Travel, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> (<a href="https://www.youtube.com/watch?v=H2k-c8Pj5A8">source</a>, <a href="https://commons.wikimedia.org/wiki/File:%E3%80%90%E5%8D%83%E8%91%89%E3%80%91%E5%AE%89%E6%88%BF%E9%B4%A8%E5%B7%9D%E3%82%92%E6%97%A5%E5%B8%B0%E3%82%8A%E8%A6%B3%E5%85%89_%E6%B0%97%E6%A5%BD%E3%81%A7%E5%85%85%E5%AE%9F_12-16-101.webm">Commons file</a>). Edited: 24 s from 2:00, with the sound kept, and captions added by the dalcy site team.</p>
+    <img src="media/japanese-captions/still-8s.png" width="640" height="360" alt="A street beside a building with a dark blue van on the left and two people with luggage seen from behind, with one line of white Japanese caption text near the bottom edge. It is the fourth line of the SRT file shown below.">
+    <figcaption>The frame at 8 s, written by <code>dalcy still --at 8s</code>. The caption reads <span lang="ja">不思議なタイの群れを見に行くのです</span></figcaption>
+  </figure>
+
+  <h2>The captions file</h2>
+  <p class="prose">The build ran <code>transcribe</code> and then <code>captions</code> with <code>ggml-small.bin</code> and <code>--language ja</code>. This is the SRT file it wrote, whole:</p>
+  <pre lang="ja"><code>1
+00:00:01,483 --&gt; 00:00:03,483
+向こうに穴船が見えますけれど
+
+2
+00:00:03,483 --&gt; 00:00:05,783
+これが多分観光の船なんだと思いますけどね
+
+3
+00:00:05,783 --&gt; 00:00:07,983
+遊覧船に乗ってたくさん住んでいる
+
+4
+00:00:07,983 --&gt; 00:00:09,963
+不思議なタイの群れを見に行くのです
+
+5
+00:00:09,966 --&gt; 00:00:12,032
+ちょうどタクシューがやってきました。
+
+6
+00:00:12,032 --&gt; 00:00:13,868
+呼ぶと、まぁだいたい5分くらいで
+
+7
+00:00:13,868 --&gt; 00:00:15,704
+来てくれましたけど、タクシューは
+
+8
+00:00:15,704 --&gt; 00:00:16,966
+1台しかないそうです。
+
+9
+00:00:18,966 --&gt; 00:00:19,946
+少し進んで。
+
+10
+00:00:19,950 --&gt; 00:00:21,950
+1.7キロぐらいのところ
+
+11
+00:00:22,750 --&gt; 00:00:23,750
+つきましたまずこちら</code></pre>
+  <p class="prose">The file has 11 lines of at most 20 characters, and it is not edited. It keeps what whisper heard, including mistakes: <span lang="ja">タクシュー</span> in the fifth line is a misspelling of <span lang="ja">タクシー</span> (taxi), which the next line makes plain. A speech model makes such errors in any language, so read captions before you ship them.</p>
+
+  <h2>What is different in Japanese</h2>
+  <ul class="prose">
+    <li>Use a model that reads Japanese. <code>ggml-small.bin</code> does. An English-only model such as <code>ggml-base.en.bin</code> stops <code>transcribe</code> with exit 1 when asked for another language.</li>
+    <li>Name the language with <code>--language ja</code>, or <code>captions.language</code> in the project. <code>auto</code> is refused, because whisper then guesses for each chunk.</li>
+    <li>In Japanese the whisper filter returns whole sentences, not words, and each entry of the transcript is one sentence.</li>
+    <li>For <code>ja</code>, <code>zh</code> and <code>yue</code> the entries are joined with no space. A line holds at most 20 characters and ends after a <code lang="ja">。</code>. A longer sentence is cut into even parts, each cut moved up to four characters to a nearby <code lang="ja">、</code> or <code lang="ja">。</code>, and the parts share the sentence's time by their share of its characters.</li>
+    <li>For <code>ja</code>, <code>zh</code>, <code>yue</code> and <code>ko</code>, <code>check</code> looks for an installed font with those glyphs through <code>fc-list</code>. It fails on <code>captions.language</code> when there is none. The <code>fonts-noto-cjk</code> package has one.</li>
+    <li><code>transcribe</code> needs an ffmpeg built with <code>--enable-whisper</code> and a whisper.cpp model.</li>
+  </ul>
+
+  <h2>The commands</h2>
+  <pre><code>dalcy transcribe --model ggml-small.bin --language ja clip.mp4
+dalcy captions --model ggml-small.bin --json
+dalcy check
+dalcy render --json
+dalcy verify --json out.mp4
+dalcy still --at 8s --json</code></pre>
+  <p class="prose">Those are the commands the site build ran, in order. The folder held a link named <code>ggml-small.bin</code> to the model file, and <code>clip.mp4</code> was cut from a 26 second part of the video with ffmpeg before the first command.</p>

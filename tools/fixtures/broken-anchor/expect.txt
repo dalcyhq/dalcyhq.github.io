@@ -1,1 +1,1 @@
-index.html: no id #nope in other.html
+page.html#gone'>: page.html has no id 'gone'

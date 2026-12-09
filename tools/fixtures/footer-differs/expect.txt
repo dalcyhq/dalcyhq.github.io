@@ -1,1 +1,0 @@
-other.html: the <footer> is not exactly class="site" with the nav of FOOTER_LINKS in tools/check.py

@@ -1,0 +1,105 @@
+---
+title: "dalcy"
+html_title: "Agentic Video Editing. Editing as Code. | dalcy"
+description: "Agentic Video Editing. Editing as Code. dalcy is a video editor made to be driven by an agent. Ask a coding agent for a cut in plain words; it writes a dalcy project file and renders it with ffmpeg, and you keep the file."
+---
+  <h1>dalcy</h1>
+  <p class="tagline">Agentic Video Editing. Editing as Code.</p>
+  <p class="lead agent-line"><strong>Your agent writes the edit. dalcy checks it, renders it and checks the
+  render. Define once, render repeatedly.</strong></p>
+  <p class="lead">dalcy is made to be driven by an agent. Ask Claude Code or another coding agent for a cut in plain
+  words, and the agent does the editing: it writes a dalcy project file, runs dalcy on it and looks at what dalcy
+  shows it. You get the render and the project file that made it. You can read the file, check it, render it again
+  without the agent, and keep it in git.</p>
+  <p class="prose">dalcy is a front end to ffmpeg: it checks the edit, renders it with ffmpeg and checks the render
+  against the file. <a href="editing-as-code.html">Why the agent writes the edit as code</a>.</p>
+  <figure class="workflow">
+    <img src="media/home/agentic-workflow-1200.png"
+         srcset="media/home/agentic-workflow-1200.png 1200w, media/home/agentic-workflow-2172.png 2172w"
+         sizes="(min-width: 1100px) 1068px, calc(100vw - 32px)" width="1200" height="400"
+         alt="Three steps from left to right. Step one: footage and a brief go to the agent. Step two: the agent edits and previews with dalcy, in a loop. Step three: you review the finished cut.">
+    <figcaption>The agent starts by running <a href="guide.html"><code>dalcy guide</code></a>, then edits and
+    previews until the cut matches your brief.</figcaption>
+  </figure>
+
+  <h2 id="example">One request to an agent, one cut</h2>
+  <blockquote class="prose"><p>Here is dalcy and some footage from Tears of Steel: ship.mp4, celia.mp4 and thom.mp4,
+  plus music.mp3. Make me a short cut of about 10 seconds. Open on the ship, then Celia, then Thom, and dissolve
+  between the shots. Put the words TEARS OF STEEL over the first two seconds. Start the music quietly and fade it out
+  by the end. I want to see it before you call it done.</p></blockquote>
+  <div class="hero">
+    <div>
+      <p class="hero-label">A Claude Code agent wrote one project file from that request.</p>
+      <details>
+        <summary><code>edit.dalcy.yaml</code> (40 lines)</summary>
+<pre><code>version: 1
+
+output:
+  file: out.mp4
+  size: 1920x800
+  fps: 24
+
+media:
+  ship: media/ship.mp4
+  celia: media/celia.mp4
+  thom: media/thom.mp4
+  music: media/music.mp3
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: ship, media: ship, in: 0s, out: 4s, audio: false}
+      - {id: celia, media: celia, in: 0.5s, out: 4s, audio: false, transition: {kind: dissolve, length: 0.5s}}
+      - {id: thom, media: thom, in: 2s, out: 5.5s, audio: false, transition: {kind: dissolve, length: 0.5s}}
+  - name: titles
+    kind: video
+    clips:
+      - id: title
+        text: "TEARS OF STEEL"
+        at: 0s
+        length: 2s
+        style: {font: "DejaVu Sans:bold", size: 96, color: white}
+  - name: music
+    kind: audio
+    clips:
+      - id: music
+        media: music
+        in: 0s
+        out: 10s
+        volume:
+          - {at: 0s, value: -24dB}
+          - {at: 2s, value: -14dB}
+          - {at: 7.5s, value: -14dB}
+          - {at: 10s, value: -60dB}</code></pre>
+      </details>
+      <p class="hero-label">Rendering it again needs no agent. A later site build repeated these with the current
+      dalcy:</p>
+<pre><code>dalcy check
+edit.dalcy.yaml: ok: 5 clips, 240 frames (10s) at 1920x800, 24 fps
+dalcy render --report --json</code></pre>
+      <p class="hero-label">All eight checks in the repeat's <code>out.verify.json</code> passed.
+      <a href="agents.html">See the whole run</a>.</p>
+    </div>
+    <figure>
+      <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Music: &ldquo;Local Forecast - Elevator&rdquo;, Kevin MacLeod (<a href="https://incompetech.com">source</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cut by an agent with dalcy.</p>
+      <video controls preload="none" width="960" height="400" poster="media/agents/poster.jpg" src="media/agents/cut.mp4"></video>
+      <figcaption>An earlier site build rendered the agent's file into this clip, 10 seconds, not the repeat
+      beside it. The render has music, and this copy on the site has no sound.</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="features">What your agent can ask dalcy for</h2>
+{{< job-rows >}}
+
+  <h2 id="start">Try it</h2>
+  <p class="prose">dalcy needs Go 1.26 and FFmpeg 9.1 or newer. There is no release yet: build it from a clone of the
+  <a href="https://github.com/dalcyhq/dalcy">dalcy repository</a>, which is private for now, so cloning needs access
+  to it.</p>
+<pre><code>examples/tos/fetch.sh
+go run ./cmd/dalcy check  -p examples/tos/edit.dalcy.yaml
+go run ./cmd/dalcy render --report -p examples/tos/edit.dalcy.yaml</code></pre>
+  <p class="prose">To see a project in a browser, <a href="ui.html">dalcy-ui</a> opens a folder and shows its
+  timeline, a viewer, scopes and dalcy&rsquo;s jobs. It is a separate program, in its first stage.</p>
+  <p class="note">dalcy is source-available, not open source. Noncommercial use is free and commercial use needs a
+  separate license (<a href="credits.html#license">license</a>).</p>

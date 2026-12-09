@@ -1,0 +1,22 @@
+baseURL = "https://dalcyhq.github.io/"
+locale = "en"
+title = "dalcy"
+# Pages keep their <name>.html paths.
+uglyURLs = true
+disableHugoGeneratorInject = true
+disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404", "robotsTXT"]
+
+# media/, logo/ and style.css stay at the repo root and are served at the same paths.
+[[module.mounts]]
+source = "media"
+target = "static/media"
+[[module.mounts]]
+source = "logo"
+target = "static/logo"
+[[module.mounts]]
+source = "style.css"
+target = "static/style.css"
+
+# Pages are HTML content files, which Hugo blocks by default.
+[security]
+allowContent = ['^text/html$', '^text/markdown$']

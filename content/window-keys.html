@@ -1,0 +1,183 @@
+---
+title: "Moving windows"
+description: "Move and resize a mask window over a clip with keyframes."
+group: "picture"
+weight: 60
+card:
+  image: "media/window-keys/poster.jpg"
+  width: 960
+  height: 400
+  alt: "The first shot with a bright oval in the middle, over the railing and the candles"
+  text: "Move and resize a mask window over a clip with keyframes."
+  credit: "tears-of-steel"
+---
+  <h1>Moving windows</h1>
+  <p class="lead">Move and resize a mask window over a clip, so a grade follows the part of the picture that moves.</p>
+
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <video controls preload="none" width="960" height="400" poster="media/window-keys/poster.jpg" src="media/window-keys/cut.mp4"></video>
+    <figcaption>One shot, three seconds. An oval of brighter picture starts around the man at the left and moves right to the soldier. This copy on the site has no sound.</figcaption>
+  </figure>
+
+  <h2>The project file</h2>
+  <p class="prose">A window&rsquo;s <code>x</code>, <code>y</code>, <code>w</code> and <code>h</code> each take a whole number of
+  pixels, as on <a href="masks.html">Masks and qualifiers</a>, or a list of keys <code>{at, value, ease}</code>.
+  <code>at</code> counts from the start of the clip, as for any keyed value
+  (<a href="keyframes.html">Keyframes</a>). <code>value</code> is in whole pixels. Here <code>x</code> has two keys and
+  the other three edges stay fixed. The window starts at the left edge of the picture and ends 660 pixels to the right, easing in and out.
+  <code>dalcy guide project</code> prints the fields that take keys (<a href="guide.html">Guide for agents</a>).</p>
+  <pre><code>version: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  ship: media/ship.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: ship
+        media: ship
+        in: 0.5s
+        out: 3.5s
+        effects:
+          - color:
+              exposure: 0.9
+              mask:
+                window:
+                  shape: ellipse
+                  x: [{at: 0s, value: 0}, {at: 3s, value: 660, ease: in_out}]
+                  y: 70
+                  w: 300
+                  h: 260
+                  feather: 40</code></pre>
+  <p class="prose"><code>dalcy check</code> accepted the project, and <code>dalcy still</code> wrote the frames below
+  at 0.1 s, 1.5 s and 2.9 s of the timeline. The clip starts at 0 on the timeline, so these are 0.1 s, 1.5 s and 2.9 s into the clip.</p>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/window-keys/start.png" width="960" height="400" alt="The first shot with a soft bright oval at the left around the lying man. The rest of the picture is unchanged.">
+    <figcaption>At 0.1 s the oval is at the left edge, around the man.</figcaption>
+  </figure>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/window-keys/middle.png" width="960" height="400" alt="The same shot with the bright oval in the middle, over the railing and the candles.">
+    <figcaption>At 1.5 s the oval is in the middle of the picture. It has moved 330 pixels, halfway.</figcaption>
+  </figure>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/window-keys/end.png" width="960" height="400" alt="The same shot with the bright oval at the right around the soldier.">
+    <figcaption>At 2.9 s the oval is almost at its end, around the soldier.</figcaption>
+  </figure>
+
+  <h2>Keys and edges</h2>
+  <p class="prose">The four edges are keyed apart, so they may have keys at different times, and a window can move, grow or shrink.
+  <code>shape</code> and <code>feather</code> are single values and do not change over the clip. <code>check</code> tests the
+  box at every frame of the clip, not only at the keys. A window that leaves the picture at any frame, or whose
+  <code>feather</code> is more than half its smaller side at any frame, is an error that names the frame.</p>
+
+  <h2>Limits</h2>
+  <p class="prose">A copy of the project with the last <code>x</code> key at 700 puts the window 700 + 300 pixels from the left at the end of the clip,
+  more than the 960-pixel picture. <code>check</code> refused it and dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p outside.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>dalcy check -p outside.dalcy.yaml</code></pre>
+  <pre><code>outside.dalcy.yaml:25:24: error: tracks[0].clips[0].effects[0].color.mask.window: the window must be a part of the 960x400 picture; at frame 60 of the clip it is not</code></pre>
+  <p class="prose">A mask with a keyed window takes no <code>qualifier</code>. A copy of the project with a blue-hue qualifier added to the mask was refused, and dalcy ended with
+  <span class="exit" data-exit="1" data-cmd="dalcy check -p qualifier.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>dalcy check -p qualifier.dalcy.yaml</code></pre>
+  <pre><code>qualifier.dalcy.yaml:24:26: error: tracks[0].clips[0].effects[0].color.mask: a mask with a keyed window takes no `qualifier`; use a fixed window or leave the qualifier out</code></pre>
+  <p class="prose">A window on a <code>layer.add</code> effect takes no keys either. Only the window of an effect on a clip does.</p>
+
+  <h2>An edge between pixels</h2>
+  <p class="prose">Keys are whole pixels, but the frames between two keys are not. This project runs <code>x</code> from 100 to 124 over the
+  72 frames of the clip, a third of a pixel a frame, with a rectangle, no <code>feather</code> and an exposure of 2 stops, so the edge is easy to see.
+  At frame 1 of the clip the edge is at 100.33, and at frame 2 it is at 100.67.</p>
+  <pre><code>        effects:
+          - color:
+              exposure: 2
+              mask:
+                window:
+                  shape: rect
+                  x: [{at: 0s, value: 100}, {at: 3s, value: 124}]
+                  y: 0
+                  w: 400
+                  h: 400</code></pre>
+  <p class="prose">Each still below is a crop of 12 by 8 pixels at the edge, enlarged 40 times, with the pixels left square. The build also
+  printed the mean brightness of columns 98 to 103 of the same frame with the window and without it
+  (<code>media-src/window-keys/columns.py</code>). The first frame is at 0.05 s:</p>
+  <pre><code>dalcy still --at 0.05s -p snap.dalcy.yaml --json</code></pre>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/window-keys/snap-0.05s.png" width="480" height="320" alt="Enlarged pixels. A dark picture at the left, and a column of brighter, bluer pixels from the middle of the image to the right. The border between them is a straight vertical line.">
+    <figcaption>Frame 1. The edge is at 100.33. Column 100, the first bright column, is inside the window.</figcaption>
+  </figure>
+  <pre><code>column	98	99	100	101	102	103
+with the window	54.7	53.8	144.7	147.6	146.6	145.7
+without it	54.7	53.8	52.7	51.7	50.7	49.8</code></pre>
+  <p class="prose">The second frame is at 0.09 s:</p>
+  <pre><code>dalcy still --at 0.09s -p snap.dalcy.yaml --json</code></pre>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/window-keys/snap-0.09s.png" width="480" height="320" alt="The same crop. The bright region now starts one pixel column further right, and the column before it is dark. The border is a straight vertical line.">
+    <figcaption>Frame 2. The edge is at 100.67. Column 100 has dropped out of the window and the border has moved one pixel right.</figcaption>
+  </figure>
+  <pre><code>column	98	99	100	101	102	103
+with the window	54.6	53.6	52.4	148.0	147.3	146.6
+without it	54.6	53.6	52.4	51.2	50.1	49.6</code></pre>
+  <p class="prose">In both frames every column is either brightened (about 145 to 148 here) or unchanged. No column holds a value between them.
+  A hard edge that falls between two pixels does not blur across them. The pixel centre decides: a column is inside when its centre is to the right of the edge, and
+  so the edge at 100.33 includes column 100 (centre 100.5) and the edge at 100.67 does not. The edge moves a whole pixel at a time. Only a
+  <code>feather</code> makes a soft edge. The comparison above covers only these two frames of a rectangle with no <code>feather</code> and a moving left edge. It did not test other edges or an ellipse with no feather.</p>
+
+  <h2>Checking the render</h2>
+  <p class="prose">After the render, <code>verify</code> runs a <code>window_motion</code> check on a project with a keyed window. It draws the matte
+  from the expression the render uses, not from the footage. At the clip&rsquo;s first, middle and last shown frame it compares the matte&rsquo;s
+  position (the middle of its box) and size with what the keys give, and warns when they differ by more than 1 pixel plus half the feather, as the guide says. For this project it passed
+  with the other checks:</p>
+  <pre><code>dalcy verify out.mp4</code></pre>
+  <pre><code>pass video_length: picture is 3.000s; the timeline is 3.000s
+pass audio_length: sound is 3.000s; the timeline's mix is 3.000s
+pass frame_count: 72 frames; the timeline has 72
+pass format: file is 960x400 24 fps h264, aac 48000 Hz 2 ch; output says 960x400 24 fps h264, aac 48000 Hz 2 ch
+pass container: file is "mov,mp4,m4a,3gp,3g2,mj2"; .mp4 should be "mov,mp4,m4a,3gp,3g2,mj2"
+pass black: no black picture of 0.5s or more under a clip
+pass silence: no silence where a source has sound
+pass cuts: a cut is seen at every change of media that was checked
+pass window_motion: All measured positions and sizes match the keys. clip ship: size not measured at frame 0: feathered ellipse; clip ship: size not measured at frame 36: feathered ellipse; clip ship: size not measured at frame 71: feathered ellipse</code></pre>
+  <p class="prose">The check also warns when every key of a window has one value, because then the window does not move. In a copy of the project whose second
+  <code>x</code> key is 0, <code>check</code> accepted the project, and <code>verify</code> warned and still ended with <span class="exit" data-exit="0" data-cmd="dalcy verify -p still.dalcy.yaml out.mp4">exit code 0</span>.
+  Read the warning line even when the exit code is 0:</p>
+  <pre><code>dalcy verify -p still.dalcy.yaml out.mp4</code></pre>
+  <pre><code>pass video_length: picture is 3.000s; the timeline is 3.000s
+pass audio_length: sound is 3.000s; the timeline's mix is 3.000s
+pass frame_count: 72 frames; the timeline has 72
+pass format: file is 960x400 24 fps h264, aac 48000 Hz 2 ch; output says 960x400 24 fps h264, aac 48000 Hz 2 ch
+pass container: file is "mov,mp4,m4a,3gp,3g2,mj2"; .mp4 should be "mov,mp4,m4a,3gp,3g2,mj2"
+pass black: no black picture of 0.5s or more under a clip
+pass silence: no silence where a source has sound
+pass cuts: a cut is seen at every change of media that was checked
+warn window_motion: clip ship: the keys of its window all have the same value, so the window does not change</code></pre>
+  <p class="prose">Size is judged only where the window is at least 8 pixels on both sides, and not for a feathered ellipse. A thinner window reports
+  &ldquo;size not measured: window too thin&rdquo;, and its size is skipped. The passing line covers only the positions and sizes the check measured, as its first words say, &ldquo;All measured positions and sizes match the keys.&rdquo; This project's window is a feathered ellipse, so the line above says
+  &ldquo;size not measured: feathered ellipse&rdquo; at each of the three frames. The same check judges the window of a <code>shape_mask</code> (<a href="shape-mask.html">Shape mask</a>).</p>
+
+  <h2>The commands</h2>
+  <pre><code>dalcy check
+dalcy render --json
+dalcy still --at 0.1s --json
+dalcy still --at 1.5s --json
+dalcy still --at 2.9s --json
+dalcy verify out.mp4</code></pre>
+  <p class="prose"><code>check</code> printed:</p>
+  <pre><code>edit.dalcy.yaml: ok: 1 clips, 72 frames (3s) at 960x400, 24 fps</code></pre>
+
+  <h2>What to know</h2>
+  <ul class="prose">
+    <li>With no <code>feather</code>, an edge between two pixels does not blur. See &ldquo;An edge between pixels&rdquo; above. Set a <code>feather</code> for a soft edge, as in the stills above.</li>
+    <li>A keyed window costs more to render than a fixed one, because the curves are worked out for every pixel. dalcy&rsquo;s design notes put it at about twice the render time of a fixed window at 1920x1080. This page measured no time.</li>
+    <li>The window is placed in the output picture, so bars from fitting do not move it.</li>
+  </ul>
