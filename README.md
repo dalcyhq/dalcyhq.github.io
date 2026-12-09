@@ -24,9 +24,11 @@ resources. Open `index.html` from a file or serve the repository root.
   checker enforces it.
 - Every clip and still is made by dalcy from the footage listed in `credits.html`. The one exception is the dalcy-ui
   screenshots on `ui.html`: headless Chromium takes them of a real dalcy-ui run on that footage, and
-  `media-src/ui/make.sh` (with `SHOTS`, `DALCY_UI` and `UI_COMMIT` set) quantizes them into `media/ui/`. The checker
-  requires each one to be a PNG of at most 200 KB, with alt text and the PNG's own width and height (`SCREENSHOT_DIR`
-  in `tools/check.py`). `ui.html` is not a feature page: it has no card and no pager, and `features.html`,
+  `media-src/ui/make.sh` (with `SHOTS`, `DALCY_UI` and `UI_COMMIT` set) quantizes them into `media/ui/` and checks
+  each against its expected size in one table. Every command there runs through its `step` helper, which checks the
+  exit status and that the output is not empty. The checker requires each screenshot to be a whole valid PNG of at
+  most 200 KB, with alt text and the PNG's own width and height (`SCREENSHOT_DIR` in `tools/check.py`), and every
+  local resource path on any page to be canonical (no `./`, `..` or `//`). `ui.html` is not a feature page: it has no card and no pager, and `features.html`,
   `index.html` and `guide.html` link it in their text.
 - Prose must not say a render "writes only the output file" (it also writes working files in `.dalcy`; only the report
   files are opt-in), nor call a rerun "the commands this page's media ran". The checker fails both.

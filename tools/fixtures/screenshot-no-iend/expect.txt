@@ -1,0 +1,1 @@
+index.html: screenshot media/ui/shot.png is not a valid PNG: truncated at byte 86: no IEND

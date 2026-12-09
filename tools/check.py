@@ -48,15 +48,20 @@ and no other og: or twitter: tag. og:title and twitter:title equal the <title>; 
 equal the description; og:url is SITE_URL plus the page (SITE_URL alone for index.html); og:image and twitter:image are
 OG_IMAGE, whose file must exist unless its path is in FILES_NOT_YET_ADDED (and must not be listed there once it exists).
 tools/og-tags.py writes the tags.
-Every <img> whose src is under SCREENSHOT_DIR (dalcy-ui screenshots) has non-empty alt text, is a PNG of at most
-SCREENSHOT_MAX bytes, and has width and height attributes equal to the PNG's pixel size.
+Every local resource path (src, srcset, poster, link href, ...) is canonical: relative, with no "./", "..", "//" or
+backslash (canonical()).
+Every <img> whose src resolves into SCREENSHOT_DIR (dalcy-ui screenshots) has non-empty alt text, is a whole valid PNG
+(read_png: signature, IHDR first, chunk CRCs, IDAT that inflates completely, IEND last) of at most SCREENSHOT_MAX
+bytes, and has width and height attributes equal to the PNG's pixel size.
 Files over 2 MB fail.
 """
 import os
+import posixpath
 import re
 import shutil
 import subprocess
 import sys
+import zlib
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
@@ -97,6 +102,17 @@ def lead_text(pg):
     """What a visitor sees in a page's main content: its visible text, its visible links, and the visible text of each
     visible element of class "tagline", all inside <main>."""
     return " ".join(pg.main_text.split()), pg.main_hrefs, [" ".join(t.split()) for t in pg.taglines]
+
+
+def canonical(path):
+    """The one form of a local resource path: relative, no "." or ".." parts, no empty parts, forward slashes."""
+    return posixpath.normpath(unquote(path).replace("\\", "/")).lstrip("/")
+
+
+def is_canonical(path):
+    """True when a local resource path is written in its one form: no "./", "..", "//" or backslash, not absolute."""
+    raw = unquote(path)
+    return raw == canonical(path) and ".." not in raw.split("/")
 
 
 def is_cjk_lang(lang):
@@ -232,7 +248,7 @@ class Page(HTMLParser):
         self.tagline = None      # the open one: [tag, depth]
         self.h2s = []            # the text of every <h2>
         self.in_h2 = False
-        self.shots = []          # attributes of every <img> whose src is under SCREENSHOT_DIR
+        self.shots = []          # attributes of every <img>; the screenshot rules use those under SCREENSHOT_DIR
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -319,8 +335,8 @@ class Page(HTMLParser):
         if tag in ("img", "video") and not (tag == "img" and (self.in_header or a.get("src") in NO_CREDIT_IMAGES)):
             if not self.stack or not self.stack[-1][0]:
                 err(f"{self.path}: <{tag}> has no credit with a license link before it in its figure")
-        if tag == "img" and (a.get("src") or "").startswith(SCREENSHOT_DIR):
-            self.shots.append(a)
+        if tag == "img":
+            self.shots.append(a)   # the screenshot rules pick the ones that resolve into SCREENSHOT_DIR
         if tag == "img" and not self.in_header:
             if a.get("alt") is None or not ((a.get("width") or "").isdigit() and (a.get("height") or "").isdigit()):
                 err(f"{self.path}: <img src=\"{a.get('src')}\"> needs an alt attribute and numeric width and height")
@@ -514,6 +530,8 @@ for p, pg in pages.items():
                 err(f"{pg.path}: external resource {url}")
             continue
         u = urlsplit(url)
+        if kind == "res" and u.path and not is_canonical(u.path):
+            err(f"{pg.path}: resource path {url} is not canonical; write it as {canonical(u.path)!r}")
         target = p if not u.path else os.path.normpath(os.path.join(os.path.dirname(p), unquote(u.path)))
         if not target.startswith(ROOT):
             err(f"{pg.path}: link leaves the site: {url}")
@@ -692,26 +710,73 @@ for rel in sorted(FILES_NOT_YET_ADDED):
     if os.path.isfile(os.path.join(ROOT, rel)):
         err(f"{rel}: the file exists now; remove it from FILES_NOT_YET_ADDED in tools/check.py")
 
-def png_size(path):
-    """The (width, height) of a PNG file, or None when it is not one."""
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+PNG_CHANNELS = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}   # colour type -> samples per pixel
+
+
+def read_png(path):
+    """Validate a whole PNG file and return ((width, height), None), or (None, the reason it is not a valid PNG).
+    It checks the signature, that IHDR comes first and is well formed, every chunk's length and CRC, that IDAT is
+    present and its data inflates completely (to exactly the bytes a non-interlaced image needs), and that the file
+    ends with IEND."""
     with open(path, "rb") as fh:
-        head = fh.read(24)
-    if len(head) < 24 or head[:8] != b"\x89PNG\r\n\x1a\n" or head[12:16] != b"IHDR":
-        return None
-    return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+        data = fh.read()
+    if data[:8] != PNG_SIGNATURE:
+        return None, "no PNG signature"
+    pos, chunks, idat = 8, [], b""
+    while True:
+        if pos + 12 > len(data):
+            return None, f"truncated at byte {pos}: no IEND"
+        n = int.from_bytes(data[pos:pos + 4], "big")
+        kind, body = data[pos + 4:pos + 8], data[pos + 8:pos + 8 + n]
+        if pos + 12 + n > len(data):
+            return None, f"chunk {kind!r} at byte {pos} runs past the end of the file"
+        if zlib.crc32(kind + body) != int.from_bytes(data[pos + 8 + n:pos + 12 + n], "big"):
+            return None, f"chunk {kind!r} at byte {pos} has a bad CRC"
+        chunks.append(kind)
+        if kind == b"IDAT":
+            idat += body
+        pos += 12 + n
+        if kind == b"IEND":
+            break
+    if pos != len(data):
+        return None, f"{len(data) - pos} bytes after IEND"
+    if chunks[0] != b"IHDR" or len(body := data[16:29]) != 13:
+        return None, "IHDR is not the first chunk"
+    w, h = int.from_bytes(body[0:4], "big"), int.from_bytes(body[4:8], "big")
+    depth, ctype, interlace = body[8], body[9], body[12]
+    if not w or not h or ctype not in PNG_CHANNELS or interlace not in (0, 1):
+        return None, "IHDR has a zero size, an unknown colour type or an unknown interlace method"
+    if b"IDAT" not in chunks:
+        return None, "no IDAT chunk"
+    d = zlib.decompressobj()
+    try:
+        raw = d.decompress(idat) + d.flush()
+    except zlib.error as e:
+        return None, f"image data does not inflate: {e}"
+    if not d.eof:
+        return None, "image data is cut short"
+    if interlace == 0 and len(raw) != h * (1 + (w * PNG_CHANNELS[ctype] * depth + 7) // 8):
+        return None, f"image data is {len(raw)} bytes, not what a {w}x{h} image needs"
+    return (w, h), None
 
 
+SHOT_ROOT = os.path.join(ROOT, SCREENSHOT_DIR.rstrip("/"))
 for p, pg in pages.items():
     for a in pg.shots:
         src = a.get("src") or ""
+        if is_external(src):
+            continue
         f = os.path.normpath(os.path.join(os.path.dirname(p), unquote(urlsplit(src).path)))
+        if os.path.dirname(f) != SHOT_ROOT and not f.startswith(SHOT_ROOT + os.sep):
+            continue
         if not os.path.isfile(f):
             continue   # the missing file is reported above
         if not (a.get("alt") or "").strip():
             err(f"{pg.path}: screenshot {src} has empty alt text; say what the screenshot shows")
-        size = png_size(f)
+        size, why = read_png(f)
         if size is None:
-            err(f"{pg.path}: screenshot {src} is not a PNG")
+            err(f"{pg.path}: screenshot {src} is not a valid PNG: {why}")
             continue
         if os.path.getsize(f) > SCREENSHOT_MAX:
             err(f"{pg.path}: screenshot {src} is {os.path.getsize(f)} bytes, over {SCREENSHOT_MAX}; optimize it")

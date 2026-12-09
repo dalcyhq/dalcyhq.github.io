@@ -56,13 +56,14 @@ dalcy-ui: open http://127.0.0.1:45421/launch?t=638db0ea52e687f5372d2aca061243241
   that run. Without <code>--no-open</code> it opens the URL with <code>$BROWSER</code>, <code>wslview</code> or
   <code>xdg-open</code>. Ctrl-C stops the server.</p>
   <p class="prose">At start-up dalcy-ui looks for the programs it needs, names each one that is missing and exits 1.
-  This is the build&rsquo;s run with no <code>dalcy</code> on <code>PATH</code>:</p>
+  It warns, and still starts, when neither <code>claude</code> nor <code>codex</code> is installed. This is the
+  build&rsquo;s run with only <code>/usr/bin</code> and links to <code>ffmpeg</code> and <code>ffprobe</code> on
+  <code>PATH</code>, so <code>dalcy</code>, <code>claude</code> and <code>codex</code> are all missing:</p>
 <pre><code>$ dalcy-ui --no-open trip
+dalcy-ui: warning: neither claude nor codex is on PATH; the agent drawer will need one of them
 dalcy-ui: missing: dalcy is not on PATH; install it with: go install github.com/dalcyhq/dalcy/cmd/dalcy@latest
 dalcy-ui: cannot start until the programs above are installed
 exit 1</code></pre>
-  <p class="prose">It also warns when neither <code>claude</code> nor <code>codex</code> is installed. The machine
-  that made this page has <code>claude</code>, so that warning did not show.</p>
 
   <h2 id="footage">The footage and the browser</h2>
   <p class="prose">The first folder, <code>trip</code>, holds the site&rsquo;s three H.264 shots
@@ -86,8 +87,8 @@ exit 1</code></pre>
 
   <h2 id="new-edit">New edit</h2>
   <p class="prose">In a folder without a project, New edit runs <code>dalcy init</code>, which writes
-  <code>edit.dalcy.yaml</code> with one clip per media file. dalcy-ui refuses New edit when that file exists, and dalcy
-  refuses too.</p>
+  <code>edit.dalcy.yaml</code>. In this page&rsquo;s folder of three video files with sound, it wrote one clip per
+  file. dalcy-ui refuses New edit when that file exists, and dalcy refuses too.</p>
   <figure>
     <p class="credit">Screenshot of dalcy-ui on a folder of <cite>Tears of Steel</cite> footage, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
     <img src="media/ui/new-edit-before.png" width="1280" height="240" loading="lazy" alt="The top of the page before New edit: the heading dalcy-ui trip, the line 3 media files, the Timeline box saying This folder has no project yet, an enabled New edit button, and gray zoom buttons.">
@@ -95,8 +96,9 @@ exit 1</code></pre>
   </figure>
   <figure>
     <p class="credit">Screenshot of dalcy-ui. Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
-    <img src="media/ui/new-edit-after.png" width="1217" height="261" loading="lazy" alt="The Timeline box after New edit: 3 clips, 0 ops, 24 fps, rev 1ff35b49. New edit is gray. One track holds clip-1 celia.mp4, clip-2 ship.mp4 and clip-3 thom.mp4, each labelled no thumbnails: the browser cannot play this file. A chip reads playhead 0:00:00, base, rev 1ff35b49.">
-    <figcaption>After: three clips, one per file. The disabled New edit button&rsquo;s tooltip reads &ldquo;The folder
+    <img src="media/ui/new-edit-after.png" width="1217" height="261" loading="lazy" alt="The Timeline box after New edit: 3 clips, 0 ops, 24 fps, rev 1ff35b49. New edit is gray. One track holds clip-1 celia.mp4, clip-2 ship.mp4 and clip-3 thom.mp4, each labelled no thumbnails: the browser cannot play this file. clip-1 is outlined and a red playhead line crosses it. Two chips read clip-1 (celia.mp4, 0.00s–4.08s) · base · rev 1ff35b49 and playhead 0:01:18 · base · rev 1ff35b49.">
+    <figcaption>After: three clips, one per file, taken once clip-1 had been clicked for the still below. The
+    disabled New edit button&rsquo;s tooltip reads &ldquo;The folder
     already has a project.&rdquo; The thumbnail note is about the screenshot browser, which cannot play H.264.
     dalcy-ui <code>14a7b5a</code>, dalcy <code>ee4f008</code>.</figcaption>
   </figure>
@@ -160,8 +162,8 @@ exit 1</code></pre>
   <h2 id="viewer">Viewer</h2>
   <p class="prose">The viewer under the timeline follows the playhead. Clicking a clip shows its source file at the
   playhead. D (or Draft here) asks dalcy for a draft of the program from 1 second before the playhead to 4 seconds
-  after it (dalcy&rsquo;s <code>render --range --draft</code>), and the viewer plays it. While the viewer&rsquo;s video plays,
-  it moves the playhead. A clip whose file the browser cannot play shows a still from <code>dalcy still</code>
+  after it (dalcy&rsquo;s <code>render --range --draft</code>), and the viewer shows it. In this page&rsquo;s run the
+  draft loaded paused; the README says that while the viewer&rsquo;s video plays, it moves the playhead. A clip whose file the browser cannot play shows a still from <code>dalcy still</code>
   instead. Until the draft or still asked for last is ready, the viewer shows its state and no picture. The label says
   what the viewer shows and the playhead&rsquo;s place in the program, after cuts.</p>
   <figure>
