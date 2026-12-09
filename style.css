@@ -102,3 +102,7 @@ footer.site { color: var(--muted); font-size: 0.9rem; padding-top: 24px; padding
 .credit { color: var(--muted); font-size: 0.9rem; margin: 0 0 4px; }
 .note { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 12px; }
 .grid .credit { padding: 8px 12px 0; }
+.pair-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .pair-grid { grid-template-columns: 1fr 1fr; } }
+.pair-grid img { max-width: 100%; height: auto; border: 1px solid var(--line); }
+.pair-grid p { color: var(--muted); font-size: 0.95rem; margin: 4px 0 0; }

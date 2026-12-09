@@ -1,0 +1,57 @@
+{
+  "plan": "f710d472d200c470",
+  "base_revision": "06a168ab499c64078c1e96ef3cc3ac8dbb3c871ab954556d424d891f8f95f7c0",
+  "candidate_revision": "bcd6e6c970f14b5f6f416db71bcb21e98d3bf6aa6b6caaef1bce247b4d7baa2a",
+  "frames": 216,
+  "steps": [
+    {
+      "index": 0,
+      "op": "range.cut",
+      "from_frame": 317,
+      "to_frame": 341,
+      "frames_before": 341,
+      "frames_after": 317
+    },
+    {
+      "index": 1,
+      "op": "range.cut",
+      "from_frame": 197,
+      "to_frame": 245,
+      "frames_before": 317,
+      "frames_after": 269
+    },
+    {
+      "index": 2,
+      "op": "range.cut",
+      "from_frame": 195,
+      "to_frame": 197,
+      "frames_before": 269,
+      "frames_after": 267
+    },
+    {
+      "index": 3,
+      "op": "range.cut",
+      "from_frame": 99,
+      "to_frame": 123,
+      "frames_before": 267,
+      "frames_after": 243
+    },
+    {
+      "index": 4,
+      "op": "range.cut",
+      "from_frame": 84,
+      "to_frame": 99,
+      "frames_before": 243,
+      "frames_after": 228
+    },
+    {
+      "index": 5,
+      "op": "range.cut",
+      "from_frame": 0,
+      "to_frame": 12,
+      "frames_before": 228,
+      "frames_after": 216
+    }
+  ],
+  "diagnostics": []
+}
