@@ -31,7 +31,8 @@
   <p class="prose">Three commands read one raw file and print JSON, before any project exists. <code>scenes</code> lists the
   picture changes that ffmpeg's <code>scdet</code> finds. <code>silence</code> lists the quiet ranges that
   <code>silencedetect</code> finds, by default at -40 dB and 0.5 s or longer. This run uses a looser setting to find shorter pauses.</p>
-  <pre><code>dalcy scenes media/interview.mp4\ndalcy silence --noise -30 --min 0.25 media/interview.mp4</code></pre>
+  <pre><code>dalcy scenes media/interview.mp4
+dalcy silence --noise -30 --min 0.25 media/interview.mp4</code></pre>
   <p class="prose">The scenes, in seconds, with their scores:</p>
   <pre><code>[{"at":5.92,"score":15.809},{"at":16.04,"score":15.787},{"at":51.25,"score":16.097},{"at":63.21,"score":15.665}]</code></pre>
   <p class="prose">The silent ranges, from and to in seconds:</p>
@@ -77,7 +78,9 @@ amazing. I love that.</code></pre>
   </figure>
 
   <h2>The commands</h2>
-  <pre><code>dalcy transcribe --model ggml-base.en.bin media/interview.mp4\ndalcy captions --model ggml-base.en.bin\ndalcy render</code></pre>
+  <pre><code>dalcy transcribe --model ggml-base.en.bin media/interview.mp4
+dalcy captions --model ggml-base.en.bin
+dalcy render</code></pre>
 
   <h2>What to know</h2>
   <ul class="prose">
