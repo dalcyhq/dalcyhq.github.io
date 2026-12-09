@@ -46,7 +46,7 @@
   <p class="prose"><code>check</code> printed <code>chroma.dalcy.yaml: ok: 2 clips, 72 frames (3s) at 640x360, 24 fps</code>.</p>
 
   <h2>Chroma key</h2>
-  <p class="prose"><code>chroma_key</code> clears the pixels that are near one color. The distance is measured in the picture's chroma alone, so a darker or lighter shade of the key color is cleared too, as long as its chroma stays within <code>similarity</code> plus <code>softness</code> of the key color, and a dark pixel with no color is kept.</p>
+  <p class="prose"><code>chroma_key</code> clears the pixels that are near one color. The distance is measured in the picture's chroma alone, so a darker or lighter shade of the key color is cleared too, as long as its chroma stays within <code>similarity</code> of the key color, and a pixel in the <code>softness</code> ramp past that is made only partly transparent, and a dark pixel with no color is kept.</p>
   <table>
     <thead><tr><th>Field</th><th>Range</th><th>Default</th></tr></thead>
     <tbody>
