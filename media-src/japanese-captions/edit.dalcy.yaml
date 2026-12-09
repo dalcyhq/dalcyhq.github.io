@@ -4,24 +4,16 @@ output:
   file: out.mp4
   size: 640x360
   fps: 24
+  video: {codec: h264, crf: 28, preset: slow}
 
 media:
-  voice: media/ja.wav
+  speech: clip.mp4
 
 tracks:
   - name: main
     kind: video
     clips:
-      - id: background
-        color: "#202020"
-        length: 60s
-  - name: voice
-    kind: audio
-    clips:
-      - id: voice
-        media: voice
-        in: 0s
-        out: 60s
+      - {id: speech, media: speech, in: 0s, out: 27s}
 
 captions:
   file: captions.srt
