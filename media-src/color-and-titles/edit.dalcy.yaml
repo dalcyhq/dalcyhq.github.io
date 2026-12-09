@@ -1,0 +1,40 @@
+dalcy: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  ship: media/ship.mp4
+  celia: media/celia.mp4
+  thom: media/thom.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: ship
+        media: ship
+        in: 0.5s
+        out: 3.5s
+        effects: [{color: {contrast: 1.15, saturation: 0.8, temperature: 8500}}]
+      - id: celia
+        media: celia
+        in: 1s
+        out: 4s
+        effects: [{color: {temperature: 5200, saturation: 1.15}}]
+      - id: thom
+        media: thom
+        in: 2s
+        out: 5s
+        effects: [{curves: {master: [[0, 0], [0.25, 0.2], [0.75, 0.82], [1, 1]]}}]
+  - name: titles
+    kind: video
+    clips:
+      - id: title
+        text: "TEARS OF STEEL"
+        style: {font: "DejaVu Sans:bold", size: 64, color: white}
+        at: 0.5s
+        length: 2.5s

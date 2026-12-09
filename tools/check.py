@@ -13,6 +13,7 @@ For every .html file under the repository (outside .git, .worktrees, .tmp, tools
     a failed probe is an error);
   - every <video> and <img> inside <main> or a card sits in a <figure> or <li> whose credit element
     (class "credit") comes before the media and holds a link to a creativecommons.org license.
+A literal backslash followed by n inside <pre> or <code> fails.
 A .dalcy directory anywhere fails (dalcy's scratch files; /.dalcy/ is ignored by git).
 Files over 2 MB fail.
 """
@@ -58,9 +59,12 @@ class Page(HTMLParser):
         self.credit_depth = 0
         self.video = None      # open <video>: [src, has_track]
         self.videos = []
+        self.code_depth = 0    # open <pre>/<code> elements
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag in ("pre", "code"):
+            self.code_depth += 1
         if tag in ("figure", "li"):
             self.stack.append([False])
         if self.credit_tag:
@@ -114,6 +118,8 @@ class Page(HTMLParser):
             err(f"{self.path}: has a style attribute")
 
     def handle_endtag(self, tag):
+        if tag in ("pre", "code") and self.code_depth:
+            self.code_depth -= 1
         if self.credit_tag and tag == self.credit_tag:
             self.credit_depth -= 1
             if self.credit_depth == 0:
@@ -127,6 +133,8 @@ class Page(HTMLParser):
             self.in_title = False
 
     def handle_data(self, data):
+        if self.code_depth and "\\n" in data:
+            err(f"{self.path}: a literal backslash-n inside <pre> or <code>; use a real newline")
         if self.in_title:
             self.title += data
 

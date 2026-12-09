@@ -1,0 +1,8 @@
+[
+  {"op": "range.cut", "from": "317f", "to": "341f"},
+  {"op": "range.cut", "from": "197f", "to": "245f"},
+  {"op": "range.cut", "from": "195f", "to": "197f"},
+  {"op": "range.cut", "from": "99f", "to": "123f"},
+  {"op": "range.cut", "from": "84f", "to": "99f"},
+  {"op": "range.cut", "from": "0f", "to": "12f"}
+]

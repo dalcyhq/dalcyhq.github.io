@@ -1,0 +1,39 @@
+# Starter project made by `dalcy init`: each clip plays a whole file. Edit it with ops.
+dalcy: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+
+media:
+  ship: ship.mp4
+  celia: celia.mp4
+  thom: thom.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: clip-1, media: ship, in: 0f, out: 99f}
+      - {id: clip-2, media: celia, in: 0f, out: 98f}
+      - {id: clip-3, media: thom, in: 0f, out: 144f}
+ops:
+- op: range.cut
+  from: 317f
+  to: 341f
+- op: range.cut
+  from: 197f
+  to: 245f
+- op: range.cut
+  from: 195f
+  to: 197f
+- op: range.cut
+  from: 99f
+  to: 123f
+- op: range.cut
+  from: 84f
+  to: 99f
+- op: range.cut
+  from: 0f
+  to: 12f
