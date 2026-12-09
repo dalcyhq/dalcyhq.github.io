@@ -1,0 +1,48 @@
+dalcy: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  celia: media/celia.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: plain
+        media: celia
+        in: 1s
+        out: 3s
+      - id: blur
+        media: celia
+        in: 1s
+        out: 3s
+        effects:
+          - blur: {radius: 8}
+      - id: sharpen
+        media: celia
+        in: 1s
+        out: 3s
+        effects:
+          - sharpen: {amount: 3, size: 7}
+      - id: pull
+        media: celia
+        in: 1s
+        out: 3s
+        effects:
+          - blur:
+              radius: [{at: 0s, value: 0}, {at: 2s, value: 16, ease: in_out}]
+      - id: around
+        media: celia
+        in: 1s
+        out: 3s
+        effects:
+          - blur:
+              radius: 10
+              mask:
+                invert: true
+                window: {shape: ellipse, x: 170, y: 10, w: 340, h: 380, feather: 30}
