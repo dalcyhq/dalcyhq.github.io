@@ -105,7 +105,7 @@
   <code>x</code>, <code>y</code>, <code>w</code> and <code>h</code> take keyframes (<a href="window-keys.html">Moving windows</a>), and <code>feather</code> softens the edge inside the window.
   The guide says the matte runs after the key's own filters and sets the alpha (<a href="guide.html">Guide for agents</a>).</p>
   <p class="prose">The green-screen shot carries more than the man: flecks in the air, a small black mark at the top, and an amber ball and light scraps at the right. The chroma key above leaves them.
-  This project adds a rectangle, 280 by 330 pixels at x 40, y 30 of the 640 by 360 picture, around the man:</p>
+  This project adds a rectangle, 280 by 330 pixels at x 40, y 30 of the 640 by 360 picture. In the frame at 1 s the man is inside it:</p>
   <pre><code>        effects:
           - chroma_key:
               color: "#3f9649"
@@ -123,10 +123,10 @@ dalcy render -p garbage.dalcy.yaml --json</code></pre>
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. The green-screen shot is from the film's original footage (<a href="https://media.xiph.org/tearsofsteel/tearsofsteel-footage-exr/">media.xiph.org</a>) and the other shot is from the film. Keyed and cut with dalcy.</p>
     <video controls preload="none" width="1280" height="360" poster="media/keying-garbage/poster.jpg" src="media/keying-garbage/compare.mp4"></video>
-    <figcaption>Left, the key without the matte: orange flecks in the air, a small black mark at the top, and an amber ball and light scraps on the balcony at the right. Right, the key with it: the black mark, the amber ball, the scraps and the flecks to the right of the man's head are gone.
+    <figcaption>The frame at 1 s. Left, the key without the matte: orange flecks in the air, a small black mark at the top, and an amber ball and light scraps on the balcony at the right. Right, the key with it: the black mark, the amber ball, the scraps and the flecks to the right of the man's head are gone.
     The flecks at the far left edge and a light scrap beside the man's shoulder, which lie inside the window, stay. This copy on the site has no sound.</figcaption>
   </figure>
-  <p class="prose">With <code>invert: true</code> the window clears its inside. This window is 140 by 200 pixels at x 500, y 100, over the amber ball and the scraps at the right:</p>
+  <p class="prose">With <code>invert: true</code> the window clears its inside. This window is 140 by 200 pixels at x 500, y 100. In the frame at 1 s the amber ball and the scraps are inside it:</p>
   <pre><code>              garbage: {shape: rect, x: 500, y: 100, w: 140, h: 200, invert: true}</code></pre>
   <p class="prose">The commands were:</p>
   <pre><code>dalcy check -p invert.dalcy.yaml

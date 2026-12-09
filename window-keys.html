@@ -184,8 +184,8 @@ pass silence: no silence where a source has sound
 pass cuts: a cut is seen at every change of media that was checked
 warn window_motion: clip ship: the keys of its window all have the same value, so the window does not change</code></pre>
   <p class="prose">Size is judged only where the window is at least 8 pixels on both sides, and not for a feathered ellipse. A thinner window reports
-  &ldquo;size not measured: window too thin&rdquo; and only its position is judged. This project's window is a feathered ellipse, so the line above says
-  &ldquo;size not measured: feathered ellipse&rdquo; at each of the three frames and judged only the position. The same check judges the window of a <code>shape_mask</code> (<a href="shape-mask.html">Shape mask</a>).</p>
+  &ldquo;size not measured: window too thin&rdquo;, and its size is skipped. Position is checked only where the render holds enough of the matte to locate it; at a frame where it does not, the check measures nothing. This project's window is a feathered ellipse, so the line above says
+  &ldquo;size not measured: feathered ellipse&rdquo; at each of the three frames. The same check judges the window of a <code>shape_mask</code> (<a href="shape-mask.html">Shape mask</a>).</p>
 
   <h2>The commands</h2>
   <pre><code>dalcy check

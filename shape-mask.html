@@ -43,13 +43,13 @@
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
     <video controls preload="none" width="960" height="400" poster="media/shape-mask/poster.jpg" src="media/shape-mask/cut.mp4"></video>
-    <figcaption>Three seconds. A man walks along a bridge. An oval opens at the middle of the picture and grows to fill it. Inside the oval is a second shot, of a man lying beside a soldier with a rifle. This copy on the site has no sound.</figcaption>
+    <figcaption>Three seconds. A man walks along a bridge. An oval opens near the middle of the picture and grows. Inside the oval is a second shot, of a man lying beside a soldier with a rifle. At 2.9 s the bridge shot shows in the four corners. This copy on the site has no sound.</figcaption>
   </figure>
 
   <h2>The project file</h2>
   <p class="prose">The bridge shot is on the first track. The second shot is on an upper track with a <code>shape_mask</code>. Its window is an ellipse.
-  Each of <code>x</code>, <code>y</code>, <code>w</code> and <code>h</code> has two keys, at 0 s and at 2 s. The window starts as an ellipse
-  one pixel wide and one pixel high at the middle of the 960 by 400 picture, and at 2 s it is the whole picture.</p>
+  Each of <code>x</code>, <code>y</code>, <code>w</code> and <code>h</code> has two keys, at 0 s and at 2 s. The keys give a box
+  1 pixel wide and 1 pixel high at x 480, y 200 at 0 s, and a box 960 pixels wide and 400 high at x 0, y 0 at 2 s, which is the size of the picture. The ellipse is drawn in that box.</p>
   <pre><code>version: 1
 
 output:
@@ -95,23 +95,23 @@ dalcy still --at 2.9s -p grow.dalcy.yaml --json</code></pre>
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
     <img src="media/shape-mask/start.png" width="960" height="400" alt="A man in a dark jacket walks at the left of a bridge, beside a lamp post, with green railings and an old house behind him. A small oval at the middle of the picture, by a railing post, shows a patch of blue-grey from the other shot.">
-    <figcaption>At 0.1 s only a small oval at the middle shows the second shot. The rest is the bridge shot.</figcaption>
+    <figcaption>At 0.1 s a small oval near the middle of the picture shows the second shot.</figcaption>
   </figure>
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
-    <img src="media/shape-mask/middle.png" width="960" height="400" alt="The bridge shot with a wide oval across its middle. Inside the oval are two candles, a vertical rope and a man lying at the lower left. Outside it are the bridge, a lamp post, trees and green railings.">
-    <figcaption>At 1 s the oval is about half the picture wide. Inside it is the second shot, with two candles and a rope.</figcaption>
+    <img src="media/shape-mask/middle.png" width="960" height="400" alt="The bridge shot with an oval across its middle. Inside the oval are two candles, a vertical rope and a man lying at the lower left. Outside it are the bridge, a lamp post, trees and green railings.">
+    <figcaption>At 1 s an oval across the middle of the picture shows the second shot, with two candles and a rope.</figcaption>
   </figure>
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
     <img src="media/shape-mask/end.png" width="960" height="400" alt="A man lying on his back at the lower left, a rope in front of him, candles, and a soldier aiming a rifle at the right. The corners of the picture show the bridge shot.">
-    <figcaption>At 2.9 s the oval spans the picture, and only the four corners still show the bridge shot.</figcaption>
+    <figcaption>At 2.9 s the oval is large, and the four corners of the picture show the bridge shot. The box of the window is the size of the picture at 2 s, but the ellipse drawn in it leaves the corners.</figcaption>
   </figure>
 
   <h2>The fields</h2>
   <p class="prose"><code>shape_mask</code> takes <code>shape</code>, <code>x</code>, <code>y</code>, <code>w</code>, <code>h</code>, <code>feather</code> and <code>invert</code>,
   as <code>dalcy guide project</code> lists them (<a href="guide.html">Guide for agents</a>). The window is placed in output pixels. The guide says the effect runs after the clip's grades and before the bars,
-  and that <code>invert: true</code> cuts the inside out instead of the outside. This project cuts out an ellipse of the second shot, 300 by 280 pixels at x 330, y 60, and has no keys:</p>
+  and that <code>invert: true</code> cuts the inside out instead of the outside. This project cuts out an ellipse of the second shot, in a box 300 by 280 pixels at x 330, y 60, and has no keys. By those numbers the box is centred at x 480, y 200, the middle of the 960 by 400 picture:</p>
   <pre><code>        effects:
           - shape_mask:
               shape: ellipse
@@ -126,8 +126,8 @@ dalcy render -p hole.dalcy.yaml --json
 dalcy still --at 1s -p hole.dalcy.yaml --json</code></pre>
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
-    <img src="media/shape-mask/hole.png" width="960" height="400" alt="The second shot fills the picture: a man lying at the lower left, a rope, candles, and a soldier with a rifle at the right. An oval hole at the right of the middle shows the bridge shot: green railings, an old doorway and a man in a white shirt.">
-    <figcaption>At 1 s the second shot is whole except for an oval hole, where the bridge shot shows.</figcaption>
+    <img src="media/shape-mask/hole.png" width="960" height="400" alt="The second shot, with a man lying at the lower left, a rope, candles, and a soldier with a rifle at the right. An oval hole in the middle of the picture shows the bridge shot: green railings, an old doorway and a man in a white shirt.">
+    <figcaption>At 1 s the second shot shows with an oval hole in it, and the bridge shot shows through the hole.</figcaption>
   </figure>
 
   <h2>Check the render</h2>
@@ -135,7 +135,7 @@ dalcy still --at 1s -p hole.dalcy.yaml --json</code></pre>
   (<a href="window-keys.html">Moving windows</a>). The command was <code>dalcy verify -p grow.dalcy.yaml --json grow.mp4</code>, which ended with
   exit code 0. Its <code>window_motion</code> line:</p>
   <pre><code>pass  window_motion: All measured positions and sizes match the keys. clip ship: size not measured at frame 0: window too thin</code></pre>
-  <p class="prose">The line says size was not measured at frame 0, where the window is one pixel wide. The guide says size is judged only where the window is at least 8 pixels on both sides, and not for a feathered ellipse.
+  <p class="prose">The line says size was not measured at frame 0, where the window is one pixel wide. The guide says size is judged only where the window is at least 8 pixels on both sides, and not for a feathered ellipse. Position is checked only where the render holds enough of the matte to locate it.
   For a clip with a <code>shape_mask</code> the guide also says the <code>blend</code> check reports &ldquo;not measured&rdquo;.</p>
 
   <h2>Limits</h2>
