@@ -89,15 +89,19 @@ ok verify.txt verify -p copy.dalcy.yaml copy.mp4
 # must be source frame 96 and its picture 45 must be source frame 141. A file of the same size and codecs is not enough.
 s96=$(md5 src/long.mp4 96); s141=$(md5 src/long.mp4 141); c0=$(md5 copy.mp4 0); c45=$(md5 copy.mp4 45)
 [ "$s96" != "$s141" ]
+# Each measure is assigned first, so a failing ffprobe or ffmpeg stops the build before anything is printed.
 vp=$(packets copy.mp4 v:0); ap=$(packets copy.mp4 a:0)
+kf=$(keys src/long.mp4); vs=$(startat copy.mp4 v:0); as=$(startat copy.mp4 a:0)
+[ -n "$kf" ] && [ -n "$vs" ] && [ -n "$as" ]
+yn() { [ "$1" = "$2" ] && echo yes || echo no; }
 {
-  printf '%-44s%s\n' "keyframes of the source, in seconds" "$(keys src/long.mp4)"
+  printf '%-44s%s\n' "keyframes of the source, in seconds" "$kf"
   printf '%-44s%s\n' "picture packets in the copy" "$vp"
   printf '%-44s%s\n' "sound packets in the copy" "$ap"
-  printf '%-44s%s\n' "the copy's first picture is source frame 96" "$([ "$c0" = "$s96" ] && echo yes || echo no)"
-  printf '%-44s%s\n' "the copy's picture 45 is source frame 141" "$([ "$c45" = "$s141" ] && echo yes || echo no)"
-  printf '%-44s%s\n' "picture stream starts at, in seconds" "$(startat copy.mp4 v:0)"
-  printf '%-44s%s\n' "sound stream starts at, in seconds" "$(startat copy.mp4 a:0)"
+  printf '%-44s%s\n' "the copy's first picture is source frame 96" "$(yn "$c0" "$s96")"
+  printf '%-44s%s\n' "the copy's picture 45 is source frame 141" "$(yn "$c45" "$s141")"
+  printf '%-44s%s\n' "picture stream starts at, in seconds" "$vs"
+  printf '%-44s%s\n' "sound stream starts at, in seconds" "$as"
 } > measures.txt
 [ "$(wc -l < measures.txt)" -eq 7 ] && ! grep -q ' no$' measures.txt
 cp measures.txt "$OUT/measures.txt"
@@ -122,7 +126,7 @@ bad() { # name, expected line text, then mkc arguments after the file: media out
 bad two copy_tracks src/long.mp4 copy.mp4 "" "" $'      - {id: two, media: clip, in: 1s, out: 2s}\n'
 bad lead copy_tracks src/long.mp4 copy.mp4 "" $'        at: 1s\n' ""
 bad middle copy_tracks src/long.mp4 copy.mp4 "" "" $'      - {id: two, media: clip, in: 1s, out: 2s, at: 4s}\n'
-bad effect copy_effects src/long.mp4 copy.mp4 "" $'        effects:\n          - color: {exposure: 0.2}\n' ""
+bad effect copy_effects src/long.mp4 bad-effect.mp4 "" $'        effects:\n          - color: {exposure: 0.2}\n' ""
 bad speed copy_retime src/long.mp4 copy.mp4 "" $'        speed: 1.5\n' ""
 bad encoding copy_output src/long.mp4 copy.mp4 $'  video: {codec: h264, crf: 20}\n' "" ""
 bad matroska copy_source src/long.mkv copy.mp4 "" "" ""
@@ -140,8 +144,11 @@ refuse refuse-chunks.txt 1 render -p copy.dalcy.yaml --chunks 2
 refuse refuse-report.txt 1 render -p copy.dalcy.yaml --report
 for r in range draft chunks report; do grep -q copy_render "refuse-$r.txt" || { echo "refuse-$r.txt lacks copy_render" >&2; exit 1; }; done
 # A refused project is not rendered with an encode: render stops, and no output file exists.
+# bad-effect writes to bad-effect.mp4, a path no other run uses, and copy.mp4 must also stay as it was.
+before=$(md5sum < copy.mp4)
 refuse refuse-render-effect.txt 1 render -p bad-effect.dalcy.yaml
-[ ! -e bad-effect.mp4 ] && [ ! -e copy.mkv ] || { echo "a refused render wrote a file" >&2; exit 1; }
+[ ! -e bad-effect.mp4 ] || { echo "the refused render wrote bad-effect.mp4" >&2; exit 1; }
+[ "$before" = "$(md5sum < copy.mp4)" ] || { echo "the refused render changed copy.mp4" >&2; exit 1; }
 for f in "$OUT"/refuse-*.txt; do [ -s "$f" ] || { echo "$f is empty" >&2; exit 1; }; done
 
 # --- exit statuses -------------------------------------------------------------------------------------------------------

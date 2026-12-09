@@ -1,7 +1,7 @@
 version: 1
 
 output:
-  file: copy.mp4
+  file: bad-effect.mp4
   size: 640x266
   fps: 24
   audio_rate: 48000
