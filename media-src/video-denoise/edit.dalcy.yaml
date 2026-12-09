@@ -1,0 +1,31 @@
+dalcy: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 20, preset: slow}
+
+media:
+  grainy: src/grainy.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: grainy
+        media: grainy
+        in: 0s
+        out: 2s
+      - id: hqdn3d
+        media: grainy
+        in: 0s
+        out: 2s
+        effects:
+          - video_denoise: {}
+      - id: nlmeans
+        media: grainy
+        in: 0s
+        out: 2s
+        effects:
+          - video_denoise: {method: nlmeans}

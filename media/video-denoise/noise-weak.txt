@@ -1,0 +1,1 @@
+warn  noise: 2 of 2 denoised clips measured; clip hqdn3d: grain 100% of source, edges 100% (steps of 78 levels); a denoise should leave less than 90% of the grain and at least 80% of the edges
