@@ -1,0 +1,21 @@
+version: 1
+
+output:
+  file: copy.mp4
+  size: 640x266
+  fps: 24
+  audio_rate: 48000
+  copy: true
+
+media:
+  clip: src/long.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: clip
+        media: clip
+        in: 5.875s
+        out: 7.5s
+        at: 1s

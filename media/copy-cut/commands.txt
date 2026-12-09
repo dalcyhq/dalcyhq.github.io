@@ -1,0 +1,18 @@
+dalcy check -p copy.dalcy.yaml
+dalcy check -p copy.dalcy.yaml --json
+dalcy render -p copy.dalcy.yaml
+dalcy verify -p copy.dalcy.yaml copy.mp4
+dalcy check -p bad-two.dalcy.yaml
+dalcy check -p bad-lead.dalcy.yaml
+dalcy check -p bad-middle.dalcy.yaml
+dalcy check -p bad-effect.dalcy.yaml
+dalcy check -p bad-speed.dalcy.yaml
+dalcy check -p bad-encoding.dalcy.yaml
+dalcy check -p bad-matroska.dalcy.yaml
+dalcy check -p bad-container.dalcy.yaml
+dalcy check -p bad-size.dalcy.yaml
+dalcy render -p copy.dalcy.yaml --range 0s-1s
+dalcy render -p copy.dalcy.yaml --draft
+dalcy render -p copy.dalcy.yaml --chunks 2
+dalcy render -p copy.dalcy.yaml --report
+dalcy render -p bad-effect.dalcy.yaml
