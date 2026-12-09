@@ -1,0 +1,3 @@
+frames: 96 seeked, 96 full decode
+picture hashes identical: yes
+sound identical: yes

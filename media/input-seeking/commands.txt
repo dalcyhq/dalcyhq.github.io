@@ -1,0 +1,13 @@
+dalcy check
+dalcy graph
+dalcy graph --full-decode
+dalcy render --json
+dalcy render --full-decode --json
+dalcy render -p long.dalcy.yaml --json
+dalcy render -p long.dalcy.yaml --json
+dalcy render -p long.dalcy.yaml --json
+dalcy render -p long.dalcy.yaml --json
+dalcy render -p long.dalcy.yaml --full-decode --json
+dalcy render -p long.dalcy.yaml --full-decode --json
+dalcy render -p long.dalcy.yaml --full-decode --json
+dalcy graph -p long.dalcy.yaml
