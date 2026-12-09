@@ -1,0 +1,6 @@
+dalcy check -p cut.dalcy.yaml
+dalcy export otio -p cut.dalcy.yaml --json
+dalcy export otio -p cut.dalcy.yaml
+dalcy export otio -p cut.dalcy.yaml --force --json
+dalcy export otio -p blend.dalcy.yaml --json
+dalcy sheet -p cut.dalcy.yaml --json

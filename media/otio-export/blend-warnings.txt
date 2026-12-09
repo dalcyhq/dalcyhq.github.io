@@ -1,0 +1,2 @@
+clip ship: color kept in metadata.dalcy, not as OTIO effects
+clip thom: wiperight is written as Custom_Transition with the kind in metadata.dalcy; OTIO has no standard wipe
