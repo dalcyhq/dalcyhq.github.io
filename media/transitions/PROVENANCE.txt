@@ -1,0 +1,4 @@
+page: transitions
+dalcy: 66047bf
+ffmpeg: ffmpeg version n9.1-16-gc287508-whisper-20261209 Copyright (c) 2000-2026 the FFmpeg developers
+made: 2026-12-09

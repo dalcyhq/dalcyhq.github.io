@@ -1,0 +1,41 @@
+dalcy: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  ship: media/ship.mp4
+  celia: media/celia.mp4
+  thom: media/thom.mp4
+  music: media/music.mp3
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: ship, media: ship, in: 0.5s, out: 3.5s, audio: false}
+      - {id: celia, media: celia, in: 1s, out: 4s, audio: false}
+      - {id: thom, media: thom, in: 2s, out: 5s, audio: false}
+  - name: titles
+    kind: video
+    clips:
+      - id: title
+        text: "TEARS OF STEEL"
+        style: {font: "DejaVu Sans:bold", size: 64, color: white}
+        at: 0.5s                  # time on the timeline
+        length: 2.5s
+        effects:
+          - transform:            # pixels from the clip's resting place; "at" is time from the clip's start
+              y: [{at: 0s, value: 120}, {at: 1s, value: 0, ease: out}]
+          - opacity: [{at: 0s, value: 0}, {at: 0.5s, value: 1}, {at: 2s, value: 1}, {at: 2.5s, value: 0}]
+  - name: music
+    kind: audio
+    clips:
+      - id: music
+        media: music
+        in: 10s
+        out: 19s
+        volume: [{at: 0s, value: -14dB}, {at: 6s, value: -14dB}, {at: 9s, value: -60dB}]
