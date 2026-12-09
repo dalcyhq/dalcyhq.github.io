@@ -163,7 +163,9 @@ class Page(HTMLParser):
             if not self.code_stack:   # the outermost pre or code element: its whole text, tags stripped
                 for line in text.split("\n"):
                     line = " ".join(line.split())
-                    # A <pre> line must be a logged line. An inline <code> may also be the start of one, such as `dalcy scope`.
+                    # Why the two differ: a <pre> block is a command to copy, so it must be exactly what a build ran.
+                    # Prose inside <code> names a command, such as `dalcy scope`, so it may be the start of a logged
+                    # line. Prose that names a command no build ran must drop the "dalcy " prefix.
                     if line.startswith("dalcy ") and line not in BUILT and not (
                             kind == "code" and any(b == line or b.startswith(line + " ") for b in BUILT)):
                         err(f"{self.path}: command not in any media/*/commands.txt, so no build ran it: {line[:60]!r}")
