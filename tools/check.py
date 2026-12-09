@@ -15,7 +15,7 @@ For every .html file under the repository (outside .git, .worktrees, .tmp, tools
     (class "credit") comes before the media and holds a link to a creativecommons.org license.
 Every top-level page other than index.html must be linked from index.html.
 Every page links the favicon and the apple-touch icon (FAVICON, TOUCH_ICON) from its head, and its <header class="site">
-holds the logo: one <img> (LOGO_SRC, a non-empty alt, numeric width and height) inside the <a class="name"> link.
+holds the logo: one <img> (LOGO_SRC, an alt attribute (empty is right, since the name text sits beside it), numeric width and height) inside the <a class="name"> link.
 That header image is the only <img> that needs no credit.
 Every page has exactly one parsed <footer> element (a commented-out one is not an element), and it has exactly the form
 in FOOTER_LINKS: class "site" and no other attribute, holding one <nav aria-label="Footer"> of those links in that order.
@@ -337,8 +337,8 @@ for p, pg in pages.items():
         in_name, a = imgs[0]
         if not in_name or a.get("src") != LOGO_SRC:
             err(f"{pg.path}: the header logo must be <img src=\"{LOGO_SRC}\"> inside the <a class=\"name\"> link")
-        if not (a.get("alt") or "").strip():
-            err(f"{pg.path}: the header logo has no alt text")
+        if a.get("alt") is None:
+            err(f"{pg.path}: the header logo has no alt attribute (use alt=\"\": the name text sits beside it)")
         if not ((a.get("width") or "").isdigit() and (a.get("height") or "").isdigit()):
             err(f"{pg.path}: the header logo needs numeric width and height attributes")
 

@@ -6,7 +6,7 @@ resources. Open `index.html` from a file or serve the repository root.
 - `python3 -I tools/check.py` checks titles, headings, local links and anchors, external resources, credits, captions and file sizes.
   `tools/test-check.sh` runs it on `tools/fixtures/`, where every case but `ok` must fail.
 - Pages live in the top-level directory only.
-- `logo/` holds the dalcy logo: the owner's original, a 256 px and a 512 px web copy (cropped to the oval, stray
+- `logo/` holds the dalcy logo: the owner's original, a 256 px web copy (cropped to the oval, stray
   specks removed), a 32 px favicon and a 180 px apple-touch icon. Every page links both icons from its head and shows
   `logo/dalcy-logo-256.png` in its header; the checker requires both.
 - `features.html` holds one card per feature page, under five job headings (Assemble, Look and check, Picture,
