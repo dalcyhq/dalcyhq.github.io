@@ -15,7 +15,7 @@ ffmpeg -hide_banner -loglevel error -y -f lavfi -i "color=c=gray:s=640x360:r=24:
 # result to a variable first, so that a failure stops the script before anything is printed.
 rms() { # file filter
   local out v
-  out=$(ffmpeg -hide_banner -nostats -i "$1" -vn -af "$2" -f null - 2>&1)
+  out=$(ffmpeg -hide_banner -nostats -i "$1" -vn -af "$2" -f null - 2>&1) || { echo "ffmpeg failed on $1" >&2; return 1; }
   v=$(printf '%s\n' "$out" | awk '/RMS level dB/{print $NF; exit}')
   [[ $v =~ ^-?[0-9]+(\.[0-9]+)?$ ]] || { echo "no RMS level for $1: '$v'" >&2; return 1; }
   printf '%.1f' "$v"

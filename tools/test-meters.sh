@@ -1,6 +1,6 @@
 #!/bin/bash
 # Run the meter functions of media-src/audio-hum/make.sh against a stand-in ffmpeg and check that a broken meter stops
-# the script and prints nothing: an ffmpeg that exits 8, one that exits 0 and prints no level, and one that prints
+# the script and prints nothing: an ffmpeg that exits 8, one that prints a level and then exits 8, one that exits 0 and prints no level, and one that prints
 # "-inf". A working stand-in must print its level.
 root=$(cd "$(dirname "$0")/.." && pwd)
 scratch=$(mktemp -d) || exit 1
@@ -19,6 +19,7 @@ try() { # name, ffmpeg body, want (fail|ok)
 try "ffmpeg exits 8" 'exit 8' fail
 try "ffmpeg prints no level" 'echo nothing' fail
 try "ffmpeg prints -inf" 'echo "[Parsed_astats_0 @ 0x1] RMS level dB: -inf"' fail
+try "ffmpeg prints a level, then exits 8" 'echo "[Parsed_astats_0 @ 0x1] RMS level dB: -24.06"; exit 8' fail
 try "ffmpeg prints a level" 'echo "[Parsed_astats_0 @ 0x1] RMS level dB: -24.06"' ok
 [ "$status" -eq 0 ] && echo "meter tests ok"
 exit "$status"
