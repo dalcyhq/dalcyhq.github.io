@@ -12,7 +12,8 @@ For every .html file under the repository (outside .git, .worktrees, .tmp, tools
   - every <video> has a <track kind=captions> with a src, or every source file has no audio stream (needs ffprobe;
     a failed probe is an error);
   - every <video> and <img> inside <main> or a card sits in a <figure> or <li> whose credit element
-    (class "credit") comes before the media and holds a link to a creativecommons.org license.
+    (class "credit") comes before the media and holds a link to a license: creativecommons.org, or the Kantei copyright policy
+    (www.kantei.go.jp/jp/terms.html), which carries the Public Data License 1.0 of 首相官邸 content.
 Every top-level page other than index.html must be linked from index.html.
 In the text of every <pre> and <code> element (tags stripped, spaces collapsed), every line that starts with "dalcy " must be a line of some media/*/commands.txt, which
 media-src/*/make.sh writes through tools/render-media.sh, so that no shown command is typed by hand.
@@ -66,6 +67,12 @@ for _d, _dirs, _files in os.walk(os.path.join(ROOT, "media")):
             BUILT.update(l.strip() for l in _fh if l.strip())
 
 
+def is_license_link(href):
+    h = href.lower()
+    return "creativecommons.org" in h or h.split("#")[0].rstrip("/") in (
+        "https://www.kantei.go.jp/jp/terms.html", "http://www.kantei.go.jp/jp/terms.html")
+
+
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__(convert_charrefs=True)
@@ -106,7 +113,7 @@ class Page(HTMLParser):
         if self.credit_tag:
             if tag == self.credit_tag:
                 self.credit_depth += 1
-            if tag == "a" and "creativecommons.org" in (a.get("href") or "").lower() and self.stack:
+            if tag == "a" and is_license_link(a.get("href") or "") and self.stack:
                 self.stack[-1][0] = True
         elif "credit" in (a.get("class") or "").lower().split():
             self.credit_tag = tag

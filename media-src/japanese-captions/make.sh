@@ -1,14 +1,21 @@
 set -eu
 cd "$WORK"
+# The source is the full 32-minute press conference. Cut 27 s of one speaker, with the sound, from 39.7 s on.
+ffmpeg -hide_banner -loglevel error -y -ss 39.7 -t 27 -i media/kaiken.webm -c:v libx264 -crf 20 -preset fast -c:a aac -b:a 96k clip.mp4
+# whisper.cpp models live outside the project; the project folder gets a link so the command names the model plainly.
+ln -s "$HOME/.local/share/whisper.cpp/models/ggml-small.bin" ggml-small.bin
+run transcribe --model ggml-small.bin --language ja clip.mp4 > transcribe.json
+run captions --model ggml-small.bin --json > captions.json
+cp captions.srt "$OUT/captions.srt"
 run check | tee check.txt
 cp check.txt "$OUT/check.txt"
 run render --json > render.json
-cp out.mp4 "$OUT/ja.mp4"
+ffmpeg -hide_banner -loglevel error -y -i out.mp4 -c copy "$OUT/speech.mp4"
 run verify --json out.mp4 > verify.json || true
 jq -r '.checks[] | "\(.status)  \(.name): \(.message)"' verify.json > "$OUT/verify.txt"
-run still --at 11s --json > still.json
-cp "$(jq -r .output still.json)" "$OUT/still-11s.png"
-ffmpeg -hide_banner -loglevel error -y -ss 11 -i out.mp4 -frames:v 1 "$OUT/poster.jpg"
+run still --at 8s --json > still.json
+cp "$(jq -r .output still.json)" "$OUT/still-8s.png"
+ffmpeg -hide_banner -loglevel error -y -ss 8 -i out.mp4 -frames:v 1 -q:v 4 "$OUT/poster.jpg"
 # WebVTT of the same lines, for the video's caption track.
 python3 -I - captions.srt > "$OUT/captions.vtt" <<'PY'
 import sys
