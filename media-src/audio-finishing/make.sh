@@ -1,10 +1,13 @@
 set -eu
 cd "$WORK"
-"$DALCY" check | tee check.txt
+# run: writes each dalcy command to commands.txt as it runs it, and the page shows that file.
+: > "$OUT/commands.txt"
+run() { echo "dalcy $*" >> "$OUT/commands.txt"; "$DALCY" "$@"; }
+run check | tee check.txt
 cp check.txt "$OUT/check.txt"
-"$DALCY" render --json > render.json
+run render --json > render.json
 cp out.mp4 "$OUT/mix.mp4"
-"$DALCY" verify --json out.mp4 > verify.json || true
+run verify --json out.mp4 > verify.json || true
 jq -r '.checks[] | "\(.status)  \(.name): \(.message)"' verify.json > "$OUT/verify.txt"
 jq -r '.pass' verify.json > "$OUT/verify-pass.txt"
 # What the finished file measures, with ffmpeg's own meter.
