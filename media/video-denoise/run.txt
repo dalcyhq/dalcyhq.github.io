@@ -1,0 +1,2 @@
+edit.dalcy.yaml: ok: 3 clips, 144 frames (6s) at 960x400, 24 fps
+pass  noise: 2 of 2 denoised clips measured: clip hqdn3d: grain 81% of source, edges 100% (steps of 78 levels); clip nlmeans: grain 19% of source, edges 100% (steps of 78 levels); a denoise should leave less than 90% of the grain and at least 80% of the edges

@@ -156,6 +156,7 @@ render.sh</code></pre>
     <li>Length, frame count and format failures are errors. Black picture, silence and missed cuts are warnings.</li>
     <li>A <code>hum</code> check is added only when a clip has the <code>hum</code> effect, which this project does not use. The <a href="audio-finishing.html#hum">audio finishing page</a> runs it.</li>
     <li>A <code>grade_effect</code> check is added only when a clip has a <code>balance</code> or <code>vignette</code>; see <a href="balance-vignette.html">Balance and vignette</a>.</li>
+    <li>A <code>noise</code> check is added only when a clip has <code>video_denoise</code>; see <a href="video-denoise.html">Video noise reduction</a>.</li>
     <li>A <code>loudness</code> check is added only when <code>output.loudness</code> is set, which this project does not do.</li>
     <li>A <code>window_motion</code> check is added only when a clip has a mask window with keys, which this project does not have (<a href="window-keys.html">Moving windows</a>).</li>
     <li>A render with <code>--range</code> or <code>--draft</code> is not verified.</li>

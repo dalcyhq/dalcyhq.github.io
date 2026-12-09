@@ -1,0 +1,4 @@
+bad.dalcy.yaml:25:39: error: tracks[0].clips[1].effects[0].video_denoise.strength: write a strength from 0.1 to 1
+bad.dalcy.yaml:31:37: error: tracks[0].clips[2].effects[0].video_denoise.method: write one of hqdn3d, nlmeans
+bad.dalcy.yaml:38:28: error: tracks[0].clips[3].effects[1].video_denoise: the clip already has video_denoise
+bad.dalcy.yaml:45:28: error: tracks[0].clips[4].effects[0].video_denoise: clip slow has a speed; video_denoise does not work on a retimed clip
