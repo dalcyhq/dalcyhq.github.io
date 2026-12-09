@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blur and sharpen | dalcy</title>
+<meta name="description" content="Blur a shot, or part of it, and sharpen its detail.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dalcy">
+<meta property="og:url" content="https://dalcyhq.github.io/blur-sharpen.html">
+<meta property="og:title" content="Blur and sharpen | dalcy">
+<meta property="og:description" content="Blur a shot, or part of it, and sharpen its detail.">
+<meta property="og:image" content="https://dalcyhq.github.io/media/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blur and sharpen | dalcy">
+<meta name="twitter:description" content="Blur a shot, or part of it, and sharpen its detail.">
+<meta name="twitter:image" content="https://dalcyhq.github.io/media/og.png">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="name" href="index.html"><img class="logo" src="logo/dalcy-logo-256.png" alt="" width="37" height="44">dalcy</a>
+  <nav aria-label="Site">
+    <a href="agents.html">Agentic editing</a>
+    <a href="guide.html">Guide</a>
+    <a href="editing-as-code.html">Editing as code</a>
+    <a href="features.html">Features</a>
+    <a href="index.html#start">Try it</a>
+    <a href="credits.html">Credits</a>
+  </nav>
+</header>
+<main id="main">
+  <h1>Blur and sharpen</h1>
+  <p class="lead">Blur a shot, or everything around a window, and sharpen its detail.</p>
+
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <video controls preload="none" width="960" height="400" poster="media/blur-sharpen/poster.jpg" src="media/blur-sharpen/cut.mp4"></video>
+    <figcaption>One two-second shot played five times: as it is, with <code>blur</code>, with <code>sharpen</code>, with a <code>blur</code> that grows, and with a <code>blur</code> around a window. This copy on the site has no sound.</figcaption>
+  </figure>
+
+  <h2>The project file</h2>
+  <p class="prose"><code>blur</code> and <code>sharpen</code> are two more effects in a clip&rsquo;s <code>effects</code> list. Like
+  <code>color</code>, <code>balance</code> and <code>vignette</code>, they change the clip&rsquo;s own picture, in the order the clip lists
+  them, before bars are added around it and before <code>transform</code>, <code>opacity</code> and fades
+  (<a href="color-and-titles.html">Color and titles</a>). <code>dalcy guide project</code> lists their fields for an agent
+  (<a href="guide.html">Guide for agents</a>). The project below uses one shot five times.</p>
+  <pre><code>dalcy: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  celia: media/celia.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: plain
+        media: celia
+        in: 1s
+        out: 3s
+      - id: blur
+        media: celia
+        in: 1s
+        out: 3s
+        effects:
+          - blur: {radius: 8}
+      - id: sharpen
+        media: celia
+        in: 1s
+        out: 3s
+        effects:
+          - sharpen: {amount: 3, size: 7}
+      - id: pull
+        media: celia
+        in: 1s
+        out: 3s
+        effects:
+          - blur:
+              radius: [{at: 0s, value: 0}, {at: 2s, value: 16, ease: in_out}]
+      - id: around
+        media: celia
+        in: 1s
+        out: 3s
+        effects:
+          - blur:
+              radius: 10
+              mask:
+                invert: true
+                window: {shape: ellipse, x: 170, y: 10, w: 340, h: 380, feather: 30}</code></pre>
+
+  <h2>Blur</h2>
+  <p class="prose"><code>blur</code> takes a <code>radius</code>: the Gaussian sigma in pixels of the output picture, from 0 to 200. It is a
+  number or a list of keyframes, and at least one value must be above 0. The guide says it gives <code>gblur=sigma=8:sigmaV=8</code> for a
+  radius of 8.</p>
+  <figure class="pair">
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <div class="pair-grid">
+      <div><img src="media/blur-sharpen/plain.png" width="960" height="400" alt="A man in a dark jacket looks at the back of a woman's head; green trees and a canal behind them, all sharp" loading="lazy"><p>No effect, at 1 s. The frame as it was filmed.</p></div>
+      <div><img src="media/blur-sharpen/blur.png" width="960" height="400" alt="The same frame, soft all over: the faces, the trees and the jacket are smeared" loading="lazy"><p><code>blur: {radius: 8}</code>, at 3 s. Nothing in the frame has a clear edge.</p></div>
+    </div>
+  </figure>
+
+  <h2>A blur that changes</h2>
+  <p class="prose">A list of keyframes moves the radius over the clip. The clip below goes from 0 to 16 pixels in two seconds, with
+  <code>ease: in_out</code>. Keyframes are written as on <a href="keyframes.html">Keyframes</a>.</p>
+  <figure class="pair">
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <div class="pair-grid">
+      <div><img src="media/blur-sharpen/pull-start.png" width="960" height="400" alt="The man and woman sharp, the robot hand between them in focus" loading="lazy"><p>At 6.1 s, a tenth of a second into the clip. The picture is sharp.</p></div>
+      <div><img src="media/blur-sharpen/pull-end.png" width="960" height="400" alt="The same shot almost lost in blur: only dark and light shapes remain" loading="lazy"><p>At 7.9 s, near the end of the clip. Only the shapes of the faces and hair are left.</p></div>
+    </div>
+  </figure>
+
+  <h2>Sharpen</h2>
+  <p class="prose"><code>sharpen</code> takes an <code>amount</code> from 0.1 to 5 and an odd <code>size</code> from 3 to 23. The size is 5 when it is
+  left out. It works on the luma, not on the color. The guide says it gives <code>unsharp=lx=5:ly=5:la=1:cx=3:cy=3:ca=0</code> at the default size and an
+  amount of 1. It is constant, because the <code>unsharp</code> filter takes no commands, so it has no keyframes.</p>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/blur-sharpen/sharpen.png" width="960" height="400" alt="The same frame as the first, with harder edges on the hair, the jacket and the print on the shirt" loading="lazy">
+    <figcaption><code>sharpen: {amount: 3, size: 7}</code>, at 5 s. Edges are harder than in the first still, and the hair and the print on the shirt show more fine detail.</figcaption>
+  </figure>
+
+  <h2>Masks</h2>
+  <p class="prose">Both effects take the same <code>mask</code> field as <code>color</code>, <code>balance</code> and <code>lut</code>
+  (<a href="masks.html">Masks and qualifiers</a>). The guide says <code>invert: true</code> on a window blurs or sharpens around it. The last clip does
+  that: the window is an ellipse around the man&rsquo;s face, and the picture outside it is blurred.</p>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/blur-sharpen/around.png" width="960" height="400" alt="The man's face and shirt are sharp inside an oval; the trees, the woman's head and the edges of the frame are blurred" loading="lazy">
+    <figcaption><code>blur: {radius: 10, mask: {invert: true, window: {shape: ellipse, x: 170, y: 10, w: 340, h: 380, feather: 30}}}</code>, at 9 s. The face is sharp. The woman at the right is blurred.</figcaption>
+  </figure>
+
+  <h2>Limits</h2>
+  <p class="prose">A copy of the project with a radius of 300, a <code>sharpen</code> amount of 9 (and an even size of 8), and a <code>blur</code> whose
+  two keys are both 0. <code>check</code> refused all three, and dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p bad.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>dalcy check -p bad.dalcy.yaml</code></pre>
+  <pre><code>bad.dalcy.yaml:25:28: error: tracks[0].clips[1].effects[0].blur.radius: invalid value 300; write a blur radius in pixels from 0 to 200
+bad.dalcy.yaml:31:31: error: tracks[0].clips[2].effects[0].sharpen.amount: write an amount from 0.1 to 5
+bad.dalcy.yaml:38:23: error: tracks[0].clips[3].effects[0].blur.radius: every radius is 0, so the blur changes nothing</code></pre>
+
+  <h2>Check that the effect shows</h2>
+  <p class="prose"><code>verify</code> has a <code>sharpness</code> check. It runs only for a clip of a video file with a <code>blur</code> or
+  <code>sharpen</code>. The guide says it warns when a blur does not lower, or a sharpen does not raise, the mean step between neighbouring pixels of the shown frame
+  where the effect is strongest, measured through the render&rsquo;s graph with its mask, or when that frame has under 0.5 levels of detail. An unmasked effect
+  must move it by 2% or more. A masked one only has to move it the right way. An effect with no shown frame, or a picture under 16 by 16 pixels, is reported as
+  &ldquo;not measured&rdquo;. The check only warns. The commands were:</p>
+  <pre><code>dalcy verify --json out.mp4
+dalcy render -p weak.dalcy.yaml --json
+dalcy verify -p weak.dalcy.yaml --json weak.mp4</code></pre>
+  <p class="prose">The <code>sharpness</code> line for the project above:</p>
+  <pre><code>pass  sharpness: clip blur blur at frame 0: 27% of the source's sharpness; clip sharpen sharpen at frame 0: 233% of the source's sharpness; clip pull blur at frame 47: 17% of the source's sharpness; clip around masked blur at frame 0: 43% of the source's sharpness</code></pre>
+  <p class="prose">A copy of the project with a blur radius of 0.1 and a sharpen amount of 0.1 (size 3) gives this line:</p>
+  <pre><code>warn  sharpness: clip blur blur at frame 0: 100% of the source's sharpness; a blur should lower the sharpness and a sharpen raise it</code></pre>
+
+  <h2>The commands</h2>
+  <pre><code>dalcy check
+dalcy render --json
+dalcy still --at 1s --json
+dalcy still --at 3s --json
+dalcy still --at 5s --json
+dalcy still --at 6.1s --json
+dalcy still --at 7.9s --json
+dalcy still --at 9s --json</code></pre>
+  <p class="prose"><code>check</code> printed:</p>
+  <pre><code>edit.dalcy.yaml: ok: 5 clips, 240 frames (10s) at 960x400, 24 fps</code></pre>
+
+  <h2>What to know</h2>
+  <ul class="prose">
+    <li>A radius is 0 to 200, and the keys of a blur must include one above 0. A first key of 0 is allowed, as in the clip above.</li>
+    <li><code>sharpen</code> is constant. It has an amount and a size, and no keyframes.</li>
+    <li>The <code>sharpness</code> check measures only the effect, not the render.</li>
+  </ul>
+  <nav class="pager" aria-label="Feature pages"><a href="balance-vignette.html">&larr; Balance and vignette</a><a href="features.html">All features</a><a href="masks.html">Masks and qualifiers &rarr;</a></nav>
+  <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>
+</main>
+<footer class="site">
+  <nav aria-label="Footer">
+    <a href="features.html">Features</a>
+    <a href="agents.html">Agentic editing</a>
+    <a href="guide.html">Guide for agents</a>
+    <a href="credits.html">Credits</a>
+    <a href="credits.html#license">License</a>
+    <a href="https://github.com/dalcyhq">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>
