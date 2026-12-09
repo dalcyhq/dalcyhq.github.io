@@ -40,7 +40,8 @@ EAC_PAGE (editing-as-code.html) exists and its lead text holds EAC_TERM. In its 
 and says agent (AGENT_WORD). Every such lead rule reads lead_text(): the visible text and links inside <main>. Visible
 leaves out any element with a hidden attribute, aria-hidden="true", or a style of display:none or visibility:hidden, and
 everything inside it, so text in <head>, the site header, the footer or a hidden element does not count. index.html names ffmpeg as the renderer (RENDERER), and has no <h2> titled like a discussion section
-(DISCUSSION_H2: "Why ...", "How ..."); the discussion lives on EAC_PAGE. No page says a BANNED phrase ("AI-powered",
+(DISCUSSION_H2: "Why ...", "How ..."); the discussion lives on EAC_PAGE. index.html has exactly one element of class "tagline", its text is TAGLINE, and its <title> and
+<meta name="description"> both start with TAGLINE. No page says a BANNED phrase ("AI-powered",
 "FFmpeg wrapper") in its text or in a <meta> content attribute. A page whose text holds "Editing as Code" may not say "coined" or "invented" (TERM_ORIGIN).
 Files over 2 MB fail.
 """
@@ -125,7 +126,7 @@ for _d, _dirs, _files in os.walk(os.path.join(ROOT, "media")):
                     EXITS.setdefault(_cmd, set()).add(_st)
 
 
-FOOTER_LINKS = [("features.html", "Features"), ("agents.html", "With an agent"),
+FOOTER_LINKS = [("features.html", "Features"), ("agents.html", "Agentic editing"),
                 ("guide.html", "Guide for agents"), ("credits.html", "Credits"), ("credits.html#license", "License"), ("https://github.com/dalcyhq", "GitHub")]
 FOOTER_CLASS = "site"
 GUIDE_PAGE = "guide.html"
@@ -138,6 +139,7 @@ NO_CREDIT_IMAGES = {"media/home/agentic-workflow-1200.png"}
 HOME_HREF = "index.html"
 EAC_TERM = "Editing as Code (EaC)"
 EAC_PAGE = "editing-as-code.html"
+TAGLINE = "Agentic Video Editing. Editing as Code."
 RENDERER = re.compile(r"\brenders? (it |the edit )?with ffmpeg\b", re.I)
 AGENT_WORD = re.compile(r"\bagents?\b", re.I)
 DISCUSSION_H2 = re.compile(r"^\s*(why|how)\b", re.I)
@@ -190,6 +192,9 @@ class Page(HTMLParser):
         self.main_hrefs = []     # every visible <a href> inside <main>; read it through lead_text()
         self.main_text = ""      # all visible text inside <main>; read it through lead_text()
         self.meta_text = []      # the content attribute of every <meta>
+        self.description = None  # the content of <meta name="description">
+        self.taglines = []       # the text of every element of class "tagline"
+        self.tagline = None      # the open one: [tag, depth]
         self.h2s = []            # the text of every <h2>
         self.in_h2 = False
 
@@ -204,6 +209,13 @@ class Page(HTMLParser):
             self.in_head = True
         if tag == "meta" and a.get("content"):
             self.meta_text.append(a["content"])
+        if tag == "meta" and (a.get("name") or "").lower() == "description":
+            self.description = a.get("content") or ""
+        if self.tagline is not None and tag == self.tagline[0]:
+            self.tagline[1] += 1
+        elif self.tagline is None and tag not in VOID and "tagline" in (a.get("class") or "").split():
+            self.tagline = [tag, 1]
+            self.taglines.append("")
         hidden = bool(self.hidden and self.hidden[-1][1]) or is_hidden(a)
         if tag not in VOID:
             self.hidden.append((tag, hidden))
@@ -319,6 +331,10 @@ class Page(HTMLParser):
             self.in_h2 = False
         if tag not in VOID and self.hidden and self.hidden[-1][0] == tag:
             self.hidden.pop()
+        if self.tagline is not None and tag == self.tagline[0]:
+            self.tagline[1] -= 1
+            if self.tagline[1] == 0:
+                self.tagline = None
         if tag == "main" and self.main_depth:
             self.main_depth -= 1
         if tag == "header":
@@ -381,6 +397,8 @@ class Page(HTMLParser):
             self.h2s[-1] += data
         if self.main_depth and not (self.hidden and self.hidden[-1][1]):
             self.main_text += data
+        if self.tagline is not None:
+            self.taglines[-1] += data
         self.text += data
 
 
@@ -564,6 +582,14 @@ else:
         err("index.html: does not name ffmpeg as the renderer (for example 'renders it with ffmpeg')")
     if not any(urlsplit(h.strip()).path == EAC_PAGE for h in lead_hrefs if not is_external(h.strip())):
         err(f"index.html: does not link {EAC_PAGE} from the visible text of its <main>; the home page links the discussion")
+    # The home page carries the owner's tagline, and its <title> and description start with it.
+    taglines = [" ".join(t.split()) for t in home.taglines]
+    if taglines != [TAGLINE]:
+        err(f"index.html: the tagline element must read {TAGLINE!r} and appear once, found {taglines!r}")
+    if not " ".join(home.title.split()).startswith(TAGLINE):
+        err(f"index.html: the <title> does not start with the tagline {TAGLINE!r}")
+    if not " ".join((home.description or "").split()).startswith(TAGLINE):
+        err(f"index.html: the meta description does not start with the tagline {TAGLINE!r}")
     for h in home.h2s:
         if DISCUSSION_H2.search(h):
             err(f"index.html: has the heading {' '.join(h.split())!r}; a discussion section belongs on {EAC_PAGE}")

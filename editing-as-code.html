@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Editing as code | dalcy</title>
-<meta name="description" content="Editing as Code (EaC) brings the idea of Infrastructure as Code to video editing: the edit is a YAML file that dalcy checks, renders with ffmpeg and checks the render against.">
+<meta name="description" content="Editing as Code (EaC) is how an agent edits with dalcy: the agent writes the edit as a YAML file, and dalcy checks it, renders it with ffmpeg and checks the render against it.">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
 <link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
@@ -14,7 +14,7 @@
 <header class="site">
   <a class="name" href="index.html"><img class="logo" src="logo/dalcy-logo-256.png" alt="" width="37" height="44">dalcy</a>
   <nav aria-label="Site">
-    <a href="agents.html">With an agent</a>
+    <a href="agents.html">Agentic editing</a>
     <a href="guide.html">Guide</a>
     <a href="editing-as-code.html">Editing as code</a>
     <a href="features.html">Features</a>
@@ -24,11 +24,14 @@
 </header>
 <main id="main">
   <h1>Editing as code</h1>
-  <p class="lead">dalcy is a headless video editor built on <dfn>Editing as Code (EaC)</dfn>. You write the edit in
-  a YAML file, and dalcy checks it, renders it with ffmpeg and checks the render against it. It is declarative video
-  editing for humans and agents.</p>
+  <p class="lead">An agent edits video with dalcy by writing code. dalcy is built on <dfn>Editing as Code
+  (EaC)</dfn>: the agent writes the edit in a YAML file, and dalcy checks it, renders it with ffmpeg and checks the
+  render against it. It is declarative video editing for humans and agents.</p>
+  <p class="prose">dalcy never opens a window, so the agent edits a file, not a timeline. The agent writes the file,
+  can change it with a checked list of operations, reads dalcy's
+  checks as JSON and looks at the stills dalcy makes. When the render matches the request, the file is the finished edit.</p>
   <p class="prose">EaC brings the idea of Infrastructure as Code to video editing. Instead of cutting by hand on a
-  timeline, you write the footage, the part of each shot to use, grades, titles, transitions and the output format
+  timeline, the agent (or you) writes the footage, the part of each shot to use, grades, titles, transitions and the output format
   in a file. The file records the edit. Running it again needs the file, the footage, any other file the project
   names (such as a lookup table, a captions file or an image) and the fonts its titles use. It does not need the
   person or the agent that wrote it.</p>
@@ -36,8 +39,11 @@
   the editing definition, the checks before and after a render, and a command-line workflow that a person or an
   agent can drive.</p>
 
-  <h2 id="why">Why write the edit as code</h2>
+  <h2 id="why">Why the agent writes the edit as code</h2>
   <ul class="prose principles">
+    <li><strong>Agent-native.</strong> Every command except <code>guide</code> takes <code>--json</code>.
+    <code>dalcy guide</code> prints the instructions an agent follows, and <code>edit plan</code> and
+    <code>edit apply</code> change a project with a checked list of operations. (<a href="agents.html">Agentic editing</a>)</li>
     <li><strong>Declarative.</strong> The edit is a YAML file, <code>edit.dalcy.yaml</code>, that names the media,
     the clips, their effects and transitions, and the output. There is no timeline to drag.</li>
     <li><strong>Reproducible.</strong> <code>render</code> reads the project file, the footage and the other files
@@ -53,10 +59,6 @@
     their line and column where it can. A project file it cannot open is reported without them.
     <code>verify</code> compares a rendered file with the project and exits 3 when a check
     fails. (<a href="checks.html">Checks</a>)</li>
-    <li><strong>Agent-native.</strong> Every command except <code>guide</code> takes <code>--json</code>.
-    <code>dalcy guide</code> prints the instructions an agent follows, and <code>edit plan</code> and
-    <code>edit apply</code> change a project with a checked list of operations. (<a href="agents.html">With an
-    agent</a>)</li>
   </ul>
 
   <h2 id="example">One definition, two shots</h2>
@@ -132,12 +134,12 @@ dalcy render -p thom.dalcy.yaml</code></pre>
     changed.</figcaption>
   </figure>
   <p class="prose">The <a href="index.html">home page</a> shows an agent writing such a file from a request in plain
-  words, and <a href="agents.html">working with an agent</a> follows that run step by step.</p>
+  words, and <a href="agents.html">agentic video editing</a> follows that run step by step.</p>
 </main>
 <footer class="site">
   <nav aria-label="Footer">
     <a href="features.html">Features</a>
-    <a href="agents.html">With an agent</a>
+    <a href="agents.html">Agentic editing</a>
     <a href="guide.html">Guide for agents</a>
     <a href="credits.html">Credits</a>
     <a href="credits.html#license">License</a>

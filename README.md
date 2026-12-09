@@ -25,6 +25,10 @@ resources. Open `index.html` from a file or serve the repository root.
 - Every clip and still is made by dalcy from the footage listed in `credits.html`.
 - Prose must not say a render "writes only the output file" (it also writes working files in `.dalcy`; only the report
   files are opt-in), nor call a rerun "the commands this page's media ran". The checker fails both.
+- The site leads with agentic video editing, and Editing as Code is how the agent edits. The home page's tagline is
+  "Agentic Video Editing. Editing as Code."; the checker fails `index.html` unless exactly one element of class
+  `tagline` reads that, and its `<title>` and meta description start with it (`TAGLINE` in `tools/check.py`).
+  `agents.html` is named "Agentic video editing", and the header and footer link it as "Agentic editing".
 - The home page is a highlight reel: it leads with editing by an agent and shows results (the agent's real run from
   `agents.html` and one picture and one line per feature group). The discussion of Editing as Code (EaC), its
   principles and their example live on `editing-as-code.html`, and no other page repeats the principles.
@@ -33,8 +37,8 @@ resources. Open `index.html` from a file or serve the repository root.
   The checker fails when `editing-as-code.html` is missing or does not say "Editing as Code (EaC)" there; when
   `index.html` does not say "agent" or does not link `editing-as-code.html` there; when `index.html`
   does not say that dalcy renders with ffmpeg (for example "renders it with ffmpeg") or has an `<h2>` that starts
-  with "Why" or "How"; when any page says "AI-powered" or "FFmpeg wrapper", in its text or in a `<meta>` content attribute; and when a page that mentions Editing
-  as Code says "coined" or "invented". `media-src/eac/make.sh` builds the example on `editing-as-code.html`.
+  with "Why" or "How"; when any page says "AI-powered" or "FFmpeg wrapper", in its text or in a `<meta>` content attribute;
+  and when a page that mentions Editing as Code says "coined" or "invented". `media-src/eac/make.sh` builds the example on `editing-as-code.html`.
 - Every page's header nav links `editing-as-code.html` as "Editing as code", after the guide.
 
 ## Rules for pages
