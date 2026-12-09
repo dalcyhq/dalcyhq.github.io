@@ -4,9 +4,9 @@
 For every .html file under the repository (outside .git, .worktrees, .tmp, tools/fixtures):
   - it is in the top-level directory;
   - <html lang>, a non-empty <title> and exactly one <h1>;
-  - no <script>, no on* attributes, no inline javascript: URLs;
+  - no <script>, <base>, <style> block or style= attribute, no on* attributes, no javascript: URLs;
   - resource attributes (img/source/video/audio src, video poster, link href, iframe src, srcset)
-    and CSS url(...) and @import point at a local file that exists;
+    point at a local file that exists;
   - <a href> may be external (http, https, mailto); a local one must exist, and a #fragment
     must name an id in the target page.
 Files over 2 MB fail.
@@ -46,8 +46,6 @@ class Page(HTMLParser):
         self.in_title = False
         self.lang = False
         self.refs = []   # (kind, url) kind: "res" or "nav"
-        self.style = False
-        self.css = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -62,7 +60,9 @@ class Page(HTMLParser):
         if tag == "script":
             err(f"{self.path}: has a script")
         if tag == "style":
-            self.style = True
+            err(f"{self.path}: has a <style> block")
+        if tag == "base":
+            err(f"{self.path}: has a <base>")
         for k, v in a.items():
             if k.startswith("on"):
                 err(f"{self.path}: event attribute {k}")
@@ -79,26 +79,30 @@ class Page(HTMLParser):
         if tag == "a" and a.get("href"):
             self.refs.append(("nav", a["href"]))
         if "style" in a:
-            self.css.append(a["style"])
+            err(f"{self.path}: has a style attribute")
 
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
-        if tag == "style":
-            self.style = False
 
     def handle_data(self, data):
         if self.in_title:
             self.title += data
-        if self.style:
-            self.css.append(data)
 
 
-def css_refs(text):
-    for m in re.finditer(r"url\(\s*['\"]?([^'\")]+)['\"]?\s*\)", text):
-        yield m.group(1)
-    for m in re.finditer(r"@import\s+['\"]([^'\"]+)['\"]", text):
-        yield m.group(1)
+def check_css(path, text):
+    """A stylesheet may not use @import. Every url(...) must be a relative path to an existing file."""
+    rel = os.path.relpath(path, ROOT)
+    if re.search(r"@import", text, re.I):
+        err(f"{rel}: @import")
+    for m in re.finditer(r"url\(\s*['\"]?([^'\")]*)['\"]?\s*\)", text, re.I):
+        u = m.group(1).strip()
+        if not u or is_external(u) or u.startswith("/") or u.lower().startswith(("data:", "javascript:")):
+            err(f"{rel}: url({u}) is not a relative file path")
+            continue
+        target = os.path.normpath(os.path.join(os.path.dirname(path), unquote(u.split("#")[0].split("?")[0])))
+        if not target.startswith(ROOT + os.sep) or not os.path.isfile(target):
+            err(f"{rel}: url({u}) names no file in the repository")
 
 
 def walk(ext):
@@ -125,10 +129,6 @@ for p, pg in pages.items():
         err(f"{pg.path}: no title")
     if pg.h1 != 1:
         err(f"{pg.path}: {pg.h1} h1 elements, want 1")
-    for css in pg.css:
-        for u in css_refs(css):
-            if is_external(u):
-                err(f"{pg.path}: external CSS reference {u}")
     for kind, url in pg.refs:
         url = url.strip()
         if is_external(url):
@@ -152,11 +152,7 @@ for p, pg in pages.items():
 
 for p in walk(".css"):
     with open(p, encoding="utf-8") as fh:
-        for u in css_refs(fh.read()):
-            if is_external(u):
-                err(f"{os.path.relpath(p, ROOT)}: external CSS reference {u}")
-            elif not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(p), u.split("#")[0].split("?")[0]))):
-                err(f"{os.path.relpath(p, ROOT)}: missing {u}")
+        check_css(p, fh.read())
 
 for d, dirs, files in os.walk(ROOT):
     dirs[:] = [x for x in dirs if x not in SKIP and os.path.join(d, x) not in SKIP_PATHS]
