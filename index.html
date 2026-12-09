@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dalcy: a video editor for agents and shells</title>
+<meta name="description" content="dalcy is a headless video editor. A project file describes the timeline and dalcy renders it with ffmpeg.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="name" href="index.html">dalcy</a>
+  <nav aria-label="Site">
+    <a href="index.html#features">Features</a>
+    <a href="index.html#start">Quick start</a>
+    <a href="credits.html">Credits</a>
+  </nav>
+</header>
+<main id="main">
+  <h1>dalcy</h1>
+  <p class="lead">dalcy is a headless video editor. An AI agent, or a person at a shell, edits a project file that
+  describes the timeline, and dalcy renders it with ffmpeg.</p>
+  <p class="prose">dalcy has no window and no live preview. It gives the editor stills, contact sheets, measurements
+  and checks instead, so each cut can be looked at and verified before it is delivered.</p>
+
+  <h2 id="features">Features</h2>
+  <p class="prose">This site is being built. Each feature will get one page with a clip or still that dalcy made, the
+  project file that made it, and the command that ran it. Only features merged into dalcy's main branch get a page,
+  and a page is linked here only once it exists. No pages exist yet.</p>
+
+  <h2 id="start">Quick start</h2>
+  <p class="prose">dalcy needs Go 1.26 and FFmpeg 9.1 or newer. It finds <code>ffmpeg</code> on
+  <code>PATH</code>, or through <code>DALCY_FFMPEG</code>. There is no release yet: build it from a clone of the
+  <a href="https://github.com/dalcyhq/dalcy">dalcy repository</a>, which is private for now, so cloning needs access
+  to it.</p>
+<pre><code>examples/tos/fetch.sh
+go run ./cmd/dalcy check  -p examples/tos/edit.dalcy.yaml
+go run ./cmd/dalcy render -p examples/tos/edit.dalcy.yaml</code></pre>
+  <p class="prose"><code>fetch.sh</code> cuts three shots from <cite>Tears of Steel</cite> into
+  <code>examples/tos/media/</code>. The render is <code>examples/tos/out.mp4</code>. It also writes
+  <code>out.verify.json</code> and <code>out.sheet.png</code>.</p>
+
+  <h2 id="license">License</h2>
+  <p class="prose">dalcy is source-available, not open source. It is under the
+  <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial License 1.0.0</a>.
+  The license lists the permitted purposes and conditions, and the license terms control. Noncommercial uses it
+  permits, such as personal, research, educational and nonprofit use, cost nothing. Commercial use needs a separate
+  license from the author. The example footage keeps its own licenses, listed on the
+  <a href="credits.html">credits page</a>.</p>
+</main>
+<footer class="site">dalcy website. No scripts, no tracking, no external fonts.</footer>
+</body>
+</html>
