@@ -41,7 +41,7 @@ a:focus-visible, summary:focus-visible, video:focus-visible {
   padding: 4px 8px;
   z-index: 10;
 }
-header.site, main {
+header.site, main, footer.site {
   max-width: 1100px;
   margin: 0 auto;
   padding: 0 16px;
@@ -57,6 +57,14 @@ header.site {
 }
 header.site .name { font-weight: 700; font-size: 1.3rem; color: var(--fg); text-decoration: none; }
 header.site nav a { margin-right: 16px; }
+footer.site {
+  margin-top: 3rem;
+  padding-top: 16px;
+  padding-bottom: 32px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+footer.site a { display: inline-block; margin-right: 16px; }
 h1 { font-size: 2.2rem; line-height: 1.2; margin: 1.5rem 0 0.5rem; }
 h2 { font-size: 1.4rem; margin: 2rem 0 0.5rem; }
 .lead { font-size: 1.2rem; color: var(--muted); max-width: 44rem; }

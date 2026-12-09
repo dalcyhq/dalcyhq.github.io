@@ -14,6 +14,7 @@ For every .html file under the repository (outside .git, .worktrees, .tmp, tools
   - every <video> and <img> inside <main> or a card sits in a <figure> or <li> whose credit element
     (class "credit") comes before the media and holds a link to a creativecommons.org license.
 Every top-level page other than index.html must be linked from index.html.
+Every page has exactly one <footer class="site">, and it is the same on every page as on index.html.
 In the text of every <pre> and <code> element (tags stripped, spaces collapsed), every line that starts with "dalcy " must be a line of some media/*/commands.txt, which
 media-src/*/make.sh writes through tools/render-media.sh, so that no shown command is typed by hand.
 On a page whose language is English, Han, Hiragana and Katakana characters (text, alt, title, label)
@@ -64,6 +65,9 @@ for _d, _dirs, _files in os.walk(os.path.join(ROOT, "media")):
     if "commands.txt" in _files:
         with open(os.path.join(_d, "commands.txt"), encoding="utf-8") as _fh:
             BUILT.update(l.strip() for l in _fh if l.strip())
+
+
+FOOTER = re.compile(r"<footer\s+class=\"site\"\s*>.*?</footer>", re.S)
 
 
 class Page(HTMLParser):
@@ -220,7 +224,9 @@ pages = {}
 for p in walk(".html"):
     with open(p, encoding="utf-8") as fh:
         pg = Page(os.path.relpath(p, ROOT))
-        pg.feed(fh.read())
+        text = fh.read()
+        pg.feed(text)
+        pg.footers = [" ".join(m.split()) for m in FOOTER.findall(text)]
     pages[os.path.abspath(p)] = pg
 
 for p, pg in pages.items():
@@ -278,6 +284,11 @@ home = pages.get(os.path.join(ROOT, "index.html"))
 if home is None:
     err("index.html: the site has no home page")
 else:
+    for p, pg in pages.items():
+        if len(pg.footers) != 1:
+            err(f"{pg.path}: {len(pg.footers)} <footer class=\"site\"> elements, want 1")
+        elif len(home.footers) == 1 and pg.footers != home.footers:
+            err(f"{pg.path}: footer differs from the one on index.html")
     linked = {os.path.normpath(os.path.join(ROOT, unquote(urlsplit(u).path)))
               for k, u in home.refs if k == "nav" and not is_external(u.strip()) and urlsplit(u).path}
     for p in pages:
