@@ -1,0 +1,27 @@
+dalcy: 1
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+media:
+  footage: media/ship.mp4
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: shot
+        media: footage
+        in: 0.5s
+        out: 3.5s
+        effects: [{color: {contrast: 1.15, saturation: 0.8}}]
+  - name: titles
+    kind: video
+    clips:
+      - id: title
+        text: "TEARS OF STEEL"
+        style: {font: "DejaVu Sans:bold", size: 64, color: white}
+        at: 0.5s
+        length: 2s
+        effects:
+          - opacity: [{at: 0s, value: 0}, {at: 0.5s, value: 1}]

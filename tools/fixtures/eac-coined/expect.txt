@@ -1,0 +1,1 @@
+index.html: says 'coined' on a page about Editing as Code; do not claim the term
