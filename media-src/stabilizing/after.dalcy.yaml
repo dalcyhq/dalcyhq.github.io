@@ -1,0 +1,21 @@
+dalcy: 1
+
+output:
+  file: after.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  shot: shaky.mp4          # a Tears of Steel shot with shake added, see make.sh
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: shot
+        media: shot
+        in: 0f
+        out: 96f
+        effects:
+          - stabilize: {smoothing: 1s, zoom: auto}
