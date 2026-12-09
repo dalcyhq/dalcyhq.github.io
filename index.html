@@ -84,8 +84,8 @@ edit.dalcy.yaml: ok: 3 clips, 216 frames (9s) at 960x400, 24 fps</code></pre>
   </ol>
 
   <h2 id="features">What dalcy can do</h2>
-  <p class="prose">Each feature has its own page with a clip or still that dalcy made, the project file and the
-  commands. <a href="features.html">All 19 features with pictures</a> are on the features page.</p>
+  <p class="prose">Each feature has its own page with a clip, a still or text output that dalcy made, and the
+  commands that made it. Pages that use a project file show it. <a href="features.html">All 20 features</a> are on the features page.</p>
   <ul class="jobs">
     <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
       <img src="media/home/cards/transitions.jpg" width="960" height="400" alt="Thom and Celia with the first shot showing through them" loading="lazy">
@@ -98,9 +98,9 @@ edit.dalcy.yaml: ok: 3 clips, 216 frames (9s) at 960x400, 24 fps</code></pre>
     <li><p class="credit">Interview, &copy; The Royal Society (<a href="https://commons.wikimedia.org/wiki/File:Interview_on_extreme_weather_with_physical_geographer_Hannah_Cloke_%E2%80%93_The_Royal_Society.webm">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
       <img src="media/footage-understanding/poster.jpg" width="960" height="540" alt="A woman in a white T-shirt seated in a blue armchair in front of a bookshelf" loading="lazy">
       <div class="job"><h3><a href="features.html#look">Look and check</a></h3>
-      <p>Look at an edit without playing it, find pauses and scene changes, and verify a render.</p>
+      <p>Look at an edit without playing it, find pauses and scene changes, verify a render, and print the instructions an agent follows.</p>
       <p class="links"><a href="eyes.html">Eyes</a> <a href="checks.html">Checks</a>
-      <a href="footage-understanding.html">Footage understanding</a></p></div></li>
+      <a href="footage-understanding.html">Footage understanding</a> <a href="guide.html">Guide for agents</a></p></div></li>
     <li><p class="credit"><cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
       <img src="media/keying/poster.jpg" width="1280" height="360" alt="A green-screen shot beside the same shot keyed over a balcony" loading="lazy">
       <div class="job"><h3><a href="features.html#picture">Picture</a></h3>
@@ -125,7 +125,9 @@ edit.dalcy.yaml: ok: 3 clips, 216 frames (9s) at 960x400, 24 fps</code></pre>
 
   <h2 id="agents">For agent builders</h2>
   <ul class="prose">
-    <li>Every command in dalcy's usage list takes <code>--json</code> and prints its result as JSON.</li>
+    <li><code>dalcy guide</code> prints the instructions an agent follows: the editing loop, every project field, every
+    check and every command. (<a href="guide.html">Guide for agents</a>)</li>
+    <li>Every command in dalcy's usage list except <code>guide</code> takes <code>--json</code> and prints its result as JSON.</li>
     <li><code>edit plan</code> takes a JSON list of operations and the project revision they were written for, checks
     the result, and keeps it as a plan without changing the project file. <code>edit apply</code> writes the plan to
     the project. (<a href="project-setup.html">Project setup</a>)</li>

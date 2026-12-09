@@ -15,6 +15,8 @@ resources. Open `index.html` from a file or serve the repository root.
   in the pager order, which follows the order on `features.html`.
 - `media-src/home/make.sh` makes the home page's contact sheet and JPEG copies of the PNG stills used as card
   pictures (`media/home/cards/`).
+- Every feature page (one with the pager) shows at least one dalcy command in a `<pre>` that a build logged; the
+  checker enforces it.
 - Every clip and still is made by dalcy from the footage listed in `credits.html`.
 
 ## Rules for pages

@@ -27,8 +27,10 @@
 
   <h2>The workflow</h2>
   <ol class="prose steps">
-    <li><strong>Give an agent dalcy and your media.</strong> The agent needs the <code>dalcy</code> program, your clips
-    and music in a folder, and dalcy's <code>AGENTS.md</code>, which tells it how to edit.</li>
+    <li><strong>Give an agent dalcy and your media.</strong> The agent needs the <code>dalcy</code> program and your clips
+    and music in a folder. It learns how to edit from <code>dalcy guide</code>, which prints dalcy's instructions
+    for agents. You run it and give the agent the output, or tell the agent to run it.
+    (<a href="guide.html">Guide for agents</a>)</li>
     <li><strong>Say what you want to see.</strong> Write it as you would to an editor: which shots, in what order,
     what goes over them, how the sound should behave.</li>
     <li><strong>The agent edits and looks.</strong> It writes the project file, renders it, then looks at the stills,
@@ -37,14 +39,16 @@
   </ol>
   <p class="prose">dalcy never opens a window. Everything the agent knows about the picture comes from files dalcy
   writes: stills, contact sheets and a <code>verify.json</code> with a pass or fail for each check, and any warnings. The
-  <code>AGENTS.md</code> rules say that after every full render the agent must read that file and open the sheet,
-  because passing checks do not show that the right shot is on screen.</p>
+  workflow in <code>dalcy guide</code> says that after every full render the agent must read that file and open the
+  sheet, because passing checks do not show that the right shot is on screen.</p>
 
   <h2>One real run</h2>
   <p class="prose">This run used three shots and a music track.
   The agent was a Claude Code subagent set to the <code>sonnet</code> model. It was given the
-  <code>dalcy</code> program, read-only access to dalcy's <code>AGENTS.md</code>, <code>README.md</code> and
-  <code>docs/design.md</code>, and a work folder holding the footage. It was also told to keep each version of the
+  <code>dalcy</code> program, read-only access to dalcy's instructions for agents, <code>README.md</code> and
+  <code>docs/design.md</code>, and a work folder holding the footage. The run came before <code>dalcy guide</code>
+  existed, so those instructions were a file in the dalcy repository, which <code>dalcy guide</code> has since
+  replaced. It was also told to keep each version of the
   project file and each output it looked at. The request, word for word:</p>
   <blockquote class="prose"><p>Here is dalcy and some footage from Tears of Steel: ship.mp4, celia.mp4 and thom.mp4,
   plus music.mp3. Make me a short cut of about 10 seconds. Open on the ship, then Celia, then Thom, and dissolve
@@ -157,9 +161,9 @@ dalcy render --json</code></pre>
     check and still show the wrong shot.</li>
     <li>In this run the agent saw the picture only through dalcy's stills and sheets, and the sound only as dalcy's
     measurements. An agent with other media tools can look at more. If sound matters, listen to the render yourself.</li>
-    <li>A check that fails makes <code>render</code> exit with code 3, and <code>AGENTS.md</code> tells the agent
-    not to hand over that render.</li>
-    <li>Every command takes <code>--json</code>, so an agent can read results without parsing text.</li>
+    <li>A check that fails makes <code>render</code> exit with code 3, and the workflow in <code>dalcy guide</code> tells
+    the agent not to hand over that render.</li>
+    <li>Every command except <code>guide</code> takes <code>--json</code>, so an agent can read results without parsing text.</li>
     <li>You can also run every command yourself at a shell. See <a href="index.html#start">Try it</a>.</li>
   </ul>
   <p class="prose">Each feature page shows what the agent can ask dalcy for, from <a href="three-cut-edit.html">cuts</a>
