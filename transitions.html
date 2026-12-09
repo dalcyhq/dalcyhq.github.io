@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Transitions | dalcy</title>
-<meta name="description" content="Dissolve or wipe from one shot to the next.">
+<meta name="description" content="Dissolve, wipe, slide, dip to black or white, or open a circle from one shot to the next.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,7 +19,7 @@
 </header>
 <main id="main">
   <h1>Transitions</h1>
-  <p class="lead">Dissolve or wipe from one shot to the next.</p>
+  <p class="lead">Dissolve, wipe, slide, dip to black or white, or open a circle from one shot to the next.</p>
 
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
@@ -80,12 +80,72 @@ dalcy still --at 5.25s --json</code></pre>
   <pre><code>edit.dalcy.yaml: ok: 3 clips, 192 frames (8s) at 960x400, 24 fps</code></pre>
   <p class="prose">That is 192 frames: the three clips have 216, and each 12-frame transition takes 12 away.</p>
 
+  <h2>The other kinds</h2>
+  <p class="prose">There are eight more kinds, in three groups. The stills below come from one project with five clips
+  and four transitions of 12 frames each, one still at the middle of each blend.</p>
+  <ul class="prose">
+    <li><strong>Dip</strong>: <code>fadeblack</code> and <code>fadewhite</code> fade the first clip to that color, then fade the next clip up from it.</li>
+    <li><strong>Slide</strong>: <code>slideleft</code>, <code>slideright</code>, <code>slideup</code> and <code>slidedown</code> push the first clip out of the frame while the next clip moves in behind it. <code>slideleft</code> moves both to the left.</li>
+    <li><strong>Circle</strong>: <code>circleopen</code> grows a soft-edged circle from the centre that shows the next clip. <code>circleclose</code> does the reverse, with the circle shrinking around the first clip.</li>
+  </ul>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/transitions/kinds-2.75s.png" width="960" height="400" alt="Thom looking at Celia, whose hair fills the right edge, both much darker than normal">
+    <figcaption>The frame at 2.75 s, in the middle of <code>fadeblack</code>. Thom and Celia are much darker than in their own shot.</figcaption>
+  </figure>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/transitions/kinds-5.25s.png" width="960" height="400" alt="Thom walking across a bridge past a lamp post and a railing, washed out toward white">
+    <figcaption>The frame at 5.25 s, in the middle of <code>fadewhite</code>. Thom walking is pale and low in contrast, as if a white sheet were laid over him.</figcaption>
+  </figure>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/transitions/kinds-7.75s.png" width="960" height="400" alt="A street with brick houses on the left half of the frame, the lying man reading a newspaper on the right half">
+    <figcaption>The frame at 7.75 s, in the middle of <code>slideleft</code>. A street of brick houses has moved into the left half and the lying man with his newspaper has moved in from the right. The edge between them is hard and sits at the middle of the frame.</figcaption>
+  </figure>
+  <figure>
+    <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
+    <img src="media/transitions/kinds-10.25s.png" width="960" height="400" alt="Thom and Celia in the centre, with the lying man and the armed figure showing through at the left and right edges">
+    <figcaption>The frame at 10.25 s, in the middle of <code>circleopen</code>. Thom and Celia fill the centre, and the lying man and the armed figure show through them toward the left and right edges.</figcaption>
+  </figure>
+
+  <h2>Fade in and fade out</h2>
+  <p class="prose">A clip can also fade on its own, with no neighbour. The <code>fade_in</code> and <code>fade_out</code> effects
+  take a <code>length</code>. <code>fade_in</code> raises the clip's picture and sound from nothing over its first
+  <code>length</code>, and <code>fade_out</code> lowers them to nothing over its last <code>length</code>. The project
+  above uses both, the first clip rising from black and the last one falling to black:</p>
+  <pre><code>      - id: open
+        media: ship
+        in: 0.5s
+        out: 3.5s
+        effects:
+          - fade_in: {length: 12f}
+      # ...
+      - id: close
+        media: celia
+        in: 1s
+        out: 4s
+        transition: {kind: circleopen, length: 12f}
+        effects:
+          - fade_out: {length: 12f}</code></pre>
+  <p class="prose">The <a href="keyframes.html">keyframes page</a> shows fades that run between keys of your choice.</p>
+
+  <h2>The commands for these stills</h2>
+  <pre><code>dalcy check -p kinds.dalcy.yaml
+dalcy still --at 2.75s -p kinds.dalcy.yaml --json
+dalcy still --at 5.25s -p kinds.dalcy.yaml --json
+dalcy still --at 7.75s -p kinds.dalcy.yaml --json
+dalcy still --at 10.25s -p kinds.dalcy.yaml --json</code></pre>
+  <p class="prose"><code>check</code> printed:</p>
+  <pre><code>kinds.dalcy.yaml: ok: 5 clips, 312 frames (13s) at 960x400, 24 fps</code></pre>
+  <p class="prose">That is 312 frames: the five clips have 360, and each of the four 12-frame transitions takes 12 away.</p>
+
   <h2>What to know</h2>
   <ul class="prose">
-    <li><code>kind</code> is <code>dissolve</code>, <code>wipeleft</code>, <code>wiperight</code>, <code>wipeup</code> or <code>wipedown</code>.</li>
+    <li><code>kind</code> is <code>dissolve</code>; <code>wipeleft</code>, <code>wiperight</code>, <code>wipeup</code> or <code>wipedown</code>; <code>slideleft</code>, <code>slideright</code>, <code>slideup</code> or <code>slidedown</code>; <code>fadeblack</code> or <code>fadewhite</code>; or <code>circleopen</code> or <code>circleclose</code>.</li>
     <li>A clip with a transition takes no <code>at</code>. Neither clip may be shorter than <code>length</code>, and <code>length</code> is at most 60 s.</li>
     <li>The two transitions of one clip may not overlap.</li>
-    <li>The sound is blended too, with ffmpeg's <code>acrossfade</code>.</li>
+    <li>The sound is blended too, with ffmpeg's <code>acrossfade</code>, over the same <code>length</code> for every kind.</li>
   </ul>
   <nav class="pager" aria-label="Feature pages"><a href="tracks.html">&larr; More tracks</a><a href="features.html">All features</a><a href="keyframes.html">Keyframes &rarr;</a></nav>
   <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>

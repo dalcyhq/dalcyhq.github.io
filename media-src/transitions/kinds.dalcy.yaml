@@ -1,0 +1,45 @@
+dalcy: 1
+
+output:
+  file: kinds.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  ship: media/ship.mp4
+  celia: media/celia.mp4
+  thom: media/thom.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: open
+        media: ship
+        in: 0.5s
+        out: 3.5s
+        effects:
+          - fade_in: {length: 12f}                  # rises from black over the first 12 frames
+      - id: celia
+        media: celia
+        in: 1s
+        out: 4s
+        transition: {kind: fadeblack, length: 12f}  # dips to black and rises into this clip
+      - id: thom
+        media: thom
+        in: 2s
+        out: 5s
+        transition: {kind: fadewhite, length: 12f}
+      - id: ship-again
+        media: ship
+        in: 0.5s
+        out: 3.5s
+        transition: {kind: slideleft, length: 12f}
+      - id: close
+        media: celia
+        in: 1s
+        out: 4s
+        transition: {kind: circleopen, length: 12f}
+        effects:
+          - fade_out: {length: 12f}                 # falls to black over the last 12 frames

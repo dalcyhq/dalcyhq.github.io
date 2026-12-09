@@ -1,0 +1,1 @@
+kinds.dalcy.yaml: ok: 5 clips, 312 frames (13s) at 960x400, 24 fps
