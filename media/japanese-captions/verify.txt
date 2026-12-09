@@ -1,6 +1,6 @@
-pass  video_length: picture is 27.000s; the timeline is 27.000s
-pass  audio_length: sound is 27.000s; the timeline's mix is 27.000s
-pass  frame_count: 648 frames; the timeline has 648
+pass  video_length: picture is 24.000s; the timeline is 24.000s
+pass  audio_length: sound is 24.000s; the timeline's mix is 24.000s
+pass  frame_count: 576 frames; the timeline has 576
 pass  format: file is 640x360 24 fps h264, aac 48000 Hz; output says 640x360 24 fps h264, aac 48000 Hz
 pass  black: no black picture of 0.5s or more under a clip
 pass  silence: no silence where a source has sound

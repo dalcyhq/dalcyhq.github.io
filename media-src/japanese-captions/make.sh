@@ -1,7 +1,7 @@
 set -eu
 cd "$WORK"
-# The source is the full 32-minute press conference. Cut 27 s of one speaker, with the sound, from 39.7 s on.
-ffmpeg -hide_banner -loglevel error -y -ss 39.7 -t 27 -i media/kaiken.webm -c:v libx264 -crf 20 -preset fast -c:a aac -b:a 96k clip.mp4
+# media/seg.mp4 is 26 s of a 25-minute travel video, taken from 1:59. Cut 24 s of its narration, with the sound, from 2:00 on.
+ffmpeg -hide_banner -loglevel error -y -ss 1 -t 24 -i media/seg.mp4 -c:v libx264 -crf 20 -preset fast -c:a aac -b:a 96k clip.mp4
 # whisper.cpp models live outside the project; the project folder gets a link so the command names the model plainly.
 ln -s "$HOME/.local/share/whisper.cpp/models/ggml-small.bin" ggml-small.bin
 run transcribe --model ggml-small.bin --language ja clip.mp4 > transcribe.json
