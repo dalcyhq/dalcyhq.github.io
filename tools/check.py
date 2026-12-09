@@ -13,6 +13,7 @@ For every .html file under the repository (outside .git, .worktrees, .tmp, tools
     a failed probe is an error);
   - every <video> and <img> inside <main> or a card sits in a <figure> or <li> whose credit element
     (class "credit") comes before the media and holds a link to a creativecommons.org license.
+Every top-level page other than index.html must be linked from index.html.
 A literal backslash followed by n inside <pre> or <code> fails.
 A .dalcy directory anywhere fails (dalcy's scratch files; /.dalcy/ is ignored by git).
 Files over 2 MB fail.
@@ -216,6 +217,17 @@ for p, pg in pages.items():
             other = pages.get(target)
             if other is None or u.fragment not in other.ids:
                 err(f"{pg.path}: no id #{u.fragment} in {os.path.relpath(target, ROOT)}")
+
+def home_path(h): return os.path.join(ROOT, h.path)
+
+
+home = pages.get(os.path.join(ROOT, "index.html"))
+if home is not None:
+    linked = {os.path.normpath(os.path.join(ROOT, unquote(urlsplit(u).path)))
+              for k, u in home.refs if k == "nav" and not is_external(u.strip()) and urlsplit(u).path}
+    for p in pages:
+        if os.path.dirname(p) == ROOT and p != home_path(home) and p not in linked:
+            err(f"{os.path.relpath(p, ROOT)}: not linked from index.html")
 
 for p in walk(".css"):
     with open(p, encoding="utf-8") as fh:
