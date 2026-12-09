@@ -1,4 +1,4 @@
-./smooth.mp4: 96 frames in 2.1s
+./smooth.mp4: 96 frames in 2.0s
 ./.dalcy/graph.txt
 pass video_length: picture is 4.000s; the timeline is 4.000s
 pass audio_length: sound is 4.000s; the timeline's mix is 4.000s

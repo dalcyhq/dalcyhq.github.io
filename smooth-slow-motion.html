@@ -90,7 +90,7 @@ dalcy render -p smooth.dalcy.yaml</code></pre>
   <p class="prose">Both <code>check</code> runs printed the same line apart from the file name:</p>
   <pre><code>smooth.dalcy.yaml: ok: 1 clips, 96 frames (4s) at 640x266, 24 fps</code></pre>
   <p class="prose">The smooth <code>render</code> printed this, and every check it ran passed. The plain render printed the same lines with <code>0.1s</code> in its first line:</p>
-  <pre><code>./smooth.mp4: 96 frames in 2.1s
+  <pre><code>./smooth.mp4: 96 frames in 2.0s
 ./.dalcy/graph.txt
 pass video_length: picture is 4.000s; the timeline is 4.000s
 pass audio_length: sound is 4.000s; the timeline's mix is 4.000s
@@ -100,7 +100,7 @@ pass container: file is "mov,mp4,m4a,3gp,3g2,mj2"; .mp4 should be "mov,mp4,m4a,3
 pass black: no black picture of 0.5s or more under a clip
 pass silence: no silence where a source has sound
 pass cuts: a cut is seen at every change of media that was checked</code></pre>
-  <p class="prose">The build ran with 2 CPUs (the <code>CPUQuota=200%</code> in <code>tools/render-media.sh</code>), and the render took 2.1 s for 96 frames of 640x266 with <code>smooth</code> and 0.1 s without it. That is one run of each. The guide gives about 85 ms for each interpolated frame of a 960x540 clip with 2 CPUs, and says the cost scales with the picture&rsquo;s pixels.</p>
+  <p class="prose">The build ran with 2 CPUs (the <code>CPUQuota=200%</code> in <code>tools/render-media.sh</code>), and the render took 2.0 s for 96 frames of 640x266 with <code>smooth</code> and 0.1 s without it. That is one run of each. The guide gives about 85 ms for each interpolated frame of a 960x540 clip with 2 CPUs, and says the cost scales with the picture&rsquo;s pixels.</p>
   <p class="prose">The build decoded the first 12 output frames of each lossless file and counted the distinct pictures by their md5:</p>
   <pre><code>output frames 0 to 11, distinct pictures (md5 of the decoded picture)
 without smooth        3
@@ -242,7 +242,7 @@ dalcy render -p plainspan.dalcy.yaml</code></pre>
 ./plainspan.mp4: error: picture is 1.083s; the timeline is 2.000s
 ./plainspan.mp4: error: sound is 2.896s; the timeline's mix is 2.000s
 ./plainspan.mp4: error: 26 frames; the timeline has 48</code></pre>
-  <p class="prose">The render of a plain clip across a change of size gave 26 of 48 frames in this run. That is one clip and one member. It agrees with the guide&rsquo;s statement that a plain clip behaves the same way, and it is why a smooth clip across such a change is refused instead of rendered.</p>
+  <p class="prose">The sound length on the second line changes from build to build: three builds of this page printed 2.939 s, 2.917 s and 2.896 s. The 26 frames did not change. The render of a plain clip across a change of size gave 26 of 48 frames in this run. That is one clip and one member. It agrees with the guide&rsquo;s statement that a plain clip behaves the same way, and it is why a smooth clip across such a change is refused instead of rendered.</p>
 
   <h2>The commands</h2>
   <p class="prose">The sources were made with these ffmpeg lines. <code>media/thom.mp4</code> and <code>media/ship.mp4</code> are the two <cite>Tears of Steel</cite> shots, <code>src/long.mp4</code>, <code>src/scan.mp4</code> and <code>src/square.mp4</code> are ffmpeg&rsquo;s <code>testsrc2</code> test pattern, and no picture of them is shown on this page.</p>

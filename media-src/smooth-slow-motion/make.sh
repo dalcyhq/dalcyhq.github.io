@@ -17,6 +17,7 @@ ok() { # log, then the command's arguments; the log holds stdout only
   run "$@" > "$log" || rc=$?
   [ "$rc" -eq 0 ] || { echo "dalcy $* exited $rc, want 0" >&2; return 1; }
   tidy "$log"
+  grep -Eq ': ok: [0-9]+ clips|: [0-9]+ frames in ' "$log" || { echo "$log lacks the line of a good run" >&2; return 1; }
   cp "$log" "$OUT/$log"
 }
 refuse() { # log, status, then the command's arguments; the log holds stdout and stderr
@@ -27,31 +28,175 @@ refuse() { # log, status, then the command's arguments; the log holds stdout and
   tidy "$log"
   cp "$log" "$OUT/$log"
 }
-num() { [[ $1 =~ ^-?[0-9]+(\.[0-9]+)?$ ]] || { echo "not a number: '$1'" >&2; return 1; }; }
+# --- parsers ----------------------------------------------------------------------------------------------------------
+# Every value read from a tool goes through field. None of these helpers relies on set -e, which Bash ignores inside
+# a condition and inside a command substitution: each tests its own statuses and returns 1. Call them as statements, or
+# as x=$(helper ...) on a line of their own. Run the negative cases with SELFTEST=1 (see selftest below).
+RE_INT='^[0-9]+$'
+RE_MD5='^[0-9a-f]{32}$'
+# field name value regex: prints the value when it is not empty and the whole of it matches the regex.
+field() {
+  [ -n "$2" ] || { echo "$1: empty" >&2; return 1; }
+  [[ $2 =~ $3 ]] || { echo "$1: '$2' does not match $3" >&2; return 1; }
+  printf '%s' "$2"
+}
+# count_lines name text n: fails unless the text has exactly n lines, none of them empty.
+count_lines() {
+  local got l
+  [ -n "$2" ] || { echo "$1: empty" >&2; return 1; }
+  got=$(printf '%s\n' "$2" | wc -l) || { echo "$1: wc failed" >&2; return 1; }
+  [ "$got" -eq "$3" ] || { echo "$1: $got lines, want $3" >&2; return 1; }
+  while IFS= read -r l; do [ -n "$l" ] || { echo "$1: an empty line" >&2; return 1; }; done <<< "$2"
+}
+# jqf name file expression regex: one value out of a json file; "null" is refused.
+jqf() {
+  local v
+  v=$(jq -r "$3" "$2") || { echo "$1: jq failed on $2" >&2; return 1; }
+  [ "$v" != null ] || { echo "$1: null" >&2; return 1; }
+  field "$1" "$v" "$4"
+}
 # framecount file: the number of frames of the first video stream, counted by decoding them
 framecount() {
   local v
   v=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$1") \
     || { echo "ffprobe failed on $1" >&2; return 1; }
-  [[ $v =~ ^[0-9]+$ ]] || { echo "no frame count for $1: '$v'" >&2; return 1; }
-  printf '%s' "$v"
+  field "frame count of $1" "$v" "$RE_INT"
 }
-# want_frames file n: stops the build unless the file has n frames. Call it as a statement of its own.
+# want_frames file n: stops the build unless the file has n frames.
 want_frames() {
   local v
   v=$(framecount "$1") || return 1
   [ "$v" -eq "$2" ] || { echo "$1 has $v frames, want $2" >&2; return 1; }
 }
+# want_size file WxH: stops the build unless the picture has that size.
+want_size() {
+  local v
+  v=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$1") \
+    || { echo "ffprobe failed on $1" >&2; return 1; }
+  field "size of $1" "$v" '^[0-9]+x[0-9]+$' > /dev/null || return 1
+  [ "$v" = "$2" ] || { echo "$1 is $v, want $2" >&2; return 1; }
+}
 # md5s file first-frame last-frame: one md5 per decoded picture, in order, by its number in the file
 md5s() {
   local v h
-  # Bash clears set -e inside a command substitution, so the status is tested here; pipefail passes ffmpeg's status on.
   v=$(ffmpeg -v error -i "$1" -map 0:v -vf "select=between(n\,$2\,$3)" -fps_mode passthrough -f framemd5 - \
     | awk -F, '!/^#/{gsub(/ /,"",$NF); print $NF}') || { echo "ffmpeg or awk failed on $1 $2-$3" >&2; return 1; }
-  [ "$(printf '%s\n' "$v" | wc -l)" -eq $(( $3 - $2 + 1 )) ] || { echo "wrong md5 count for $1 $2-$3" >&2; return 1; }
-  for h in $v; do [[ $h =~ ^[0-9a-f]{32}$ ]] || { echo "bad md5 '$h' for $1 $2-$3" >&2; return 1; }; done
+  count_lines "md5 rows of $1 $2-$3" "$v" $(( $3 - $2 + 1 )) || return 1
+  while IFS= read -r h; do field "md5 of $1 $2-$3" "$h" "$RE_MD5" > /dev/null || return 1; done <<< "$v"
   printf '%s\n' "$v"
 }
+# hash_at file n: line n of a file of md5s
+hash_at() {
+  local v
+  v=$(sed -n "${2}p" "$1") || { echo "sed failed on $1" >&2; return 1; }
+  field "line $2 of $1" "$v" "$RE_MD5"
+}
+# same file n file m: yes when line n of the first file and line m of the second are the same md5, otherwise no
+same() {
+  local x y
+  x=$(hash_at "$1" "$2") || return 1
+  y=$(hash_at "$3" "$4") || return 1
+  if [ "$x" = "$y" ]; then echo yes; else echo no; fi
+}
+# distinct file: the number of different lines in a file of md5s
+distinct() {
+  local v
+  v=$(sort -u "$1" | wc -l) || { echo "sort failed on $1" >&2; return 1; }
+  field "distinct pictures in $1" "$v" '^[1-9][0-9]*$'
+}
+# --- self-test ----------------------------------------------------------------------------------------------------------
+# SELFTEST=1 OUT_DIR=.tmp/selftest tools/render-media.sh smooth-slow-motion runs this and nothing else. It feeds each parser
+# an empty, short, extra, missing or malformed field and a failing tool, and stops unless every one is refused. Positive controls
+# show the same stand-ins are accepted when they are right. Without OUT_DIR the run would empty media/<page>/commands.txt.
+SB=$WORK/selftest-bin
+NEG=0; POS=0
+neg() { # name command...: the command must fail
+  local name=$1
+  shift
+  if ( "$@" ) > /dev/null 2>&1; then echo "selftest: '$name' was accepted" >&2; exit 1; fi
+  NEG=$((NEG + 1))
+}
+pos() { # name command...: the command must succeed
+  local name=$1
+  shift
+  ( "$@" ) > /dev/null 2>&1 || { echo "selftest: '$name' was refused" >&2; exit 1; }
+  POS=$((POS + 1))
+}
+stubbed() { # output status command...: run the command with ffprobe and ffmpeg replaced by stand-ins
+  local out=$1 rc=$2
+  shift 2
+  ( export PATH="$SB:$PATH" STUB_OUT="$out" STUB_RC="$rc"; "$@" )
+}
+selftest() {
+  local h=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa row hdr='#format: frame checksums\n'
+  mkdir -p "$SB"
+  printf '#!/bin/bash\nprintf "%%b" "${STUB_OUT-}"\nexit "${STUB_RC:-0}"\n' > "$SB/ffprobe"
+  cp "$SB/ffprobe" "$SB/ffmpeg"
+  chmod +x "$SB/ffprobe" "$SB/ffmpeg"
+  row="0, 0, 0, 1, 10, $h\n"
+  # field and count_lines
+  pos "field good" field n 12 "$RE_INT"
+  neg "field empty" field n "" "$RE_INT"
+  neg "field short md5" field n "${h:1}" "$RE_MD5"
+  neg "field extra md5" field n "${h}0" "$RE_MD5"
+  neg "field two numbers" field n "1 2" "$RE_INT"
+  pos "count_lines good" count_lines n $'a\nb' 2
+  neg "count_lines short" count_lines n $'a\nb' 3
+  neg "count_lines extra" count_lines n $'a\nb\nc' 2
+  neg "count_lines blank line" count_lines n $'a\n\nb' 3
+  neg "count_lines empty" count_lines n "" 1
+  # framecount, want_frames
+  pos "framecount good" stubbed "48\n" 0 framecount x.mp4
+  neg "framecount blank" stubbed "" 0 framecount x.mp4
+  neg "framecount text" stubbed "abc\n" 0 framecount x.mp4
+  neg "framecount two lines" stubbed "48\n49\n" 0 framecount x.mp4
+  neg "framecount exit 8" stubbed "48\n" 8 framecount x.mp4
+  pos "want_frames good" stubbed "48\n" 0 want_frames x.mp4 48
+  neg "want_frames wrong" stubbed "47\n" 0 want_frames x.mp4 48
+  neg "want_frames blank" stubbed "" 0 want_frames x.mp4 48
+  # want_size
+  pos "want_size good" stubbed "640x266\n" 0 want_size x.jpg 640x266
+  neg "want_size blank" stubbed "" 0 want_size x.jpg 640x266
+  neg "want_size one side" stubbed "640x\n" 0 want_size x.jpg 640x266
+  neg "want_size extra" stubbed "640x266x1\n" 0 want_size x.jpg 640x266
+  neg "want_size wrong" stubbed "320x134\n" 0 want_size x.jpg 640x266
+  neg "want_size exit 8" stubbed "640x266\n" 8 want_size x.jpg 640x266
+  # md5s, three rows wanted
+  pos "md5s good" stubbed "$hdr$row$row$row" 0 md5s x.mp4 0 2
+  neg "md5s blank hash" stubbed "$hdr$row""0, 1, 1, 1, 10, \n$row" 0 md5s x.mp4 0 2
+  neg "md5s blank first hash" stubbed "${hdr}0, 1, 1, 1, 10, \n$row$row" 0 md5s x.mp4 0 2
+  neg "md5s short hash" stubbed "$hdr$row""0, 1, 1, 1, 10, ${h:1}\n$row" 0 md5s x.mp4 0 2
+  neg "md5s upper-case hash" stubbed "$hdr$row""0, 1, 1, 1, 10, ${h^^}\n$row" 0 md5s x.mp4 0 2
+  neg "md5s extra field" stubbed "$hdr$row$row""0, 2, 2, 1, 10, $h, junk\n" 0 md5s x.mp4 0 2
+  neg "md5s extra row" stubbed "$hdr$row$row$row$row" 0 md5s x.mp4 0 2
+  neg "md5s missing row" stubbed "$hdr$row$row" 0 md5s x.mp4 0 2
+  neg "md5s no output" stubbed "" 0 md5s x.mp4 0 2
+  neg "md5s exit 8" stubbed "$hdr$row$row$row" 8 md5s x.mp4 0 2
+  # hash_at, same, distinct on files
+  printf '%s\n\n%s\n' "$h" "$h" > selftest-blank.md5
+  printf '%s\n%s\n' "$h" "${h:1}" > selftest-short.md5
+  printf '%s\n%s\n' "$h" "$h" > selftest-good.md5
+  pos "hash_at good" hash_at selftest-good.md5 2
+  neg "hash_at blank line" hash_at selftest-blank.md5 2
+  neg "hash_at short" hash_at selftest-short.md5 2
+  neg "hash_at missing line" hash_at selftest-good.md5 3
+  pos "same good" same selftest-good.md5 1 selftest-good.md5 2
+  neg "same blank" same selftest-blank.md5 1 selftest-blank.md5 2
+  : > selftest-empty.md5
+  pos "distinct good" distinct selftest-good.md5
+  neg "distinct empty file" distinct selftest-empty.md5
+  # jqf
+  printf '{"a":"yuv420p","n":2,"z":null,"e":""}\n' > selftest.json
+  pos "jqf good" jqf n selftest.json .a '^[a-z0-9]+$'
+  neg "jqf null" jqf n selftest.json .z '^.+$'
+  neg "jqf missing key" jqf n selftest.json .nokey '^.+$'
+  neg "jqf empty string" jqf n selftest.json .e '^.*$'
+  neg "jqf shape" jqf n selftest.json .a '^[0-9]+$'
+  neg "jqf bad json" jqf n selftest-good.md5 .a '^.+$'
+  echo "selftest ok: $NEG negative cases refused, $POS positive controls accepted"
+}
+if [ "${SELFTEST:-}" = 1 ]; then selftest; exit 0; fi
+
 # frame file n out: one decoded picture as a png
 frame() {
   ffmpeg -hide_banner -loglevel error -y -i "$1" -map 0:v -vf "select=eq(n\,$2)" -fps_mode passthrough -frames:v 1 "$3"
@@ -95,14 +240,17 @@ cp .dalcy/graph.txt graph-smooth.txt
 # the graph is of the render that ran last: the smooth one
 grep -q minterpolate graph-smooth.txt
 tidy graph-smooth.txt
-sed 's/;$//' graph-smooth.txt | head -1 > "$OUT/graph-smooth.txt"
+g1=$(head -1 graph-smooth.txt) || { echo "no graph line" >&2; exit 1; }
+g1=${g1%;}
+field "smooth graph line" "$g1" 'minterpolate=.*:scd=fdiff:scd_threshold=10' > /dev/null
+printf '%s\n' "$g1" > "$OUT/graph-smooth.txt"
 want_frames plain.mp4 96
 want_frames smooth.mp4 96
 # distinct pictures among the first 12 output frames, by md5 of the decoded picture (the outputs are lossless h264)
 md5s plain.mp4 0 11 > plain.md5
 md5s smooth.mp4 0 11 > smooth.md5
-dp=$(sort -u plain.md5 | wc -l); ds=$(sort -u smooth.md5 | wc -l)
-num "$dp"; num "$ds"
+dp=$(distinct plain.md5)
+ds=$(distinct smooth.md5)
 {
   printf 'output frames 0 to 11, distinct pictures (md5 of the decoded picture)\n'
   printf '%-22s%s\n' "without smooth" "$dp"
@@ -121,12 +269,12 @@ for f in plain smooth; do
 done
 # the smooth picture, then the plain one, one above the other
 ffmpeg -hide_banner -loglevel error -y -i smooth-row.png -i plain-row.png -filter_complex "[0:v][1:v]vstack,scale=960:-2" -q:v 3 "$OUT/compare.jpg"
-[ -s "$OUT/compare.jpg" ]
+want_size "$OUT/compare.jpg" 960x400
 ffmpeg -hide_banner -loglevel error -y -i smooth-2.png -q:v 2 "$OUT/smooth-2.jpg"
-[ -s "$OUT/smooth-2.jpg" ]
+want_size "$OUT/smooth-2.jpg" 640x266
 # the picture of the features card, 960x400
 ffmpeg -hide_banner -loglevel error -y -i smooth-2.png -vf scale=960:400 -q:v 3 "$OUT/card.jpg"
-[ -s "$OUT/card.jpg" ]
+want_size "$OUT/card.jpg" 960x400
 
 # --- scene detection ----------------------------------------------------------------------------------------------------------------
 # cut.mp4 has a hard cut between its frames 23 and 24. The clip plays source frames 12 to 35 at speed 0.5, 48 output
@@ -139,22 +287,24 @@ cp .dalcy/graph.txt graph-cut.txt
 grep -q 'scd=fdiff:scd_threshold=10' graph-cut.txt
 # The same first chain of that graph, with only the scene detection switched off, run by ffmpeg itself.
 G=$(head -1 graph-cut.txt | sed 's/;$//' | sed 's/scd=fdiff:scd_threshold=10/scd=none/')
-[ "$(printf '%s' "$G" | grep -c 'scd=none')" -eq 1 ]
+scdn=$(printf '%s\n' "$G" | grep -c 'scd=none' || true)
+field "scd=none count in the chain" "$scdn" '^1$' > /dev/null
 printf '%s\n' "$G" > "$OUT/graph-cut-scd-none.txt"
 ffmpeg -hide_banner -loglevel error -y -i src/cut.mp4 -filter_complex "$G" -map '[v0_0]' -c:v libx264 -crf 0 -preset ultrafast cut-none.mp4
 want_frames cut.mp4 48
 want_frames cut-none.mp4 48
 md5s cut.mp4 22 24 > cut-on.md5; md5s cut-none.mp4 22 24 > cut-off.md5
-same() { [ "$(sed -n "$2p" "$1")" = "$(sed -n "$3p" "$1")" ] && echo yes || echo no; }
+m1=$(same cut-on.md5 1 cut-on.md5 2); m2=$(same cut-on.md5 2 cut-on.md5 3)
+m3=$(same cut-off.md5 1 cut-off.md5 2); m4=$(same cut-off.md5 2 cut-off.md5 3)
+m5=$(same cut-on.md5 1 cut-off.md5 1); m6=$(same cut-on.md5 3 cut-off.md5 3)
 {
-  printf "%-62s%s\n" "by dalcy, scene detection on: frame 23 is frame 22" "$(same cut-on.md5 1 2)"
-  printf "%-62s%s\n" "by dalcy, scene detection on: frame 23 is frame 24" "$(same cut-on.md5 2 3)"
-  printf "%-62s%s\n" "by ffmpeg, scd=none: frame 23 is frame 22" "$(same cut-off.md5 1 2)"
-  printf "%-62s%s\n" "by ffmpeg, scd=none: frame 23 is frame 24" "$(same cut-off.md5 2 3)"
-  printf "%-62s%s\n" "the two runs: frame 22 is the same picture" "$([ "$(sed -n 1p cut-on.md5)" = "$(sed -n 1p cut-off.md5)" ] && echo yes || echo no)"
-  printf "%-62s%s\n" "the two runs: frame 24 is the same picture" "$([ "$(sed -n 3p cut-on.md5)" = "$(sed -n 3p cut-off.md5)" ] && echo yes || echo no)"
+  printf "%-62s%s\n" "by dalcy, scene detection on: frame 23 is frame 22" "$m1"
+  printf "%-62s%s\n" "by dalcy, scene detection on: frame 23 is frame 24" "$m2"
+  printf "%-62s%s\n" "by ffmpeg, scd=none: frame 23 is frame 22" "$m3"
+  printf "%-62s%s\n" "by ffmpeg, scd=none: frame 23 is frame 24" "$m4"
+  printf "%-62s%s\n" "the two runs: frame 22 is the same picture" "$m5"
+  printf "%-62s%s\n" "the two runs: frame 24 is the same picture" "$m6"
 } > cut-measures.txt
-[ "$(wc -l < cut-measures.txt)" -eq 6 ]
 cp cut-measures.txt "$OUT/"
 cat cut-measures.txt
 # output frames 22, 23, 24: dalcy's render above, the scd=none run below, each 320 px wide
@@ -164,7 +314,7 @@ for f in cut cut-none; do
   [ -s $f-row.png ]
 done
 ffmpeg -hide_banner -loglevel error -y -i cut-row.png -i cut-none-row.png -filter_complex "vstack" -q:v 3 "$OUT/cut-compare.jpg"
-[ -s "$OUT/cut-compare.jpg" ]
+want_size "$OUT/cut-compare.jpg" 960x268
 
 # --- preconditions: one refusal each ------------------------------------------------------------------------------------------
 # Each project is the smooth project above (one second of walk.mp4 at speed 0.25) with one change.
@@ -224,12 +374,13 @@ chg() {
   ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i "src/$name.txt" -c copy "src/chg-$name.mp4"
   want_frames "src/chg-$name.mp4" 96
   ffprobe -v error -select_streams v:0 -show_frames -of json "src/chg-$name.mp4" > "chg-$name.json"
-  local a b
-  a=$(jq -r ".frames[47] | $expr" "chg-$name.json"); b=$(jq -r ".frames[48] | $expr" "chg-$name.json")
-  [ -n "$a" ] && [ "$a" != null ] && [ -n "$b" ] && [ "$b" != null ] && [ "$a" != "$b" ] \
-    || { echo "$name: '$a' at frame 47 and '$b' at frame 48" >&2; return 1; }
-  [ "$(jq -r "[.frames[:48][] | $expr] | unique | length" "chg-$name.json")" -eq 1 ]
-  [ "$(jq -r "[.frames[48:][] | $expr] | unique | length" "chg-$name.json")" -eq 1 ]
+  local a b u1 u2 re='^[A-Za-z0-9_.:,x-]+$'
+  a=$(jqf "$name at frame 47" "chg-$name.json" ".frames[47] | $expr" "$re") || return 1
+  b=$(jqf "$name at frame 48" "chg-$name.json" ".frames[48] | $expr" "$re") || return 1
+  [ "$a" != "$b" ] || { echo "$name: '$a' at frames 47 and 48" >&2; return 1; }
+  u1=$(jqf "$name values in frames 0-47" "chg-$name.json" "[.frames[:48][] | $expr] | unique | length" "$RE_INT") || return 1
+  u2=$(jqf "$name values in frames 48-95" "chg-$name.json" "[.frames[48:][] | $expr] | unique | length" "$RE_INT") || return 1
+  [ "$u1" -eq 1 ] && [ "$u2" -eq 1 ] || { echo "$name: $u1 values in frames 0-47, $u2 in 48-95, want 1 and 1" >&2; return 1; }
   printf '%-20s %-18s %s\n' "$name" "frames 0-47: $a" "frames 48-95: $b" >> members.txt
   # a clip of source frames 24 to 71 (it spans the change), at speed 0.5
   proj "chg-$name.dalcy.yaml" "src/chg-$name.mp4" 1s 3s $'        speed: 0.5\n' 640x266 "$SM"
@@ -269,10 +420,9 @@ ok check-end24.txt check -p end24.dalcy.yaml
 ok render-end24.txt render -p end24.dalcy.yaml
 grep -q 'from frame 48' refuse-at47.txt
 grep -q 'from frame 48' refuse-from48.txt
-a46=$(framecount at46.mp4); a24=$(framecount end24.mp4)
-w46=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 at46.mp4)
-num "$a46"; num "$a24"
-[ -n "$w46" ]
+a46=$(framecount at46.mp4)
+a24=$(framecount end24.mp4)
+want_size at46.mp4 640x266
 # A clip that is not smooth and spans the change, rendered by dalcy: source frames 24 to 71 at speed 1, 48 frames wanted.
 proj plainspan.dalcy.yaml src/chg-size.mp4 1s 3s "" 640x266 ""
 cp plainspan.dalcy.yaml "$OUT/"
@@ -281,7 +431,7 @@ rc=0; run render -p plainspan.dalcy.yaml > render-plainspan.txt 2>&1 || rc=$?
 [ "$rc" -eq 3 ] || { echo "plain render exited $rc, want 3" >&2; exit 1; }
 tidy render-plainspan.txt
 cp render-plainspan.txt "$OUT/"
-ps=$(framecount plainspan.mp4); num "$ps"
+ps=$(framecount plainspan.mp4)
 {
   printf '%-76s%s\n' "smooth clip out 46f, speed 0.5: output frames (92 wanted)" "$a46"
   printf '%-76s%s\n' "smooth clip out 1s (frame 24), speed 0.5: output frames (48 wanted)" "$a24"
