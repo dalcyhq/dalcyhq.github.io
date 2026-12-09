@@ -6,6 +6,12 @@ resources. Open `index.html` from a file or serve the repository root.
 - `python3 -I tools/check.py` checks titles, headings, local links and anchors, external resources, credits, captions and file sizes.
   `tools/test-check.sh` runs it on `tools/fixtures/`, where every case but `ok` must fail.
 - Pages live in the top-level directory only.
+- `features.html` holds one card per feature page, under five job headings (Assemble, Look and check, Picture,
+  Sound and captions, Hand off and scale). `index.html` links each feature page by name in its job's row. A new
+  feature page gets a card in its group on `features.html`, a link in that group's row on `index.html`, and a place
+  in the pager order, which follows the order on `features.html`.
+- `media-src/home/make.sh` makes the home page's contact sheet and JPEG copies of the PNG stills used as card
+  pictures (`media/home/cards/`).
 - Every clip and still is made by dalcy from the footage listed in `credits.html`.
 
 ## Rules for pages
