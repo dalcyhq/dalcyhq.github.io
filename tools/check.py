@@ -13,7 +13,7 @@ For every .html file under the repository (outside .git, .worktrees, .tmp, tools
     a failed probe is an error);
   - every <video> and <img> inside <main> or a card sits in a <figure> or <li> whose credit element
     (class "credit") comes before the media and holds a link to a creativecommons.org license.
-Every top-level page other than index.html must be linked from index.html.
+Every top-level page other than index.html must be linked from index.html, and every page links guide.html (GUIDE_PAGE).
 Every page links the favicon and the apple-touch icon (FAVICON, TOUCH_ICON) from its head, and its <header class="site">
 holds the logo: one <img> (LOGO_SRC, an alt attribute (empty is right, since the name text sits beside it), numeric width and height) inside the <a class="name" href="index.html"> link.
 The icon links count only inside <head>.
@@ -74,9 +74,10 @@ for _d, _dirs, _files in os.walk(os.path.join(ROOT, "media")):
             BUILT.update(l.strip() for l in _fh if l.strip())
 
 
-FOOTER_LINKS = [("features.html", "Features"), ("agents.html", "With an agent"), ("credits.html", "Credits"),
-                ("credits.html#license", "License"), ("https://github.com/dalcyhq", "GitHub")]
+FOOTER_LINKS = [("features.html", "Features"), ("agents.html", "With an agent"),
+                ("guide.html", "Guide for agents"), ("credits.html", "Credits"), ("credits.html#license", "License"), ("https://github.com/dalcyhq", "GitHub")]
 FOOTER_CLASS = "site"
+GUIDE_PAGE = "guide.html"
 FAVICON = "logo/favicon-32.png"
 TOUCH_ICON = "logo/apple-touch-icon.png"
 LOGO_SRC = "logo/dalcy-logo-256.png"
@@ -365,6 +366,11 @@ for p, pg in pages.items():
             err(f"{pg.path}: the header logo has no alt attribute (use alt=\"\": the name text sits beside it)")
         if not ((a.get("width") or "").isdigit() and (a.get("height") or "").isdigit()):
             err(f"{pg.path}: the header logo needs numeric width and height attributes")
+
+for p, pg in pages.items():
+    if not any(k == "nav" and os.path.normpath(os.path.join(os.path.dirname(p), unquote(urlsplit(u).path))) == os.path.join(ROOT, GUIDE_PAGE)
+               for k, u in pg.refs if not is_external(u.strip()) and urlsplit(u).path):
+        err(f"{pg.path}: no link to {GUIDE_PAGE}")
 
 home = pages.get(os.path.join(ROOT, "index.html"))
 if home is None:
