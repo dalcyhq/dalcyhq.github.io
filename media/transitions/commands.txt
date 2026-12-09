@@ -2,3 +2,8 @@ dalcy check
 dalcy render --json
 dalcy still --at 2.75s --json
 dalcy still --at 5.25s --json
+dalcy check -p kinds.dalcy.yaml
+dalcy still --at 2.75s -p kinds.dalcy.yaml --json
+dalcy still --at 5.25s -p kinds.dalcy.yaml --json
+dalcy still --at 7.75s -p kinds.dalcy.yaml --json
+dalcy still --at 10.25s -p kinds.dalcy.yaml --json
