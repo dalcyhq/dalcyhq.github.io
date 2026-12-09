@@ -1,0 +1,2 @@
+dalcy init --json .
+dalcy init .

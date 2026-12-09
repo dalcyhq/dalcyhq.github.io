@@ -1,0 +1,1 @@
+index.html: screenshot media/ui/shot.png is not a valid PNG: chunk b'IDAT' at byte 54 has a bad CRC

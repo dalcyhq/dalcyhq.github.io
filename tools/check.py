@@ -48,13 +48,21 @@ and no other og: or twitter: tag. og:title and twitter:title equal the <title>; 
 equal the description; og:url is SITE_URL plus the page (SITE_URL alone for index.html); og:image and twitter:image are
 OG_IMAGE, whose file must exist unless its path is in FILES_NOT_YET_ADDED (and must not be listed there once it exists).
 tools/og-tags.py writes the tags.
+Every local resource path (src, srcset, poster, link href, ...) is canonical: relative, with no "./", "..", "//" or
+backslash (canonical()).
+Every <img> whose src resolves into SCREENSHOT_DIR (dalcy-ui screenshots) has non-empty alt text, is a whole valid PNG
+(read_png: signature, chunk CRCs, IEND last, IHDR values the PNG specification allows, chunk order, and image data
+that inflates to exactly the scanlines needed, each with a filter type of 0 to 4) of at most SCREENSHOT_MAX
+bytes, and has width and height attributes equal to the PNG's pixel size.
 Files over 2 MB fail.
 """
 import os
+import posixpath
 import re
 import shutil
 import subprocess
 import sys
+import zlib
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
@@ -95,6 +103,17 @@ def lead_text(pg):
     """What a visitor sees in a page's main content: its visible text, its visible links, and the visible text of each
     visible element of class "tagline", all inside <main>."""
     return " ".join(pg.main_text.split()), pg.main_hrefs, [" ".join(t.split()) for t in pg.taglines]
+
+
+def canonical(path):
+    """The one form of a local resource path: relative, no "." or ".." parts, no empty parts, forward slashes."""
+    return posixpath.normpath(unquote(path).replace("\\", "/")).lstrip("/")
+
+
+def is_canonical(path):
+    """True when a local resource path is written in its one form: no "./", "..", "//" or backslash, not absolute."""
+    raw = unquote(path)
+    return raw == canonical(path) and ".." not in raw.split("/")
 
 
 def is_cjk_lang(lang):
@@ -173,6 +192,10 @@ DISCUSSION_H2 = re.compile(r"^\s*(why|how)\b", re.I)
 BANNED = re.compile(r"\bAI[- ]powered\b|\bffmpeg[- ]wrapper\b", re.I)
 TERM_ORIGIN = re.compile(r"\b(coined|invented)\b", re.I)
 FOOTER_TOKENS = [("<", "nav", (("aria-label", "Footer"),))]
+# Screenshots of dalcy-ui (media-src/ui/make.sh): each is a PNG of at most SCREENSHOT_MAX bytes, shown at its own pixel
+# size with alt text.
+SCREENSHOT_DIR = "media/ui/"
+SCREENSHOT_MAX = 200 * 1024
 for _href, _text in FOOTER_LINKS:
     FOOTER_TOKENS += [("<", "a", (("href", _href),)), _text, (">", "a")]
 FOOTER_TOKENS.append((">", "nav"))
@@ -226,6 +249,7 @@ class Page(HTMLParser):
         self.tagline = None      # the open one: [tag, depth]
         self.h2s = []            # the text of every <h2>
         self.in_h2 = False
+        self.shots = []          # attributes of every <img>; the screenshot rules use those under SCREENSHOT_DIR
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -312,6 +336,8 @@ class Page(HTMLParser):
         if tag in ("img", "video") and not (tag == "img" and (self.in_header or a.get("src") in NO_CREDIT_IMAGES)):
             if not self.stack or not self.stack[-1][0]:
                 err(f"{self.path}: <{tag}> has no credit with a license link before it in its figure")
+        if tag == "img":
+            self.shots.append(a)   # the screenshot rules pick the ones that resolve into SCREENSHOT_DIR
         if tag == "img" and not self.in_header:
             if a.get("alt") is None or not ((a.get("width") or "").isdigit() and (a.get("height") or "").isdigit()):
                 err(f"{self.path}: <img src=\"{a.get('src')}\"> needs an alt attribute and numeric width and height")
@@ -505,6 +531,8 @@ for p, pg in pages.items():
                 err(f"{pg.path}: external resource {url}")
             continue
         u = urlsplit(url)
+        if kind == "res" and u.path and not is_canonical(u.path):
+            err(f"{pg.path}: resource path {url} is not canonical; write it as {canonical(u.path)!r}")
         target = p if not u.path else os.path.normpath(os.path.join(os.path.dirname(p), unquote(u.path)))
         if not target.startswith(ROOT):
             err(f"{pg.path}: link leaves the site: {url}")
@@ -682,6 +710,130 @@ if not os.path.isfile(og_file) and OG_IMAGE_PATH not in FILES_NOT_YET_ADDED:
 for rel in sorted(FILES_NOT_YET_ADDED):
     if os.path.isfile(os.path.join(ROOT, rel)):
         err(f"{rel}: the file exists now; remove it from FILES_NOT_YET_ADDED in tools/check.py")
+
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+PNG_CHANNELS = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}   # colour type -> samples per pixel
+# colour type -> the bit depths the PNG specification allows for it (section 11.2.2, table 11.1)
+PNG_DEPTHS = {0: (1, 2, 4, 8, 16), 2: (8, 16), 3: (1, 2, 4, 8), 4: (8, 16), 6: (8, 16)}
+# The Adam7 interlace passes: (first column, first row, column step, row step).
+ADAM7 = [(0, 0, 8, 8), (4, 0, 8, 8), (0, 4, 4, 8), (2, 0, 4, 4), (0, 2, 2, 4), (1, 0, 2, 2), (0, 1, 1, 2)]
+
+
+def read_png(path):
+    """Validate a whole PNG file and return ((width, height), None), or (None, the reason it is not a valid PNG).
+    It checks the signature, every chunk's length and CRC, that the file ends with IEND, and IHDR: first, 13 bytes,
+    a size of 1 to 2**31-1, a colour type and bit depth the PNG specification allows together (PNG_DEPTHS),
+    compression 0, filter 0 and interlace 0 or 1. IHDR, PLTE and IEND appear once at most, IDAT chunks are
+    consecutive, a palette image has a PLTE before IDAT that fits its bit depth, and a gray image has none. The image
+    data must inflate completely to exactly the scanlines the image needs (each Adam7 pass for an interlaced one), and
+    every scanline's filter type must be 0 to 4."""
+    with open(path, "rb") as fh:
+        data = fh.read()
+    if data[:8] != PNG_SIGNATURE:
+        return None, "no PNG signature"
+    pos, chunks, idat = 8, [], b""
+    while True:
+        if pos + 12 > len(data):
+            return None, f"truncated at byte {pos}: no IEND"
+        n = int.from_bytes(data[pos:pos + 4], "big")
+        kind, body = data[pos + 4:pos + 8], data[pos + 8:pos + 8 + n]
+        if pos + 12 + n > len(data):
+            return None, f"chunk {kind!r} at byte {pos} runs past the end of the file"
+        if zlib.crc32(kind + body) != int.from_bytes(data[pos + 8 + n:pos + 12 + n], "big"):
+            return None, f"chunk {kind!r} at byte {pos} has a bad CRC"
+        chunks.append(kind)
+        if kind == b"IDAT":
+            idat += body
+        pos += 12 + n
+        if kind == b"IEND":
+            break
+    if pos != len(data):
+        return None, f"{len(data) - pos} bytes after IEND"
+    if chunks[0] != b"IHDR":
+        return None, "IHDR is not the first chunk"
+    if int.from_bytes(data[8:12], "big") != 13:
+        return None, "IHDR is not 13 bytes long"
+    body = data[16:29]
+    w, h = int.from_bytes(body[0:4], "big"), int.from_bytes(body[4:8], "big")
+    depth, ctype, compression, filtering, interlace = body[8], body[9], body[10], body[11], body[12]
+    if not 0 < w < 2 ** 31 or not 0 < h < 2 ** 31:
+        return None, f"IHDR size {w}x{h} is out of range"
+    if depth not in PNG_DEPTHS.get(ctype, ()):
+        return None, f"IHDR colour type {ctype} with bit depth {depth} is not allowed"
+    if compression != 0 or filtering != 0 or interlace not in (0, 1):
+        return None, f"IHDR compression {compression}, filter {filtering} or interlace {interlace} is not allowed"
+    if chunks.count(b"IHDR") != 1 or chunks.count(b"IEND") != 1 or chunks.count(b"PLTE") > 1:
+        return None, "IHDR, IEND or PLTE appears more than once"
+    if b"IDAT" not in chunks:
+        return None, "no IDAT chunk"
+    first, last = chunks.index(b"IDAT"), len(chunks) - 1 - chunks[::-1].index(b"IDAT")
+    if any(c != b"IDAT" for c in chunks[first:last + 1]):
+        return None, "IDAT chunks are not consecutive"
+    if ctype == 3 and b"PLTE" not in chunks[:first]:
+        return None, "a palette image has no PLTE before its IDAT"
+    if ctype in (0, 4) and b"PLTE" in chunks:
+        return None, f"colour type {ctype} may not have a PLTE"
+    if b"PLTE" in chunks:
+        plte = plte_len(data)
+        if plte % 3 or not 3 <= plte <= 768 or (ctype == 3 and plte // 3 > 2 ** depth):
+            return None, f"PLTE of {plte} bytes does not fit colour type {ctype} at bit depth {depth}"
+    d = zlib.decompressobj()
+    try:
+        raw = d.decompress(idat) + d.flush()
+    except zlib.error as e:
+        return None, f"image data does not inflate: {e}"
+    if not d.eof:
+        return None, "image data is cut short"
+    # The scanlines: one pass for a plain image, the seven Adam7 passes for an interlaced one. Each row is a filter
+    # type byte (0 to 4) and the row's pixels.
+    passes = [(0, 0, 1, 1)] if interlace == 0 else ADAM7
+    pos = 0
+    for xs, ys, dx, dy in passes:
+        pw, ph = max(0, (w - xs + dx - 1) // dx), max(0, (h - ys + dy - 1) // dy)
+        if not pw or not ph:
+            continue
+        row = 1 + (pw * PNG_CHANNELS[ctype] * depth + 7) // 8
+        for y in range(ph):
+            if pos + row > len(raw):
+                return None, f"image data is {len(raw)} bytes, too short for a {w}x{h} image"
+            if raw[pos] > 4:
+                return None, f"a row has filter type {raw[pos]}, above 4"
+            pos += row
+    if pos != len(raw):
+        return None, f"image data is {len(raw)} bytes, not the {pos} a {w}x{h} image needs"
+    return (w, h), None
+
+
+def plte_len(data):
+    """The length of the PLTE chunk of a PNG whose chunks were already walked."""
+    pos = 8
+    while data[pos + 4:pos + 8] != b"PLTE":
+        pos += 12 + int.from_bytes(data[pos:pos + 4], "big")
+    return int.from_bytes(data[pos:pos + 4], "big")
+
+
+SHOT_ROOT = os.path.join(ROOT, SCREENSHOT_DIR.rstrip("/"))
+for p, pg in pages.items():
+    for a in pg.shots:
+        src = a.get("src") or ""
+        if is_external(src):
+            continue
+        f = os.path.normpath(os.path.join(os.path.dirname(p), unquote(urlsplit(src).path)))
+        if os.path.dirname(f) != SHOT_ROOT and not f.startswith(SHOT_ROOT + os.sep):
+            continue
+        if not os.path.isfile(f):
+            continue   # the missing file is reported above
+        if not (a.get("alt") or "").strip():
+            err(f"{pg.path}: screenshot {src} has empty alt text; say what the screenshot shows")
+        size, why = read_png(f)
+        if size is None:
+            err(f"{pg.path}: screenshot {src} is not a valid PNG: {why}")
+            continue
+        if os.path.getsize(f) > SCREENSHOT_MAX:
+            err(f"{pg.path}: screenshot {src} is {os.path.getsize(f)} bytes, over {SCREENSHOT_MAX}; optimize it")
+        if (a.get("width"), a.get("height")) != (str(size[0]), str(size[1])):
+            err(f"{pg.path}: screenshot {src} is {size[0]}x{size[1]}, but the <img> says "
+                f"{a.get('width')}x{a.get('height')}")
 
 for p in walk(".css"):
     with open(p, encoding="utf-8") as fh:

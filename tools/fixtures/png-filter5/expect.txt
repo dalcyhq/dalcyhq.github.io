@@ -1,0 +1,1 @@
+index.html: screenshot media/ui/shot.png is not a valid PNG: a row has filter type 5, above 4

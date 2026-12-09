@@ -1,0 +1,1 @@
+index.html: screenshot media/ui/shot.png is 8x8, but the <img> says 16x8

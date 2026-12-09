@@ -1,0 +1,1 @@
+index.html: screenshot media/ui/shot.png is not a valid PNG: image data is 0 bytes, too short for a 8x8 image

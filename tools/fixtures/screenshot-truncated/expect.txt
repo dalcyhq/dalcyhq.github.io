@@ -1,0 +1,1 @@
+index.html: screenshot media/ui/shot.png is not a valid PNG: chunk b'IHDR' at byte 8 runs past the end of the file

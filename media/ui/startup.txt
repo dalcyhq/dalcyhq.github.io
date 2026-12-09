@@ -1,0 +1,5 @@
+$ dalcy-ui --no-open trip
+dalcy-ui: warning: neither claude nor codex is on PATH; the agent drawer will need one of them
+dalcy-ui: missing: dalcy is not on PATH; install it with: go install github.com/dalcyhq/dalcy/cmd/dalcy@latest
+dalcy-ui: cannot start until the programs above are installed
+exit 1
