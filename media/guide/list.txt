@@ -1,0 +1,4 @@
+workflow	the editing loop: look, check, preview, render, verify
+project	the project file: an example, then every field, effect, transition kind and op
+checks	every check verify runs, then how to compare the sheet with the request
+commands	every command with its flags

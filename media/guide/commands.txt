@@ -1,0 +1,7 @@
+dalcy guide --list
+dalcy guide workflow
+dalcy guide commands
+dalcy guide project
+dalcy guide checks
+dalcy guide nosuch
+dalcy guide

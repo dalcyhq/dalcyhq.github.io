@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide for agents | dalcy</title>
+<meta name="description" content="dalcy guide prints the instructions an agent follows to edit video with dalcy, from the installed program, so they match its version.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="name" href="index.html"><img class="logo" src="logo/dalcy-logo-256.png" alt="" width="37" height="44">dalcy</a>
+  <nav aria-label="Site">
+    <a href="agents.html">With an agent</a>
+    <a href="features.html">Features</a>
+    <a href="index.html#start">Try it</a>
+    <a href="credits.html">Credits</a>
+  </nav>
+</header>
+<main id="main">
+  <h1>Guide for agents</h1>
+  <p class="lead">dalcy guide prints the instructions an agent follows to edit video with dalcy. They come from the
+  installed program, so they match its version.</p>
+
+  <p class="prose">To start an agent on a project, run <code>dalcy guide</code> and give the agent its output, or tell
+  the agent to run it. It needs no project file and no footage. The <a href="agents.html">agent page</a> shows a real run.</p>
+
+  <h2>The topics</h2>
+  <p class="prose">The guide has four topics. <code>--list</code> prints their names, each with one line:</p>
+  <pre><code>dalcy guide --list</code></pre>
+  <pre><code>workflow	the editing loop: look, check, preview, render, verify
+project	the project file: an example, then every field, effect, transition kind and op
+checks	every check verify runs, then how to compare the sheet with the request
+commands	every command with its flags</code></pre>
+  <p class="prose"><code>dalcy guide</code> with no topic prints all four, one after the other. A topic name prints
+  only that topic, and several names print each in the order given.</p>
+  <ul class="prose">
+    <li><code>workflow</code> is the editing loop. It is shown below.</li>
+    <li><code>project</code> is the project file: a short example project, then every field, effect, transition kind
+    and op. The topic says the lists are printed from the loader&rsquo;s own tables.</li>
+    <li><code>checks</code> lists every check that <code>verify</code> runs with the status a problem gives it, then
+    says how to compare the contact sheet with the request.</li>
+    <li><code>commands</code> lists every command with its flags and exit codes.</li>
+  </ul>
+
+  <h2>The workflow topic</h2>
+  <p class="prose">This is the start of what <code>dalcy guide workflow</code> printed. It ends with a short session of
+  command lines, which this page leaves out.</p>
+  <pre><code>dalcy guide workflow</code></pre>
+  <pre><code># workflow
+
+You edit video by writing a project file, `edit.dalcy.yaml`, and running dalcy on it. The `commands` topic lists every
+command with its flags and exit codes. The `project` topic lists every field.
+
+## Steps
+
+1. Look at the raw files first: `dalcy probe`, `dalcy sheet`, `dalcy scenes`, `dalcy silence` and `dalcy transcribe`.
+2. Start the project with `dalcy init`, or write `edit.dalcy.yaml` yourself. Give every clip an id.
+3. Run `dalcy check`. Fix every diagnostic.
+4. Look at one spot before you render everything: `dalcy still`, a draft or range of `dalcy render`, or `dalcy sheet`.
+5. Run `dalcy render`.
+6. After every full render, read `&lt;out&gt;.verify.json` and open `&lt;out&gt;.sheet.png`, where &lt;out&gt; stands for the project's output
+   file without its extension. Report or fix every `warn` check. If a verify
+   check fails, do not deliver that render: fix the cause and render again.
+7. Compare each still on the sheet with the shot you were asked for. Passing checks do not show that the right shot is
+   on screen.
+
+To change a project that exists, use `dalcy edit plan`, look at the candidate with the same commands, then use
+`dalcy edit apply`.
+
+Other commands: `dalcy graph`, `dalcy scope`, `dalcy measure`, `dalcy verify`, `dalcy captions`, `dalcy captions import`
+and `dalcy export`.</code></pre>
+  <p class="prose">Two of its steps are the ones the <a href="agents.html">agent page</a> relies on. After every full
+  render the agent reads <code>&lt;out&gt;.verify.json</code> and opens <code>&lt;out&gt;.sheet.png</code>
+  (<a href="checks.html">Checks</a>). It must not deliver a render whose verify check failed.</p>
+
+  <h2>An unknown topic</h2>
+  <p class="prose">A name that is not a topic is refused. dalcy printed the topics that exist and exited with code 1:</p>
+  <pre><code>dalcy guide nosuch</code></pre>
+  <pre><code>dalcy: unknown topic "nosuch"; use workflow, project, checks, commands</code></pre>
+
+  <h2>What to know</h2>
+  <ul class="prose">
+    <li>The text comes from the program you run, not from a file beside it. A newer dalcy prints newer instructions.
+    This page shows the output of the dalcy that made it.</li>
+    <li>The guide tells the agent what to do. It does not judge the edit: a render can pass every check and still
+    show the wrong shot, and the workflow says to compare each still on the sheet with the shot asked for.</li>
+    <li>Exit code 0 means the topics printed. Exit code 1 means a name was not a topic.</li>
+  </ul>
+  <nav class="pager" aria-label="Feature pages"><a href="footage-understanding.html">&larr; Footage understanding</a><a href="features.html">All features</a><a href="color-and-titles.html">Color and titles &rarr;</a></nav>
+  <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>
+</main>
+<footer class="site">
+  <nav aria-label="Footer">
+    <a href="features.html">Features</a>
+    <a href="agents.html">With an agent</a>
+    <a href="credits.html">Credits</a>
+    <a href="credits.html#license">License</a>
+    <a href="https://github.com/dalcyhq">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>
