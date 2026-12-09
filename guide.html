@@ -52,8 +52,8 @@ commands	every command with its flags</code></pre>
   </ul>
 
   <h2>The workflow topic</h2>
-  <p class="prose">This is the start of what <code>dalcy guide workflow</code> printed. It ends with a short session of
-  command lines, which this page leaves out.</p>
+  <p class="prose">This is the start of what <code>dalcy guide workflow</code> printed. After it comes a short session of
+  command lines, which this page leaves out, and a section on the files <code>--report</code> writes, shown below.</p>
   <pre><code>dalcy guide workflow</code></pre>
   <pre><code># workflow
 
@@ -66,9 +66,10 @@ command with its flags and exit codes. The `project` topic lists every field.
 2. Start the project with `dalcy init`, or write `edit.dalcy.yaml` yourself. Give every clip an id.
 3. Run `dalcy check`. Fix every diagnostic.
 4. Look at one spot before you render everything: `dalcy still`, a draft or range of `dalcy render`, or `dalcy sheet`.
-5. Run `dalcy render`.
-6. After every full render, read `&lt;out&gt;.verify.json` and open `&lt;out&gt;.sheet.png`, where &lt;out&gt; stands for the project's output
-   file without its extension. Report or fix every `warn` check. If a verify
+5. Run `dalcy render` with `--report`.
+6. After every render made with `--report`, read `&lt;out&gt;.verify.json` and open `&lt;out&gt;.sheet.png`, where &lt;out&gt; stands for
+   the project's output file without its extension. If you rendered without `--report`, render again with it, because
+   files left by an earlier render do not describe the new output. Report or fix every `warn` check. If a verify
    check fails, do not deliver that render: fix the cause and render again.
 7. Compare each still on the sheet with the shot you were asked for. Passing checks do not show that the right shot is
    on screen.
@@ -78,9 +79,21 @@ To change a project that exists, use `dalcy edit plan`, look at the candidate wi
 
 Other commands: `dalcy graph`, `dalcy scope`, `dalcy measure`, `dalcy verify`, `dalcy captions`, `dalcy captions import`
 and `dalcy export`.</code></pre>
-  <p class="prose">Two of its steps are the ones the <a href="agents.html">agent page</a> relies on. After every full
-  render the agent reads <code>&lt;out&gt;.verify.json</code> and opens <code>&lt;out&gt;.sheet.png</code>
-  (<a href="checks.html">Checks</a>). It must not deliver a render whose verify check failed.</p>
+  <p class="prose">Two of its steps are the ones the <a href="agents.html">agent page</a> relies on. After every
+  render made with <code>--report</code> the agent reads <code>&lt;out&gt;.verify.json</code> and opens
+  <code>&lt;out&gt;.sheet.png</code> (<a href="checks.html">Checks</a>). It must not deliver a render whose verify check
+  failed.</p>
+  <p class="prose">The last section of the topic lists the files that <code>--report</code> writes:</p>
+  <pre><code>## Report files
+
+`dalcy render` writes only its output file unless you pass `--report`. With `--report` it also writes these files, where &lt;out&gt; stands for the project's output file without its extension:
+
+- `&lt;out&gt;.verify.json`: the verify report.
+- `&lt;out&gt;.sheet.png`: the contact sheet of the rendered file.
+- `.dalcy/render.sh`: the ffmpeg command that repeats the render.
+
+A render without `--report` leaves these files from an earlier render as they were, so they may not match the new output. A render with `--range` or `--draft` takes no `--report`.</code></pre>
+  <p class="prose">The <a href="checks.html#report">checks page</a> shows a render with and without <code>--report</code>.</p>
 
   <h2>A section of the project topic</h2>
   <p class="prose">The <code>project</code> topic is long. This is its section on title styling, cut out of what

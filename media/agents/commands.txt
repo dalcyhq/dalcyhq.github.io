@@ -3,4 +3,4 @@ dalcy check
 dalcy still --at 1s --json
 dalcy still --at 3.75s --json
 dalcy sheet --json
-dalcy render --json
+dalcy render --report --json

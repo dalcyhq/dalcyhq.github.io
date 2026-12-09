@@ -1,0 +1,4 @@
+0 dalcy probe media/ship.mp4 media/celia.mp4 media/thom.mp4
+0 dalcy check
+0 dalcy render --report --json
+0 dalcy graph

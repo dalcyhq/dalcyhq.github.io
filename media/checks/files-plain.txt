@@ -1,0 +1,12 @@
+.:
+.dalcy
+edit.dalcy.yaml
+media
+out.mp4
+
+.dalcy:
+ffmpeg.log
+graph.txt
+measure.frames.txt
+measure.log
+probe

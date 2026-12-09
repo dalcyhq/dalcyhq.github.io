@@ -23,6 +23,8 @@ resources. Open `index.html` from a file or serve the repository root.
 - Every feature page (one with the pager) shows at least one dalcy command in a `<pre>` that a build logged; the
   checker enforces it.
 - Every clip and still is made by dalcy from the footage listed in `credits.html`.
+- Prose must not say a render "writes only the output file" (it also writes working files in `.dalcy`; only the report
+  files are opt-in), nor call a rerun "the commands this page's media ran". The checker fails both.
 
 ## Rules for pages
 

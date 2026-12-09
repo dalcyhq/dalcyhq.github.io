@@ -1,0 +1,6 @@
+0 dalcy probe media/ship.mp4 media/celia.mp4 media/thom.mp4 media/music.mp3
+0 dalcy check
+0 dalcy still --at 1s --json
+0 dalcy still --at 3.75s --json
+0 dalcy sheet --json
+0 dalcy render --report --json

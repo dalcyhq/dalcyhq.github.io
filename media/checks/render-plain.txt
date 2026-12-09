@@ -1,0 +1,9 @@
+out.mp4: 216 frames in 3.5s
+.dalcy/graph.txt
+pass video_length: picture is 9.000s; the timeline is 9.000s
+pass audio_length: sound is 9.000s; the timeline's mix is 9.000s
+pass frame_count: 216 frames; the timeline has 216
+pass format: file is 960x400 24 fps h264, aac 48000 Hz; output says 960x400 24 fps h264, aac 48000 Hz
+pass black: no black picture of 0.5s or more under a clip
+pass silence: no silence where a source has sound
+pass cuts: a cut is seen at every visible change of media

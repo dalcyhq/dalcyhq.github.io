@@ -39,9 +39,10 @@
     project file and renders again.</li>
   </ol>
   <p class="prose">dalcy never opens a window. Everything the agent knows about the picture comes from files dalcy
-  writes: stills, contact sheets and a <code>verify.json</code> with a pass or fail for each check, and any warnings. The
-  workflow in <a href="guide.html"><code>dalcy guide</code></a> says that after every full render the agent must read that file and open the
-  sheet, because passing checks do not show that the right shot is on screen.</p>
+  writes: stills, contact sheets and, for a render made with <code>--report</code>, a <code>verify.json</code> with a pass or
+  fail for each check, and any warnings. The workflow in <a href="guide.html"><code>dalcy guide</code></a> says that
+  after every render made with <code>--report</code> the agent must read that file and open the sheet, because passing
+  checks do not show that the right shot is on screen. A render without <code>--report</code> writes neither file.</p>
 
   <h2>One real run</h2>
   <p class="prose">This run used three shots and a music track.
@@ -142,19 +143,19 @@ tracks:
   </figure>
 
   <h3>The commands</h3>
-  <p class="prose">These are the commands this page's media ran on the agent's project file. <code>check</code> printed:</p>
+  <p class="prose">These commands are a repeat, made with the current dalcy, of what the agent ran on its project file. The pictures and clip above come from the earlier build, not from this repeat. <code>check</code> printed:</p>
   <pre><code>edit.dalcy.yaml: ok: 5 clips, 240 frames (10s) at 1920x800, 24 fps</code></pre>
   <pre><code>dalcy probe media/ship.mp4 media/celia.mp4 media/thom.mp4 media/music.mp3
 dalcy check
 dalcy still --at 1s --json
 dalcy still --at 3.75s --json
 dalcy sheet --json
-dalcy render --json</code></pre>
+dalcy render --report --json</code></pre>
   <p class="prose">The agent ran the same operations with different <code>--json</code> flags on <code>check</code>,
   <code>still</code> and <code>sheet</code>. It also ran <code>init</code>, one contact sheet per shot and a third still,
-  at 6.5 s, in its own work folder. The build repeated only the operations this page needed. It made the pictures above
-  again from the agent&rsquo;s project file, and all seven checks in <code>out.verify.json</code> passed on that
-  second render too.</p>
+  at 6.5 s, in its own work folder. The build repeated only the operations this page needed. The repeat rendered
+  the agent&rsquo;s project file again with <code>--report</code>, and all seven checks in <code>out.verify.json</code>
+  passed on it too. Its clip and pictures were not published here, so the media above are still the earlier ones.</p>
 
   <h2>What to know</h2>
   <ul class="prose">

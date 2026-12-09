@@ -17,7 +17,7 @@ done
 grep -q 'picture hashes identical: yes' "$OUT/identity.txt" && grep -q 'sound identical: yes' "$OUT/identity.txt" \
   || { echo "lossless comparison differs" >&2; exit 1; }
 # The page's own render: the project as written, in 3 parts.
-run render --chunks 3 --jobs 2 --json > render.json
+run render --chunks 3 --jobs 2 --report --json > render.json
 run verify --json out.mp4 > verify.json
 jq -r '.checks[] | "\(.status)  \(.name): \(.detail // .message)"' verify.json > "$OUT/verify.txt"
 [ "$(jq '.checks | length' verify.json)" = 7 ] && [ "$(jq '[.checks[] | select(.status == "pass")] | length' verify.json)" = 7 ] \
