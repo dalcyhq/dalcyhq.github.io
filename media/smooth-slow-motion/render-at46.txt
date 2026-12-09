@@ -1,4 +1,4 @@
-./at46.mp4: 92 frames in 1.5s
+./at46.mp4: 92 frames in 1.4s
 ./.dalcy/graph.txt
 pass video_length: picture is 3.833s; the timeline is 3.833s
 pass audio_length: sound is 3.833s; the timeline's mix is 3.833s

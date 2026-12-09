@@ -34,7 +34,7 @@
 </header>
 <main id="main">
   <h1>Smooth slow motion</h1>
-  <p class="lead">Add <code>smooth: true</code> to a slowed clip and dalcy fills the frames a plain slow motion would repeat with frames an interpolator makes from the two source frames around them. The guide lists twelve conditions the clip is refused under, and this page runs them.</p>
+  <p class="lead">Add <code>smooth: true</code> to a slowed clip and dalcy fills the frames a plain slow motion would repeat with frames an interpolator makes from the two source frames around them. The guide lists twelve conditions the clip is refused under, and this page runs ten of them.</p>
 
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Slowed by dalcy, then compared and differenced with ffmpeg.</p>
@@ -168,7 +168,7 @@ bad-seek.dalcy.yaml:22:17: error: tracks[0].clips[0].smooth: smooth does not wor
   <p class="prose">The guide says <code>smooth</code> decodes every frame of the file to compare its picture, which is why the file may have at most 3600 frames. The source is <code>src/scan.mp4</code>, a 154.2-second 64x48 ffmpeg test video at 24 fps. The clip plays 1 second of it at <code>speed: 0.5</code>, so the clip itself is short (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-scan.dalcy.yaml">exit code 1</span>):</p>
   <pre><code>dalcy check -p bad-scan.dalcy.yaml</code></pre>
   <pre><code>bad-scan.dalcy.yaml:21:17: error: tracks[0].clips[0].smooth: smooth needs a video file of at most 3600 frames, to scan its picture for a change of size; src has about 3701; cut the file shorter first</code></pre>
-  <p class="prose">The limit is on the whole file, not on the clip. This page ran no file of exactly 3600 frames.</p>
+  <p class="prose">The limit is on the whole file, not on the clip. The message says <code>about 3701</code>: the build did not decode this file frame by frame, so the page has no exact count for it. This check comes before dalcy scans the pictures of the file, and it is a separate step. This page ran no file of exactly 3600 frames.</p>
 
   <h3 id="fitted">The 32-pixel minimum on each side: <em>fitted size</em></h3>
   <p class="prose">The guide measures the size after the picture is fitted to the output size, so it can be smaller than the output. The first project plays <code>walk.mp4</code>, 640x266, into an output of <code>size: 64x48</code>. The fit gives 64x26: the width is over 32 and the height is not (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-fit.dalcy.yaml">exit code 1</span>).</p>
@@ -240,7 +240,7 @@ plain clip 1s to 3s across the change, speed 1: output frames (48 wanted)   26</
 dalcy render -p plainspan.dalcy.yaml</code></pre>
   <pre><code>render 54%
 ./plainspan.mp4: error: picture is 1.083s; the timeline is 2.000s
-./plainspan.mp4: error: sound is 2.917s; the timeline's mix is 2.000s
+./plainspan.mp4: error: sound is 2.896s; the timeline's mix is 2.000s
 ./plainspan.mp4: error: 26 frames; the timeline has 48</code></pre>
   <p class="prose">The render of a plain clip across a change of size gave 26 of 48 frames in this run. That is one clip and one member. It agrees with the guide&rsquo;s statement that a plain clip behaves the same way, and it is why a smooth clip across such a change is refused instead of rendered.</p>
 

@@ -31,15 +31,25 @@ num() { [[ $1 =~ ^-?[0-9]+(\.[0-9]+)?$ ]] || { echo "not a number: '$1'" >&2; re
 # framecount file: the number of frames of the first video stream, counted by decoding them
 framecount() {
   local v
-  v=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$1")
+  v=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$1") \
+    || { echo "ffprobe failed on $1" >&2; return 1; }
   [[ $v =~ ^[0-9]+$ ]] || { echo "no frame count for $1: '$v'" >&2; return 1; }
   printf '%s' "$v"
 }
+# want_frames file n: stops the build unless the file has n frames. Call it as a statement of its own.
+want_frames() {
+  local v
+  v=$(framecount "$1") || return 1
+  [ "$v" -eq "$2" ] || { echo "$1 has $v frames, want $2" >&2; return 1; }
+}
 # md5s file first-frame last-frame: one md5 per decoded picture, in order, by its number in the file
 md5s() {
-  local v
-  v=$(ffmpeg -v error -i "$1" -map 0:v -vf "select=between(n\,$2\,$3)" -fps_mode passthrough -f framemd5 - | awk -F, '!/^#/{gsub(/ /,"",$NF); print $NF}')
+  local v h
+  # Bash clears set -e inside a command substitution, so the status is tested here; pipefail passes ffmpeg's status on.
+  v=$(ffmpeg -v error -i "$1" -map 0:v -vf "select=between(n\,$2\,$3)" -fps_mode passthrough -f framemd5 - \
+    | awk -F, '!/^#/{gsub(/ /,"",$NF); print $NF}') || { echo "ffmpeg or awk failed on $1 $2-$3" >&2; return 1; }
   [ "$(printf '%s\n' "$v" | wc -l)" -eq $(( $3 - $2 + 1 )) ] || { echo "wrong md5 count for $1 $2-$3" >&2; return 1; }
+  for h in $v; do [[ $h =~ ^[0-9a-f]{32}$ ]] || { echo "bad md5 '$h' for $1 $2-$3" >&2; return 1; }; done
   printf '%s\n' "$v"
 }
 # frame file n out: one decoded picture as a png
@@ -67,13 +77,15 @@ ffmpeg -hide_banner -loglevel error -y -i media/thom.mp4 -ss 1 -t 1 -an -vf scal
 ffmpeg -hide_banner -loglevel error -y -i media/ship.mp4 -ss 1 -t 1 -an -vf scale=640:266,setsar=1 $ENC src/shot2.mp4
 ffmpeg -hide_banner -loglevel error -y -i src/shot1.mp4 -i src/shot2.mp4 -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0" $ENC src/cut.mp4
 for f in src/walk.mp4 src/cut.mp4; do [ -s "$f" ] || { echo "no $f" >&2; exit 1; }; done
-[ "$(framecount src/walk.mp4)" -eq 96 ] && [ "$(framecount src/cut.mp4)" -eq 48 ]
+want_frames src/walk.mp4 96
+want_frames src/cut.mp4 48
 
 # --- slow motion with and without smooth ---------------------------------------------------------------------------------
 # One second of walk.mp4 (source frames 24 to 47) at speed 0.25: 96 output frames, 4 for each source frame.
 proj plain.dalcy.yaml src/walk.mp4 1s 2s $'        speed: 0.25\n' 640x266 ""
 proj smooth.dalcy.yaml src/walk.mp4 1s 2s $'        speed: 0.25\n' 640x266 "$SM"
-grep -q 'smooth: true' smooth.dalcy.yaml && ! grep -q 'smooth' plain.dalcy.yaml
+grep -q 'smooth: true' smooth.dalcy.yaml
+if grep -q 'smooth' plain.dalcy.yaml; then echo "plain.dalcy.yaml mentions smooth" >&2; exit 1; fi
 cp plain.dalcy.yaml smooth.dalcy.yaml "$OUT/"
 ok check-plain.txt check -p plain.dalcy.yaml
 ok check-smooth.txt check -p smooth.dalcy.yaml
@@ -84,9 +96,12 @@ cp .dalcy/graph.txt graph-smooth.txt
 grep -q minterpolate graph-smooth.txt
 tidy graph-smooth.txt
 sed 's/;$//' graph-smooth.txt | head -1 > "$OUT/graph-smooth.txt"
-[ "$(framecount plain.mp4)" -eq 96 ] && [ "$(framecount smooth.mp4)" -eq 96 ]
+want_frames plain.mp4 96
+want_frames smooth.mp4 96
 # distinct pictures among the first 12 output frames, by md5 of the decoded picture (the outputs are lossless h264)
-dp=$(md5s plain.mp4 0 11 | sort -u | wc -l); ds=$(md5s smooth.mp4 0 11 | sort -u | wc -l)
+md5s plain.mp4 0 11 > plain.md5
+md5s smooth.mp4 0 11 > smooth.md5
+dp=$(sort -u plain.md5 | wc -l); ds=$(sort -u smooth.md5 | wc -l)
 num "$dp"; num "$ds"
 {
   printf 'output frames 0 to 11, distinct pictures (md5 of the decoded picture)\n'
@@ -107,7 +122,7 @@ done
 # the smooth picture, then the plain one, one above the other
 ffmpeg -hide_banner -loglevel error -y -i smooth-row.png -i plain-row.png -filter_complex "[0:v][1:v]vstack,scale=960:-2" -q:v 3 "$OUT/compare.jpg"
 [ -s "$OUT/compare.jpg" ]
-cp smooth-2.png "$OUT/smooth-2.png.tmp" && ffmpeg -hide_banner -loglevel error -y -i smooth-2.png -q:v 2 "$OUT/smooth-2.jpg" && rm "$OUT/smooth-2.png.tmp"
+ffmpeg -hide_banner -loglevel error -y -i smooth-2.png -q:v 2 "$OUT/smooth-2.jpg"
 [ -s "$OUT/smooth-2.jpg" ]
 # the picture of the features card, 960x400
 ffmpeg -hide_banner -loglevel error -y -i smooth-2.png -vf scale=960:400 -q:v 3 "$OUT/card.jpg"
@@ -127,7 +142,8 @@ G=$(head -1 graph-cut.txt | sed 's/;$//' | sed 's/scd=fdiff:scd_threshold=10/scd
 [ "$(printf '%s' "$G" | grep -c 'scd=none')" -eq 1 ]
 printf '%s\n' "$G" > "$OUT/graph-cut-scd-none.txt"
 ffmpeg -hide_banner -loglevel error -y -i src/cut.mp4 -filter_complex "$G" -map '[v0_0]' -c:v libx264 -crf 0 -preset ultrafast cut-none.mp4
-[ "$(framecount cut.mp4)" -eq 48 ] && [ "$(framecount cut-none.mp4)" -eq 48 ]
+want_frames cut.mp4 48
+want_frames cut-none.mp4 48
 md5s cut.mp4 22 24 > cut-on.md5; md5s cut-none.mp4 22 24 > cut-off.md5
 same() { [ "$(sed -n "$2p" "$1")" = "$(sed -n "$3p" "$1")" ] && echo yes || echo no; }
 {
@@ -185,7 +201,7 @@ proj fit30.dalcy.yaml src/square.mp4 0s 1s $'        speed: 0.5\n' 30x30 "$SM"
 cp fit32.dalcy.yaml fit30.dalcy.yaml "$OUT/"
 ok check-fit32.txt check -p fit32.dalcy.yaml
 ok render-fit32.txt render -p fit32.dalcy.yaml
-[ "$(framecount fit32.mp4)" -eq 48 ]
+want_frames fit32.mp4 48
 refuse refuse-fit30.txt 1 check -p fit30.dalcy.yaml
 grep -q 'fits to 30x30' refuse-fit30.txt
 
@@ -206,7 +222,7 @@ chg() {
   seg "src/$name-b.mp4" 2 "$5" "$6"
   printf "file '%s'\nfile '%s'\n" "$WORK/src/$name-a.mp4" "$WORK/src/$name-b.mp4" > "src/$name.txt"
   ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i "src/$name.txt" -c copy "src/chg-$name.mp4"
-  [ "$(framecount "src/chg-$name.mp4")" -eq 96 ]
+  want_frames "src/chg-$name.mp4" 96
   ffprobe -v error -select_streams v:0 -show_frames -of json "src/chg-$name.mp4" > "chg-$name.json"
   local a b
   a=$(jq -r ".frames[47] | $expr" "chg-$name.json"); b=$(jq -r ".frames[48] | $expr" "chg-$name.json")
@@ -251,7 +267,8 @@ refuse refuse-at47.txt 1 check -p at47.dalcy.yaml
 refuse refuse-from48.txt 1 check -p from48.dalcy.yaml
 ok check-end24.txt check -p end24.dalcy.yaml
 ok render-end24.txt render -p end24.dalcy.yaml
-grep -q 'from frame 48' refuse-at47.txt && grep -q 'from frame 48' refuse-from48.txt
+grep -q 'from frame 48' refuse-at47.txt
+grep -q 'from frame 48' refuse-from48.txt
 a46=$(framecount at46.mp4); a24=$(framecount end24.mp4)
 w46=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 at46.mp4)
 num "$a46"; num "$a24"
@@ -272,4 +289,3 @@ ps=$(framecount plainspan.mp4); num "$ps"
 } > boundary.txt
 cp boundary.txt "$OUT/"
 cat boundary.txt
-
