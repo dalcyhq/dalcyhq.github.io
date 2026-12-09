@@ -8,6 +8,8 @@ resources. Open `index.html` from a file or serve the repository root.
   line in its `expect.txt` must appear in the checker output. CI (`.github/workflows/ci.yml`) runs both on every PR;
   the aggregate job `test` is the one check to require.
 - Pages live in the top-level directory only.
+- The guide (`guide.html`) is not a feature: it has no card on `features.html`, no pager and no place in the pager order.
+  `features.html` and `index.html` link it in a "For agents" line. The checker fails a grid card with no picture or one that links the guide.
 - `logo/` holds the dalcy logo: the owner's original, a 256 px web copy (cropped to the oval, stray
   specks removed), a 32 px favicon and a 180 px apple-touch icon. Every page links both icons from its head and shows
   `logo/dalcy-logo-256.png` in its header; the checker requires both.

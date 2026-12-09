@@ -19,6 +19,7 @@ holds the logo: one <img> (LOGO_SRC, an alt attribute (empty is right, since the
 The icon links count only inside <head>.
 That header image and the images listed in NO_CREDIT_IMAGES (the owner's own artwork, which has no CC license to cite;
 srcset candidates are not exempt on their own) are the only <img> elements that need no credit.
+Every <li> in a <ul class="grid"> (a feature card) holds an <img> and no link to GUIDE_PAGE.
 Every page has exactly one parsed <footer> element (a commented-out one is not an element), and it has exactly the form
 in FOOTER_LINKS: class "site" and no other attribute, holding one <nav aria-label="Footer"> of those links in that order.
 In the text of every <pre> and <code> element (tags stripped, spaces collapsed), every line that starts with "dalcy " must be a line of some media/*/commands.txt, which
@@ -134,6 +135,8 @@ class Page(HTMLParser):
         self.in_head = False     # inside <head>
         self.header_imgs = []    # every <img> in the header: (attributes of the name link it is in or None, attributes)
         self.icons = []          # every <link> whose rel has "icon" in it: (rel tokens, href, inside <head>)
+        self.in_grid = False     # inside <ul class="grid">
+        self.cards = []          # every <li> of a grid: [has a picture, hrefs inside it]
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -165,6 +168,15 @@ class Page(HTMLParser):
             self.code_depth += 1
         if tag in ("pre", "code"):
             self.code_stack.append([tag, ""])
+        if tag == "ul" and "grid" in (a.get("class") or "").split():
+            self.in_grid = True
+        if self.in_grid and tag == "li":
+            self.cards.append([False, []])
+        if self.in_grid and self.cards:
+            if tag == "img":
+                self.cards[-1][0] = True
+            if tag == "a" and a.get("href"):
+                self.cards[-1][1].append(a["href"])
         if tag in ("figure", "li"):
             self.stack.append([False])
         if self.credit_tag:
@@ -228,6 +240,8 @@ class Page(HTMLParser):
         if tag == "span" and self.exit_span is not None:
             self.exit_spans.append(tuple(self.exit_span))
             self.exit_span = None
+        if tag == "ul":
+            self.in_grid = False
         if tag == "head":
             self.in_head = False
         if tag == "header":
@@ -410,6 +424,17 @@ for p, pg in pages.items():
     if not any(k == "nav" and os.path.normpath(os.path.join(os.path.dirname(p), unquote(urlsplit(u).path))) == os.path.join(ROOT, GUIDE_PAGE)
                for k, u in pg.refs if not is_external(u.strip()) and urlsplit(u).path):
         err(f"{pg.path}: no link to {GUIDE_PAGE}")
+
+# A features grid holds feature cards: each has a picture like its siblings, and none is the guide, which is not a feature.
+for p, pg in pages.items():
+    for has_pic, hrefs in pg.cards:
+        links_guide = [h for h in hrefs if urlsplit(h.strip()).path and not is_external(h.strip())
+                       and os.path.normpath(os.path.join(os.path.dirname(p), unquote(urlsplit(h.strip()).path)))
+                       == os.path.join(ROOT, GUIDE_PAGE)]
+        if links_guide:
+            err(f"{pg.path}: a card in a grid links {GUIDE_PAGE}; the guide is not a feature, link it in the text")
+        if not has_pic:
+            err(f"{pg.path}: a card in a grid has no <img>; every card has a picture like its siblings")
 
 home = pages.get(os.path.join(ROOT, "index.html"))
 if home is None:
