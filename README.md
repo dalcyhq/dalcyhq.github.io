@@ -4,7 +4,9 @@ Static site for [dalcy](https://github.com/dalcyhq/dalcy). Plain HTML and one st
 resources. Open `index.html` from a file or serve the repository root.
 
 - `python3 -I tools/check.py` checks titles, headings, local links and anchors, external resources, credits, captions and file sizes.
-  `tools/test-check.sh` runs it on `tools/fixtures/`, where every case but `ok` must fail.
+  `tools/test-check.sh` runs it on `tools/fixtures/`. Cases named `ok*` must pass. Every other case must fail, and the
+  line in its `expect.txt` must appear in the checker output. CI (`.github/workflows/ci.yml`) runs both on every PR;
+  the aggregate job `test` is the one check to require.
 - Pages live in the top-level directory only.
 - `logo/` holds the dalcy logo: the owner's original, a 256 px web copy (cropped to the oval, stray
   specks removed), a 32 px favicon and a 180 px apple-touch icon. Every page links both icons from its head and shows

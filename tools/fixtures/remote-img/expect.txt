@@ -1,0 +1,1 @@
+external resource https://example.org/a.png

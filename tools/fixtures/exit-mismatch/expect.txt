@@ -1,0 +1,1 @@
+index.html: 'dalcy render --json' says exit 0, but the build logged ['1']

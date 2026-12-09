@@ -1,0 +1,1 @@
+index.html: the exit span for 'dalcy render --json' must read 'exit code 1', not 'it failed'
