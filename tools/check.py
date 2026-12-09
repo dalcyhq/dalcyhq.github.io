@@ -14,7 +14,7 @@ For every .html file under the repository (outside .git, .worktrees, .tmp, tools
   - every <video> and <img> inside <main> or a card sits in a <figure> or <li> whose credit element
     (class "credit") comes before the media and holds a link to a creativecommons.org license.
 Every top-level page other than index.html must be linked from index.html.
-Every line that starts with "dalcy " in a <pre> must be a line of some media/*/commands.txt, which
+In the text of every <pre> and <code> element (tags stripped, spaces collapsed), every line that starts with "dalcy " must be a line of some media/*/commands.txt, which
 media-src/*/make.sh writes through tools/render-media.sh, so that no shown command is typed by hand.
 On a page whose language is English, Han, Hiragana and Katakana characters (text, alt, title, label)
 must sit in an element with a lang attribute that is not English (ja, zh-Hans, ...).
@@ -82,7 +82,7 @@ class Page(HTMLParser):
         self.video = None      # open <video>: [src, has_track]
         self.videos = []
         self.code_depth = 0    # open <pre>/<code> elements
-        self.pre_depth = 0     # open <pre> elements
+        self.code_stack = []   # open <pre>/<code> elements: [tag, text so far]
         self.langs = []        # (tag, language) of open elements; language is inherited
         self.page_lang = ""
 
@@ -99,8 +99,8 @@ class Page(HTMLParser):
             self.langs.append((tag, lang))
         if tag in ("pre", "code"):
             self.code_depth += 1
-        if tag == "pre":
-            self.pre_depth += 1
+        if tag in ("pre", "code"):
+            self.code_stack.append([tag, ""])
         if tag in ("figure", "li"):
             self.stack.append([False])
         if self.credit_tag:
@@ -158,8 +158,15 @@ class Page(HTMLParser):
             self.langs.pop()
         if tag in ("pre", "code") and self.code_depth:
             self.code_depth -= 1
-        if tag == "pre" and self.pre_depth:
-            self.pre_depth -= 1
+        if tag in ("pre", "code") and self.code_stack and self.code_stack[-1][0] == tag:
+            kind, text = self.code_stack.pop()
+            if not self.code_stack:   # the outermost pre or code element: its whole text, tags stripped
+                for line in text.split("\n"):
+                    line = " ".join(line.split())
+                    # A <pre> line must be a logged line. An inline <code> may also be the start of one, such as `dalcy scope`.
+                    if line.startswith("dalcy ") and line not in BUILT and not (
+                            kind == "code" and any(b == line or b.startswith(line + " ") for b in BUILT)):
+                        err(f"{self.path}: command not in any media/*/commands.txt, so no build ran it: {line[:60]!r}")
         if self.credit_tag and tag == self.credit_tag:
             self.credit_depth -= 1
             if self.credit_depth == 0:
@@ -173,10 +180,8 @@ class Page(HTMLParser):
             self.in_title = False
 
     def handle_data(self, data):
-        if self.pre_depth:
-            for line in data.split("\n"):
-                if line.startswith("dalcy ") and line.strip() not in BUILT:
-                    err(f"{self.path}: command not in any media/*/commands.txt, so no build ran it: {line.strip()[:60]!r}")
+        for item in self.code_stack:
+            item[1] += data
         lang = self.langs[-1][1] if self.langs else self.page_lang
         if self.page_lang.startswith("en") and not is_cjk_lang(lang) and CJK.search(data):
             err(f"{self.path}: Japanese or Chinese text not tagged with its language; tag it with the right language (ja, zh-Hans, ...): {data.strip()[:30]!r}")

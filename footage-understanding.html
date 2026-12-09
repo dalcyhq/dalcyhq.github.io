@@ -51,7 +51,7 @@ dalcy scenes --json media/interview.mp4</code></pre>
   size: 33
   margin: 30</code></pre>
 
-  <h2>Captions: <code>dalcy captions</code></h2>
+  <h2>Captions: <code>captions</code></h2>
   <p class="prose"><code>captions</code> writes an SRT file from the transcripts of the media on the timeline. It moves each word to
   program time through the clip's position and the project's cuts, so a word inside a cut is dropped. A line breaks at a pause of
   0.6 s, at 42 characters, or at 5 s. The start of the file:</p>
@@ -70,7 +70,7 @@ dad influenced me as well. - That's
 4
 00:00:05,670 --&gt; 00:00:07,190
 amazing. I love that.</code></pre>
-  <p class="prose">This SRT is the one in dalcy's <code>examples/interview/</code>, which <code>dalcy captions</code> wrote. The site build did not
+  <p class="prose">This SRT is the one in dalcy's <code>examples/interview/</code>, which the <code>captions</code> command wrote. The site build did not
   run the transcription again.</p>
   <figure>
     <p class="credit">Interview: &ldquo;Interview on extreme weather with physical geographer Hannah Cloke&rdquo;, &copy; The Royal Society, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> (<a href="https://commons.wikimedia.org/wiki/File:Interview_on_extreme_weather_with_physical_geographer_Hannah_Cloke_%E2%80%93_The_Royal_Society.webm">source</a>), shortened and re-encoded; cut and captioned with dalcy.</p>
@@ -79,7 +79,7 @@ amazing. I love that.</code></pre>
   </figure>
 
   <h2>The commands</h2>
-  <p class="prose">The commands that make the transcript and the SRT are <code>dalcy transcribe --model ggml-base.en.bin media/interview.mp4</code> and <code>dalcy captions --model ggml-base.en.bin</code>. The site build did not run them.</p>
+  <p class="prose">The transcript and the SRT come from <code>transcribe</code> and then <code>captions</code>, each with <code>--model ggml-base.en.bin</code>. The site build did not run them.</p>
 
   <h2>What to know</h2>
   <ul class="prose">
