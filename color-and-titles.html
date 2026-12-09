@@ -80,7 +80,7 @@ tracks:
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
     <div class="pair-grid">
       <div><img src="media/color-and-titles/ship-plain.png" width="960" height="400" alt="The lying man and the armed figure behind him, with the title, cool and dark"><p>Without the effect, 1 s.</p></div>
-      <div><img src="media/color-and-titles/ship-graded.png" width="960" height="400" alt="The same frame with the title, paler sky and softer colors"><p>With <code>contrast: 1.15, saturation: 0.8, temperature: 8500</code>, 1 s.</p></div>
+      <div><img src="media/color-and-titles/ship-graded.png" width="960" height="400" alt="The same frame with the title, a darker sky and deeper shadows"><p>With <code>contrast: 1.15, saturation: 0.8, temperature: 8500</code>, 1 s. The sky is darker and the shadows are deeper.</p></div>
     </div>
   </figure>
   <figure class="pair">
@@ -94,7 +94,7 @@ tracks:
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
     <div class="pair-grid">
       <div><img src="media/color-and-titles/thom-plain.png" width="960" height="400" alt="Thom walking across a bridge"><p>Without the effect, 7 s.</p></div>
-      <div><img src="media/color-and-titles/thom-graded.png" width="960" height="400" alt="The same frame with slightly darker midtones"><p>With a gentle S-shaped <code>curves</code> master, 7 s. The change is small.</p></div>
+      <div><img src="media/color-and-titles/thom-graded.png" width="960" height="400" alt="The same frame with a little more contrast"><p>With a gentle S-shaped <code>curves</code> master, 7 s. The lighter midtones get brighter and the darker values get darker. The change is small.</p></div>
     </div>
   </figure>
 
@@ -106,7 +106,10 @@ tracks:
   </figure>
 
   <h2>The commands</h2>
-  <pre><code>dalcy check\ndalcy render\ndalcy still --at 1s\ndalcy scope --at 7s</code></pre>
+  <pre><code>dalcy check
+dalcy render
+dalcy still --at 1s
+dalcy scope --at 7s</code></pre>
   <p class="prose"><code>check</code> printed:</p>
   <pre><code>edit.dalcy.yaml: ok: 4 clips, 216 frames (9s) at 960x400, 24 fps</code></pre>
 

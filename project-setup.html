@@ -88,7 +88,11 @@ tracks:
   {"op": "range.cut", "from": "84f", "to": "99f"},
   {"op": "range.cut", "from": "0f", "to": "12f"}
 ]</code></pre>
-  <pre><code>REV=$(dalcy check --json | jq -r .revision)\ndalcy edit plan --base "$REV" --ops ops.json --json\ndalcy edit apply --plan PLAN</code></pre>
+  <pre><code># save the list above as ops.json, then:
+REV=$(dalcy check --json | jq -r .revision)
+dalcy edit plan --base "$REV" --ops ops.json --json
+# the report names the plan; here it is f710d472d200c470
+dalcy edit apply --plan f710d472d200c470 --json</code></pre>
   <p class="prose">The plan reports both revisions and each step:</p>
   <pre><code>{
   "plan": "f710d472d200c470",
@@ -157,7 +161,7 @@ ops:
   <ul class="prose">
     <li><code>init</code> places video files in name order, unless the files are named on the command line, in the order given.</li>
     <li>An image file is listed under <code>media</code> and not placed on a track.</li>
-    <li><code>edit apply</code> fails with <code>stale_base</code> when the project changed after the plan was made.</li>
+    <li><code>edit apply</code> reports <code>already_applied</code> when the project already equals the candidate, so a repeat is safe. It fails with <code>stale_base</code> when the project's revision matches neither the plan's base nor its candidate.</li>
     <li>A wrong step fails the plan with its index and leaves no plan behind.</li>
   </ul>
   <nav class="pager" aria-label="Feature pages"><a href="color-and-titles.html">&larr; Color and titles</a><a href="index.html#features">All features</a><span></span></nav>
