@@ -1,0 +1,1 @@
+edit.dalcy.yaml: ok: 1 clips, 1692 frames (70.5s) at 960x540, 24 fps
