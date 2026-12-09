@@ -46,9 +46,9 @@
   <p class="prose">A video track above the first takes a <code>blend</code> field. Without it, or with <code>normal</code>, the track is laid over the picture as before
   (<a href="tracks.html">Tracks</a>). <code>dalcy guide project</code> lists the modes for an agent (<a href="guide.html">Guide for agents</a>). The guide says
   the track&rsquo;s picture is mixed with everything below it in RGB, and that the track&rsquo;s alpha says how much shows, so <code>opacity</code>, fades and gaps
-  work as they do for a normal track. The project below keeps one shot on the first track and puts one orange and blue picture on each of five upper tracks,
-  one track for each mode, so that each mode meets the same frame.</p>
-  <pre><code>dalcy: 1
+  work as they do for a normal track. The project below keeps one shot on the first track and puts one orange and blue picture on each of five upper tracks:
+  four modes, with <code>multiply</code> on two tracks at two opacities, so that each meets the same frame.</p>
+  <pre><code>version: 1
 
 output:
   file: out.mp4
@@ -102,7 +102,7 @@ tracks:
           - opacity: 0.5</code></pre>
 
   <h2>The same frame under each mode</h2>
-  <p class="prose">The stills are the first second of each two-second section. The first has no upper clip. Where a track has a gap, the picture below shows as it does for a normal track. The picture that is blended in comes first, beside the shot with nothing over it.</p>
+  <p class="prose">Each still is one second into its two-second section. The first has no upper clip. Where a track has a gap, the picture below shows as it does for a normal track. The picture that is blended in comes first, beside the shot with nothing over it.</p>
   <figure class="pair">
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy. The orange and blue picture was made with ffmpeg.</p>
     <div class="pair-grid">
@@ -115,7 +115,7 @@ tracks:
     <div class="pair-grid">
       <div><img src="media/blend-modes/multiply.png" width="960" height="400" alt="The same frame, darker, with an orange tint at the left and a deep blue at the right where the woman&#39;s head is nearly black" loading="lazy"><p><code>blend: multiply</code>, at 3 s. The frame is darker, orange at the left and blue at the right.</p></div>
       <div><img src="media/blend-modes/screen.png" width="960" height="400" alt="The same frame, paler, with an orange haze over the trees at the left and a blue haze over the woman&#39;s head at the right" loading="lazy"><p><code>blend: screen</code>, at 5 s. The frame is lighter, with an orange haze at the left and a blue haze at the right.</p></div>
-      <div><img src="media/blend-modes/overlay.png" width="960" height="400" alt="The same frame with warm orange tones at the left and cool blue tones at the right, the man&#39;s face still in its own tone" loading="lazy"><p><code>blend: overlay</code>, at 7 s. The orange and blue are stronger in the dark and light parts, and the man&rsquo;s face keeps its own tone.</p></div>
+      <div><img src="media/blend-modes/overlay.png" width="960" height="400" alt="The same frame with orange tones at the left and blue tones at the right; the man&#39;s face is warmer and redder than in the unblended frame" loading="lazy"><p><code>blend: overlay</code>, at 7 s. The orange and blue are stronger in the dark and light parts, and the man&rsquo;s face takes a warmer, redder cast than in the first still.</p></div>
       <div><img src="media/blend-modes/difference.png" width="960" height="400" alt="The same frame in false colors: the man&#39;s face is green, his hair pale pink, the trees red and blue, and the woman&#39;s head bright blue" loading="lazy"><p><code>blend: difference</code>, at 9 s. The colors are false: the face is green and the hair is pale.</p></div>
       <div><img src="media/blend-modes/half.png" width="960" height="400" alt="The same frame close to the unblended one, with a faint blue cast at the right and a slight warmth at the left" loading="lazy"><p><code>blend: multiply</code> with <code>opacity: 0.5</code> on the clip, at 11 s. The multiply is weaker than at 3 s.</p></div>
     </div>
@@ -130,13 +130,16 @@ tracks:
 
   <h2>Limits</h2>
   <p class="prose">A copy of the project with the unknown mode <code>colorize</code> on the <code>multiply</code> track gives one error, and a copy with
-  <code>blend: screen</code> on the first track gives another. <code>check</code> refused both, and each ended with
+  <code>blend: screen</code> on the first track gives another. A copy with <code>blend: normal</code> on the first track gives none. <code>check</code> refused the first two, and they ended with
   <span class="exit" data-exit="1" data-cmd="dalcy check -p bad-mode.dalcy.yaml">exit code 1</span> and
   <span class="exit" data-exit="1" data-cmd="dalcy check -p bad-first.dalcy.yaml">exit code 1</span>:</p>
   <pre><code>dalcy check -p bad-mode.dalcy.yaml</code></pre>
   <pre><code>bad-mode.dalcy.yaml:25:12: error: tracks[1].blend: blend "colorize" is not supported; use normal, add, multiply, screen, overlay, softlight, hardlight, difference, exclusion, darken, lighten, dodge, burn, linearlight, vividlight, subtract, divide</code></pre>
   <pre><code>dalcy check -p bad-first.dalcy.yaml</code></pre>
   <pre><code>bad-first.dalcy.yaml:16:12: error: tracks[0].blend: blend mixes a track with the picture below it; the first track has none, so put the clip on an upper track</code></pre>
+  <p class="prose">With <code>blend: normal</code> on the first track, <code>check</code> printed:</p>
+  <pre><code>dalcy check -p normal-first.dalcy.yaml</code></pre>
+  <pre><code>normal-first.dalcy.yaml: ok: 11 clips, 288 frames (12s) at 960x400, 24 fps</code></pre>
 
   <h2>Check that the mode shows</h2>
   <p class="prose"><code>verify</code> has a <code>blend</code> check. It runs only for a track with <code>blend</code>. The guide says it warns when a clip&rsquo;s middle shown frame
@@ -178,7 +181,7 @@ dalcy still --at 11s --json</code></pre>
 
   <h2>What to know</h2>
   <ul class="prose">
-    <li><code>blend</code> is for video tracks above the first. On the first track <code>check</code> refuses it, as shown above.</li>
+    <li><code>blend</code> is for video tracks above the first. On the first track <code>check</code> refuses any mode other than <code>normal</code>, as shown above; <code>normal</code> there passes.</li>
     <li>It is set on the track, so one track has one mode. A second mode needs a second track.</li>
     <li><code>opacity</code>, fades and gaps work as they do for a normal track, because the track&rsquo;s alpha says how much of the mix shows.</li>
     <li>The formulas are FFmpeg&rsquo;s <code>blend</code> modes, not another editor&rsquo;s, so a mode can look different from the same name elsewhere.</li>

@@ -10,5 +10,6 @@
 0 dalcy render -p weak.dalcy.yaml --json
 0 dalcy verify -p weak.dalcy.yaml --json weak.mp4
 1 dalcy check -p bad-mode.dalcy.yaml
+0 dalcy check -p normal-first.dalcy.yaml
 1 dalcy check -p bad-first.dalcy.yaml
 0 dalcy export otio -o out.otio

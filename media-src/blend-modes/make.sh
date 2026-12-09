@@ -28,7 +28,7 @@ sed -e 's/opacity: 0.5/opacity: 0.001/' -e 's/file: out.mp4/file: weak.mp4/' \
 run render -p weak.dalcy.yaml --json > render-weak.json
 run verify -p weak.dalcy.yaml --json weak.mp4 > verify-weak.json
 jq -r '.checks[] | select(.name == "blend") | "\(.status)  \(.name): \(.message)"' verify-weak.json > "$OUT/blend-weak.txt"
-# Refusals: an unknown mode, a blend on the first track, a blend on an audio track.
+# Refusals: an unknown mode and a mode other than normal on the first track. An explicit normal on the first track passes.
 sed -e '0,/blend: multiply/s//blend: colorize/' edit.dalcy.yaml > bad-mode.dalcy.yaml
 awk 'BEGIN{n=0} /^  - name: main/ {print; getline; print; print "    blend: screen"; next} {print}' \
     edit.dalcy.yaml > bad-first.dalcy.yaml
@@ -36,6 +36,9 @@ status=0
 run check -p bad-mode.dalcy.yaml > bad-mode-check.txt 2>&1 || status=$?
 [ "$status" -eq 1 ] || { echo "check of bad-mode.dalcy.yaml exited $status, want 1" >&2; exit 1; }
 cp bad-mode-check.txt "$OUT/bad-mode-check.txt"
+sed -e '0,/    blend: screen/s//    blend: normal/' bad-first.dalcy.yaml > normal-first.dalcy.yaml
+run check -p normal-first.dalcy.yaml > normal-first-check.txt
+cp normal-first-check.txt "$OUT/normal-first-check.txt"
 status=0
 run check -p bad-first.dalcy.yaml > bad-first-check.txt 2>&1 || status=$?
 [ "$status" -eq 1 ] || { echo "check of bad-first.dalcy.yaml exited $status, want 1" >&2; exit 1; }
