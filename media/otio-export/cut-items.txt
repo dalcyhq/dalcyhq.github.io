@@ -1,0 +1,6 @@
+Video  main        Clip.1  ship   12  72
+Video  main        Clip.1  celia  24  72
+Video  main        Clip.1  thom   48  72
+Audio  main sound  Clip.1  ship   12  72
+Audio  main sound  Clip.1  celia  24  72
+Audio  main sound  Clip.1  thom   48  72
