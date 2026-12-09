@@ -67,7 +67,7 @@ startat() { # file stream: the stream's start time in seconds
 }
 keys() { # file: the times of the picture packets that are keyframes, in seconds, on one line
   local v
-  v=$(ffprobe -v error -select_streams v -show_entries packet=pts_time,flags -of csv=p=0 "$1" | awk -F, '$2 ~ /K/{printf "%s%d", s, $1; s=" "}')
+  v=$(ffprobe -v error -select_streams v -show_entries packet=pts_time,flags -of csv=p=0 "$1" | awk -F, '$2 ~ /K/{ if ($1 !~ /^[0-9]+(\.[0-9]+)?$/) { print "bad keyframe time: " $0 > "/dev/stderr"; exit 2 } printf "%s%g", s, $1; s=" " }') || { echo "ffprobe or awk failed on $1" >&2; return 1; }
   [ -n "$v" ] || { echo "no keyframes in $1" >&2; return 1; }
   printf '%s' "$v"
 }
