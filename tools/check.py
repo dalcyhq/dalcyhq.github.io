@@ -40,8 +40,14 @@ EAC_PAGE (editing-as-code.html) exists and its lead text holds EAC_TERM. In its 
 and says agent (AGENT_WORD). Every such lead rule reads lead_text(): the visible text and links inside <main>. Visible
 leaves out any element with a hidden attribute, aria-hidden="true", or a style of display:none or visibility:hidden, and
 everything inside it, so text in <head>, the site header, the footer or a hidden element does not count. index.html names ffmpeg as the renderer (RENDERER), and has no <h2> titled like a discussion section
-(DISCUSSION_H2: "Why ...", "How ..."); the discussion lives on EAC_PAGE. No page says a BANNED phrase ("AI-powered",
+(DISCUSSION_H2: "Why ...", "How ..."); the discussion lives on EAC_PAGE. In lead_text(), index.html has exactly one visible element of class "tagline", its text is TAGLINE, and its <title> and
+<meta name="description"> both start with TAGLINE. No page says a BANNED phrase ("AI-powered",
 "FFmpeg wrapper") in its text or in a <meta> content attribute. A page whose text holds "Editing as Code" may not say "coined" or "invented" (TERM_ORIGIN).
+Every page's <head> has exactly one <meta name="description"> and exactly one of each social-preview tag in OG_TAGS,
+and no other og: or twitter: tag. og:title and twitter:title equal the <title>; og:description and twitter:description
+equal the description; og:url is SITE_URL plus the page (SITE_URL alone for index.html); og:image and twitter:image are
+OG_IMAGE, whose file must exist unless its path is in FILES_NOT_YET_ADDED (and must not be listed there once it exists).
+tools/og-tags.py writes the tags.
 Files over 2 MB fail.
 """
 import os
@@ -86,8 +92,9 @@ def is_hidden(attrs):
 
 
 def lead_text(pg):
-    """The text a visitor reads in a page's main content, and its links: visible text and hrefs inside <main>."""
-    return " ".join(pg.main_text.split()), pg.main_hrefs
+    """What a visitor sees in a page's main content: its visible text, its visible links, and the visible text of each
+    visible element of class "tagline", all inside <main>."""
+    return " ".join(pg.main_text.split()), pg.main_hrefs, [" ".join(t.split()) for t in pg.taglines]
 
 
 def is_cjk_lang(lang):
@@ -125,7 +132,7 @@ for _d, _dirs, _files in os.walk(os.path.join(ROOT, "media")):
                     EXITS.setdefault(_cmd, set()).add(_st)
 
 
-FOOTER_LINKS = [("features.html", "Features"), ("agents.html", "With an agent"),
+FOOTER_LINKS = [("features.html", "Features"), ("agents.html", "Agentic editing"),
                 ("guide.html", "Guide for agents"), ("credits.html", "Credits"), ("credits.html#license", "License"), ("https://github.com/dalcyhq", "GitHub")]
 FOOTER_CLASS = "site"
 GUIDE_PAGE = "guide.html"
@@ -138,6 +145,28 @@ NO_CREDIT_IMAGES = {"media/home/agentic-workflow-1200.png"}
 HOME_HREF = "index.html"
 EAC_TERM = "Editing as Code (EaC)"
 EAC_PAGE = "editing-as-code.html"
+TAGLINE = "Agentic Video Editing. Editing as Code."
+SITE_URL = "https://dalcyhq.github.io/"
+OG_IMAGE_PATH = "media/og.png"
+OG_IMAGE = SITE_URL + OG_IMAGE_PATH
+# Files a page points at that the owner has not added yet. The checker allows them to be missing, and fails once one
+# exists while still listed here. Remove the entry when the owner adds the file.
+FILES_NOT_YET_ADDED = {
+    OG_IMAGE_PATH: "the social-preview image; the owner makes it",
+}
+# The social-preview tags: (attribute, key) -> the value, from the page's title, description and path.
+OG_TAGS = {
+    ("property", "og:type"): lambda t, d, u: "website",
+    ("property", "og:site_name"): lambda t, d, u: "dalcy",
+    ("property", "og:url"): lambda t, d, u: u,
+    ("property", "og:title"): lambda t, d, u: t,
+    ("property", "og:description"): lambda t, d, u: d,
+    ("property", "og:image"): lambda t, d, u: OG_IMAGE,
+    ("name", "twitter:card"): lambda t, d, u: "summary_large_image",
+    ("name", "twitter:title"): lambda t, d, u: t,
+    ("name", "twitter:description"): lambda t, d, u: d,
+    ("name", "twitter:image"): lambda t, d, u: OG_IMAGE,
+}
 RENDERER = re.compile(r"\brenders? (it |the edit )?with ffmpeg\b", re.I)
 AGENT_WORD = re.compile(r"\bagents?\b", re.I)
 DISCUSSION_H2 = re.compile(r"^\s*(why|how)\b", re.I)
@@ -190,6 +219,11 @@ class Page(HTMLParser):
         self.main_hrefs = []     # every visible <a href> inside <main>; read it through lead_text()
         self.main_text = ""      # all visible text inside <main>; read it through lead_text()
         self.meta_text = []      # the content attribute of every <meta>
+        self.description = None  # the content of <meta name="description">
+        self.descriptions = 0    # <meta name="description"> elements inside <head>
+        self.social = []         # every og: or twitter: <meta>: (attribute, key, content, inside <head>)
+        self.taglines = []       # the visible text of every visible element of class "tagline" in <main>; read it through lead_text()
+        self.tagline = None      # the open one: [tag, depth]
         self.h2s = []            # the text of every <h2>
         self.in_h2 = False
 
@@ -204,11 +238,28 @@ class Page(HTMLParser):
             self.in_head = True
         if tag == "meta" and a.get("content"):
             self.meta_text.append(a["content"])
+        if tag == "meta" and (a.get("name") or "").lower() == "description":
+            # A description outside <head> still replaces the value the preview tags are compared with; only the
+            # count in <head> is checked. Left as is by review decision (PR 54): tools/og-tags.py writes one
+            # description in <head>, and the preview checks get tightened when the owner adds media/og.png.
+            self.description = a.get("content") or ""
+            self.descriptions += self.in_head
+        if tag == "meta":
+            for attr in ("property", "name"):
+                key = (a.get(attr) or "").strip()
+                if key.lower().startswith(("og:", "twitter:")):
+                    self.social.append((attr, key, a.get("content"), self.in_head))
         hidden = bool(self.hidden and self.hidden[-1][1]) or is_hidden(a)
         if tag not in VOID:
             self.hidden.append((tag, hidden))
         if tag == "main":
             self.main_depth += 1
+        if self.tagline is not None and tag == self.tagline[0]:
+            self.tagline[1] += 1
+        elif self.tagline is None and tag not in VOID and self.main_depth and not hidden \
+                and "tagline" in (a.get("class") or "").split():
+            self.tagline = [tag, 1]
+            self.taglines.append("")
         if tag == "a" and self.main_depth and not hidden and a.get("href"):
             self.main_hrefs.append(a["href"])
         if tag == "h2":
@@ -319,6 +370,10 @@ class Page(HTMLParser):
             self.in_h2 = False
         if tag not in VOID and self.hidden and self.hidden[-1][0] == tag:
             self.hidden.pop()
+        if self.tagline is not None and tag == self.tagline[0]:
+            self.tagline[1] -= 1
+            if self.tagline[1] == 0:
+                self.tagline = None
         if tag == "main" and self.main_depth:
             self.main_depth -= 1
         if tag == "header":
@@ -381,6 +436,8 @@ class Page(HTMLParser):
             self.h2s[-1] += data
         if self.main_depth and not (self.hidden and self.hidden[-1][1]):
             self.main_text += data
+            if self.tagline is not None:
+                self.taglines[-1] += data
         self.text += data
 
 
@@ -557,13 +614,20 @@ else:
     # The home page shows results: it says an agent drives dalcy, says plainly that ffmpeg does the rendering, and
     # links the page that holds the discussion instead of carrying it.
     home_text = " ".join(home.text.split())
-    lead, lead_hrefs = lead_text(home)
+    lead, lead_hrefs, taglines = lead_text(home)
     if not AGENT_WORD.search(lead):
         err("index.html: does not say agent; the home page leads with editing by an agent")
     if not RENDERER.search(home_text):
         err("index.html: does not name ffmpeg as the renderer (for example 'renders it with ffmpeg')")
     if not any(urlsplit(h.strip()).path == EAC_PAGE for h in lead_hrefs if not is_external(h.strip())):
         err(f"index.html: does not link {EAC_PAGE} from the visible text of its <main>; the home page links the discussion")
+    # The home page carries the owner's tagline, and its <title> and description start with it.
+    if taglines != [TAGLINE]:
+        err(f"index.html: the tagline element must read {TAGLINE!r} and appear once, found {taglines!r}")
+    if not " ".join(home.title.split()).startswith(TAGLINE):
+        err(f"index.html: the <title> does not start with the tagline {TAGLINE!r}")
+    if not " ".join((home.description or "").split()).startswith(TAGLINE):
+        err(f"index.html: the meta description does not start with the tagline {TAGLINE!r}")
     for h in home.h2s:
         if DISCUSSION_H2.search(h):
             err(f"index.html: has the heading {' '.join(h.split())!r}; a discussion section belongs on {EAC_PAGE}")
@@ -584,6 +648,40 @@ for p, pg in pages.items():
     m = TERM_ORIGIN.search(text) if "Editing as Code" in text else None
     if m:
         err(f"{pg.path}: says {m.group(0)!r} on a page about Editing as Code; do not claim the term")
+
+# Social previews: the full tag set on every page, with values that match the page.
+for p, pg in pages.items():
+    if pg.descriptions != 1:
+        err(f"{pg.path}: {pg.descriptions} <meta name=\"description\"> in <head>, want 1")
+    title = " ".join(pg.title.split())
+    desc = " ".join((pg.description or "").split())
+    url = SITE_URL if os.path.basename(p) == "index.html" else SITE_URL + os.path.basename(p)
+    seen = {}
+    for attr, key, content, in_head in pg.social:
+        if (attr, key) not in OG_TAGS:
+            err(f"{pg.path}: <meta {attr}=\"{key}\"> is not a social-preview tag the site uses (OG_TAGS in tools/check.py)")
+            continue
+        if not in_head:
+            err(f"{pg.path}: <meta {attr}=\"{key}\"> is outside <head>")
+        seen[(attr, key)] = seen.get((attr, key), 0) + 1
+        want = OG_TAGS[(attr, key)](title, desc, url)
+        if " ".join((content or "").split()) != want:
+            err(f"{pg.path}: <meta {attr}=\"{key}\"> is {content!r}, want {want!r}")
+    for (attr, key), n in sorted(seen.items()):
+        if n > 1:
+            err(f"{pg.path}: <meta {attr}=\"{key}\"> appears {n} times, want 1")
+    for attr, key in OG_TAGS:
+        if (attr, key) not in seen:
+            err(f"{pg.path}: no <meta {attr}=\"{key}\">; run tools/og-tags.py")
+# Only the file's presence is checked, not that it is a readable PNG. Left as is by review decision (PR 54): the image
+# is not in the repo yet. When the owner adds media/og.png, tighten this: check the PNG signature, and give the ok*
+# fixtures a small PNG.
+og_file = os.path.join(ROOT, OG_IMAGE_PATH)
+if not os.path.isfile(og_file) and OG_IMAGE_PATH not in FILES_NOT_YET_ADDED:
+    err(f"{OG_IMAGE_PATH}: the pages point og:image at it, and the file is missing")
+for rel in sorted(FILES_NOT_YET_ADDED):
+    if os.path.isfile(os.path.join(ROOT, rel)):
+        err(f"{rel}: the file exists now; remove it from FILES_NOT_YET_ADDED in tools/check.py")
 
 for p in walk(".css"):
     with open(p, encoding="utf-8") as fh:

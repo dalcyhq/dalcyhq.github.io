@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Work with an agent | dalcy</title>
-<meta name="description" content="dalcy is made to be driven by an agent: you give it dalcy and your footage, say in plain words what you want to see, and it edits until the render matches.">
+<title>Agentic video editing | dalcy</title>
+<meta name="description" content="Agentic video editing with dalcy: you give an agent dalcy and your footage, say in plain words what you want to see, and the agent edits until the render matches.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dalcy">
+<meta property="og:url" content="https://dalcyhq.github.io/agents.html">
+<meta property="og:title" content="Agentic video editing | dalcy">
+<meta property="og:description" content="Agentic video editing with dalcy: you give an agent dalcy and your footage, say in plain words what you want to see, and the agent edits until the render matches.">
+<meta property="og:image" content="https://dalcyhq.github.io/media/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agentic video editing | dalcy">
+<meta name="twitter:description" content="Agentic video editing with dalcy: you give an agent dalcy and your footage, say in plain words what you want to see, and the agent edits until the render matches.">
+<meta name="twitter:image" content="https://dalcyhq.github.io/media/og.png">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
 <link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
@@ -14,7 +24,7 @@
 <header class="site">
   <a class="name" href="index.html"><img class="logo" src="logo/dalcy-logo-256.png" alt="" width="37" height="44">dalcy</a>
   <nav aria-label="Site">
-    <a href="agents.html">With an agent</a>
+    <a href="agents.html">Agentic editing</a>
     <a href="guide.html">Guide</a>
     <a href="editing-as-code.html">Editing as code</a>
     <a href="features.html">Features</a>
@@ -23,11 +33,12 @@
   </nav>
 </header>
 <main id="main">
-  <h1>Work with an agent</h1>
-  <p class="lead">You give the agent dalcy and your footage, tell it in plain words what you want to see, and it edits
-  until the render matches. This page explains each step and follows one real run.</p>
-  <p class="prose">dalcy follows <a href="editing-as-code.html">Editing as Code (EaC)</a>: the edit is a YAML file, not a
-  conversation. With EaC the agent's work ends in that file. Rendering it again needs no agent: the site build
+  <h1>Agentic video editing</h1>
+  <p class="lead">In agentic video editing the agent does the editing. You give the agent dalcy and your footage,
+  tell it in plain words what you want to see, and it edits until the render matches. This page explains each step
+  and follows one real run with Claude Code.</p>
+  <p class="prose">The agent edits by writing code. dalcy follows <a href="editing-as-code.html">Editing as Code
+  (EaC)</a>: the edit is a YAML file, not a conversation. With EaC the agent's work ends in that file. Rendering it again needs no agent: the site build
   renders the file from the run below with dalcy alone.</p>
 
   <h2>The workflow</h2>
@@ -180,7 +191,7 @@ dalcy render --report --json</code></pre>
 <footer class="site">
   <nav aria-label="Footer">
     <a href="features.html">Features</a>
-    <a href="agents.html">With an agent</a>
+    <a href="agents.html">Agentic editing</a>
     <a href="guide.html">Guide for agents</a>
     <a href="credits.html">Credits</a>
     <a href="credits.html#license">License</a>
