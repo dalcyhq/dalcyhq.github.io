@@ -1,4 +1,4 @@
-set -eu
+set -euo pipefail
 cd "$WORK"
 run check | tee check.txt
 run render --json > render.json
@@ -18,8 +18,13 @@ still all 4.5s
 sed -e 's/width: 4, color: black/width: 60, color: black/' \
     -e 's/shadow: {x: 4, y: 4, color: "#000000C0"}/shadow: {x: 0, y: 0}/' \
     -e 's/position: bottom-center/position: center-bottom/' edit.dalcy.yaml > bad.dalcy.yaml
-run check -p bad.dalcy.yaml > bad-check.txt 2>&1 || true
+# The page says exit code 1 here and 0 below; any other status stops the build.
+status=0
+run check -p bad.dalcy.yaml > bad-check.txt 2>&1 || status=$?
+[ "$status" -eq 1 ] || { echo "check of bad.dalcy.yaml exited $status, want 1" >&2; exit 1; }
 cp bad-check.txt "$OUT/bad-check.txt"
 sed -e 's/margin: 32/margin: 130/' -e 's/padding: 16/padding: 60/' edit.dalcy.yaml > crowded.dalcy.yaml
-run check -p crowded.dalcy.yaml > crowded-check.txt 2>&1 || true
+status=0
+run check -p crowded.dalcy.yaml > crowded-check.txt 2>&1 || status=$?
+[ "$status" -eq 0 ] || { echo "check of crowded.dalcy.yaml exited $status, want 0" >&2; exit 1; }
 cp crowded-check.txt "$OUT/crowded-check.txt"

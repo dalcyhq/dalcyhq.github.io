@@ -15,6 +15,7 @@
   <a class="name" href="index.html"><img class="logo" src="logo/dalcy-logo-256.png" alt="" width="37" height="44">dalcy</a>
   <nav aria-label="Site">
     <a href="agents.html">With an agent</a>
+    <a href="guide.html">Guide</a>
     <a href="features.html">Features</a>
     <a href="index.html#start">Try it</a>
     <a href="credits.html">Credits</a>
@@ -144,12 +145,12 @@ tracks:
     <li><code>margin</code> is 0 to 1000.</li>
     <li>The three colors take <code>#RRGGBB</code>, <code>#RRGGBBAA</code> (alpha last), <code>white</code> or <code>black</code>. The default is <code>#000000</code>.</li>
   </ul>
-  <p class="prose">A copy of the project with three values out of range, checked:</p>
+  <p class="prose">A copy of the project with three values out of range, checked. dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p bad.dalcy.yaml">exit code 1</span>:</p>
   <pre><code>dalcy check -p bad.dalcy.yaml</code></pre>
   <pre><code>bad.dalcy.yaml:34:28: error: tracks[1].clips[1].style.outline.width: outline width is in pixels, from 1 to 50
 bad.dalcy.yaml:43:19: error: tracks[1].clips[2].style.shadow: a shadow needs `x` or `y` other than 0, in pixels
 bad.dalcy.yaml:55:21: error: tracks[1].clips[3].style.position: invalid position "center-bottom"; write two words joined by `-`: top, middle, bottom, then left, center, right, such as bottom-left</code></pre>
-  <p class="prose"><code>check</code> refused all three. A copy with a margin of 130 and a box padding of 60 is accepted with a warning for each title that has them:</p>
+  <p class="prose"><code>check</code> refused all three. A copy with a margin of 130 and a box padding of 60 is accepted with a warning for each title that has them, and dalcy ended with <span class="exit" data-exit="0" data-cmd="dalcy check -p crowded.dalcy.yaml">exit code 0</span>:</p>
   <pre><code>dalcy check -p crowded.dalcy.yaml</code></pre>
   <pre><code>crowded.dalcy.yaml:45:19: warning: tracks[1].clips[2].style.margin: margin and decoration take 134 pixels from the edge; the title may be pushed off the picture
 crowded.dalcy.yaml:56:19: warning: tracks[1].clips[3].style.margin: margin and decoration take 190 pixels from the edge; the title may be pushed off the picture
@@ -181,6 +182,7 @@ dalcy still --at 4.5s --json</code></pre>
   <nav aria-label="Footer">
     <a href="features.html">Features</a>
     <a href="agents.html">With an agent</a>
+    <a href="guide.html">Guide for agents</a>
     <a href="credits.html">Credits</a>
     <a href="credits.html#license">License</a>
     <a href="https://github.com/dalcyhq">GitHub</a>
