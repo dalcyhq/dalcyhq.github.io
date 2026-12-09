@@ -25,8 +25,8 @@
   <h1>Video noise reduction</h1>
   <p class="lead">Remove grain from an opaque video clip with the <code>video_denoise</code> clip effect.</p>
 
-  <p class="prose"><code>video_denoise</code> works on the picture. The sound effect that removes hiss and hum is a different
-  effect, <code>denoise</code>, shown on the <a href="audio-finishing.html#nlm">Audio finishing</a> page. <code>dalcy guide project</code> lists the fields of both for an agent
+  <p class="prose"><code>video_denoise</code> works on the picture. Sound has its own effects: <code>denoise</code> reduces noise such as hiss (<a href="audio-finishing.html#nlm">Audio finishing</a>), and
+  <code>hum</code> notches out 50 or 60 Hz mains hum (<a href="audio-finishing.html#hum">remove mains hum</a>). <code>dalcy guide project</code> lists the fields of both for an agent
   (<a href="guide.html">Guide for agents</a>).</p>
 
   <figure>
@@ -91,8 +91,8 @@ tracks:
   </figure>
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy. The grain was added to the shot with ffmpeg.</p>
-    <img src="media/video-denoise/nlmeans-crop.png" width="800" height="480" alt="The same crop with smooth skin, soft hair, and the eyebrows and eyelids still sharp" loading="lazy">
-    <figcaption><code>method: nlmeans</code>, at 5 s. The speckle is gone from the skin, which now looks flat, and the eyebrows, the eyelids and the edge of the hair are still sharp.</figcaption>
+    <img src="media/video-denoise/nlmeans-crop.png" width="800" height="480" alt="The same crop with smoother skin and softer detail; the outlines of the eyebrows, eyelids and hair are still visible" loading="lazy">
+    <figcaption><code>method: nlmeans</code>, at 5 s. The speckle is much less visible, the skin looks smoother, and the outlines of the eyebrows, the eyelids and the hair are still visible. The 100% edge figure in the <code>noise</code> check below is that check&rsquo;s own measure.</figcaption>
   </figure>
 
   <h2>Check that it removed grain</h2>
