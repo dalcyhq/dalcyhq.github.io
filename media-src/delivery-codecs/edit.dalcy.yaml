@@ -1,0 +1,20 @@
+dalcy: 1
+
+output:
+  file: out.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26}
+  audio: {codec: aac}
+
+media:
+  celia: media/celia.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: shot
+        media: celia
+        in: 0s
+        out: 4s

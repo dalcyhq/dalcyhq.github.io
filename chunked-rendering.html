@@ -90,7 +90,8 @@ dalcy verify --json out.mp4</code></pre>
   <pre><code>pass  video_length: picture is 13.000s; the timeline is 13.000s
 pass  audio_length: sound is 13.000s; the timeline's mix is 13.000s
 pass  frame_count: 312 frames; the timeline has 312
-pass  format: file is 960x400 24 fps h264, aac 48000 Hz; output says 960x400 24 fps h264, aac 48000 Hz
+pass  format: file is 960x400 24 fps h264, aac 48000 Hz 2 ch; output says 960x400 24 fps h264, aac 48000 Hz 2 ch
+pass  container: file is "mov,mp4,m4a,3gp,3g2,mj2"; .mp4 should be "mov,mp4,m4a,3gp,3g2,mj2"
 pass  black: no black picture of 0.5s or more under a clip
 pass  silence: no silence where a source has sound
 pass  cuts: a cut is seen at every visible change of media</code></pre>
@@ -140,6 +141,7 @@ dalcy render --chunks 2 --range 0-5</code></pre>
   <ul class="prose">
     <li>A project with <code>ops</code> is refused, because the ops count frames from the start of the program and every part would have to compose all of it.</li>
     <li><code>--range</code> and <code>--draft</code> cannot be combined with <code>--chunks</code>.</li>
+    <li>A project whose <code>output.video.codec</code> is <code>av1</code> or <code>vp9</code> is refused. <code>h264</code> and <code>h265</code> can be joined (<a href="delivery-codecs.html">Delivery codecs</a>).</li>
     <li>A count below 1, a count above the frame count, a <code>--jobs</code> below 1, and a count that makes any part shorter than 2 seconds are refused.</li>
     <li>The length check of the join does not compare the time of each frame, so the join can differ from the nominal frame grid by a few ticks of a 90 kHz clock.</li>
     <li>The part names do not cover a media file whose bytes change while its size and time stay the same. Such a change leaves a stale part.</li>
@@ -155,7 +157,7 @@ dalcy render --chunks 3 --jobs 2 --report --json
 dalcy verify --json out.mp4
 dalcy render --chunks 8
 dalcy render --chunks 2 --range 0-5</code></pre>
-  <nav class="pager" aria-label="Feature pages"><a href="input-seeking.html">&larr; Input seeking</a><a href="features.html">All features</a></nav>
+  <nav class="pager" aria-label="Feature pages"><a href="input-seeking.html">&larr; Input seeking</a><a href="features.html">All features</a><a href="delivery-codecs.html">Delivery codecs &rarr;</a></nav>
   <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>
 </main>
 <footer class="site">

@@ -1,0 +1,1 @@
+opus-44100.dalcy.yaml:6:15: error: output.audio_rate: opus takes only the sample rates 48000, not 44100; change audio_rate or use aac

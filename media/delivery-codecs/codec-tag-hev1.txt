@@ -1,0 +1,1 @@
+warn  codec_tag: video tag is "hev1"; h265 in MP4 needs "hvc1" to play in QuickTime and Safari
