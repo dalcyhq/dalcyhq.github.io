@@ -1,0 +1,4 @@
+dalcy check
+dalcy render --json
+dalcy still --at 2.75s --json
+dalcy still --at 5.25s --json

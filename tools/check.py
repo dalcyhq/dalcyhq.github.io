@@ -14,6 +14,8 @@ For every .html file under the repository (outside .git, .worktrees, .tmp, tools
   - every <video> and <img> inside <main> or a card sits in a <figure> or <li> whose credit element
     (class "credit") comes before the media and holds a link to a creativecommons.org license.
 Every top-level page other than index.html must be linked from index.html.
+Every line that starts with "dalcy " in a <pre> must be a line of some media/*/commands.txt, which
+media-src/*/make.sh writes through tools/render-media.sh, so that no shown command is typed by hand.
 On a page whose language is English, Han, Hiragana and Katakana characters (text, alt, title, label)
 must sit in an element with a lang attribute that is not English (ja, zh-Hans, ...).
 A literal backslash followed by n inside <pre> or <code> fails.
@@ -57,6 +59,13 @@ def is_cjk_lang(lang):
     return lang.split("-")[0] not in ("", "en")
 
 
+BUILT = set()   # every line of every media/*/commands.txt: the dalcy commands that site builds ran
+for _d, _dirs, _files in os.walk(os.path.join(ROOT, "media")):
+    if "commands.txt" in _files:
+        with open(os.path.join(_d, "commands.txt"), encoding="utf-8") as _fh:
+            BUILT.update(l.strip() for l in _fh if l.strip())
+
+
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__(convert_charrefs=True)
@@ -73,6 +82,7 @@ class Page(HTMLParser):
         self.video = None      # open <video>: [src, has_track]
         self.videos = []
         self.code_depth = 0    # open <pre>/<code> elements
+        self.pre_depth = 0     # open <pre> elements
         self.langs = []        # (tag, language) of open elements; language is inherited
         self.page_lang = ""
 
@@ -89,6 +99,8 @@ class Page(HTMLParser):
             self.langs.append((tag, lang))
         if tag in ("pre", "code"):
             self.code_depth += 1
+        if tag == "pre":
+            self.pre_depth += 1
         if tag in ("figure", "li"):
             self.stack.append([False])
         if self.credit_tag:
@@ -146,6 +158,8 @@ class Page(HTMLParser):
             self.langs.pop()
         if tag in ("pre", "code") and self.code_depth:
             self.code_depth -= 1
+        if tag == "pre" and self.pre_depth:
+            self.pre_depth -= 1
         if self.credit_tag and tag == self.credit_tag:
             self.credit_depth -= 1
             if self.credit_depth == 0:
@@ -159,6 +173,10 @@ class Page(HTMLParser):
             self.in_title = False
 
     def handle_data(self, data):
+        if self.pre_depth:
+            for line in data.split("\n"):
+                if line.startswith("dalcy ") and line.strip() not in BUILT:
+                    err(f"{self.path}: command not in any media/*/commands.txt, so no build ran it: {line.strip()[:60]!r}")
         lang = self.langs[-1][1] if self.langs else self.page_lang
         if self.page_lang.startswith("en") and not is_cjk_lang(lang) and CJK.search(data):
             err(f"{self.path}: Japanese or Chinese text not tagged with its language; tag it with the right language (ja, zh-Hans, ...): {data.strip()[:30]!r}")

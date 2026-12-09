@@ -6,10 +6,10 @@ ffmpeg -hide_banner -loglevel error -y -i "$SRC/celia.mp4" -an -vf "scale=1056:4
 crop=960:400:x='48+9*sin(2*PI*2.3*t)+6*sin(2*PI*5.1*t+1)+3*sin(2*PI*7.3*t+2)':\
 y='20+7*sin(2*PI*3.1*t+0.5)+5*sin(2*PI*6.7*t+3)',fps=24" \
   -c:v libx264 -crf 14 -preset slow -pix_fmt yuv420p -g 24 shaky.mp4
-"$DALCY" check -p before.dalcy.yaml | tee check-before.txt
-"$DALCY" check -p after.dalcy.yaml | tee check-after.txt
-"$DALCY" render -p before.dalcy.yaml --json > render-before.json
-"$DALCY" render -p after.dalcy.yaml --json > render-after.json
+run check -p before.dalcy.yaml | tee check-before.txt
+run check -p after.dalcy.yaml | tee check-after.txt
+run render -p before.dalcy.yaml --json > render-before.json
+run render -p after.dalcy.yaml --json > render-after.json
 # Motion of the whole picture from frame to frame, measured on the finished clips (see motion.py).
 BEFORE=$(python3 -I motion.py before.mp4 960 400)
 AFTER=$(python3 -I motion.py after.mp4 960 400)

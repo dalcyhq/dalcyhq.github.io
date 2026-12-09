@@ -67,9 +67,10 @@
   <p class="prose">It does not track objects, repair rolling shutter or lock the horizon.</p>
 
   <h2>The commands</h2>
-  <pre><code>dalcy check
-dalcy sheet
-dalcy render</code></pre>
+  <pre><code>dalcy check -p before.dalcy.yaml
+dalcy check -p after.dalcy.yaml
+dalcy render -p before.dalcy.yaml --json
+dalcy render -p after.dalcy.yaml --json</code></pre>
   <nav class="pager" aria-label="Feature pages"><a href="footage-understanding.html">&larr; Footage understanding</a><a href="index.html#features">All features</a><a href="masks.html">Masks and qualifiers &rarr;</a></nav>
   <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>
 </main>

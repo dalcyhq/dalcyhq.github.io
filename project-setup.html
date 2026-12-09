@@ -32,7 +32,7 @@
   clip that plays the whole file. The clips are named <code>clip-1</code>, <code>clip-2</code> and so on, and those IDs are what edits
   refer to. <code>output.size</code> and <code>output.fps</code> come from the first video file, and <code>--size</code> overrides the size.
   <code>init</code> stops when the project file exists, unless <code>--force</code> replaces it.</p>
-  <pre><code>dalcy init . ship.mp4 celia.mp4 thom.mp4 --size 960x400</code></pre>
+  <pre><code>dalcy init . ship.mp4 celia.mp4 thom.mp4 --size 960x400 --json</code></pre>
   <pre><code># Starter project made by `dalcy init`: each clip plays a whole file. Edit it with ops.
 dalcy: 1
 
@@ -88,10 +88,9 @@ tracks:
   {"op": "range.cut", "from": "84f", "to": "99f"},
   {"op": "range.cut", "from": "0f", "to": "12f"}
 ]</code></pre>
-  <pre><code># save the list above as ops.json, then:
-REV=$(dalcy check --json | jq -r .revision)
-dalcy edit plan --base "$REV" --ops ops.json --json
-# the report names the plan; here it is f710d472d200c470
+  <p class="prose">Save the list above as <code>ops.json</code> in the project folder, then run:</p>
+  <pre><code>dalcy check --json
+dalcy edit plan --base 06a168ab499c64078c1e96ef3cc3ac8dbb3c871ab954556d424d891f8f95f7c0 --ops ops.json --json
 dalcy edit apply --plan f710d472d200c470 --json</code></pre>
   <p class="prose">The plan reports both revisions and each step:</p>
   <pre><code>{

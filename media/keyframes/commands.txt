@@ -1,0 +1,7 @@
+dalcy check
+dalcy render --json
+dalcy still --at 0.75s --json
+dalcy still --at 1.25s --json
+dalcy still --at 2.0s --json
+dalcy still --at 2.75s --json
+dalcy measure out.mp4

@@ -1,0 +1,4 @@
+dalcy check -p before.dalcy.yaml
+dalcy check -p after.dalcy.yaml
+dalcy render -p before.dalcy.yaml --json
+dalcy render -p after.dalcy.yaml --json
