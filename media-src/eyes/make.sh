@@ -11,7 +11,7 @@ cp "$(jq -r .output sheet.json)" sheet-full.png
 ffmpeg -hide_banner -loglevel error -y -i sheet-full.png -vf scale=1280:-1 "$OUT/sheet.png"
 cp "$(jq -r .waveform scope.json)" "$OUT/scope-waveform.png"
 cp "$(jq -r .vectorscope scope.json)" "$OUT/scope-vectorscope.png"
-cp "$(jq -r .output draft.json)" "$OUT/draft.mp4"
+ffmpeg -hide_banner -loglevel error -y -i "$(jq -r .output draft.json)" -c copy -an "$OUT/draft.mp4"   # the site copy has no sound track
 ffmpeg -hide_banner -loglevel error -y -ss 1.5 -i "$OUT/draft.mp4" -frames:v 1 "$OUT/draft-poster.jpg"
 cut -c1-300 .dalcy/graph.txt | head -3 > "$OUT/graph-head.txt"
 jq -c '.tiles[0:4]' sheet.json > "$OUT/sheet-tiles.json"

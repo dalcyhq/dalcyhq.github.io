@@ -3,7 +3,18 @@
 Static site for [dalcy](https://github.com/dalcyhq/dalcy). Plain HTML and one stylesheet, no scripts, no external
 resources. Open `index.html` from a file or serve the repository root.
 
-- `python3 -I tools/check.py` checks titles, headings, local links and anchors, external resources and file sizes.
+- `python3 -I tools/check.py` checks titles, headings, local links and anchors, external resources, credits, captions and file sizes.
   `tools/test-check.sh` runs it on `tools/fixtures/`, where every case but `ok` must fail.
 - Pages live in the top-level directory only.
 - Every clip and still is made by dalcy from the footage listed in `credits.html`.
+
+## Rules for pages
+
+- Media comes from `media-src/<page>/make.sh`, run by `tools/render-media.sh <page>`. Do not edit files in `media/` by hand.
+- Credit before media: each `<video>` and `<img>` sits in a `<figure>` (or a home card `<li>`) that starts with a
+  `<p class="credit">` naming the work, its author, a source link and a link to the license (title, author, license,
+  link). The credit comes before the media, not in the footer, and `credits.html` keeps the full list.
+- Every `<video>` has a `<track kind="captions">` with a WebVTT file, or its file has no audio stream. A site copy of a
+  clip may have its sound removed, and its caption says so.
+- Describe images and shots from the actual frames. Open the still before writing the sentence.
+- `tools/check.py` enforces these rules and `tools/test-check.sh` runs it against `tools/fixtures/`.

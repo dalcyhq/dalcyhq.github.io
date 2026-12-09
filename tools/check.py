@@ -9,10 +9,15 @@ For every .html file under the repository (outside .git, .worktrees, .tmp, tools
     point at a local file that exists;
   - <a href> may be external (http, https, mailto); a local one must exist, and a #fragment
     must name an id in the target page.
+  - every <video> has a <track kind=captions|descriptions> or its file has no audio stream (needs ffprobe);
+  - every <video> and <img> inside <main> or a card sits in a <figure> or <li> whose credit element
+    (class "credit") comes before the media and holds a link to a creativecommons.org license.
 Files over 2 MB fail.
 """
 import os
 import re
+import shutil
+import subprocess
 import sys
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
@@ -46,9 +51,33 @@ class Page(HTMLParser):
         self.in_title = False
         self.lang = False
         self.refs = []   # (kind, url) kind: "res" or "nav"
+        self.stack = []        # open <figure>/<li> containers: [credit_seen]
+        self.credit_tag = None   # tag name of the open credit element
+        self.credit_depth = 0
+        self.video = None      # open <video>: [src, has_track]
+        self.videos = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag in ("figure", "li"):
+            self.stack.append([False])
+        if self.credit_tag:
+            if tag == self.credit_tag:
+                self.credit_depth += 1
+            if tag == "a" and "creativecommons.org" in (a.get("href") or "").lower() and self.stack:
+                self.stack[-1][0] = True
+        elif "credit" in (a.get("class") or "").lower().split():
+            self.credit_tag = tag
+            self.credit_depth = 1
+        if tag in ("img", "video"):
+            if not self.stack or not self.stack[-1][0]:
+                err(f"{self.path}: <{tag}> has no credit with a license link before it in its figure")
+        if tag == "video":
+            self.video = [a.get("src"), False]
+        if tag == "source" and self.video is not None and a.get("src") and not self.video[0]:
+            self.video[0] = a["src"]
+        if tag == "track" and self.video is not None and (a.get("kind") or "").lower() in ("captions", "descriptions"):
+            self.video[1] = True
         if "id" in a:
             self.ids.add(a["id"])
         if tag == "html" and a.get("lang"):
@@ -82,6 +111,15 @@ class Page(HTMLParser):
             err(f"{self.path}: has a style attribute")
 
     def handle_endtag(self, tag):
+        if self.credit_tag and tag == self.credit_tag:
+            self.credit_depth -= 1
+            if self.credit_depth == 0:
+                self.credit_tag = None
+        if tag in ("figure", "li") and self.stack:
+            self.stack.pop()
+        if tag == "video" and self.video is not None:
+            self.videos.append(self.video)
+            self.video = None
         if tag == "title":
             self.in_title = False
 
@@ -129,6 +167,19 @@ for p, pg in pages.items():
         err(f"{pg.path}: no title")
     if pg.h1 != 1:
         err(f"{pg.path}: {pg.h1} h1 elements, want 1")
+    for src, has_track in pg.videos:
+        if has_track:
+            continue
+        f = os.path.normpath(os.path.join(os.path.dirname(p), unquote(urlsplit(src or "").path)))
+        if not src or not os.path.isfile(f):
+            continue   # the missing file is reported below
+        if not shutil.which("ffprobe"):
+            err("ffprobe is needed to check videos without a caption track")
+        else:
+            r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries",
+                                "stream=index", "-of", "csv=p=0", f], capture_output=True, text=True)
+            if r.stdout.strip():
+                err(f"{pg.path}: video {src} has sound and no <track kind=captions>")
     for kind, url in pg.refs:
         url = url.strip()
         if is_external(url):
