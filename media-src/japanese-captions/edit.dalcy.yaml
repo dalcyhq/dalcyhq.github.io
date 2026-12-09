@@ -13,7 +13,7 @@ tracks:
   - name: main
     kind: video
     clips:
-      - {id: speech, media: speech, in: 0s, out: 27s}
+      - {id: speech, media: speech, in: 0s, out: 24s}
 
 captions:
   file: captions.srt

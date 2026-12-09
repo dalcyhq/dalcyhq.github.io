@@ -16,15 +16,7 @@ resources. Open `index.html` from a file or serve the repository root.
 - Credit before media: each `<video>` and `<img>` sits in a `<figure>` (or a home card `<li>`) that starts with a
   `<p class="credit">` naming the work, its author, a source link and a link to the license (title, author, license,
   link). The credit comes before the media, not in the footer, and `credits.html` keeps the full list.
-  A license link may point to creativecommons.org or, for content of 首相官邸, to its copyright policy (Public Data License 1.0).
 - Every `<video>` has a `<track kind="captions" src=...>` with a WebVTT file, or every source file of it has no audio stream. A site copy of a
   clip may have its sound removed, and its caption says so.
 - Describe images and shots from the actual frames. Open the still before writing the sentence.
 - `tools/check.py` enforces these rules and `tools/test-check.sh` runs it against `tools/fixtures/`.
-
-## Before publishing
-
-- The Japanese captions page uses a clip from a 首相官邸 press conference. It shows people (the speaker and a sign-language
-  interpreter) whose portrait rights Public Data License 1.0 section 1.2 leaves with the user, and neither the Kantei terms
-  page nor the source page says that those rights are cleared. Replace the clip or clear the rights before GitHub Pages is
-  turned on. The repository is private and Pages is off until then.
