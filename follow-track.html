@@ -54,7 +54,7 @@
   <code>x</code> and <code>y</code> are pixels of the output picture, so the tracker has to follow a render of the clip&rsquo;s span, not the source file.
   Before the first point and after the last, the position holds.</p>
   <p class="prose">dalcy made no part of the file below. The site team read the 12 points off frames of this clip, one every 0.25 s: the middle of the man&rsquo;s head,
-  on a grid of 20 pixels. They can be several pixels off. The measurements further down show where dalcy put the window and the title for these points. They do not show
+  by eye. The points can be off the head. The measurements further down show where dalcy put the window and the title for these points. They do not show
   that the points are on the head. The frames below are how that was judged.</p>
   <pre><code>{"points": [
   {"t": 0.00, "x": 357, "y": 66},
@@ -126,7 +126,7 @@ tracks:
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
     <img src="media/track/follow-0.png" width="960" height="400" alt="A man in a dark jacket and a patterned shirt walking to the right past a stone building, with a lamp post at the left. A faint lighter patch is around his head and the magenta title WALKER is at the right of it.">
-    <figcaption>At 0 s the head is at the left of the picture. The title starts right of it.</figcaption>
+    <figcaption>At 0 s the head is in the left half of the picture. The title starts right of it.</figcaption>
   </figure>
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
@@ -140,28 +140,30 @@ tracks:
   </figure>
   <figure>
     <p class="credit">Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Cut and edited with dalcy.</p>
-    <img src="media/track/follow-29.png" width="960" height="400" alt="The man at the right of the picture with brick houses and a white bicycle behind him. The magenta title is at the right of his head, lower than at the start.">
-    <figcaption>At 2.9 s the head is at the right, a little lower than at the start. The title is beside it.</figcaption>
+    <img src="media/track/follow-29.png" width="960" height="400" alt="The man further right than in the first frame, but still left of the picture's middle, with brick houses and a white bicycle behind him. The magenta title is at the right of his head, lower than at the start.">
+    <figcaption>At 2.9 s the head has moved right since 0 s and is a little lower. It is still left of the picture&rsquo;s middle. The title is beside it.</figcaption>
   </figure>
 
   <h2>Measured</h2>
   <p class="prose">The build repeated each still with the window&rsquo;s exposure at 0 (<code>base.dalcy.yaml</code>), found the pixels that differ by 4 levels or more in any colour between the two
   (the window), and found the magenta pixels (the title). For the window it reports the middle of the box around those pixels, and for the title how far its middle has moved since 0 s
-  (<code>media-src/track/measure.py</code>). The track point is where the file puts the point at that frame (the frame is the time times 24, rounded down), and the track shift is how far it has moved since frame 0.
-  The 2.9 s still is frame 69, after the last point at 2.75 s, so the point holds.</p>
+  (<code>media-src/track/measure.py</code>). The track point is where the file puts the point at the frame that <code>dalcy still</code> returned for that time, and the track shift is how far it has moved since frame 0.
+  The 0 s, 1 s and 2 s stills are frames 0, 24 and 48. 2.9 s falls between two frames at 24 fps, and <code>dalcy still</code> returned frame 70 with a warning
+  (<code>media/track/still-29.json</code>). Frame 70 is after the last point at 2.75 s, so the point holds there.</p>
   <table>
-    <thead><tr><th>Time</th><th>Track point</th><th>Window centre</th><th>Label shift</th><th>Track shift</th></tr></thead>
+    <thead><tr><th>Time</th><th>Frame</th><th>Track point</th><th>Window centre</th><th>Window centre minus point</th><th>Label shift</th><th>Track shift</th></tr></thead>
     <tbody>
-      <tr><td>0.0s</td><td>(357.0, 66.0)</td><td>(357.5, 65.5)</td><td>(+0.0, +0.0)</td><td>(+0.0, +0.0)</td></tr>
-      <tr><td>1.0s</td><td>(340.0, 49.0)</td><td>(339.5, 48.5)</td><td>(-17.0, -17.0)</td><td>(-17.0, -17.0)</td></tr>
-      <tr><td>2.0s</td><td>(415.0, 63.0)</td><td>(414.0, 62.5)</td><td>(+58.0, -3.0)</td><td>(+58.0, -3.0)</td></tr>
-      <tr><td>2.9s</td><td>(448.0, 78.0)</td><td>(447.0, 78.0)</td><td>(+90.5, +12.0)</td><td>(+91.0, +12.0)</td></tr>
+      <tr><td>0.0s</td><td>0</td><td>(357.0, 66.0)</td><td>(357.5, 65.5)</td><td>(+0.5, -0.5)</td><td>(+0.0, +0.0)</td><td>(+0.0, +0.0)</td></tr>
+      <tr><td>1.0s</td><td>24</td><td>(340.0, 49.0)</td><td>(339.5, 48.5)</td><td>(-0.5, -0.5)</td><td>(-17.0, -17.0)</td><td>(-17.0, -17.0)</td></tr>
+      <tr><td>2.0s</td><td>48</td><td>(415.0, 63.0)</td><td>(414.0, 62.5)</td><td>(-1.0, -0.5)</td><td>(+58.0, -3.0)</td><td>(+58.0, -3.0)</td></tr>
+      <tr><td>2.9s</td><td>70</td><td>(448.0, 78.0)</td><td>(447.0, 78.0)</td><td>(-1.0, +0.0)</td><td>(+90.5, +12.0)</td><td>(+91.0, +12.0)</td></tr>
     </tbody>
   </table>
-  <p class="prose">The middle of the window is within 1 pixel of the track point at all four frames, and the title&rsquo;s shift is within 0.5 pixel of the track&rsquo;s. That is dalcy placing things on the file&rsquo;s points.
-  The pixels of the box come from a feathered edge that changes the picture by 4 levels or more, so the box is smaller than the 100 by 90 window.</p>
-  <p class="prose"><code>verify</code> compared the render with the project. Its <code>window_motion</code> line says what it measured, as the guide says: the matte&rsquo;s position and size against the keys that
-  the file became. It does not look at the head.</p>
+  <p class="prose">At all four frames the middle of the window is within 1 pixel of the track point on each axis. Counting both axes, the two are 0.71, 0.71, 1.12 and 1.00 pixels apart
+  (<code>media/track/measure.txt</code>). The title&rsquo;s shift is within 0.5 pixel of the track&rsquo;s on each axis. That is dalcy placing things on the file&rsquo;s points.
+  The box around the changed pixels is smaller than the 100 by 90 window at every frame (96 to 99 pixels wide and 87 to 88 high).</p>
+  <p class="prose"><code>verify</code> compared the render with the project. In this run its <code>window_motion</code> line passed after it measured the position of the separate matte that the window draws
+  against the keys that the file became. It skipped the size at all three frames it names, 0, 36 and 71, because the ellipse is feathered. It does not look at the head.</p>
   <pre><code>dalcy verify -p follow.dalcy.yaml out.mp4</code></pre>
   <pre><code>pass video_length: picture is 3.000s; the timeline is 3.000s
 pass audio_length: sound is 3.000s; the timeline's mix is 3.000s
@@ -186,9 +188,10 @@ frames.track.json, 72 points: x curve names 16 frames, y curve names 15</code></
   <h2>Limits</h2>
   <ul class="prose">
     <li>The guide gives these limits: 2 to 20000 points, at least 2 of them within the clip, a file of at most 4194304 bytes, a clip of at most 100000 frames, and at most 1000 keys. This page ran the point count, the clip length and the key count below. It did not run the file size or the &ldquo;2 within the clip&rdquo; limit.</li>
-    <li><code>x</code> and <code>y</code> are refused beside <code>follow</code>.</li>
-    <li>A window that follows has a fixed <code>w</code> and <code>h</code>, and it must lie inside the picture at every frame.</li>
-    <li>Each refusal below names the file and the field. Each came from a copy of the project with one change, and <code>dalcy check</code> ended with exit code 1 each time.</li>
+    <li>On a <code>transform</code>, <code>x</code> and <code>y</code> are refused beside <code>follow</code> (run below).</li>
+    <li>A window that follows has a fixed <code>w</code> and <code>h</code>. <code>check</code> refuses it at any frame where the track puts it outside the picture (run below with a taller window).</li>
+    <li>Only the window of an effect on a clip can follow. The window of a <code>layer.add</code> effect cannot (run below).</li>
+    <li>Each refusal below names the file and the field. Each came from a copy of the project with one change, or from a project of one text clip, and <code>dalcy check</code> ended with exit code 1 each time.</li>
   </ul>
   <p class="prose">In a copy of the project that names <code>absent.track.json</code>, a file that does not exist, dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p missing.dalcy.yaml">exit code 1</span>:</p>
   <pre><code>dalcy check -p missing.dalcy.yaml</code></pre>
@@ -206,9 +209,12 @@ broken.dalcy.yaml:41:30: error: tracks[1].clips[0].effects[0].transform.follow.f
   <pre><code>dalcy check -p many.dalcy.yaml</code></pre>
   <pre><code>many.dalcy.yaml:30:34: error: tracks[0].clips[0].effects[0].color.mask.window.follow.file: tracker file many.track.json has 20001 points; it needs 2 to 20000
 many.dalcy.yaml:41:30: error: tracks[1].clips[0].effects[0].transform.follow.file: tracker file many.track.json has 20001 points; it needs 2 to 20000</code></pre>
-  <p class="prose">In a copy whose window is 190 pixels high, the track puts its top edge above the picture at frame 0, and the message says which file did it. The 90-pixel window above fits because the head is never closer than 48 pixels to the top (the point at 1.75 s). dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p outside.dalcy.yaml">exit code 1</span>:</p>
+  <p class="prose">In a copy whose window is 190 pixels high, the track puts its top edge above the picture at frame 0, and the message says which file did it. The 90-pixel window above fits because the track&rsquo;s point is never closer than 48 pixels to the top (at 1.75 s). dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p outside.dalcy.yaml">exit code 1</span>:</p>
   <pre><code>dalcy check -p outside.dalcy.yaml</code></pre>
   <pre><code>outside.dalcy.yaml:26:24: error: tracks[0].clips[0].effects[0].color.mask.window: the window must be a part of the 960x400 picture; at frame 0 of the clip it is not, where `follow` with head.track.json puts it</code></pre>
+  <p class="prose">In a copy of the project with a <code>layer.add</code> op whose window has <code>follow</code>, dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p layeradd.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>dalcy check -p layeradd.dalcy.yaml</code></pre>
+  <pre><code>layeradd.dalcy.yaml:52:74: error: ops[0].effects[0].color.mask.window.follow: only a clip's window can follow a track</code></pre>
   <p class="prose">In a copy of the project with <code>x: 100</code> beside the title&rsquo;s <code>follow</code>, dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p withx.dalcy.yaml">exit code 1</span>:</p>
   <pre><code>dalcy check -p withx.dalcy.yaml</code></pre>
   <pre><code>withx.dalcy.yaml:41:18: error: tracks[1].clips[0].effects[0].transform.x: x and y come from `follow`; leave them out</code></pre>
@@ -230,7 +236,7 @@ dalcy still --at 2.9s -p follow.dalcy.yaml --json</code></pre>
 
   <h2>What to know</h2>
   <ul class="prose">
-    <li>The picture is what the tracker followed. If the file is wrong, dalcy still moves the window and the title along it, and <code>check</code> and <code>verify</code> pass. The guide says so: nothing checks that the point sits on the subject.</li>
+    <li>The picture is what the tracker followed. dalcy moves the window and the title along the file&rsquo;s points, and nothing checks that a point sits on the subject (the guide says so). A file that is valid but puts the points in the wrong place can pass <code>check</code> and <code>verify</code>. A file that is missing, empty, cut off, has too many points, or puts the window outside the picture is refused by <code>check</code>, as the refusals above show.</li>
     <li>The tracker has to follow the render of the clip&rsquo;s span in the output picture. Time in the file counts from the start of the clip, and the points are in output pixels, so a change of the clip&rsquo;s <code>in</code>, its size or its fitting changes where the points belong.</li>
   </ul>
   <nav class="pager" aria-label="Feature pages"><a href="window-keys.html">&larr; Moving windows</a><a href="features.html">All features</a><a href="keying.html">Keying &rarr;</a></nav>

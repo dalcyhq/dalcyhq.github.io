@@ -1,4 +1,5 @@
 set -euo pipefail
+shopt -s inherit_errexit   # a failure inside $(...) stops the build too
 cd "$WORK"
 # Every dalcy run stops the build on a nonzero exit status, and every text file a page quotes is checked to be
 # non-empty. A run that must end with another status goes through expect, which wants that exact status and a phrase of
@@ -38,12 +39,21 @@ still() { # name time project
   nonempty still.json
   cp "$(jq -er .output still.json)" "$1.png"
   nonempty "$1.png"
+  cp still.json "$1.json"
+  jq -er .frame still.json > "$1.frame"   # the frame dalcy chose for that time, which measure.py reads
+  nonempty "$1.frame"
 }
 still follow-0 0s follow.dalcy.yaml;   still base-0 0s base.dalcy.yaml
 still follow-1 1s follow.dalcy.yaml;   still base-1 1s base.dalcy.yaml
 still follow-2 2s follow.dalcy.yaml;   still base-2 2s base.dalcy.yaml
 still follow-29 2.9s follow.dalcy.yaml; still base-29 2.9s base.dalcy.yaml
 for n in 0 1 2 29; do cp "follow-$n.png" "$OUT/follow-$n.png"; done
+jq -e 'del(.output)' follow-29.json > "$OUT/still-29.json"   # frame 70 and the off-grid warning, without the build's path
+nonempty "$OUT/still-29.json"
+# The page says the file has 12 points, 0.25 s apart, and that the point is never closer than 48 pixels to the top.
+[ "$(jq '.points | length' head.track.json)" -eq 12 ] || { echo "head.track.json is not 12 points" >&2; exit 1; }
+jq -e '[.points[].t] == [range(12) | . * 0.25]' head.track.json > /dev/null || { echo "points are not 0.25 s apart" >&2; exit 1; }
+[ "$(jq '[.points[].y] | min' head.track.json)" -eq 48 ] || { echo "the smallest y is not 48" >&2; exit 1; }
 python3 -I measure.py head.track.json > measure.txt
 nonempty measure.txt
 cp measure.txt "$OUT/measure.txt"
@@ -52,18 +62,22 @@ python3 -I perframe.py head.track.json 72 > frames.track.json
 nonempty frames.track.json
 [ "$(jq '.points | length' frames.track.json)" -eq 72 ] || { echo "frames.track.json is not 72 points" >&2; exit 1; }
 variant frames 's/head.track.json/frames.track.json/'
-curveframes() { # graph-file axis(x|y): the distinct frame numbers in that curve of the window
-  local line
+curveframes() { # graph-file axis(x|y): the distinct frame numbers in that curve of the window; fails when it finds none
+  local line n
   line=$(grep -m1 'st(2,' "$1")
-  if [ "$2" = x ]; then echo "$line" | sed 's/st(3,.*//'; else echo "$line" | sed 's/.*st(3,//; s/st(4,.*//'; fi \
-    | grep -o 'round(T\*24)+0),[0-9]*' | sed 's/.*,//' | sort -n | uniq | wc -l
+  if [ "$2" = x ]; then line=$(echo "$line" | sed 's/st(3,.*//'); else line=$(echo "$line" | sed 's/.*st(3,//; s/st(4,.*//'); fi
+  n=$(echo "$line" | grep -o 'round(T\*24)+0),[0-9]*' | sed 's/.*,//' | sort -n | uniq | wc -l)
+  [ "$n" -gt 0 ] || { echo "no frames in the $2 curve of $1" >&2; exit 1; }
+  echo "$n"
 }
 run graph -p follow.dalcy.yaml > graph-sparse.txt
 run graph -p frames.dalcy.yaml > graph-frames.txt
 nonempty graph-sparse.txt; nonempty graph-frames.txt
+sx=$(curveframes graph-sparse.txt x); sy=$(curveframes graph-sparse.txt y)
+fx=$(curveframes graph-frames.txt x); fy=$(curveframes graph-frames.txt y)
 {
-  echo "head.track.json, 12 points: x curve names $(curveframes graph-sparse.txt x) frames, y curve names $(curveframes graph-sparse.txt y)"
-  echo "frames.track.json, 72 points: x curve names $(curveframes graph-frames.txt x) frames, y curve names $(curveframes graph-frames.txt y)"
+  echo "head.track.json, 12 points: x curve names $sx frames, y curve names $sy"
+  echo "frames.track.json, 72 points: x curve names $fx frames, y curve names $fy"
 } > keys.txt
 cp keys.txt "$OUT/keys.txt"
 # Refusals. Each variant changes the one thing the page names.
@@ -89,6 +103,25 @@ cp many-check.txt "$OUT/many-check.txt"
 variant outside 's/h: 90/h: 190/'
 expect 1 outside-check.txt "where \`follow\` with head.track.json puts it" run check -p outside.dalcy.yaml
 cp outside-check.txt "$OUT/outside-check.txt"
+# A window of a layer.add op, which cannot follow: the project plus one op whose window follows.
+{
+  cat follow.dalcy.yaml
+  cat <<'YAML'
+
+ops:
+  - op: layer.add
+    id: lift
+    from: 0s
+    to: 3s
+    effects:
+      - color:
+          exposure: 0.5
+          mask:
+            window: {shape: ellipse, w: 100, h: 90, feather: 15, follow: {file: head.track.json}}
+YAML
+} > layeradd.dalcy.yaml
+expect 1 layeradd-check.txt "only a clip's window can follow a track" run check -p layeradd.dalcy.yaml
+cp layeradd-check.txt "$OUT/layeradd-check.txt"
 # x with follow
 variant withx 's/^\(  *\)follow: {file: head.track.json, offset/\1x: 100\n\1follow: {file: head.track.json, offset/'
 expect 1 withx-check.txt "x and y come from \`follow\`; leave them out" run check -p withx.dalcy.yaml

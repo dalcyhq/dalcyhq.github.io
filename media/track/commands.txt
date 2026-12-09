@@ -16,6 +16,7 @@ dalcy check -p empty.dalcy.yaml
 dalcy check -p broken.dalcy.yaml
 dalcy check -p many.dalcy.yaml
 dalcy check -p outside.dalcy.yaml
+dalcy check -p layeradd.dalcy.yaml
 dalcy check -p withx.dalcy.yaml
 dalcy check -p long.dalcy.yaml
 dalcy check -p jagged.dalcy.yaml

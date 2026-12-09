@@ -1,5 +1,6 @@
 # Reads the stills of the followed project and of the same project with the window's exposure at 0, and prints where the
-# window and the label are, next to where the track file puts them. Run as: python3 -I measure.py head.track.json
+# window and the label are, next to where the track file puts them. The frame of each still is the one dalcy returned
+# for it (follow-<name>.frame, written by make.sh from the still's JSON). Run as: python3 -I measure.py head.track.json
 import json, subprocess, sys
 
 FPS = 24
@@ -35,21 +36,32 @@ def bbox(pred, img):
 def magenta(p, x, y):
     return p[0] > 200 and p[1] < 60 and p[2] > 200
 
-print("time\tframe\ttrack point\twindow centre (changed pixels)\tlabel centre\tlabel shift\ttrack shift")
+def frame_of(name):
+    return int(open(name).read())
+
+print("time\tframe\ttrack point\twindow centre (changed pixels)\tlabel centre\tlabel shift\ttrack shift"
+      "\twindow minus point\tdistance\tlabel shift minus track shift")
 first_label = None
 first_point = None
 for name, at in [("0", 0.0), ("1", 1.0), ("2", 2.0), ("29", 2.9)]:
-    frame = int(at * FPS)
+    frame = frame_of(f"follow-{name}.frame")
+    if frame != frame_of(f"base-{name}.frame"):
+        sys.exit(f"the follow and base stills of {at}s are different frames")
     on = load(f"follow-{name}.png")
     off = load(f"base-{name}.png")
     wx0, wy0, wx1, wy1 = bbox(lambda p, x, y: not magenta(p, x, y) and not magenta(off[y * W + x], x, y)
                               and max(abs(p[i] - off[y * W + x][i]) for i in range(3)) >= 4, on)
     lx0, ly0, lx1, ly1 = bbox(magenta, on)
     px_, py_ = point(frame)
+    wc = ((wx0 + wx1) / 2, (wy0 + wy1) / 2)
     lc = ((lx0 + lx1) / 2, (ly0 + ly1) / 2)
     if first_label is None:
         first_label, first_point = lc, (px_, py_)
-    print(f"{at}s\t{frame}\t({px_:.1f}, {py_:.1f})\t({(wx0 + wx1) / 2:.1f}, {(wy0 + wy1) / 2:.1f})"
+    ls = (lc[0] - first_label[0], lc[1] - first_label[1])
+    ts = (px_ - first_point[0], py_ - first_point[1])
+    d = (wc[0] - px_, wc[1] - py_)
+    print(f"{at}s\t{frame}\t({px_:.1f}, {py_:.1f})\t({wc[0]:.1f}, {wc[1]:.1f})"
           f" box {wx0},{wy0}-{wx1},{wy1}\t({lc[0]:.1f}, {lc[1]:.1f})"
-          f"\t({lc[0] - first_label[0]:+.1f}, {lc[1] - first_label[1]:+.1f})"
-          f"\t({px_ - first_point[0]:+.1f}, {py_ - first_point[1]:+.1f})")
+          f"\t({ls[0]:+.1f}, {ls[1]:+.1f})\t({ts[0]:+.1f}, {ts[1]:+.1f})"
+          f"\t({d[0]:+.1f}, {d[1]:+.1f})\t{(d[0] ** 2 + d[1] ** 2) ** 0.5:.2f}"
+          f"\t({ls[0] - ts[0]:+.1f}, {ls[1] - ts[1]:+.1f})")

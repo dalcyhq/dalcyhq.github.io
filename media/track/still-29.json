@@ -1,0 +1,11 @@
+{
+  "frame": 70,
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "code": "off_grid",
+      "file": "follow.dalcy.yaml",
+      "message": "2.9s falls between frames at 24 fps; using frame 70"
+    }
+  ]
+}
