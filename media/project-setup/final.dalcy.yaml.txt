@@ -1,5 +1,5 @@
 # Starter project made by `dalcy init`: each clip plays a whole file. Edit it with ops.
-dalcy: 1
+version: 1
 
 output:
   file: out.mp4

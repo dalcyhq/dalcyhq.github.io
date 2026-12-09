@@ -23,3 +23,9 @@ cp ../check-before.txt ../check-after.txt "$OUT/"
 jq '.' ../init.json > "$OUT/init.json"
 jq '.' ../plan.json > "$OUT/plan.json"
 jq '.' ../apply.json > "$OUT/apply.json"
+# A copy that still starts with the old key `dalcy: 1`. The page says exit code 1 here; any other status stops the build.
+sed -e 's/^version: 1$/dalcy: 1/' ../final.dalcy.yaml > old.dalcy.yaml
+status=0
+run check -p old.dalcy.yaml > ../old-check.txt 2>&1 || status=$?
+[ "$status" -eq 1 ] || { echo "check of old.dalcy.yaml exited $status, want 1" >&2; exit 1; }
+cp ../old-check.txt "$OUT/old-check.txt"

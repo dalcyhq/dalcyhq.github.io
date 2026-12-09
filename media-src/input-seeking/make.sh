@@ -24,7 +24,7 @@ ffmpeg -hide_banner -loglevel error -y -ss 1.5 -i seek.mp4 -frames:v 1 -q:v 4 "$
 # Timing on a source that is long enough to matter: 30 minutes of ffmpeg's test pattern, 640x360 at 25 fps.
 ffmpeg -hide_banner -loglevel error -y -f lavfi -i "testsrc2=size=640x360:rate=25" -t 1800 -c:v libx264 -preset ultrafast -g 250 -pix_fmt yuv420p long30.mp4
 cat > long.dalcy.yaml <<'YAML'
-dalcy: 1
+version: 1
 
 output:
   file: long.mp4

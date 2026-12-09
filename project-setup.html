@@ -49,7 +49,7 @@
   <code>init</code> stops when the project file exists, unless <code>--force</code> replaces it.</p>
   <pre><code>dalcy init . ship.mp4 celia.mp4 thom.mp4 --size 960x400 --json</code></pre>
   <pre><code># Starter project made by `dalcy init`: each clip plays a whole file. Edit it with ops.
-dalcy: 1
+version: 1
 
 output:
   file: out.mp4
@@ -105,13 +105,13 @@ tracks:
 ]</code></pre>
   <p class="prose">Save the list above as <code>ops.json</code> in the project folder, then run the commands below. The revision after <code>--base</code> and the plan ID after <code>--plan</code> are the ones from this page's run. With other footage, use the revision that <code>check --json</code> prints and the plan ID that <code>edit plan</code> reports.</p>
   <pre><code>dalcy check --json
-dalcy edit plan --base 06a168ab499c64078c1e96ef3cc3ac8dbb3c871ab954556d424d891f8f95f7c0 --ops ops.json --json
-dalcy edit apply --plan f710d472d200c470 --json</code></pre>
+dalcy edit plan --base 4d7034ecf86d35399f67f57040d15c069c9fdf7fb2d9b21435af424e8a1cb4ad --ops ops.json --json
+dalcy edit apply --plan 05913060a43f6715 --json</code></pre>
   <p class="prose">The plan reports both revisions and each step:</p>
   <pre><code>{
-  "plan": "f710d472d200c470",
-  "base_revision": "06a168ab499c64078c1e96ef3cc3ac8dbb3c871ab954556d424d891f8f95f7c0",
-  "candidate_revision": "bcd6e6c970f14b5f6f416db71bcb21e98d3bf6aa6b6caaef1bce247b4d7baa2a",
+  "plan": "05913060a43f6715",
+  "base_revision": "4d7034ecf86d35399f67f57040d15c069c9fdf7fb2d9b21435af424e8a1cb4ad",
+  "candidate_revision": "5a9c7a356c823a5f682bb3cfd7a68b026c5b7ac9e5b32f4c3798e03d970f2a84",
   "frames": 216
 }</code></pre>
   <ul class="prose">
@@ -125,12 +125,12 @@ dalcy edit apply --plan f710d472d200c470 --json</code></pre>
   <p class="prose"><code>edit apply</code> replaces the project only while its revision is still the plan's base:</p>
   <pre><code>{
   "status": "applied",
-  "plan": "f710d472d200c470",
-  "revision": "bcd6e6c970f14b5f6f416db71bcb21e98d3bf6aa6b6caaef1bce247b4d7baa2a"
+  "plan": "05913060a43f6715",
+  "revision": "5a9c7a356c823a5f682bb3cfd7a68b026c5b7ac9e5b32f4c3798e03d970f2a84"
 }</code></pre>
   <p class="prose">The project now holds the same clips plus the six <code>range.cut</code> operations:</p>
   <pre><code># Starter project made by `dalcy init`: each clip plays a whole file. Edit it with ops.
-dalcy: 1
+version: 1
 
 output:
   file: out.mp4
@@ -170,6 +170,11 @@ ops:
   to: 12f</code></pre>
   <p class="prose"><code>check</code> before the edit printed <code>edit.dalcy.yaml: ok: 3 clips, 341 frames (14.208333333333334s) at 960x400, 24 fps</code>
   and after it <code>edit.dalcy.yaml: ok: 3 clips, 216 frames (9s) at 960x400, 24 fps</code>.</p>
+
+  <h2>An older project file</h2>
+  <p class="prose">The first key of a project file used to be <code>dalcy</code>. It is now <code>version</code>, and dalcy accepts no other name. A copy of the finished project that still began with <code>dalcy: 1</code> was refused by <code>check</code>, which ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p old.dalcy.yaml">exit code 1</span>:</p>
+  <pre><code>dalcy check -p old.dalcy.yaml</code></pre>
+  <pre><code>old.dalcy.yaml:2:1: error: dalcy: the key `dalcy` was renamed to `version`; change `dalcy: 1` to `version: 1`</code></pre>
 
   <h2>What to know</h2>
   <ul class="prose">

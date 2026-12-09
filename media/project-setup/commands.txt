@@ -1,7 +1,8 @@
 dalcy init . ship.mp4 celia.mp4 thom.mp4 --size 960x400 --json
 dalcy check
 dalcy check --json
-dalcy edit plan --base 06a168ab499c64078c1e96ef3cc3ac8dbb3c871ab954556d424d891f8f95f7c0 --ops ops.json --json
-dalcy edit apply --plan f710d472d200c470 --json
+dalcy edit plan --base 4d7034ecf86d35399f67f57040d15c069c9fdf7fb2d9b21435af424e8a1cb4ad --ops ops.json --json
+dalcy edit apply --plan 05913060a43f6715 --json
 dalcy check
 dalcy render --json
+dalcy check -p old.dalcy.yaml

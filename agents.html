@@ -91,9 +91,9 @@
   numbers dalcy measured, and said the mix is quiet at -33.3 LUFS.</p>
 
   <h3>The project file it wrote</h3>
-  <p class="prose">The agent wrote this file. It is copied here unchanged. The shots overlap by the 0.5 s of each
+  <p class="prose">The agent wrote this file. The example is the agent's project with its format key updated for the current dalcy (<code>version</code> in place of <code>dalcy</code>). The shots overlap by the 0.5 s of each
   dissolve, so the cut lasts 10 s.</p>
-  <pre><code>dalcy: 1
+  <pre><code>version: 1
 
 output:
   file: out.mp4
@@ -169,7 +169,7 @@ dalcy render --report --json</code></pre>
   <p class="prose">The agent ran the same operations with different <code>--json</code> flags on <code>check</code>,
   <code>still</code> and <code>sheet</code>. It also ran <code>init</code>, one contact sheet per shot and a third still,
   at 6.5 s, in its own work folder. The build repeated only the operations this page needed. The repeat rendered
-  the agent&rsquo;s project file again with <code>--report</code>, and all seven checks in <code>out.verify.json</code>
+  the agent&rsquo;s project file again with <code>--report</code>, and all eight checks in <code>out.verify.json</code>
   passed on it too. Its clip and pictures were not published here, so the media above are still the earlier ones.</p>
 
   <h2>What to know</h2>
