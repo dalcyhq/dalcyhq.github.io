@@ -153,17 +153,15 @@ th, td { border: 1px solid var(--line); padding: 0.3rem 0.6rem; text-align: left
 .jobs li {
   display: grid;
   gap: 8px 16px;
-  grid-template-columns: 1fr;
+  grid-template-columns: 112px minmax(0, 1fr);
   align-items: start;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 8px 12px 12px;
 }
-@media (min-width: 720px) {
-  .jobs li { grid-template-columns: 240px 1fr; }
-  .jobs .credit { grid-column: 1 / -1; }
-}
+.jobs .credit { grid-column: 1 / -1; }
+@media (min-width: 720px) { .jobs li { grid-template-columns: 240px 1fr; } }
 .jobs img { display: block; width: 100%; height: auto; border-radius: 4px; }
 .jobs h3 { margin: 0 0 4px; font-size: 1.1rem; }
 .jobs .job p { margin: 0 0 6px; }
@@ -174,3 +172,14 @@ th, td { border: 1px solid var(--line); padding: 0.3rem 0.6rem; text-align: left
 blockquote { margin: 1rem 0; padding: 0 0 0 16px; border-left: 3px solid var(--line); color: var(--muted); }
 blockquote p { margin: 0; }
 .agent-line { color: var(--fg); }
+details { margin: 0 0 12px; }
+summary { cursor: pointer; color: var(--accent); }
+details pre { margin-top: 8px; }
+/* On a phone the home page's job cards put the picture beside the heading and the line, and the links under both. */
+@media (max-width: 719px) {
+  .jobs li { gap: 4px 12px; }
+  .jobs .job { display: contents; }
+  .jobs img { grid-row: span 2; grid-column: 1; }
+  .jobs h3, .jobs .job p { grid-column: 2; }
+  .jobs .job p.links { grid-column: 1 / -1; }
+}

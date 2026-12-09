@@ -36,8 +36,10 @@ dalcy is not what made the media shown; label it as a repeat).
 No page says a hard window edge is hard only on whole pixels (EDGE_CLAIMS); dalcy decides each pixel by its centre.
 A .dalcy directory anywhere fails (dalcy's scratch files; /.dalcy/ is ignored by git).
 Every <img> outside the header has an alt attribute and numeric width and height.
-The text of index.html holds EAC_TERM, names ffmpeg as the renderer (RENDERER) and has no HOME_BANNED phrase
-("AI-powered"). A page whose text holds "Editing as Code" may not say "coined" or "invented" (TERM_ORIGIN).
+EAC_PAGE (editing-as-code.html) exists and its text holds EAC_TERM. Outside its site header and footer, index.html links
+EAC_PAGE and says agent (AGENT_WORD). index.html names ffmpeg as the renderer (RENDERER), and has no <h2> titled like a discussion section
+(DISCUSSION_H2: "Why ...", "How ..."); the discussion lives on EAC_PAGE. No page says a BANNED phrase ("AI-powered",
+"FFmpeg wrapper"). A page whose text holds "Editing as Code" may not say "coined" or "invented" (TERM_ORIGIN).
 Files over 2 MB fail.
 """
 import os
@@ -119,8 +121,11 @@ LOGO_SRC = "logo/dalcy-logo-256.png"
 NO_CREDIT_IMAGES = {"media/home/agentic-workflow-1200.png"}
 HOME_HREF = "index.html"
 EAC_TERM = "Editing as Code (EaC)"
+EAC_PAGE = "editing-as-code.html"
 RENDERER = re.compile(r"\brenders? (it |the edit )?with ffmpeg\b", re.I)
-HOME_BANNED = re.compile(r"\bAI[- ]powered\b", re.I)
+AGENT_WORD = re.compile(r"\bagents?\b", re.I)
+DISCUSSION_H2 = re.compile(r"^\s*(why|how)\b", re.I)
+BANNED = re.compile(r"\bAI[- ]powered\b|\bffmpeg[- ]wrapper\b", re.I)
 TERM_ORIGIN = re.compile(r"\b(coined|invented)\b", re.I)
 FOOTER_TOKENS = [("<", "nav", (("aria-label", "Footer"),))]
 for _href, _text in FOOTER_LINKS:
@@ -164,6 +169,10 @@ class Page(HTMLParser):
         self.feat_hrefs = []     # every href inside a features list
         self.prose = []          # text outside <pre> and <code>
         self.text = ""           # all text of the page, tags stripped
+        self.body_hrefs = []     # every <a href> outside <header class="site"> and <footer>
+        self.body_text = ""      # all text outside <header class="site"> and <footer>
+        self.h2s = []            # the text of every <h2>
+        self.in_h2 = False
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -174,6 +183,11 @@ class Page(HTMLParser):
             self.footers.append((attrs, self.foot))
         if tag == "head":
             self.in_head = True
+        if tag == "a" and not self.in_header and self.foot is None and a.get("href"):
+            self.body_hrefs.append(a["href"])
+        if tag == "h2":
+            self.in_h2 = True
+            self.h2s.append("")
         if tag == "header" and "site" in (a.get("class") or "").split():
             self.in_header = True
         if self.in_header and tag == "a" and "name" in (a.get("class") or "").split():
@@ -275,6 +289,8 @@ class Page(HTMLParser):
             self.lists.pop()
         if tag == "head":
             self.in_head = False
+        if tag == "h2":
+            self.in_h2 = False
         if tag == "header":
             self.in_header = False
         if tag == "a":
@@ -331,6 +347,10 @@ class Page(HTMLParser):
             err(f"{self.path}: a literal backslash-n inside <pre> or <code>; use a real newline")
         if self.in_title:
             self.title += data
+        if self.in_h2:
+            self.h2s[-1] += data
+        if not self.in_header and self.foot is None:
+            self.body_text += data
         self.text += data
 
 
@@ -504,14 +524,28 @@ else:
     for p in pages:
         if os.path.dirname(p) == ROOT and p != home_path(home) and p not in linked:
             err(f"{os.path.relpath(p, ROOT)}: not linked from index.html")
-    # The home page states the idea of the site and says plainly that ffmpeg does the rendering.
+    # The home page shows results: it says an agent drives dalcy, says plainly that ffmpeg does the rendering, and
+    # links the page that holds the discussion instead of carrying it.
     home_text = " ".join(home.text.split())
-    if EAC_TERM not in home_text:
-        err(f"index.html: does not name {EAC_TERM!r}; the home page introduces the term in full")
+    if not AGENT_WORD.search(home.body_text):
+        err("index.html: does not say agent; the home page leads with editing by an agent")
     if not RENDERER.search(home_text):
         err("index.html: does not name ffmpeg as the renderer (for example 'renders it with ffmpeg')")
-    for m in HOME_BANNED.finditer(home_text):
-        err(f"index.html: says {m.group(0)!r}; dalcy is not described that way")
+    if not any(urlsplit(h.strip()).path == EAC_PAGE for h in home.body_hrefs if not is_external(h.strip())):
+        err(f"index.html: does not link {EAC_PAGE} outside the site header and footer; the home page links the discussion")
+    for h in home.h2s:
+        if DISCUSSION_H2.search(h):
+            err(f"index.html: has the heading {' '.join(h.split())!r}; a discussion section belongs on {EAC_PAGE}")
+
+eac = pages.get(os.path.join(ROOT, EAC_PAGE))
+if eac is None:
+    err(f"{EAC_PAGE}: the site has no page for the Editing as Code discussion")
+elif EAC_TERM not in " ".join(eac.text.split()):
+    err(f"{EAC_PAGE}: does not name {EAC_TERM!r}; the page introduces the term in full")
+
+for p, pg in pages.items():
+    for m in BANNED.finditer(" ".join(pg.text.split())):
+        err(f"{pg.path}: says {m.group(0)!r}; dalcy is not described that way")
 
 # No page claims the term was made up here.
 for p, pg in pages.items():

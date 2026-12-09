@@ -9,7 +9,7 @@ resources. Open `index.html` from a file or serve the repository root.
   the aggregate job `test` is the one check to require.
 - Pages live in the top-level directory only.
 - The guide (`guide.html`) is not a feature: it has no card on `features.html`, no pager and no place in the pager order.
-  `features.html` and `index.html` link it in a "For agents" line. The checker fails a grid card with no picture, and any link to the guide from inside a features list
+  `features.html` links it in a "For agents" line, and `index.html` links it under the agent workflow picture. The checker fails a grid card with no picture, and any link to the guide from inside a features list
   (`ul.grid`, `ul.jobs`, `nav.pager`).
 - `logo/` holds the dalcy logo: the owner's original, a 256 px web copy (cropped to the oval, stray
   specks removed), a 32 px favicon and a 180 px apple-touch icon. Every page links both icons from its head and shows
@@ -18,17 +18,22 @@ resources. Open `index.html` from a file or serve the repository root.
   Sound and captions, Hand off and scale). `index.html` links each feature page by name in its job's row. A new
   feature page gets a card in its group on `features.html`, a link in that group's row on `index.html`, and a place
   in the pager order, which follows the order on `features.html`.
-- `media-src/home/make.sh` makes the home page's contact sheet and JPEG copies of the PNG stills used as card
-  pictures (`media/home/cards/`).
+- `media-src/home/make.sh` makes JPEG copies of the PNG stills used as card pictures (`media/home/cards/`). It also
+  still makes a contact sheet of the three-cut project (`media/home/sheet.jpg`), which no page shows now.
 - Every feature page (one with the pager) shows at least one dalcy command in a `<pre>` that a build logged; the
   checker enforces it.
 - Every clip and still is made by dalcy from the footage listed in `credits.html`.
 - Prose must not say a render "writes only the output file" (it also writes working files in `.dalcy`; only the report
   files are opt-in), nor call a rerun "the commands this page's media ran". The checker fails both.
-- The site presents dalcy as Editing as Code (EaC). The checker fails `index.html` when its text lacks
-  "Editing as Code (EaC)", does not say that dalcy renders with ffmpeg (for example "renders it with ffmpeg"), or
-  says "AI-powered". It fails any page that mentions Editing as Code and says "coined" or "invented".
-  `media-src/eac/make.sh` builds the home page's example.
+- The home page is a highlight reel: it leads with editing by an agent and shows results (the agent's real run from
+  `agents.html` and one picture and one line per feature group). The discussion of Editing as Code (EaC), its
+  principles and their example live on `editing-as-code.html`, and no other page repeats the principles.
+  The checker fails when `editing-as-code.html` is missing or lacks "Editing as Code (EaC)"; when `index.html`,
+  outside its header and footer, does not say "agent" or does not link `editing-as-code.html`; when `index.html`
+  does not say that dalcy renders with ffmpeg (for example "renders it with ffmpeg") or has an `<h2>` that starts
+  with "Why" or "How"; when any page says "AI-powered" or "FFmpeg wrapper"; and when a page that mentions Editing
+  as Code says "coined" or "invented". `media-src/eac/make.sh` builds the example on `editing-as-code.html`.
+- Every page's header nav links `editing-as-code.html` as "Editing as code", after the guide.
 
 ## Rules for pages
 
