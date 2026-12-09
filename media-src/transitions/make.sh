@@ -1,4 +1,4 @@
-set -eu
+set -eu -o pipefail
 cd "$WORK"
 run check | tee check.txt
 run render --json > render.json
