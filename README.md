@@ -25,6 +25,6 @@ resources. Open `index.html` from a file or serve the repository root.
 ## Before publishing
 
 - The Japanese captions page uses a clip from a 首相官邸 press conference. It shows people (the speaker and a sign-language
-  interpreter) whose portrait rights Public Data License 1.0 section 1.2 leaves with the user, and neither the Kantei terms
-  page nor the source page says that those rights are cleared. Replace the clip or clear the rights before GitHub Pages is
+  interpreter). Public Data License 1.0 section 1.2 makes the user responsible for checking any portrait rights that apply,
+  and neither the Kantei terms page nor the source page says that those rights are cleared. Replace the clip or clear the rights before GitHub Pages is
   turned on. The repository is private and Pages is off until then.
