@@ -1,0 +1,71 @@
+0 dalcy check
+0 dalcy render --json
+0 dalcy still --at 2.75s --json
+0 dalcy still --at 5.25s --json
+0 dalcy check -p kinds.dalcy.yaml
+0 dalcy still --at 2.75s -p kinds.dalcy.yaml --json
+0 dalcy still --at 5.25s -p kinds.dalcy.yaml --json
+0 dalcy still --at 7.75s -p kinds.dalcy.yaml --json
+0 dalcy still --at 10.25s -p kinds.dalcy.yaml --json
+0 dalcy guide project
+0 dalcy check -p all.dalcy.yaml
+0 dalcy still --at 0.875s -p all.dalcy.yaml --json
+0 dalcy still --at 1.625s -p all.dalcy.yaml --json
+0 dalcy still --at 2.375s -p all.dalcy.yaml --json
+0 dalcy still --at 3.125s -p all.dalcy.yaml --json
+0 dalcy still --at 3.875s -p all.dalcy.yaml --json
+0 dalcy still --at 4.625s -p all.dalcy.yaml --json
+0 dalcy still --at 5.375s -p all.dalcy.yaml --json
+0 dalcy still --at 6.125s -p all.dalcy.yaml --json
+0 dalcy still --at 6.875s -p all.dalcy.yaml --json
+0 dalcy still --at 7.625s -p all.dalcy.yaml --json
+0 dalcy still --at 8.375s -p all.dalcy.yaml --json
+0 dalcy still --at 9.125s -p all.dalcy.yaml --json
+0 dalcy still --at 9.875s -p all.dalcy.yaml --json
+0 dalcy still --at 10.625s -p all.dalcy.yaml --json
+0 dalcy still --at 11.375s -p all.dalcy.yaml --json
+0 dalcy still --at 12.125s -p all.dalcy.yaml --json
+0 dalcy still --at 12.875s -p all.dalcy.yaml --json
+0 dalcy still --at 13.625s -p all.dalcy.yaml --json
+0 dalcy still --at 14.375s -p all.dalcy.yaml --json
+0 dalcy still --at 15.125s -p all.dalcy.yaml --json
+0 dalcy still --at 15.875s -p all.dalcy.yaml --json
+0 dalcy still --at 16.625s -p all.dalcy.yaml --json
+0 dalcy still --at 17.375s -p all.dalcy.yaml --json
+0 dalcy still --at 18.125s -p all.dalcy.yaml --json
+0 dalcy still --at 18.875s -p all.dalcy.yaml --json
+0 dalcy still --at 19.625s -p all.dalcy.yaml --json
+0 dalcy still --at 20.375s -p all.dalcy.yaml --json
+0 dalcy still --at 21.125s -p all.dalcy.yaml --json
+0 dalcy still --at 21.875s -p all.dalcy.yaml --json
+0 dalcy still --at 22.625s -p all.dalcy.yaml --json
+0 dalcy still --at 23.375s -p all.dalcy.yaml --json
+0 dalcy still --at 24.125s -p all.dalcy.yaml --json
+0 dalcy still --at 24.875s -p all.dalcy.yaml --json
+0 dalcy still --at 25.625s -p all.dalcy.yaml --json
+0 dalcy still --at 26.375s -p all.dalcy.yaml --json
+0 dalcy still --at 27.125s -p all.dalcy.yaml --json
+0 dalcy still --at 27.875s -p all.dalcy.yaml --json
+0 dalcy still --at 28.625s -p all.dalcy.yaml --json
+0 dalcy still --at 29.375s -p all.dalcy.yaml --json
+0 dalcy still --at 30.125s -p all.dalcy.yaml --json
+0 dalcy still --at 30.875s -p all.dalcy.yaml --json
+0 dalcy still --at 31.625s -p all.dalcy.yaml --json
+0 dalcy still --at 32.375s -p all.dalcy.yaml --json
+0 dalcy still --at 33.125s -p all.dalcy.yaml --json
+0 dalcy still --at 33.875s -p all.dalcy.yaml --json
+0 dalcy still --at 34.625s -p all.dalcy.yaml --json
+0 dalcy still --at 35.375s -p all.dalcy.yaml --json
+0 dalcy still --at 36.125s -p all.dalcy.yaml --json
+0 dalcy still --at 36.875s -p all.dalcy.yaml --json
+0 dalcy still --at 37.625s -p all.dalcy.yaml --json
+0 dalcy still --at 38.375s -p all.dalcy.yaml --json
+0 dalcy still --at 39.125s -p all.dalcy.yaml --json
+0 dalcy still --at 39.875s -p all.dalcy.yaml --json
+0 dalcy still --at 40.625s -p all.dalcy.yaml --json
+0 dalcy still --at 41.375s -p all.dalcy.yaml --json
+0 dalcy still --at 42.125s -p all.dalcy.yaml --json
+0 dalcy still --at 42.875s -p all.dalcy.yaml --json
+0 dalcy still --at 43.625s -p all.dalcy.yaml --json
+1 dalcy check -p refuse.dalcy.yaml
+0 dalcy check -p allowed.dalcy.yaml

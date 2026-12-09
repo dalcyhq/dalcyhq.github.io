@@ -1,0 +1,32 @@
+version: 1
+
+output:
+  file: refuse.mp4
+  size: 480x200
+  fps: 24
+  video: {codec: h264, crf: 30, preset: ultrafast}
+
+media:
+  ship: media/ship.mp4
+  celia: media/celia.mp4
+  thom: media/thom.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: ship, media: ship, in: 0.5s, out: 3.5s}
+  - name: over
+    kind: video
+    clips:
+      - {id: over-a, media: celia, in: 1s, out: 3s, at: 0s}
+      - id: over-b
+        media: thom
+        in: 2s
+        out: 4s
+        transition: {kind: rectcrop, length: 12f}
+      - id: over-c
+        media: celia
+        in: 1s
+        out: 3s
+        transition: {kind: circlecrop, length: 12f}
