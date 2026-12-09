@@ -76,14 +76,78 @@ want_size() {
   field "size of $1" "$v" '^[0-9]+x[0-9]+$' > /dev/null || return 1
   [ "$v" = "$2" ] || { echo "$1 is $v, want $2" >&2; return 1; }
 }
-# md5s file first-frame last-frame: one md5 per decoded picture, in order, by its number in the file
+# want_complete file: stops the build unless ffmpeg decodes the whole file without a message.
+want_complete() {
+  local err
+  err=$(ffmpeg -v error -i "$1" -f null - 2>&1) || { echo "ffmpeg failed on $1: $err" >&2; return 1; }
+  [ -z "$err" ] || { echo "$1 does not decode cleanly: $err" >&2; return 1; }
+}
+# want_image file WxH: the size, and a clean decode of the whole file.
+want_image() {
+  want_size "$1" "$2" || return 1
+  want_complete "$1"
+}
+# occurrences text token: how many times the token is in the text. Plain Bash, no subprocess.
+occurrences() {
+  local rest=${1//"$2"/}
+  echo $(( (${#1} - ${#rest}) / ${#2} ))
+}
+# swap_scd chain: prints the chain with the scene detection switched off. It fails unless the old setting is in the chain
+# once, the new one is in the result once, and no other scd setting is left.
+swap_scd() {
+  local old='scd=fdiff:scd_threshold=10' new='scd=none' n out
+  n=$(occurrences "$1" "$old")
+  [ "$n" -eq 1 ] || { echo "the chain holds $n of '$old', want 1" >&2; return 1; }
+  out=${1/"$old"/"$new"}
+  n=$(occurrences "$out" "$new")
+  [ "$n" -eq 1 ] || { echo "the new chain holds $n of '$new', want 1" >&2; return 1; }
+  n=$(occurrences "$out" "scd=")
+  [ "$n" -eq 1 ] || { echo "the new chain holds $n scd settings, want 1" >&2; return 1; }
+  printf '%s' "$out"
+}
+# check_member name expression a b: reads chg-NAME.json. The array must hold 96 frames, every frame must give the member as a
+# plain token, frames 0-47 must all be a and frames 48-95 all be b, and a row is written only then.
+check_member() {
+  local name=$1 expr=$2 j="chg-$1.json" re='^[A-Za-z0-9_.:,x-]+$' n a b
+  n=$(jqf "$name: frames in the json" "$j" '.frames | length' "$RE_INT") || return 1
+  [ "$n" -eq 96 ] || { echo "$name: $n frames in the json, want 96" >&2; return 1; }
+  n=$(jqf "$name: frames 0-47 that are $3" "$j" "[.frames[:48][] | $expr | select(. == \"$3\")] | length" "$RE_INT") || return 1
+  [ "$n" -eq 48 ] || { echo "$name: $n of frames 0-47 are '$3', want 48" >&2; return 1; }
+  n=$(jqf "$name: frames 48-95 that are $4" "$j" "[.frames[48:][] | $expr | select(. == \"$4\")] | length" "$RE_INT") || return 1
+  [ "$n" -eq 48 ] || { echo "$name: $n of frames 48-95 are '$4', want 48" >&2; return 1; }
+  a=$(jqf "$name at frame 47" "$j" ".frames[47] | $expr" "$re") || return 1
+  b=$(jqf "$name at frame 48" "$j" ".frames[48] | $expr" "$re") || return 1
+  [ "$a" = "$3" ] && [ "$b" = "$4" ] || { echo "$name: '$a' and '$b' at frames 47 and 48, want '$3' and '$4'" >&2; return 1; }
+  printf '%-20s %-18s %s\n' "$name" "frames 0-47: $a" "frames 48-95: $b" >> members.txt
+}
+# check_boundary a46 a24 ps log: the two accepted renders must decode to 92 and 48 frames. The deliberately short render must
+# decode to a positive count below 48 that is the count the render's own frame_count line reports.
+check_boundary() {
+  local a46 a24 ps
+  a46=$(field "frames of at46.mp4" "$1" "$RE_INT") || return 1
+  a24=$(field "frames of end24.mp4" "$2" "$RE_INT") || return 1
+  ps=$(field "frames of plainspan.mp4" "$3" "$RE_INT") || return 1
+  [ "$a46" -eq 92 ] || { echo "at46.mp4 has $a46 frames, want 92" >&2; return 1; }
+  [ "$a24" -eq 48 ] || { echo "end24.mp4 has $a24 frames, want 48" >&2; return 1; }
+  [ "$ps" -ge 1 ] && [ "$ps" -lt 48 ] || { echo "plainspan.mp4 has $ps frames, want 1 to 47" >&2; return 1; }
+  [[ $4 == *"error: $ps frames; the timeline has 48"* ]] || { echo "the render log does not say '$ps frames; the timeline has 48'" >&2; return 1; }
+}
+# md5s file first-frame last-frame: one md5 per decoded picture, in order, by its number in the file. Each framemd5 row
+# must have exactly the six fields stream, dts, pts, duration, size and hash before the hash is taken from it.
+RE_ROW='^[0-9]+,[[:space:]]*-?[0-9]+,[[:space:]]*-?[0-9]+,[[:space:]]*[0-9]+,[[:space:]]*[0-9]+,[[:space:]]*[0-9a-f]{32}$'
 md5s() {
-  local v h
+  local v h row out=''
   v=$(ffmpeg -v error -i "$1" -map 0:v -vf "select=between(n\,$2\,$3)" -fps_mode passthrough -f framemd5 - \
-    | awk -F, '!/^#/{gsub(/ /,"",$NF); print $NF}') || { echo "ffmpeg or awk failed on $1 $2-$3" >&2; return 1; }
+    | awk '!/^#/') || { echo "ffmpeg or awk failed on $1 $2-$3" >&2; return 1; }
   count_lines "md5 rows of $1 $2-$3" "$v" $(( $3 - $2 + 1 )) || return 1
-  while IFS= read -r h; do field "md5 of $1 $2-$3" "$h" "$RE_MD5" > /dev/null || return 1; done <<< "$v"
-  printf '%s\n' "$v"
+  while IFS= read -r row; do
+    [[ $row =~ $RE_ROW ]] || { echo "framemd5 row of $1 $2-$3 has the wrong shape: '$row'" >&2; return 1; }
+    h=${row##*,}
+    h=${h// /}
+    field "md5 of $1 $2-$3" "$h" "$RE_MD5" > /dev/null || return 1
+    out+="$h"$'\n'
+  done <<< "$v"
+  printf '%s' "$out"
 }
 # hash_at file n: line n of a file of md5s
 hash_at() {
@@ -119,7 +183,8 @@ neg() { # name command...: the command must fail
 pos() { # name command...: the command must succeed
   local name=$1
   shift
-  ( "$@" ) > /dev/null 2>&1 || { echo "selftest: '$name' was refused" >&2; exit 1; }
+  local out
+  out=$( ( "$@" ) 2>&1 ) || { echo "selftest: '$name' was refused: $out" >&2; exit 1; }
   POS=$((POS + 1))
 }
 stubbed() { # output status command...: run the command with ffprobe and ffmpeg replaced by stand-ins
@@ -193,6 +258,50 @@ selftest() {
   neg "jqf empty string" jqf n selftest.json .e '^.*$'
   neg "jqf shape" jqf n selftest.json .a '^[0-9]+$'
   neg "jqf bad json" jqf n selftest-good.md5 .a '^.+$'
+  # the framemd5 row shape: an empty sixth field followed by a seventh that looks like a hash
+  neg "md5s empty sixth field, hash-like seventh" stubbed "$hdr$row$row""0, 2, 2, 1, 10, , $h\n" 0 md5s x.mp4 0 2
+  neg "md5s five fields" stubbed "$hdr$row$row""0, 2, 2, 1, $h\n" 0 md5s x.mp4 0 2
+  # swap_scd and occurrences
+  pos "swap_scd good" swap_scd 'a,scd=fdiff:scd_threshold=10,b'
+  neg "swap_scd no setting" swap_scd 'a,b'
+  neg "swap_scd empty" swap_scd ''
+  neg "swap_scd twice" swap_scd 'scd=fdiff:scd_threshold=10,scd=fdiff:scd_threshold=10'
+  neg "swap_scd another scd setting" swap_scd 'scd=fdiff:scd_threshold=10,scd=foo'
+  [ "$(swap_scd 'a,scd=fdiff:scd_threshold=10,b')" = 'a,scd=none,b' ] || { echo "selftest: swap_scd result" >&2; exit 1; }
+  # check_member on made-up json: 96 frames, 48 of a then 48 of b
+  jq -n '{frames:([range(0;48)|{w:"a"}]+[range(0;48)|{w:"b"}])}' > chg-stgood.json
+  jq -n '{frames:([range(0;48)|{w:"a"}]+[range(0;47)|{w:"b"}])}' > chg-stshort.json
+  jq -n '{frames:([range(0;48)|{w:"a"}]+[range(0;49)|{w:"b"}])}' > chg-stlong.json
+  jq -n '{frames:([range(0;47)|{w:"a"}]+[{w:"c"}]+[range(0;48)|{w:"b"}])}' > chg-stmixed.json
+  jq -n '{frames:([range(0;48)|{w:"a"}]+[{}]+[range(0;47)|{w:"b"}])}' > chg-stmissing.json
+  jq -n '{frames:([range(0;48)|{w:1}]+[range(0;48)|{w:2}])}' > chg-stnumber.json
+  jq -n '{}' > chg-stnone.json
+  pos "check_member good" check_member stgood .w a b
+  neg "check_member 95 frames" check_member stshort .w a b
+  neg "check_member 97 frames" check_member stlong .w a b
+  neg "check_member one odd value" check_member stmixed .w a b
+  neg "check_member one record without the member" check_member stmissing .w a b
+  neg "check_member numbers" check_member stnumber .w 1 2
+  neg "check_member no frames" check_member stnone .w a b
+  neg "check_member wrong first value" check_member stgood .w x b
+  neg "check_member wrong second value" check_member stgood .w a x
+  # check_boundary
+  local ok="./plainspan.mp4: error: 26 frames; the timeline has 48"
+  pos "check_boundary good" check_boundary 92 48 26 "$ok"
+  neg "check_boundary at46 zero" check_boundary 0 48 26 "$ok"
+  neg "check_boundary at46 blank" check_boundary "" 48 26 "$ok"
+  neg "check_boundary end24 wrong" check_boundary 92 47 26 "$ok"
+  neg "check_boundary short render zero" check_boundary 92 48 0 "$ok"
+  neg "check_boundary short render full" check_boundary 92 48 48 "$ok"
+  neg "check_boundary log says another count" check_boundary 92 48 25 "$ok"
+  neg "check_boundary empty log" check_boundary 92 48 26 ""
+  # a complete image: a prefix of a real jpeg keeps its header and size but does not decode cleanly
+  ffmpeg -v error -y -f lavfi -i testsrc2=s=640x480 -frames:v 1 selftest-ok.jpg
+  head -c 3000 selftest-ok.jpg > selftest-prefix.jpg
+  pos "want_image good" want_image selftest-ok.jpg 640x480
+  pos "want_size reads the prefix's size" want_size selftest-prefix.jpg 640x480
+  neg "want_image prefix" want_image selftest-prefix.jpg 640x480
+  neg "want_image wrong size" want_image selftest-ok.jpg 320x240
   echo "selftest ok: $NEG negative cases refused, $POS positive controls accepted"
 }
 if [ "${SELFTEST:-}" = 1 ]; then selftest; exit 0; fi
@@ -269,12 +378,12 @@ for f in plain smooth; do
 done
 # the smooth picture, then the plain one, one above the other
 ffmpeg -hide_banner -loglevel error -y -i smooth-row.png -i plain-row.png -filter_complex "[0:v][1:v]vstack,scale=960:-2" -q:v 3 "$OUT/compare.jpg"
-want_size "$OUT/compare.jpg" 960x400
+want_image "$OUT/compare.jpg" 960x400
 ffmpeg -hide_banner -loglevel error -y -i smooth-2.png -q:v 2 "$OUT/smooth-2.jpg"
-want_size "$OUT/smooth-2.jpg" 640x266
+want_image "$OUT/smooth-2.jpg" 640x266
 # the picture of the features card, 960x400
 ffmpeg -hide_banner -loglevel error -y -i smooth-2.png -vf scale=960:400 -q:v 3 "$OUT/card.jpg"
-want_size "$OUT/card.jpg" 960x400
+want_image "$OUT/card.jpg" 960x400
 
 # --- scene detection ----------------------------------------------------------------------------------------------------------------
 # cut.mp4 has a hard cut between its frames 23 and 24. The clip plays source frames 12 to 35 at speed 0.5, 48 output
@@ -286,9 +395,9 @@ ok render-cut.txt render -p cut.dalcy.yaml
 cp .dalcy/graph.txt graph-cut.txt
 grep -q 'scd=fdiff:scd_threshold=10' graph-cut.txt
 # The same first chain of that graph, with only the scene detection switched off, run by ffmpeg itself.
-G=$(head -1 graph-cut.txt | sed 's/;$//' | sed 's/scd=fdiff:scd_threshold=10/scd=none/')
-scdn=$(printf '%s\n' "$G" | grep -c 'scd=none' || true)
-field "scd=none count in the chain" "$scdn" '^1$' > /dev/null
+G0=$(head -1 graph-cut.txt) || { echo "no graph line" >&2; exit 1; }
+G0=${G0%;}
+G=$(swap_scd "$G0")
 printf '%s\n' "$G" > "$OUT/graph-cut-scd-none.txt"
 ffmpeg -hide_banner -loglevel error -y -i src/cut.mp4 -filter_complex "$G" -map '[v0_0]' -c:v libx264 -crf 0 -preset ultrafast cut-none.mp4
 want_frames cut.mp4 48
@@ -314,7 +423,7 @@ for f in cut cut-none; do
   [ -s $f-row.png ]
 done
 ffmpeg -hide_banner -loglevel error -y -i cut-row.png -i cut-none-row.png -filter_complex "vstack" -q:v 3 "$OUT/cut-compare.jpg"
-want_size "$OUT/cut-compare.jpg" 960x268
+want_image "$OUT/cut-compare.jpg" 960x268
 
 # --- preconditions: one refusal each ------------------------------------------------------------------------------------------
 # Each project is the smooth project above (one second of walk.mp4 at speed 0.25) with one change.
@@ -374,14 +483,7 @@ chg() {
   ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i "src/$name.txt" -c copy "src/chg-$name.mp4"
   want_frames "src/chg-$name.mp4" 96
   ffprobe -v error -select_streams v:0 -show_frames -of json "src/chg-$name.mp4" > "chg-$name.json"
-  local a b u1 u2 re='^[A-Za-z0-9_.:,x-]+$'
-  a=$(jqf "$name at frame 47" "chg-$name.json" ".frames[47] | $expr" "$re") || return 1
-  b=$(jqf "$name at frame 48" "chg-$name.json" ".frames[48] | $expr" "$re") || return 1
-  [ "$a" != "$b" ] || { echo "$name: '$a' at frames 47 and 48" >&2; return 1; }
-  u1=$(jqf "$name values in frames 0-47" "chg-$name.json" "[.frames[:48][] | $expr] | unique | length" "$RE_INT") || return 1
-  u2=$(jqf "$name values in frames 48-95" "chg-$name.json" "[.frames[48:][] | $expr] | unique | length" "$RE_INT") || return 1
-  [ "$u1" -eq 1 ] && [ "$u2" -eq 1 ] || { echo "$name: $u1 values in frames 0-47, $u2 in 48-95, want 1 and 1" >&2; return 1; }
-  printf '%-20s %-18s %s\n' "$name" "frames 0-47: $a" "frames 48-95: $b" >> members.txt
+  check_member "$name" "$expr" "$7" "$8" || return 1
   # a clip of source frames 24 to 71 (it spans the change), at speed 0.5
   proj "chg-$name.dalcy.yaml" "src/chg-$name.mp4" 1s 3s $'        speed: 0.5\n' 640x266 "$SM"
   cp "chg-$name.dalcy.yaml" "$OUT/"
@@ -389,14 +491,14 @@ chg() {
   grep -q "from frame 48" "refuse-chg-$name.txt" || { cat "refuse-chg-$name.txt" >&2; return 1; }
 }
 S1="scale=640:266,setsar=1"
-chg size '"\(.width)x\(.height)"' "$S1" "" "scale=320:134,setsar=1" ""
-chg pixfmt .pix_fmt "$S1" "-pix_fmt yuv420p" "$S1" "-pix_fmt yuv444p"
-chg matrix .color_space "$S1" "-colorspace bt709" "$S1" "-colorspace smpte170m"
-chg range .color_range "$S1" "-color_range tv" "$S1" "-color_range pc"
-chg chroma .chroma_location "$S1" "-chroma_sample_location left" "$S1" "-chroma_sample_location topleft"
+chg size '"\(.width)x\(.height)"' "$S1" "" "scale=320:134,setsar=1" "" 640x266 320x134
+chg pixfmt .pix_fmt "$S1" "-pix_fmt yuv420p" "$S1" "-pix_fmt yuv444p" yuv420p yuv444p
+chg matrix .color_space "$S1" "-colorspace bt709" "$S1" "-colorspace smpte170m" bt709 smpte170m
+chg range .color_range "$S1" "-color_range tv" "$S1" "-color_range pc" tv pc
+chg chroma .chroma_location "$S1" "-chroma_sample_location left" "$S1" "-chroma_sample_location topleft" left topleft
 # Two members the guide refuses as a precaution and did not measure. These runs show the refusal only, not any lost frame.
-chg primaries .color_primaries "$S1,setparams=color_primaries=bt709" "" "$S1,setparams=color_primaries=bt2020" ""
-chg transfer .color_transfer "$S1,setparams=color_trc=bt709" "" "$S1,setparams=color_trc=smpte2084" ""
+chg primaries .color_primaries "$S1,setparams=color_primaries=bt709" "" "$S1,setparams=color_primaries=bt2020" "" bt709 bt2020
+chg transfer .color_transfer "$S1,setparams=color_trc=bt709" "" "$S1,setparams=color_trc=smpte2084" "" bt709 smpte2084
 cp members.txt "$OUT/members.txt"
 cat members.txt
 
@@ -432,6 +534,8 @@ rc=0; run render -p plainspan.dalcy.yaml > render-plainspan.txt 2>&1 || rc=$?
 tidy render-plainspan.txt
 cp render-plainspan.txt "$OUT/"
 ps=$(framecount plainspan.mp4)
+plog=$(cat render-plainspan.txt) || { echo "cannot read render-plainspan.txt" >&2; exit 1; }
+check_boundary "$a46" "$a24" "$ps" "$plog"
 {
   printf '%-76s%s\n' "smooth clip out 46f, speed 0.5: output frames (92 wanted)" "$a46"
   printf '%-76s%s\n' "smooth clip out 1s (frame 24), speed 0.5: output frames (48 wanted)" "$a24"
