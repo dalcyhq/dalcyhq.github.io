@@ -1,0 +1,1 @@
+thom.dalcy.yaml: ok: 2 clips, 72 frames (3s) at 960x400, 24 fps

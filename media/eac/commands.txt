@@ -1,0 +1,6 @@
+dalcy check
+dalcy render
+dalcy render
+dalcy verify out.mp4
+dalcy check -p thom.dalcy.yaml
+dalcy render -p thom.dalcy.yaml

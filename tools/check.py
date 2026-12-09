@@ -36,6 +36,8 @@ dalcy is not what made the media shown; label it as a repeat).
 No page says a hard window edge is hard only on whole pixels (EDGE_CLAIMS); dalcy decides each pixel by its centre.
 A .dalcy directory anywhere fails (dalcy's scratch files; /.dalcy/ is ignored by git).
 Every <img> outside the header has an alt attribute and numeric width and height.
+The text of index.html holds EAC_TERM, names ffmpeg as the renderer (RENDERER) and has no HOME_BANNED phrase
+("AI-powered"). A page whose text holds "Editing as Code" may not say "coined" or "invented" (TERM_ORIGIN).
 Files over 2 MB fail.
 """
 import os
@@ -116,6 +118,10 @@ TOUCH_ICON = "logo/apple-touch-icon.png"
 LOGO_SRC = "logo/dalcy-logo-256.png"
 NO_CREDIT_IMAGES = {"media/home/agentic-workflow-1200.png"}
 HOME_HREF = "index.html"
+EAC_TERM = "Editing as Code (EaC)"
+RENDERER = re.compile(r"\brenders? (it |the edit )?with ffmpeg\b", re.I)
+HOME_BANNED = re.compile(r"\bAI[- ]powered\b", re.I)
+TERM_ORIGIN = re.compile(r"\b(coined|invented)\b", re.I)
 FOOTER_TOKENS = [("<", "nav", (("aria-label", "Footer"),))]
 for _href, _text in FOOTER_LINKS:
     FOOTER_TOKENS += [("<", "a", (("href", _href),)), _text, (">", "a")]
@@ -157,6 +163,7 @@ class Page(HTMLParser):
         self.cards = []          # every <li> of a grid: [has a picture, hrefs inside it]
         self.feat_hrefs = []     # every href inside a features list
         self.prose = []          # text outside <pre> and <code>
+        self.text = ""           # all text of the page, tags stripped
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -324,6 +331,7 @@ class Page(HTMLParser):
             err(f"{self.path}: a literal backslash-n inside <pre> or <code>; use a real newline")
         if self.in_title:
             self.title += data
+        self.text += data
 
 
 def check_css(path, text):
@@ -496,6 +504,21 @@ else:
     for p in pages:
         if os.path.dirname(p) == ROOT and p != home_path(home) and p not in linked:
             err(f"{os.path.relpath(p, ROOT)}: not linked from index.html")
+    # The home page states the idea of the site and says plainly that ffmpeg does the rendering.
+    home_text = " ".join(home.text.split())
+    if EAC_TERM not in home_text:
+        err(f"index.html: does not name {EAC_TERM!r}; the home page introduces the term in full")
+    if not RENDERER.search(home_text):
+        err("index.html: does not name ffmpeg as the renderer (for example 'renders it with ffmpeg')")
+    for m in HOME_BANNED.finditer(home_text):
+        err(f"index.html: says {m.group(0)!r}; dalcy is not described that way")
+
+# No page claims the term was made up here.
+for p, pg in pages.items():
+    text = " ".join(pg.text.split())
+    m = TERM_ORIGIN.search(text) if "Editing as Code" in text else None
+    if m:
+        err(f"{pg.path}: says {m.group(0)!r} on a page about Editing as Code; do not claim the term")
 
 for p in walk(".css"):
     with open(p, encoding="utf-8") as fh:

@@ -25,6 +25,10 @@ resources. Open `index.html` from a file or serve the repository root.
 - Every clip and still is made by dalcy from the footage listed in `credits.html`.
 - Prose must not say a render "writes only the output file" (it also writes working files in `.dalcy`; only the report
   files are opt-in), nor call a rerun "the commands this page's media ran". The checker fails both.
+- The site presents dalcy as Editing as Code (EaC). The checker fails `index.html` when its text lacks
+  "Editing as Code (EaC)", does not say that dalcy renders with ffmpeg (for example "renders it with ffmpeg"), or
+  says "AI-powered". It fails any page that mentions Editing as Code and says "coined" or "invented".
+  `media-src/eac/make.sh` builds the home page's example.
 
 ## Rules for pages
 
