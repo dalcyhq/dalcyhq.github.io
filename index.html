@@ -29,7 +29,8 @@
   editing for humans and agents.</p>
   <p class="prose">EaC brings the idea of Infrastructure as Code to video editing. Instead of cutting by hand on a
   timeline, you write the footage, the part of each shot to use, grades, titles, transitions and the output format
-  in a file. The file records the edit. Running it again needs only the file and the footage. It does not need the
+  in a file. The file records the edit. Running it again needs the file, the footage, any other file the project
+  names (such as a lookup table, a captions file or an image) and the fonts its titles use. It does not need the
   person or the agent that wrote it.</p>
   <p class="prose">dalcy is a front end to ffmpeg. ffmpeg and ffprobe do every decode, filter and encode. dalcy adds
   the editing definition, the checks before and after a render, and a command-line workflow that a person or an
@@ -39,17 +40,18 @@
   <ul class="prose principles">
     <li><strong>Declarative.</strong> The edit is a YAML file, <code>edit.dalcy.yaml</code>, that names the media,
     the clips, their effects and transitions, and the output. There is no timeline to drag.</li>
-    <li><strong>Reproducible.</strong> <code>render</code> reads the file and the footage and needs no agent and no
-    AI model. Two renders of the same file with the same dalcy and ffmpeg gave the same bytes
-    (<a href="#example">example below</a>).</li>
+    <li><strong>Reproducible.</strong> <code>render</code> reads the project file, the footage and the other files
+    the project names, and needs no agent and no AI model. Two renders of the same file with the same dalcy, ffmpeg
+    and fonts gave the same bytes (<a href="#example">example below</a>).</li>
     <li><strong>Reusable.</strong> Clips refer to footage by a name listed under <code>media:</code>. Point that
     name at another file and the same edit runs on the new footage. Clip in and out times are times in the source,
     so the new footage must be long enough. <code>check</code> reports a clip that runs past its footage's end.</li>
     <li><strong>Versionable.</strong> The edit is plain text, so git can diff, review and merge it.
     <code>check --json</code> reports the file's revision, a SHA-256 of its bytes, and <code>edit plan --base</code>
     refuses a plan written against another revision. (<a href="project-setup.html">Project setup</a>)</li>
-    <li><strong>Verifiable.</strong> <code>check</code> loads the file before any render and reports each problem
-    with its line and column. <code>verify</code> compares a rendered file with the project and exits 3 when a check
+    <li><strong>Verifiable.</strong> <code>check</code> loads the file before any render and reports problems with
+    their line and column where it can. A project file it cannot open is reported without them.
+    <code>verify</code> compares a rendered file with the project and exits 3 when a check
     fails. (<a href="checks.html">Checks</a>)</li>
     <li><strong>Agent-native.</strong> Every command except <code>guide</code> takes <code>--json</code>.
     <code>dalcy guide</code> prints the instructions an agent follows, and <code>edit plan</code> and
