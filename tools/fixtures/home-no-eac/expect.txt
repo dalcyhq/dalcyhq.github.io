@@ -1,1 +1,0 @@
-index.html: does not name 'Editing as Code (EaC)'; the home page introduces the term in full
