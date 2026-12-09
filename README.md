@@ -22,7 +22,12 @@ resources. Open `index.html` from a file or serve the repository root.
   still makes a contact sheet of the three-cut project (`media/home/sheet.jpg`), which no page shows now.
 - Every feature page (one with the pager) shows at least one dalcy command in a `<pre>` that a build logged; the
   checker enforces it.
-- Every clip and still is made by dalcy from the footage listed in `credits.html`.
+- Every clip and still is made by dalcy from the footage listed in `credits.html`. The one exception is the dalcy-ui
+  screenshots on `ui.html`: headless Chromium takes them of a real dalcy-ui run on that footage, and
+  `media-src/ui/make.sh` (with `SHOTS`, `DALCY_UI` and `UI_COMMIT` set) quantizes them into `media/ui/`. The checker
+  requires each one to be a PNG of at most 200 KB, with alt text and the PNG's own width and height (`SCREENSHOT_DIR`
+  in `tools/check.py`). `ui.html` is not a feature page: it has no card and no pager, and `features.html`,
+  `index.html` and `guide.html` link it in their text.
 - Prose must not say a render "writes only the output file" (it also writes working files in `.dalcy`; only the report
   files are opt-in), nor call a rerun "the commands this page's media ran". The checker fails both.
 - The site leads with agentic video editing, and Editing as Code is how the agent edits. The home page's tagline is

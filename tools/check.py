@@ -48,6 +48,8 @@ and no other og: or twitter: tag. og:title and twitter:title equal the <title>; 
 equal the description; og:url is SITE_URL plus the page (SITE_URL alone for index.html); og:image and twitter:image are
 OG_IMAGE, whose file must exist unless its path is in FILES_NOT_YET_ADDED (and must not be listed there once it exists).
 tools/og-tags.py writes the tags.
+Every <img> whose src is under SCREENSHOT_DIR (dalcy-ui screenshots) has non-empty alt text, is a PNG of at most
+SCREENSHOT_MAX bytes, and has width and height attributes equal to the PNG's pixel size.
 Files over 2 MB fail.
 """
 import os
@@ -173,6 +175,10 @@ DISCUSSION_H2 = re.compile(r"^\s*(why|how)\b", re.I)
 BANNED = re.compile(r"\bAI[- ]powered\b|\bffmpeg[- ]wrapper\b", re.I)
 TERM_ORIGIN = re.compile(r"\b(coined|invented)\b", re.I)
 FOOTER_TOKENS = [("<", "nav", (("aria-label", "Footer"),))]
+# Screenshots of dalcy-ui (media-src/ui/make.sh): each is a PNG of at most SCREENSHOT_MAX bytes, shown at its own pixel
+# size with alt text.
+SCREENSHOT_DIR = "media/ui/"
+SCREENSHOT_MAX = 200 * 1024
 for _href, _text in FOOTER_LINKS:
     FOOTER_TOKENS += [("<", "a", (("href", _href),)), _text, (">", "a")]
 FOOTER_TOKENS.append((">", "nav"))
@@ -226,6 +232,7 @@ class Page(HTMLParser):
         self.tagline = None      # the open one: [tag, depth]
         self.h2s = []            # the text of every <h2>
         self.in_h2 = False
+        self.shots = []          # attributes of every <img> whose src is under SCREENSHOT_DIR
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -312,6 +319,8 @@ class Page(HTMLParser):
         if tag in ("img", "video") and not (tag == "img" and (self.in_header or a.get("src") in NO_CREDIT_IMAGES)):
             if not self.stack or not self.stack[-1][0]:
                 err(f"{self.path}: <{tag}> has no credit with a license link before it in its figure")
+        if tag == "img" and (a.get("src") or "").startswith(SCREENSHOT_DIR):
+            self.shots.append(a)
         if tag == "img" and not self.in_header:
             if a.get("alt") is None or not ((a.get("width") or "").isdigit() and (a.get("height") or "").isdigit()):
                 err(f"{self.path}: <img src=\"{a.get('src')}\"> needs an alt attribute and numeric width and height")
@@ -682,6 +691,33 @@ if not os.path.isfile(og_file) and OG_IMAGE_PATH not in FILES_NOT_YET_ADDED:
 for rel in sorted(FILES_NOT_YET_ADDED):
     if os.path.isfile(os.path.join(ROOT, rel)):
         err(f"{rel}: the file exists now; remove it from FILES_NOT_YET_ADDED in tools/check.py")
+
+def png_size(path):
+    """The (width, height) of a PNG file, or None when it is not one."""
+    with open(path, "rb") as fh:
+        head = fh.read(24)
+    if len(head) < 24 or head[:8] != b"\x89PNG\r\n\x1a\n" or head[12:16] != b"IHDR":
+        return None
+    return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+
+
+for p, pg in pages.items():
+    for a in pg.shots:
+        src = a.get("src") or ""
+        f = os.path.normpath(os.path.join(os.path.dirname(p), unquote(urlsplit(src).path)))
+        if not os.path.isfile(f):
+            continue   # the missing file is reported above
+        if not (a.get("alt") or "").strip():
+            err(f"{pg.path}: screenshot {src} has empty alt text; say what the screenshot shows")
+        size = png_size(f)
+        if size is None:
+            err(f"{pg.path}: screenshot {src} is not a PNG")
+            continue
+        if os.path.getsize(f) > SCREENSHOT_MAX:
+            err(f"{pg.path}: screenshot {src} is {os.path.getsize(f)} bytes, over {SCREENSHOT_MAX}; optimize it")
+        if (a.get("width"), a.get("height")) != (str(size[0]), str(size[1])):
+            err(f"{pg.path}: screenshot {src} is {size[0]}x{size[1]}, but the <img> says "
+                f"{a.get('width')}x{a.get('height')}")
 
 for p in walk(".css"):
     with open(p, encoding="utf-8") as fh:

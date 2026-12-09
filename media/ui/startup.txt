@@ -1,0 +1,4 @@
+$ dalcy-ui --no-open trip
+dalcy-ui: missing: dalcy is not on PATH; install it with: go install github.com/dalcyhq/dalcy/cmd/dalcy@latest
+dalcy-ui: cannot start until the programs above are installed
+exit 1

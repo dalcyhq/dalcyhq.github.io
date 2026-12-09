@@ -1,0 +1,11 @@
+new-edit-before.png 1280x240 10297
+new-edit-after.png 1217x261 23802
+media-cards.png 1265x470 85673
+timeline.png 1217x273 50058
+chips.png 1217x277 53935
+viewer-source.png 1217x478 160167
+viewer-draft.png 1217x497 160371
+viewer-still.png 1217x497 160935
+scopes.png 1217x749 203327
+scope-check.png 1217x700 150076
+jobs.png 1206x95 6864
