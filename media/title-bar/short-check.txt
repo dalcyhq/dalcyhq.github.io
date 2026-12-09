@@ -1,0 +1,2 @@
+short.dalcy.yaml:29:45: warning: tracks[1].clips[0].style.bar.height: the bar is shorter than the 1 line(s) of 44-pixel letters
+short.dalcy.yaml: ok: 3 clips, 96 frames (4s) at 960x400, 24 fps

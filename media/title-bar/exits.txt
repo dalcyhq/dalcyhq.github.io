@@ -1,0 +1,8 @@
+0 dalcy check -p bar.dalcy.yaml
+0 dalcy render -p bar.dalcy.yaml --json
+0 dalcy still --at 1s -p bar.dalcy.yaml --json
+0 dalcy still --at 3s -p bar.dalcy.yaml --json
+1 dalcy check -p barbox.dalcy.yaml
+1 dalcy check -p noheight.dalcy.yaml
+0 dalcy check -p fit.dalcy.yaml
+0 dalcy check -p short.dalcy.yaml

@@ -1,0 +1,8 @@
+dalcy check -p bar.dalcy.yaml
+dalcy render -p bar.dalcy.yaml --json
+dalcy still --at 1s -p bar.dalcy.yaml --json
+dalcy still --at 3s -p bar.dalcy.yaml --json
+dalcy check -p barbox.dalcy.yaml
+dalcy check -p noheight.dalcy.yaml
+dalcy check -p fit.dalcy.yaml
+dalcy check -p short.dalcy.yaml

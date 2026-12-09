@@ -1,0 +1,44 @@
+version: 1
+
+output:
+  file: bar.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: slow}
+
+media:
+  thom: media/thom.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - id: thom
+        media: thom
+        in: 0s
+        out: 4s
+  - name: titles
+    kind: video
+    clips:
+      - id: narrow
+        text: "LOWER THIRD"
+        style:
+          font: "DejaVu Sans:bold"
+          size: 44
+          color: white
+          bar: {color: "#101080C0", height: 90, width: 600, padding: 28}
+          position: bottom-left
+          margin: 32
+        at: 0s
+        length: 2s
+      - id: wide
+        text: "FULL WIDTH BAR"
+        style:
+          font: "DejaVu Sans:bold"
+          size: 44
+          color: white
+          bar: {color: "#101080C0", height: 90}
+          position: bottom-center
+          margin: 32
+        at: 2s
+        length: 2s
