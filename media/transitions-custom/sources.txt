@@ -1,0 +1,6 @@
+source A (0x606060), luma:
+y frame 0: min 98 max 98 row 0: 0=98 63=98
+source B (0xc0c0c0), luma:
+y frame 0: min 181 max 181 row 0: 0=181 63=181
+source A, u:
+u frame 0: min 128 max 128 row 0: 0=128 31=128

@@ -18,9 +18,12 @@ for t in 2.75 5.25 7.75 10.25; do
 done
 # every kind the guide lists: one project with a clip per kind, one still in the middle of each blend
 run guide project > guide-project.txt
-sed -n '/^## Transition kinds/,/^## Ops/p' guide-project.txt | grep '^`' | tr -d '` ' | tr ',' '\n' > kinds.txt
+sed -n '/^## Transition kinds/,/^## Ops/p' guide-project.txt | grep '^`' | tr -d '` ' | tr ',' '\n' > guide-kinds.txt
+# a dalcy from ac84be7 on lists 59 names: the 58 below and, last, `custom`, which needs a formula (media-src/transitions-custom)
+[ "$(wc -l < guide-kinds.txt)" -eq 59 ] && [ "$(tail -n 1 guide-kinds.txt)" = custom ] || { echo "the guide does not list 58 kinds and custom last" >&2; exit 1; }
+grep -vx custom guide-kinds.txt > kinds.txt
 count=$(wc -l < kinds.txt)
-[ "$count" -eq 58 ] || { echo "the guide lists $count kinds, not 58" >&2; exit 1; }
+[ "$count" -eq 58 ] || { echo "the guide lists $count kinds besides custom, not 58" >&2; exit 1; }
 cp kinds.txt "$OUT/all-kinds-list.txt"
 {
   printf 'version: 1\n\noutput:\n  file: all.mp4\n  size: 480x200\n  fps: 24\n  video: {codec: h264, crf: 30, preset: ultrafast}\n\n'

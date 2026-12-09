@@ -1,0 +1,1 @@
+r-nodes.dalcy.yaml:22:54: error: tracks[0].clips[1].transition.expr: column 129: the formula has more than 64 parts

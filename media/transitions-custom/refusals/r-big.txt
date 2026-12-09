@@ -1,0 +1,1 @@
+r-big.dalcy.yaml:22:54: error: tracks[0].clips[1].transition.expr: column 10: 1000001 is over the largest number, 1e+06

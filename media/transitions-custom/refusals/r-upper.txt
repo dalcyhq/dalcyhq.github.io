@@ -1,0 +1,1 @@
+r-upper.dalcy.yaml:26:28: error: tracks[1].clips[1].transition.kind: a custom formula acts on each plane of the premultiplied picture on its own, so its result is not exact on a video track above the first; use a built-in kind there

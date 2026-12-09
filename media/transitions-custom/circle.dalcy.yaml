@@ -1,0 +1,22 @@
+version: 1
+
+output:
+  file: circle.mp4
+  size: 960x400
+  fps: 24
+  video: {codec: h264, crf: 26, preset: ultrafast}
+
+media:
+  ship: media/ship.mp4
+  celia: media/celia.mp4
+
+tracks:
+  - name: main
+    kind: video
+    clips:
+      - {id: ship, media: ship, in: 0.5s, out: 3.5s}
+      - id: celia
+        media: celia
+        in: 1s
+        out: 4s
+        transition: {kind: custom, length: 12f, expr: "if(lt(hypot((X/W-0.5)*2.4, Y/H-0.5), (1-P)*1.4), B, A)"}

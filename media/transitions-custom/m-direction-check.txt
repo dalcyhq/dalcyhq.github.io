@@ -1,0 +1,1 @@
+m-direction.dalcy.yaml: ok: 2 clips, 43 frames (1.7916666666666667s) at 64x48, 24 fps

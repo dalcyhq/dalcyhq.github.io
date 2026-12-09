@@ -1,0 +1,1 @@
+r-len.dalcy.yaml:22:54: error: tracks[0].clips[1].transition.expr: the formula is 257 characters; at most 256 are allowed

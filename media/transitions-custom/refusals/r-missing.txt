@@ -1,0 +1,1 @@
+r-missing.dalcy.yaml:22:21: error: tracks[0].clips[1].transition.expr: a custom transition needs `expr`, its formula

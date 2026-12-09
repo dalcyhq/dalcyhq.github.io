@@ -1,0 +1,1 @@
+[v0_0_0c][v0_0_1c]xfade=transition=custom:expr='clip(if(lt((X/W),(1-P)),B,A),0,255)':duration=0.500000:offset=2.500000[v0_0_1x];

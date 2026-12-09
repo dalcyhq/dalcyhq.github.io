@@ -1,0 +1,1 @@
+r-depth.dalcy.yaml:22:54: error: tracks[0].clips[1].transition.expr: column 42: the formula is nested more than 8 deep
