@@ -1,0 +1,1 @@
+qualifier.dalcy.yaml:24:26: error: tracks[0].clips[0].effects[0].color.mask: a mask with a keyed window takes no `qualifier`; use a fixed window or leave the qualifier out

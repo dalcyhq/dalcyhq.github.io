@@ -33,6 +33,7 @@ A literal backslash followed by n inside <pre> or <code> fails.
 Prose outside <pre> and <code> must not say that a render "writes only the output file" (it also writes working files in
 .dalcy; the report files are the opt-in ones), nor call a rerun "the commands this page's media ran" (a rerun with a later
 dalcy is not what made the media shown; label it as a repeat).
+No page says a hard window edge is hard only on whole pixels (EDGE_CLAIMS); dalcy decides each pixel by its centre.
 A .dalcy directory anywhere fails (dalcy's scratch files; /.dalcy/ is ignored by git).
 Every <img> outside the header has an alt attribute and numeric width and height.
 Files over 2 MB fail.
@@ -417,6 +418,10 @@ WRONG_PROSE = [
      "says a render writes only the output file; it also writes working files in .dalcy, and only the report files are opt-in"),
     (re.compile(r"commands? (?:that )?this page['\u2019]s media ran", re.I),
      "calls its commands the ones this page's media ran; a rerun with a later dalcy is a repeat, so label it as one"),
+    # With no feather a pixel is in a window or out of it by its centre; a moving edge changes which pixels are in, not how soft
+    # the edge is (the build of window-keys.html shows it).
+    (re.compile(r"hard[- ]edged only|edge moves between pixels|between pixels,? so it is hard", re.I),
+     "says an edge is hard or soft depending on whether it falls on a whole pixel; dalcy tests pixel centres, so a hard edge between pixels does not blur"),
 ]
 for p, pg in pages.items():
     text = " ".join("".join(pg.prose).split())

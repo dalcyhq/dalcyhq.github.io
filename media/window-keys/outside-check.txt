@@ -1,0 +1,1 @@
+outside.dalcy.yaml:25:24: error: tracks[0].clips[0].effects[0].color.mask.window: the window must be a part of the 960x400 picture; at frame 60 of the clip it is not
