@@ -1,1 +1,0 @@
-dalcy: clip clip has a pitch effect; the export does not carry pitch yet

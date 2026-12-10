@@ -1,1 +1,0 @@
-dalcy: output.copy cannot copy this project (copy_tracks): clip clip starts at frame 24, after a gap that a copy would drop; copy one clip, or render normally to join clips

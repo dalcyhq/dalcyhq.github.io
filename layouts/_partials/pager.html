@@ -1,8 +1,0 @@
-{{- $list := partial "feature-pages.html" . -}}
-{{- $i := -1 -}}
-{{- range $k, $p := $list }}{{ if eq $p $ }}{{ $i = $k }}{{ end }}{{ end }}  <nav class="pager" aria-label="Feature pages">
-  {{- if gt $i 0 }}{{ with index $list (sub $i 1) }}<a href="{{ partial "href.html" . }}">&larr; {{ .Title }}</a>{{ end }}{{ else }}<span></span>{{ end -}}
-  <a href="features.html">All features</a>
-  {{- if lt (add $i 1) (len $list) }}{{ with index $list (add $i 1) }}<a href="{{ partial "href.html" . }}">{{ .Title }} &rarr;</a>{{ end }}{{ end -}}
-  </nav>
-  <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>

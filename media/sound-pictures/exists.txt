@@ -1,1 +1,0 @@
-dalcy: ./.dalcy/preview/sound-1-4-wave.png exists; use --force to replace it

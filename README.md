@@ -27,40 +27,42 @@ stylesheet and load no scripts and nothing from another host.
   tags from the front matter.
 - `media/`, `logo/` and `style.css` are copied into the build at the same paths (`module.mounts` in `hugo.toml`).
 - Front matter fields:
-  - `title`: the page name, as in its `<h1>`. Cards, the pager and the home rows show it.
+  - `title`: the page name, as in its `<h1>`.
   - `html_title`: the whole `<title>`, only when it is not `<title> | dalcy`.
   - `description`: the meta description and the social-preview description.
-  - `group`: the id of a job group in `data/groups.yaml`. Only feature pages have one.
-  - `weight`: the page's place in its group (10, 20, ...).
-  - `card`: the page's card on `features.html`. It takes `image`, `width`, `height`, `alt`, `text`, `credit` (a key in
-    `data/credits.yaml`) and an optional `credit_note`, added after the credit as a sentence.
-- A page with a `group` is a feature page. It gets a card in its group on `features.html` (`{{< feature-groups >}}`),
-  a link in its group's row on `index.html` (`{{< job-rows >}}`), and the pager with the credits note at the end of
-  its `<main>`. The pager order is the group order in `data/groups.yaml`, then `weight`.
+- `data/features.yaml` holds one card per feature, in order within each group: `group` (an id in
+  `data/groups.yaml`), `title`, `image`, `width`, `height`, `alt`, `text` (one line), `credit` (a key in
+  `data/credits.yaml`) and an optional `credit_note`, added after the credit as a sentence. `features.html` shows the
+  cards group by group (`{{< feature-groups >}}`), each as a picture and one line with no link.
 - `data/groups.yaml` lists the five job groups in order: Assemble, Look and check, Picture, Sound and captions,
   Hand off and scale. Each has its heading id, its line on `features.html`, and its picture, credit and line on the
-  home page.
+  home page. Each home row links its group's section on `features.html` (`{{< job-rows >}}`).
 
-### Adding a feature page
+### Adding a feature
 
-1. Make its media with `media-src/<page>/make.sh` (below).
-2. Write `content/<page>.html` with `title`, `description`, `group`, `weight` and `card`.
+1. Make its picture from a dalcy render of the footage listed in `credits.html` (below).
+2. Add its card to `data/features.yaml`.
 3. Build and run the checker.
 
 ## Rules for pages
 
 The checker enforces only the tagline rule and the link, resource and size rules above. Review enforces the rest.
 
-- The guide (`guide.html`), `ui.html` and the other pages without a `group` are not features: they have no card, no
-  pager and no place in the pager order. `features.html` links the guide in a "For agents" line and dalcy-ui in its
+- The site shows dalcy off. How-to detail (keys, flags, limits, checks, refusals) belongs in the dalcy manual, which
+  is private, so no page links to it. No card and no home row links a page.
+- The pages are the home page, `features.html`, `credits.html`, `ui.html`, `agents.html` and `editing-as-code.html`.
+  The other pages (`guide.html` and one page per feature, such as `transitions.html`) hold detail that the manual
+  does not have yet, and go once it does. `features.html` links the guide in a "For agents" line and dalcy-ui in its
   text, and `index.html` links the guide under the agent workflow picture.
+- A feature whose page is gone keeps the picture its page showed (its `media/<page>/` holds only that file). The
+  `media-src/<page>/make.sh` that made it was removed with the page and is in the git history.
 - `logo/` holds the dalcy logo: the owner's original, a 256 px web copy (cropped to the oval, stray specks removed),
   a 32 px favicon and a 180 px apple-touch icon. The layout links both icons from every head and shows
   `logo/dalcy-logo-256.png` in the header.
 - Media comes from `media-src/<page>/make.sh`, run by `tools/render-media.sh <page>`. Do not edit files in `media/` by
   hand. Call dalcy in `make.sh` as `run <args>`, not `"$DALCY" <args>`: `run` writes each command to
   `media/<page>/commands.txt` and its exit status to `media/<page>/exits.txt`.
-- Every feature page shows at least one dalcy command in a `<pre>`, copied from its `commands.txt`. No command is typed
+- Every feature page still on the site shows at least one dalcy command in a `<pre>`, copied from its `commands.txt`. No command is typed
   by hand. A shown command that did not exit 0 is marked with
   `<span class="exit" data-exit="N" data-cmd="...">exit code N</span>`, where N is its status in `exits.txt`. A
   `make.sh` that expects a nonzero status checks it itself and stops the build on any other.

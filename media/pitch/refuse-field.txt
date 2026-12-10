@@ -1,1 +1,0 @@
-bad-field.dalcy.yaml:22:27: error: tracks[0].clips[0].effects[0].pitch.tone: unknown field "tone"; use semitones, keep

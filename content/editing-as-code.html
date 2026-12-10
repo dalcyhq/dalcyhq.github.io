@@ -33,11 +33,11 @@ description: "Editing as Code (EaC) is how an agent edits with dalcy: the agent 
     so the new footage must be long enough. <code>check</code> reports a clip that runs past its footage's end.</li>
     <li><strong>Versionable.</strong> The edit is plain text, so git can diff, review and merge it.
     <code>check --json</code> reports the file's revision, a SHA-256 of its bytes, and <code>edit plan --base</code>
-    refuses a plan written against another revision. (<a href="project-setup.html">Project setup</a>)</li>
+    refuses a plan written against another revision.</li>
     <li><strong>Verifiable.</strong> <code>check</code> loads the file before any render and reports problems with
     their line and column where it can. A project file it cannot open is reported without them.
     <code>verify</code> compares a rendered file with the project and exits 3 when a check
-    fails. (<a href="checks.html">Checks</a>)</li>
+    fails.</li>
   </ul>
 
   <h2 id="example">One definition, two shots</h2>

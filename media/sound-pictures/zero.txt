@@ -1,3 +1,0 @@
-./.dalcy/preview/sound-zero.wav-1-3-wave.png
-./.dalcy/preview/sound-zero.wav-1-3-top8000-spectrum.png
-not measured: the span 1s-3s of zero.wav is silent (peak at or under -90 dBFS in every channel)

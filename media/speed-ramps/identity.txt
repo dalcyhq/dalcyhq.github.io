@@ -1,4 +1,0 @@
-the ramp clip has 54 frames and the source range has 144
-all 54 frames match the source frame floor(P(j)), where P(j) = j + 3j^2/96 up to frame 48 and 4 per frame after it
-source frames shown by output frames 0-9: [0, 1, 2, 3, 4, 5, 7, 8, 10, 11]
-source frames shown by output frames 44-53: [104, 108, 112, 116, 120, 124, 128, 132, 136, 140]

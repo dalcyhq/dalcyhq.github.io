@@ -1,15 +1,6 @@
 ---
 title: "Keying"
 description: "Make part of a clip transparent by color or by brightness, clear what lies outside a window, and check that the key found something."
-group: "picture"
-weight: 90
-card:
-  image: "media/keying/poster.jpg"
-  width: 1280
-  height: 360
-  alt: "A green-screen shot beside the same shot keyed over a balcony"
-  text: "Key out a color or a brightness, clear what lies outside a window, and check the key found something."
-  credit: "tears-of-steel"
 ---
   <h1>Keying</h1>
   <p class="lead">Make part of a clip transparent by color or by brightness, clear what lies outside a window, and check that the key found something.</p>
@@ -80,7 +71,7 @@ card:
   <h2 id="garbage">Garbage matte</h2>
   <p class="prose">Both keys take a <code>garbage</code> field. It is a garbage matte: a window, placed like a <code>mask</code> window in output pixels, whose outside the key clears.
   <code>invert: true</code> clears the inside instead. Its fields are those of a mask window, <code>shape</code>, <code>x</code>, <code>y</code>, <code>w</code>, <code>h</code> and <code>feather</code>, and <code>invert</code>.
-  <code>x</code>, <code>y</code>, <code>w</code> and <code>h</code> take keyframes (<a href="window-keys.html">Moving windows</a>), <code>follow</code> takes the place of <code>x</code> and <code>y</code> (<a href="follow-track.html">Follow a tracker</a>), and <code>feather</code> softens the edge inside the window.
+  <code>x</code>, <code>y</code>, <code>w</code> and <code>h</code> take keyframes (<a href="window-keys.html">Moving windows</a>), <code>follow</code> takes the place of <code>x</code> and <code>y</code>, and <code>feather</code> softens the edge inside the window.
   The guide says the matte runs after the key's own filters and sets the alpha (<a href="guide.html">Guide for agents</a>).</p>
   <p class="prose">The green-screen shot carries more than the man: flecks in the air, a small black mark at the top, and an amber ball and light scraps at the right. The chroma key above leaves them.
   This project adds a rectangle, 280 by 330 pixels at x 40, y 30 of the 640 by 360 picture. In the frame at 1 s the man is inside it:</p>
@@ -123,7 +114,7 @@ dalcy still --at 1s -p invert.dalcy.yaml --json</code></pre>
   <span class="exit" data-exit="1" data-cmd="dalcy check -p empty.dalcy.yaml">exit code 1</span>:</p>
   <pre><code>dalcy check -p empty.dalcy.yaml</code></pre>
   <pre><code>empty.dalcy.yaml:32:24: error: tracks[1].clips[0].effects[0].chroma_key.garbage: garbage takes the fields of a window and invert</code></pre>
-  <p class="prose">To cut a clip's own picture to a window with no key, use <a href="shape-mask.html"><code>shape_mask</code></a>. A clip takes a key or a <code>shape_mask</code>, not both.</p>
+  <p class="prose">To cut a clip's own picture to a window with no key, use <code>shape_mask</code>. A clip takes a key or a <code>shape_mask</code>, not both.</p>
 
   <h2>Check that the key found something</h2>
   <p class="prose"><code>verify</code> has a <code>key_coverage</code> check. It measures how much of the picture the key clears at the first, middle and last frame the program still shows. It warns below 2%, because the key found nothing, and above 98%, because the key removed the shot. It only warns. The commands were:</p>
@@ -157,7 +148,7 @@ pass  key_coverage: every key clears between 2% and 98% of the picture</code></p
     <li>an image, text or color clip, or an audio track;</li>
     <li>a file with an alpha channel;</li>
     <li>a clip that also has <code>stabilize</code> or a masked grade;</li>
-    <li>a clip that already has a key, because a clip takes one key, or that has a <code>shape_mask</code> (<a href="shape-mask.html">Shape mask</a>);</li>
+    <li>a clip that already has a key, because a clip takes one key, or that has a <code>shape_mask</code>;</li>
     <li>a <code>layer.add</code> operation, which takes no key.</li>
   </ul>
   <p class="prose"><code>spill</code> is refused when the key color is neither mainly green nor mainly blue.</p>

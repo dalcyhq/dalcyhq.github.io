@@ -1,0 +1,287 @@
+# Feature cards on features.html, in order within each group (ids from groups.yaml).
+# Each card is one picture and one line; no card links anywhere.
+- group: "assemble"
+  title: "Three-cut edit"
+  image: "media/three-cut-edit/poster.jpg"
+  width: 960
+  height: 400
+  alt: "A man lying down with an armed figure behind him, the first shot of the cut"
+  text: "One project file, three shots, one render."
+  credit: "tears-of-steel"
+- group: "assemble"
+  title: "Project setup"
+  image: "media/project-setup/poster.jpg"
+  width: 960
+  height: 400
+  alt: "Thom facing Celia, whose hair fills the right edge"
+  text: "Start from a folder of footage, then edit with operations."
+  credit: "tears-of-steel"
+- group: "assemble"
+  title: "Ordered edits"
+  image: "media/ordered-edits/poster-effect-first.jpg"
+  width: 960
+  height: 400
+  alt: "Thom walking in color in front of brick houses"
+  text: "Gray a range then cut it, or the other way round."
+  credit: "tears-of-steel"
+- group: "assemble"
+  title: "More tracks"
+  image: "media/tracks/poster.jpg"
+  width: 960
+  height: 400
+  alt: "The first shot with a dalcy logo box in the upper right corner"
+  text: "A logo over the picture, music under it."
+  credit: "tears-of-steel"
+- group: "assemble"
+  title: "Transitions"
+  image: "media/home/cards/transitions.jpg"
+  width: 960
+  height: 400
+  alt: "Thom and Celia with the first shot showing through them"
+  text: "58 kinds of transition between shots, from dissolves and wipes to slides and dips, a formula of your own, plus fade in and out."
+  credit: "tears-of-steel"
+- group: "assemble"
+  title: "Keyframes"
+  image: "media/home/cards/keyframes.jpg"
+  width: 960
+  height: 400
+  alt: "The title Tears of Steel across the middle of the first shot"
+  text: "Move, fade and change level over time."
+  credit: "tears-of-steel"
+- group: "assemble"
+  title: "Speed"
+  image: "media/speed/poster.jpg"
+  width: 960
+  height: 400
+  alt: "Thom walking right across a bridge past a railing and a lamp post"
+  text: "Play a clip faster or slower."
+  credit: "tears-of-steel"
+- group: "assemble"
+  title: "Smooth slow motion"
+  image: "media/smooth-slow-motion/card.jpg"
+  width: 960
+  height: 400
+  alt: "A man in a dark jacket and a patterned shirt in front of a green railing, with a lamp post at the left edge"
+  text: "Fill the frames a slow motion would repeat with interpolated ones."
+  credit: "tears-of-steel"
+- group: "look"
+  title: "Eyes"
+  image: "media/eyes/draft-poster.jpg"
+  width: 960
+  height: 400
+  alt: "Thom facing Celia, whose hair fills the right edge"
+  text: "Stills, sheets, drafts and scopes: look at an edit without playing it."
+  credit: "tears-of-steel"
+- group: "look"
+  title: "Checks"
+  image: "media/checks/poster.jpg"
+  width: 960
+  height: 400
+  alt: "Thom walking across a bridge"
+  text: "Measure a render, then verify it against the project."
+  credit: "tears-of-steel"
+- group: "look"
+  title: "Footage understanding"
+  image: "media/footage-understanding/poster.jpg"
+  width: 960
+  height: 540
+  alt: "A woman in a white T-shirt seated in a blue armchair in front of a bookshelf"
+  text: "Find pauses and scene changes, cut the pauses, caption the result."
+  credit: "royal-society"
+- group: "picture"
+  title: "Color and titles"
+  image: "media/home/cards/color-and-titles.jpg"
+  width: 960
+  height: 400
+  alt: "The first shot with the title, graded"
+  text: "Grade a shot, put a title over it."
+  credit: "tears-of-steel"
+- group: "picture"
+  title: "Title styling"
+  image: "media/title-style/poster.jpg"
+  width: 960
+  height: 400
+  alt: "A man on a bridge with the yellow title ALL THREE at the top right, in a dark box"
+  text: "Outline, shadow, box and lower-third bar for a title, and where it sits."
+  credit: "tears-of-steel"
+- group: "picture"
+  title: "Balance and vignette"
+  image: "media/balance-vignette/poster.jpg"
+  width: 960
+  height: 400
+  alt: "A man looking at the back of a woman's head, in a warm yellow-orange cast"
+  text: "Push the colors of the shadows and highlights, and darken the corners."
+  credit: "tears-of-steel"
+- group: "picture"
+  title: "Blur and sharpen"
+  image: "media/blur-sharpen/poster.jpg"
+  width: 960
+  height: 400
+  alt: "A man looking at the back of a woman's head, with the man sharp and the trees and the woman blurred"
+  text: "Blur a shot or everything around a window, and sharpen its detail."
+  credit: "tears-of-steel"
+- group: "picture"
+  title: "Masks and qualifiers"
+  image: "media/home/cards/masks.jpg"
+  width: 960
+  height: 400
+  alt: "The first shot, dark on the right half and pale blue on the left"
+  text: "Limit a grade to a color range, a window, or both."
+  credit: "tears-of-steel"
+- group: "picture"
+  title: "Moving windows"
+  image: "media/window-keys/poster.jpg"
+  width: 960
+  height: 400
+  alt: "The first shot with a bright oval in the middle, over the railing and the candles"
+  text: "Move and resize a mask window over a clip with keyframes."
+  credit: "tears-of-steel"
+- group: "picture"
+  title: "Follow a tracker"
+  image: "media/track/poster.jpg"
+  width: 960
+  height: 400
+  alt: "A man walking to the right, with a soft bright patch around his head and the magenta title WALKER beside it"
+  text: "Move a title or a mask window with the points an outside tracker wrote."
+  credit: "tears-of-steel"
+- group: "picture"
+  title: "Matte file"
+  image: "media/matte-file/poster.jpg"
+  width: 960
+  height: 400
+  alt: "The word MATTE in capital letters across a second shot of a man lying beside a soldier with a rifle, with a bridge shot with green railings inside the letters"
+  text: "Use a video made elsewhere as the mask of a grade or of a shape mask."
+  credit: "tears-of-steel"
+  credit_note: "The letters were made with ffmpeg."
+- group: "picture"
+  title: "Keying"
+  image: "media/keying/poster.jpg"
+  width: 1280
+  height: 360
+  alt: "A green-screen shot beside the same shot keyed over a balcony"
+  text: "Key out a color or a brightness, and clear what lies outside a window."
+  credit: "tears-of-steel"
+- group: "picture"
+  title: "Shape mask"
+  image: "media/shape-mask/poster.jpg"
+  width: 960
+  height: 400
+  alt: "An oval at the middle of a bridge shot shows a second shot, of a man lying beside a soldier with a rifle"
+  text: "Cut a clip to a window that can move and grow, so the track below shows through."
+  credit: "tears-of-steel"
+- group: "picture"
+  title: "Stabilizing"
+  image: "media/stabilizing/poster.jpg"
+  width: 1280
+  height: 266
+  alt: "Two copies of one shot side by side, Thom and a robot hand at the left, Celia from behind at the right"
+  text: "Remove camera shake from opaque video. The demo shake is synthetic."
+  credit: "tears-of-steel"
+- group: "picture"
+  title: "Video noise reduction"
+  image: "media/video-denoise/poster.jpg"
+  width: 960
+  height: 400
+  alt: "A man looking at the back of a woman's head, the frame free of grain"
+  text: "Remove grain from opaque video. The demo grain is synthetic."
+  credit: "tears-of-steel"
+  credit_note: "Grain added with ffmpeg."
+- group: "picture"
+  title: "Blend modes"
+  image: "media/blend-modes/poster.jpg"
+  width: 960
+  height: 400
+  alt: "A man looking at the back of a woman's head, paler, with an orange haze over the trees at the left and a blue haze over the woman at the right"
+  text: "Mix an upper video track with the picture below it: multiply, screen, overlay and more."
+  credit: "tears-of-steel"
+  credit_note: "The orange and blue picture was made with ffmpeg."
+- group: "sound"
+  title: "Audio finishing"
+  image: "media/audio-finishing/poster.jpg"
+  width: 640
+  height: 360
+  alt: "A woman in a white T-shirt in a blue armchair in front of a bookshelf"
+  text: "Remove hum and noise, even out the level, pan the sound, duck music under speech and set the loudness of the mix."
+  credit: "royal-society"
+- group: "sound"
+  title: "Pitch"
+  image: "media/pitch/card.jpg"
+  width: 960
+  height: 466
+  alt: "Two spectrograms stacked, the voice before the effect above and after it below, with the lowest bright line higher in the lower one"
+  text: "Raise or lower the pitch of a clip&rsquo;s sound, or change its speed and keep the pitch."
+  credit: "royal-society"
+  credit_note: "Pictures drawn with dalcy and stacked with ffmpeg."
+- group: "sound"
+  title: "Sound pictures"
+  image: "media/sound-pictures/card.jpg"
+  width: 960
+  height: 434
+  alt: "A spectrogram on a black frame in red, orange and yellow, with two thin yellow horizontal lines running across it low down"
+  text: "Draw the waveform and the spectrum of a span of sound, and read the peak and RMS level of each channel."
+  credit: "royal-society"
+  credit_note: "The hum was added with ffmpeg."
+- group: "sound"
+  title: "Japanese captions"
+  image: "media/japanese-captions/poster.jpg"
+  width: 640
+  height: 360
+  alt: "A seaside street with a line of Japanese captions below"
+  text: "Caption spoken Japanese, with line breaks that suit Japanese."
+  credit: "suit-travel"
+- group: "sound"
+  title: "Captions import"
+  image: "media/captions-import/poster.jpg"
+  width: 640
+  height: 360
+  alt: "A seaside street with a line of Japanese captions below"
+  text: "Burn in captions that were made elsewhere."
+  credit: "suit-travel"
+- group: "handoff"
+  title: "OpenTimelineIO export"
+  image: "media/otio-export/poster.jpg"
+  width: 960
+  height: 400
+  alt: "Nine frames of a three-shot cut"
+  text: "Write the edit as an OpenTimelineIO file."
+  credit: "tears-of-steel"
+- group: "handoff"
+  title: "Input seeking"
+  image: "media/input-seeking/poster.jpg"
+  width: 640
+  height: 360
+  alt: "A woman in a yellow top speaking in an armchair"
+  text: "Start reading a long source near the clip."
+  credit: "royal-society"
+- group: "handoff"
+  title: "Chunked rendering"
+  image: "media/chunked-rendering/poster.jpg"
+  width: 960
+  height: 400
+  alt: "A man facing a woman whose hair fills the right edge, with a caption near the bottom edge"
+  text: "Render a long project in parts, so a restart redoes only the unfinished parts."
+  credit: "tears-of-steel"
+- group: "handoff"
+  title: "Delivery codecs"
+  image: "media/delivery-codecs/poster.jpg"
+  width: 960
+  height: 400
+  alt: "A man in a dark jacket facing the back of a woman's head, trees and a canal behind them"
+  text: "Write H.264, H.265, AV1 or VP9 video and AAC or Opus sound, in MP4, MKV or WebM."
+  credit: "tears-of-steel"
+- group: "handoff"
+  title: "Copy cut"
+  image: "media/copy-cut/card.jpg"
+  width: 640
+  height: 532
+  alt: "Two frames of a man in a dark jacket on a bridge, one above the other, the lower one closer"
+  text: "Cut one clip into an MP4 without decoding or encoding it."
+  credit: "tears-of-steel"
+- group: "handoff"
+  title: "Hardware encoding"
+  image: "media/hardware-encoding/card.jpg"
+  width: 960
+  height: 400
+  alt: "A grey-haired man lying under a newspaper by two candles, with a soldier crouching behind him, aiming a rifle"
+  text: "Encode the video on an NVIDIA GPU with NVENC."
+  credit: "tears-of-steel"

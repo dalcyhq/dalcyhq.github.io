@@ -1,15 +1,6 @@
 ---
 title: "Moving windows"
 description: "Move and resize a mask window over a clip with keyframes."
-group: "picture"
-weight: 60
-card:
-  image: "media/window-keys/poster.jpg"
-  width: 960
-  height: 400
-  alt: "The first shot with a bright oval in the middle, over the railing and the candles"
-  text: "Move and resize a mask window over a clip with keyframes."
-  credit: "tears-of-steel"
 ---
   <h1>Moving windows</h1>
   <p class="lead">Move and resize a mask window over a clip, so a grade follows the part of the picture that moves.</p>
@@ -163,7 +154,7 @@ pass cuts: a cut is seen at every change of media that was checked
 warn window_motion: clip ship: the keys of its window all have the same value, so the window does not change</code></pre>
   <p class="prose">Size is judged only where the window is at least 8 pixels on both sides, and not for a feathered ellipse. A thinner window reports
   &ldquo;size not measured: window too thin&rdquo;, and its size is skipped. The passing line covers only the positions and sizes the check measured, as its first words say, &ldquo;All measured positions and sizes match the keys.&rdquo; This project's window is a feathered ellipse, so the line above says
-  &ldquo;size not measured: feathered ellipse&rdquo; at each of the three frames. The same check judges the window of a <code>shape_mask</code> (<a href="shape-mask.html">Shape mask</a>).</p>
+  &ldquo;size not measured: feathered ellipse&rdquo; at each of the three frames. The same check judges the window of a <code>shape_mask</code>.</p>
 
   <h2>The commands</h2>
   <pre><code>dalcy check

@@ -1,2 +1,0 @@
-head.track.json, 12 points: x curve names 13 frames, y curve names 15
-frames.track.json, 72 points: x curve names 16 frames, y curve names 15

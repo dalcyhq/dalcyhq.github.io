@@ -1,2 +1,0 @@
-broken.dalcy.yaml:30:34: error: tracks[0].clips[0].effects[0].color.mask.window.follow.file: tracker file broken.track.json is not valid: unexpected EOF; write {"points": [{"t": 0, "x": 100, "y": 80}, ...]}
-broken.dalcy.yaml:41:30: error: tracks[1].clips[0].effects[0].transform.follow.file: tracker file broken.track.json is not valid: unexpected EOF; write {"points": [{"t": 0, "x": 100, "y": 80}, ...]}

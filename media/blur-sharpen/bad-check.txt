@@ -1,3 +1,0 @@
-bad.dalcy.yaml:25:28: error: tracks[0].clips[1].effects[0].blur.radius: invalid value 300; write a blur radius in pixels from 0 to 200
-bad.dalcy.yaml:31:31: error: tracks[0].clips[2].effects[0].sharpen.amount: write an amount from 0.1 to 5
-bad.dalcy.yaml:38:23: error: tracks[0].clips[3].effects[0].blur.radius: every radius is 0, so the blur changes nothing

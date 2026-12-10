@@ -1,1 +1,0 @@
-warn  sharpness: clip blur blur at frame 0: 100% of the source's sharpness; a blur should lower the sharpness and a sharpen raise it

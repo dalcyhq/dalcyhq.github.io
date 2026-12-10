@@ -1,1 +1,0 @@
-dalcy: the span ends at 10s but the sound lasts 8.000s

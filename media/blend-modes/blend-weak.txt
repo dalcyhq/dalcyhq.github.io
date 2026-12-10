@@ -1,2 +1,0 @@
-pass  blend: track multiply multiply clip wash-multiply at frame 72: differs from normal stacking by 89.3 of 255; track screen screen clip wash-screen at frame 120: differs from normal stacking by 43.7 of 255; track overlay overlay clip wash-overlay at frame 168: differs from normal stacking by 54.6 of 255; track difference difference clip wash-difference at frame 216: differs from normal stacking by 74.7 of 255
-pass  blend: not measured: track half multiply clip wash-half at frame 264: the clip is under 5% opaque there

@@ -1,2 +1,2 @@
-{{- with .Params.card }}    <li>{{ partial "credit.html" . }}<a class="card" href="{{ partial "href.html" $ }}"><img src="{{ .image }}" width="{{ .width }}" height="{{ .height }}" alt="{{ .alt }}" loading="lazy"><span class="body"><h3>{{ $.Title }}</h3><p>{{ .text | safeHTML }}</p></span></a></li>
-{{ end -}}
+{{- /* One feature card on features.html: a row of data/features.yaml. One picture and one line, no link. */ -}}
+    <li>{{ partial "credit.html" . }}<img src="{{ .image }}" width="{{ .width }}" height="{{ .height }}" alt="{{ .alt }}" loading="lazy"><div class="body"><h3>{{ .title }}</h3><p>{{ .text | safeHTML }}</p></div></li>

@@ -1,16 +1,6 @@
 ---
 title: "Video noise reduction"
 description: "Remove grain from an opaque video clip with the video_denoise clip effect."
-group: "picture"
-weight: 120
-card:
-  image: "media/video-denoise/poster.jpg"
-  width: 960
-  height: 400
-  alt: "A man looking at the back of a woman's head, the frame free of grain"
-  text: "Remove grain from opaque video. The demo grain is synthetic."
-  credit: "tears-of-steel"
-  credit_note: "Grain added with ffmpeg."
 ---
   <h1>Video noise reduction</h1>
   <p class="lead">Remove grain from an opaque video clip with the <code>video_denoise</code> clip effect.</p>
@@ -97,7 +87,6 @@ dalcy verify -p weak.dalcy.yaml --json weak.mp4</code></pre>
   <pre><code>pass  noise: 2 of 2 denoised clips measured: clip hqdn3d: grain 81% of source, edges 100% (steps of 78 levels); clip nlmeans: grain 19% of source, edges 100% (steps of 78 levels); a denoise should leave less than 90% of the grain and at least 80% of the edges</code></pre>
   <p class="prose">A copy of the project whose <code>hqdn3d</code> clip has <code>strength: 0.1</code>, the weakest the field allows, gave this line:</p>
   <pre><code>warn  noise: 2 of 2 denoised clips measured; clip hqdn3d: grain 100% of source, edges 100% (steps of 78 levels); a denoise should leave less than 90% of the grain and at least 80% of the edges</code></pre>
-  <p class="prose">The other checks of <code>verify</code> are on <a href="checks.html">Checks</a>.</p>
 
   <h2>Limits</h2>
   <p class="prose">A copy of the project with a strength of 0.05, a method named <code>bm3d</code>, a second <code>video_denoise</code> on one clip, and

@@ -1,1 +1,0 @@
-dalcy: the span 0s-130s must be 0.5 to 120 seconds long

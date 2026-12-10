@@ -1,1 +1,0 @@
-bad-keep-nospeed.dalcy.yaml:22:27: error: tracks[0].clips[0].effects[0].pitch.keep: keep needs a clip with a constant speed; a clip with no speed has no pitch change to keep, and a speed ramp keeps tape pitch

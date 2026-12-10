@@ -1,5 +1,0 @@
-dalcy silence --noise -30 --min 0.25 --json media/interview.mp4
-dalcy scenes --json media/interview.mp4
-dalcy check
-dalcy render --range 0s-12s --json
-dalcy still --at 2s --json

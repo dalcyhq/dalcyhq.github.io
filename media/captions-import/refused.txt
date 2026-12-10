@@ -1,1 +1,0 @@
-dalcy: bad.vtt: cue 1 (line 4): unknown tag <v Guide>; only <i>, <b> and <u> are supported

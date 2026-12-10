@@ -1,8 +1,8 @@
-{{- /* features.html: one section per job group with a card per feature page. */ -}}
+{{- /* features.html: one section per job group with a card per feature in data/features.yaml. */ -}}
 {{- range $n, $g := hugo.Data.groups -}}
 {{ if $n }}
 {{ end }}  <h2 id="{{ .id }}">{{ .name }}</h2>
   <p class="prose">{{ .intro | safeHTML }}</p>
   <ul class="grid">
-{{ range (where site.RegularPages "Params.group" .id).ByWeight }}{{ partial "card.html" . }}{{ end }}  </ul>
+{{ range where hugo.Data.features "group" .id }}{{ partial "card.html" . }}{{ end }}  </ul>
 {{ end -}}

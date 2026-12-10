@@ -1,15 +1,6 @@
 ---
 title: "OpenTimelineIO export"
 description: "Write the edit as an OpenTimelineIO file for another editing program."
-group: "handoff"
-weight: 10
-card:
-  image: "media/otio-export/poster.jpg"
-  width: 960
-  height: 400
-  alt: "Nine frames of a three-shot cut"
-  text: "Write the edit as an OpenTimelineIO file."
-  credit: "tears-of-steel"
 ---
   <h1>OpenTimelineIO export</h1>
   <p class="lead">Write the edit as an OpenTimelineIO file for another editing program.</p>
@@ -81,7 +72,7 @@ dalcy sheet -p cut.dalcy.yaml --json</code></pre>
   <h2>What to know</h2>
   <ul class="prose">
     <li>Every time in the file is a whole number of frames at the project's <code>output.fps</code>. Media files are referenced by absolute <code>file://</code> URLs.</li>
-    <li>A track&rsquo;s <code>blend</code> is kept in the track&rsquo;s <code>metadata.dalcy</code>, with a warning on stderr (<a href="blend-modes.html">Blend modes</a>).</li>
+    <li>A track&rsquo;s <code>blend</code> is kept in the track&rsquo;s <code>metadata.dalcy</code>, with a warning on stderr.</li>
     <li>A color or text clip becomes a clip with a missing media reference, and the text and style go in the metadata.</li>
     <li><code>range.cut</code> operations are applied before the export, so the file holds the program after the cuts. Their record stays in <code>metadata.dalcy.ops</code>.</li>
     <li>With <code>--plan</code> the export writes the plan's candidate into the plan's own folder, and <code>-o</code> is refused.</li>
@@ -90,7 +81,7 @@ dalcy sheet -p cut.dalcy.yaml --json</code></pre>
   <ul class="prose">
     <li>a project with <code>check</code> errors;</li>
     <li>a clip whose <code>speed</code> changes its length, because exporting speed is not done yet;</li>
-    <li>a clip with a <code>pitch</code> effect (<a href="pitch.html">Pitch</a>);</li>
+    <li>a clip with a <code>pitch</code> effect;</li>
     <li>a clip that a transition covers wholly;</li>
     <li>a <code>range.cut</code> that starts or ends inside a transition, or leaves a transition without its outgoing clip;</li>
     <li>a blend between a clip with sound and one without;</li>

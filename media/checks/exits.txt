@@ -1,9 +1,0 @@
-0 dalcy check
-0 dalcy render --report --json
-0 dalcy measure out.mp4
-0 dalcy verify out.mp4
-3 dalcy verify short.mp4
-0 dalcy render
-0 dalcy render --report
-1 dalcy render --report --range 0s-3s
-1 dalcy render --report --draft

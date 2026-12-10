@@ -1,6 +1,0 @@
-dalcy transcribe --model ggml-small.bin --language ja clip.mp4
-dalcy captions --model ggml-small.bin --json
-dalcy check
-dalcy render --json
-dalcy verify --json out.mp4
-dalcy still --at 8s --json

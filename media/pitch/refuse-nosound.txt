@@ -1,1 +1,0 @@
-bad-nosound.dalcy.yaml:22:20: error: tracks[0].clips[0].effects[0].pitch: the clip plays no sound to shift

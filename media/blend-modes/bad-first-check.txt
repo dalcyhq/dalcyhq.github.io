@@ -1,1 +1,0 @@
-bad-first.dalcy.yaml:16:12: error: tracks[0].blend: blend mixes a track with the picture below it; the first track has none, so put the clip on an upper track

@@ -1,4 +1,0 @@
-file: captions-en.srt
-cues: 11
-first cue starts: 1.483 s
-last cue ends: 23.75 s

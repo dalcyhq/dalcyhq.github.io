@@ -1,3 +1,0 @@
-dalcy check
-dalcy render --json
-dalcy measure out.mp4

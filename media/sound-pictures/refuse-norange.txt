@@ -1,1 +1,0 @@
-dalcy: sound needs --range, such as --range 10s-15s

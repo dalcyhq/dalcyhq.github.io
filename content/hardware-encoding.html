@@ -1,15 +1,6 @@
 ---
 title: "Hardware encoding"
 description: "Encode the video on an NVIDIA GPU with output.video.hardware: nvenc. dalcy opens the encoder with one real picture first, refuses with the reason when it cannot, and never falls back to software."
-group: "handoff"
-weight: 60
-card:
-  image: "media/hardware-encoding/card.jpg"
-  width: 960
-  height: 400
-  alt: "A grey-haired man lying under a newspaper by two candles, with a soldier crouching behind him, aiming a rifle"
-  text: "Encode the video on an NVIDIA GPU with NVENC. dalcy opens the encoder first and refuses with the reason, never falling back to software."
-  credit: "tears-of-steel"
 ---
   <h1>Hardware encoding</h1>
   <p class="lead">Encode the video on an NVIDIA GPU instead of in software. dalcy first opens the encoder with one real picture, refuses with the reason when it cannot, and never falls back to software.</p>
@@ -169,7 +160,7 @@ dalcy: output.video.hardware: h264_nvenc cannot encode a picture smaller than 14
 dalcy: output.video.hardware: h264_nvenc cannot encode a picture smaller than 146x50 for the --draft picture (96x480); remove hardware to encode in software</code></pre>
 
   <h3 id="chunks-copy">Chunks and copy</h3>
-  <p class="prose"><code>render --chunks 2</code> (<span class="exit" data-exit="1" data-cmd="dalcy render -p h264.dalcy.yaml --chunks 2">exit code 1</span>), and the project with <code>copy: true</code> added to <code>output</code> (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-copy.dalcy.yaml">exit code 1</span>). A copy refuses any encoding setting (<a href="copy-cut.html#output">Copy cut</a>), and the line names <code>output.video.hardware</code> among them:</p>
+  <p class="prose"><code>render --chunks 2</code> (<span class="exit" data-exit="1" data-cmd="dalcy render -p h264.dalcy.yaml --chunks 2">exit code 1</span>), and the project with <code>copy: true</code> added to <code>output</code> (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-copy.dalcy.yaml">exit code 1</span>). A copy refuses any encoding setting, and the line names <code>output.video.hardware</code> among them:</p>
   <pre><code>dalcy render -p h264.dalcy.yaml --chunks 2
 dalcy check -p bad-copy.dalcy.yaml</code></pre>
   <pre><code>dalcy: --chunks cannot be used with output.video.hardware: parts encoded by h264_nvenc are not shown to join exactly; render in one pass or remove hardware
@@ -204,5 +195,5 @@ dalcy render -p h264.dalcy.yaml --chunks 2</code></pre>
     <li>The guide&rsquo;s size and SSIM figures and the size limits were measured on one RTX 4070 SUPER under WSL2. Another GPU or driver can differ.</li>
     <li>Whether <code>av1_nvenc</code> opens depends on the machine, the driver and the ffmpeg build. This page&rsquo;s 5 tries opened it every time, and it makes no AV1 quality or size claim.</li>
     <li><code>verify</code> cannot tell hardware from software output, and the design notes say hardware output is not repeatable across GPUs and drivers.</li>
-    <li><code>--chunks</code> and <code>output.copy</code> are refused with <code>hardware</code> (<a href="chunked-rendering.html">Chunked rendering</a>, <a href="copy-cut.html">Copy cut</a>). For software encoding, see <a href="delivery-codecs.html">Delivery codecs</a>.</li>
+    <li><code>--chunks</code> and <code>output.copy</code> are refused with <code>hardware</code> (<a href="chunked-rendering.html">Chunked rendering</a>). For software encoding, see <a href="delivery-codecs.html">Delivery codecs</a>.</li>
   </ul>

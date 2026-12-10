@@ -1,1 +1,0 @@
-pass  sharpness: clip blur blur at frame 0: 27% of the source's sharpness; clip sharpen sharpen at frame 0: 233% of the source's sharpness; clip pull blur at frame 47: 17% of the source's sharpness; clip around masked blur at frame 0: 43% of the source's sharpness

@@ -1,1 +1,0 @@
-layeradd.dalcy.yaml:52:74: error: ops[0].effects[0].color.mask.window.follow: only a clip's window can follow a track

@@ -1,1 +1,0 @@
-dalcy: output.copy cannot copy this project (copy_effects): clip clip has an effect, volume or transition; remove it, or render normally

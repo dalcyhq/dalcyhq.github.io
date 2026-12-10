@@ -1,1 +1,0 @@
-dalcy: output.copy cannot copy this project (copy_output): the source is 640x266 and output.size is 320x134; remove the encoding setting, or set size, fps and audio_rate to the source's

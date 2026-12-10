@@ -1,6 +1,0 @@
-dalcy check
-dalcy still --at 4s --json
-dalcy sheet --json
-dalcy scope --at 4s --json
-dalcy render --range 3s-6s --draft --json
-dalcy render

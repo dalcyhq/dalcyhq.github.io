@@ -1,1 +1,0 @@
-dalcy: the span 1s-1.2s must be 0.5 to 120 seconds long

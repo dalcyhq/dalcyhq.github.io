@@ -1,7 +1,0 @@
-keyframes of the source, in seconds         0 2 4 6 8 10
-picture packets in the copy                 86
-sound packets in the copy                   167
-the copy's first picture is source frame 96 yes
-the copy's picture 45 is source frame 141   yes
-picture stream starts at, in seconds        0.000000
-sound stream starts at, in seconds          0.000000

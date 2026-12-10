@@ -1,2 +1,0 @@
-copy.dalcy.yaml: ok: 1 clips, 39 frames (1.625s) at 640x266, 24 fps
-copy cut: starts at source frame 96, 45 frames before in, and holds 84 to 86 frames

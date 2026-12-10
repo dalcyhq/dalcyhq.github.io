@@ -1,1 +1,0 @@
-dalcy: output.copy cannot copy this project (copy_render): --chunks was given; run a plain `dalcy render`

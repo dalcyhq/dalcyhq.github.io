@@ -1,15 +1,6 @@
 ---
 title: "Smooth slow motion"
 description: "Slow a clip with frames an interpolator makes between the source frames instead of repeats: smooth true on a media clip, the rules it is refused under, and what scene detection does at a cut."
-group: "assemble"
-weight: 80
-card:
-  image: "media/smooth-slow-motion/card.jpg"
-  width: 960
-  height: 400
-  alt: "A man in a dark jacket and a patterned shirt in front of a green railing, with a lamp post at the left edge"
-  text: "Fill the frames a slow motion would repeat with interpolated ones, and see what it is refused for."
-  credit: "tears-of-steel"
 ---
   <h1>Smooth slow motion</h1>
   <p class="lead">Add <code>smooth: true</code> to a slowed clip and dalcy fills the frames a plain slow motion would repeat with frames an interpolator makes from the two source frames around them. The guide lists twelve conditions the clip is refused under, and this page runs ten of them.</p>
@@ -288,5 +279,5 @@ dalcy render -p plainspan.dalcy.yaml</code></pre>
     <li>At a hard cut, the frame made between the two shots repeated the last frame of the first shot in the run above. With detection off it was a smeared mix. The guide says a cut under the threshold is blended; this page did not run one.</li>
     <li>A file whose picture changes before 2 frames past the clip&rsquo;s end is refused. dalcy scans the whole file for it, so a long file with a change after the clip is still read in full and must be 3600 frames or fewer. The guide measured frame loss for size, pixel format, color matrix, color range and chroma location, and refuses color primaries, color transfer, pixel aspect ratio, field order and rotation as a precaution, not measured.</li>
     <li>The one interpolated frame viewed at full size shows no smearing. The guide says interpolation guesses, that dalcy makes no promise of quality, and that <code>verify</code> does not measure it. Look at a sheet or a still.</li>
-    <li>Without <code>smooth</code>, a slowed clip repeats frames (<a href="speed.html">Speed</a>).</li>
+    <li>Without <code>smooth</code>, a slowed clip repeats frames.</li>
   </ul>

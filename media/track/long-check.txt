@@ -1,1 +1,0 @@
-long.dalcy.yaml:20:23: error: tracks[0].clips[0].effects[0].transform.follow: a clip of 100800 frames is too long to follow head.track.json; the most is 100000 frames

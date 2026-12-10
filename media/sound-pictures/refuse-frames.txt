@@ -1,1 +1,0 @@
-dalcy: a time in frames needs a project; write the range in seconds, such as 10s-15s
