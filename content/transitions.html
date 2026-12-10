@@ -139,9 +139,6 @@ all.dalcy.yaml: ok: 59 clips, 1068 frames (44.5s) at 480x200, 24 fps</code></pre
   <p class="prose">The guide says <code>circlecrop</code> and <code>rectcrop</code> paint opaque black where a clip is clear, so they are
   refused on a video track above the first, and an audio track takes any kind. This project puts both on a second video track:</p>
   <pre><code>dalcy check -p refuse.dalcy.yaml</code></pre>
-  <p class="prose"><code>check</code> printed these two errors and exited <span class="exit" data-exit="1" data-cmd="dalcy check -p refuse.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>refuse.dalcy.yaml:27:28: error: tracks[1].clips[1].transition.kind: rectcrop paints opaque black where a clip is clear, so it is refused on a video track above the first; use another kind there
-refuse.dalcy.yaml:32:28: error: tracks[1].clips[2].transition.kind: circlecrop paints opaque black where a clip is clear, so it is refused on a video track above the first; use another kind there</code></pre>
   <p class="prose">The same two kinds on the first track passed <code>check</code> in the 59-clip project above. A second project,
   <a href="media/transitions/allowed.dalcy.yaml">allowed.dalcy.yaml</a>, has <code>fadeblack</code> on a second video track and <code>circlecrop</code> on an audio track:</p>
   <pre><code>dalcy check -p allowed.dalcy.yaml</code></pre>
@@ -177,18 +174,6 @@ tracks:
         out: 4s
         transition: {kind: custom, length: 12f, expr: "if(lt(X/W, 1-P), B, A)"}</code></pre>
 
-  <h3>What the guide says a formula may hold</h3>
-  <ul class="prose">
-    <li>Numbers up to 1e+06.</li>
-    <li>The variables <code>X</code>, <code>Y</code>, <code>W</code>, <code>H</code>, <code>P</code>, <code>PLANE</code>, <code>A</code> and <code>B</code>.</li>
-    <li>The operators <code>+ - * /</code> and brackets.</li>
-    <li>These functions, with their number of arguments: <code>if</code> (3), <code>gt</code> (2), <code>gte</code> (2), <code>lt</code> (2),
-    <code>lte</code> (2), <code>eq</code> (2), <code>between</code> (3), <code>min</code> (2), <code>max</code> (2), <code>abs</code> (1),
-    <code>floor</code> (1), <code>ceil</code> (1), <code>round</code> (1), <code>trunc</code> (1), <code>lerp</code> (3), <code>sin</code> (1),
-    <code>cos</code> (1) and <code>hypot</code> (2).</li>
-    <li><code>/</code> takes only <code>W</code>, <code>H</code> or a number of at least 1 on its right.</li>
-    <li>At most 256 characters, nested 8 deep, with at most 64 parts. The guide says dalcy refuses anything else before FFmpeg runs.</li>
-  </ul>
   <p class="prose">The guide gives these meanings. <code>P</code> is 1 on the first frame of the blend and falls by 1/N per frame over its N frames,
   so <code>1-P</code> is how far the blend has gone. <code>A</code> and <code>B</code> are the pixel of the previous and of the new clip in the plane
   being computed, from 0 to 255. <code>X</code>, <code>Y</code>, <code>W</code> and <code>H</code> are the column, row, width and height.
@@ -281,84 +266,6 @@ dalcy render -p m-direction.dalcy.yaml</code></pre>
   and its <code>X/W*255</code> matched at the first four columns and was 4 lower at the last.
   The other colour plane was not read for <code>X</code>, <code>Y</code>, <code>W</code> or <code>H</code>, and a 10-bit source was not tried.</p>
 
-  <h3 id="custom-refused">What dalcy refuses</h3>
-  <p class="prose">Each formula below was put in a project of two solid clips on one video track, as the second clip&rsquo;s transition.
-  The projects differ only in that <code>transition</code> line and in the output file name, which is the project&rsquo;s own name. This is one of them, <code>r-var.dalcy.yaml</code>:</p>
-  <pre><code>version: 1
-
-output:
-  file: r-var.mp4
-  size: 64x48
-  fps: 24
-  video: {codec: h264, crf: 0, preset: ultrafast}
-
-media:
-  a: solid-a.mp4
-  b: solid-b.mp4
-
-tracks:
-  - name: main
-    kind: video
-    clips:
-      - {id: a, media: a, in: 0s, out: 1s}
-      - id: b
-        media: b
-        in: 0s
-        out: 1s
-        transition: {kind: custom, length: 5f, expr: "A+Z"}</code></pre>
-  <pre><code>dalcy check -p r-var.dalcy.yaml</code></pre>
-  <p class="prose"><code>check</code> printed this line and exited <span class="exit" data-exit="1" data-cmd="dalcy check -p r-var.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>r-var.dalcy.yaml:22:54: error: tracks[0].clips[1].transition.expr: column 4: "Z" is not a variable; use X, Y, W, H, P, PLANE, A, B</code></pre>
-  <p class="prose"><code>dalcy render -p r-var.dalcy.yaml</code> printed the same line, exited
-  <span class="exit" data-exit="1" data-cmd="dalcy render -p r-var.dalcy.yaml">exit code 1</span> and wrote no <code>r-var.mp4</code>.</p>
-  <pre><code>dalcy render -p r-var.dalcy.yaml</code></pre>
-  <p class="prose">Every other row ran <code>check</code> on its own project, as <code>-p &lt;name&gt;.dalcy.yaml</code>, and exited 1
-  (<a href="media/transitions-custom/commands.txt">commands.txt</a> and <a href="media/transitions-custom/exits.txt">exits.txt</a> hold each line and status;
-  the projects and their output are in <code>media/transitions-custom/refusals/</code>). Each line began
-  <code>&lt;name&gt;.dalcy.yaml:22:54: error: tracks[0].clips[1].transition.expr: </code>, and the table gives the rest.</p>
-  <table class="prose">
-    <thead><tr><th>Formula</th><th>The rest of the line</th></tr></thead>
-    <tbody>
-      <tr><td><code>A+Z</code></td><td>column 4: "Z" is not a variable; use X, Y, W, H, P, PLANE, A, B</td></tr>
-      <tr><td><code>sqrt(A)</code></td><td>column 5: "sqrt" is not a function a formula may call; use if, gt, gte, lt, lte, eq, between, min, max, abs, floor, ceil, round, trunc, lerp, sin, cos, hypot</td></tr>
-      <tr><td><code>clip(A,0,255)</code></td><td>column 5: "clip" is not a function a formula may call; use if, gt, gte, lt, lte, eq, between, min, max, abs, floor, ceil, round, trunc, lerp, sin, cos, hypot</td></tr>
-      <tr><td><code>if(A,B)</code></td><td>column 8: if takes 3 arguments, not 2</td></tr>
-      <tr><td><code>A/P</code></td><td>column 4: a divisor must be W, H or a number of at least 1, so that the formula cannot divide by zero</td></tr>
-      <tr><td><code>A/0.5</code></td><td>column 6: a divisor must be W, H or a number of at least 1, so that the formula cannot divide by zero</td></tr>
-      <tr><td><code>A/(W)</code></td><td>column 6: a divisor must be W, H or a number of at least 1, so that the formula cannot divide by zero</td></tr>
-      <tr><td><code>A*1e3</code></td><td>column 4: a number is followed by letters; write a number alone, without an exponent</td></tr>
-      <tr><td><code>A*1000001</code></td><td>column 10: 1000001 is over the largest number, 1e+06</td></tr>
-      <tr><td><code>.5*A</code></td><td>column 1: unexpected '.'; a formula has numbers, X Y W H P PLANE A B, the functions if, gt, gte, lt, lte, eq, between, min, max, abs, floor, ceil, round, trunc, lerp, sin, cos, hypot, and + - * / and brackets</td></tr>
-      <tr><td><code>A%2</code></td><td>column 2: unexpected '%'</td></tr>
-      <tr><td><code>(A+B</code></td><td>column 5: a bracket is not closed</td></tr>
-      <tr><td><code>if(A,B,A</code></td><td>column 9: the call of if is not closed</td></tr>
-      <tr><td>an empty <code>expr</code></td><td>column 1: the formula ends where a value is expected</td></tr>
-      <tr><td><code>A B</code></td><td>column 3: unexpected 'B'</td></tr>
-      <tr><td><code>A</code> and 256 spaces, 257 characters</td><td>the formula is 257 characters; at most 256 are allowed</td></tr>
-      <tr><td>33 <code>A</code> added in nested pairs</td><td>column 129: the formula has more than 64 parts</td></tr>
-      <tr><td><code>abs(</code> eight times around <code>A</code></td><td>column 42: the formula is nested more than 8 deep</td></tr>
-    </tbody>
-  </table>
-  <p class="prose">Three more projects were refused with a different location or a different field. Their lines were:</p>
-  <pre><code>r-missing.dalcy.yaml:22:21: error: tracks[0].clips[1].transition.expr: a custom transition needs `expr`, its formula
-r-onkind.dalcy.yaml:22:56: error: tracks[0].clips[1].transition.expr: only the `custom` kind takes `expr`
-r-upper.dalcy.yaml:26:28: error: tracks[1].clips[1].transition.kind: a custom formula acts on each plane of the premultiplied picture on its own, so its result is not exact on a video track above the first; use a built-in kind there</code></pre>
-  <p class="prose"><code>r-missing</code> has <code>{kind: custom, length: 5f}</code> and no <code>expr</code>. <code>r-onkind</code> has <code>{kind: dissolve, length: 5f, expr: "A"}</code>.
-  <code>r-upper</code> puts <code>{kind: custom, length: 5f, expr: "A"}</code> on a second video track named <code>over</code>
-  (<a href="media/transitions-custom/refusals/r-upper.dalcy.yaml">r-upper.dalcy.yaml</a>). This page did not try <code>custom</code> on an audio track.</p>
-
-  <h3>Where each limit stops</h3>
-  <p class="prose">For the limits of length, parts and depth, and for the largest number and the divisors, a formula just inside the limit was checked too. <code>check</code> printed
-  <code>ok: 2 clips, 43 frames (1.7916666666666667s) at 64x48, 24 fps</code> for each of these:</p>
-  <ul class="prose">
-    <li><code>A/W</code>, <code>A/H</code>, <code>A/1</code> and <code>A/2</code>, the right-hand sides of <code>/</code> the guide allows.</li>
-    <li><code>A*1000000</code>, the largest number the guide allows.</li>
-    <li><code>A</code> and 255 spaces, 256 characters.</li>
-    <li>32 <code>A</code> added in nested pairs; 33 was refused.</li>
-    <li><code>abs(</code> seven times around <code>A</code>; eight was refused.</li>
-  </ul>
-  <p class="prose">These accepted formulas were checked only, not rendered. Nothing here says what a formula outside the guide&rsquo;s list does.</p>
-
   <h2>Fade in and fade out</h2>
   <p class="prose">A clip can also fade on its own, with no neighbour. The <code>fade_in</code> and <code>fade_out</code> effects
   take a <code>length</code>. <code>fade_in</code> raises the clip's picture and sound from nothing over its first
@@ -394,7 +301,6 @@ dalcy still --at 10.25s -p kinds.dalcy.yaml --json</code></pre>
   <ul class="prose">
     <li><code>kind</code> is one of the 58 names in <a href="media/transitions/all-kinds-list.txt">all-kinds-list.txt</a>, the names <code>dalcy guide project</code> listed in the build above except <code>custom</code>, or <code>custom</code> with an <code>expr</code> (<a href="#custom">formula</a>). <code>dissolve</code> is a crossfade and <code>scatter</code> swaps scattered pixels.</li>
     <li><code>circlecrop</code> and <code>rectcrop</code> are refused on a video track above the first. An audio track takes any kind. <code>custom</code> is refused on a video track above the first too.</li>
-    <li><code>custom</code> needs <code>expr</code>, and no other kind takes it. A formula is at most 256 characters, nested 8 deep, with at most 64 parts, and a formula outside the list in <a href="#custom">the section above</a> is refused by <code>check</code>.</li>
     <li>A clip with a transition takes no <code>at</code>. Neither clip may be shorter than <code>length</code>, and <code>length</code> is at most 60 s.</li>
     <li>The two transitions of one clip may not overlap.</li>
     <li>The sound is blended too, with ffmpeg's <code>acrossfade</code>, over the same <code>length</code> for every kind.</li>

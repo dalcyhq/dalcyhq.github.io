@@ -44,19 +44,12 @@ card:
   that a <code>range.cut</code> leaves moves as it did in the whole clip. <code>graph</code>, <code>still</code>, <code>sheet</code> and
   <code>render</code> run pass 1 when the motion file is missing. <code>check</code> does not.</p>
   <ul class="prose">
-    <li><code>smoothing</code> is the time on each side of a frame over which the camera path is averaged. The default is 0.5 s. The most is 5 s or 1000 frames, whichever is smaller. A longer time keeps slow pans and removes slower shake.</li>
+    <li><code>smoothing</code> is the time on each side of a frame over which the camera path is averaged. The default is 0.5 s. A longer time keeps slow pans and removes slower shake.</li>
     <li><code>zoom: auto</code> zooms in by the least amount that keeps the moving picture inside the frame. A number from 0 to 50 zooms in by that percent. The edge a move uncovers shows the previous picture.</li>
   </ul>
 
   <h2>Limits</h2>
-  <p class="prose"><code>stabilize</code> works on opaque video only. <code>check</code> refuses it on a clip that:</p>
-  <ul class="prose">
-    <li>is not a video file;</li>
-    <li>is on an upper track, because its picture is composed over transparency;</li>
-    <li>has an alpha channel in its file;</li>
-    <li>is retimed, that is, has a <code>speed</code> other than 1;</li>
-    <li>also has a masked grade, because the mask window sits on the picture that stabilizing moves.</li>
-  </ul>
+  <p class="prose"><code>stabilize</code> works on opaque video only.</p>
   <p class="prose">It does not track objects (<code>follow</code> reads the points of a tracker outside dalcy: <a href="follow-track.html">Follow a tracker</a>), repair rolling shutter or lock the horizon.</p>
 
   <h2>The commands</h2>

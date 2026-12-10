@@ -4,7 +4,7 @@
 # "-inf". A working stand-in must print its level.
 root=$(cd "$(dirname "$0")/.." && pwd)
 scratch=$(mktemp -d) || exit 1
-trap 'rm -rf "$scratch"' EXIT
+trap 'rm -rf -- "${scratch:?}"' EXIT
 sed -n '/^# meters begin/,/^# meters end/p' "$root/media-src/audio-hum/make.sh" > "$scratch/meters.sh"
 [ -s "$scratch/meters.sh" ] || { echo "FAIL: no meter functions found in make.sh"; exit 1; }
 mkdir "$scratch/bin"

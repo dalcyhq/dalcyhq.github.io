@@ -118,19 +118,6 @@ tracks:
     <figcaption><code>blur: {radius: 10, mask: {invert: true, window: {shape: ellipse, x: 170, y: 10, w: 340, h: 380, feather: 30}}}</code>, at 9 s. The face is sharp. The woman at the right is blurred.</figcaption>
   </figure>
 
-  <h2>Limits</h2>
-  <p class="prose">A copy of the project with a radius of 300, a <code>sharpen</code> amount of 9 (with an even size of 8), and a <code>blur</code> whose
-  two keys are both 0. <code>check</code> refused all three, and dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p bad.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p bad.dalcy.yaml</code></pre>
-  <pre><code>bad.dalcy.yaml:25:28: error: tracks[0].clips[1].effects[0].blur.radius: invalid value 300; write a blur radius in pixels from 0 to 200
-bad.dalcy.yaml:31:31: error: tracks[0].clips[2].effects[0].sharpen.amount: write an amount from 0.1 to 5
-bad.dalcy.yaml:38:23: error: tracks[0].clips[3].effects[0].blur.radius: every radius is 0, so the blur changes nothing</code></pre>
-
-  <p class="prose">The amount is diagnosed before the size, so that log does not show the size refused. A copy of the project with the
-  amount back at 3 and only the size changed to 8 ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p bad-size.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p bad-size.dalcy.yaml</code></pre>
-  <pre><code>bad-size.dalcy.yaml:31:40: error: tracks[0].clips[2].effects[0].sharpen.size: write an odd whole size from 3 to 23</code></pre>
-
   <h2>Check that the effect shows</h2>
   <p class="prose"><code>verify</code> has a <code>sharpness</code> check. It runs only for a clip of a video file with a <code>blur</code> or
   <code>sharpen</code>. The guide says it warns when a blur does not lower, or a sharpen does not raise, the mean step between neighbouring pixels of the shown frame

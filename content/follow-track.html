@@ -153,56 +153,6 @@ pass silence: no silence where a source has sound
 pass cuts: a cut is seen at every change of media that was checked
 pass window_motion: All measured positions and sizes match the keys. clip thom: size not measured at frame 0: feathered ellipse; clip thom: size not measured at frame 36: feathered ellipse; clip thom: size not measured at frame 71: feathered ellipse</code></pre>
 
-  <h2>From points to keys</h2>
-  <p class="prose">The guide says the points become keys by dropping every frame that a straight line between its neighbours holds to within 0.5 px. A track that needs more than 1000 keys is refused. To see the keys,
-  the build ran <code>dalcy graph</code> on the project and counted the distinct frame numbers in the window&rsquo;s <code>x</code> curve and <code>y</code> curve in the graph. It did this for the 12-point file and for a file with one point
-  for each of the 72 frames, which <code>media-src/track/perframe.py</code> made by drawing straight lines between the 12 points. That file is not a tracker&rsquo;s output.</p>
-  <pre><code>dalcy graph -p follow.dalcy.yaml
-dalcy graph -p frames.dalcy.yaml</code></pre>
-  <pre><code>head.track.json, 12 points: x curve names 13 frames, y curve names 15
-frames.track.json, 72 points: x curve names 16 frames, y curve names 15</code></pre>
-  <p class="prose">The 72 points did not give the same curves as the 12: the <code>x</code> curve names 16 frames instead of 13. The <code>y</code> curve names 15 for both.</p>
-
-  <h2>Limits</h2>
-  <ul class="prose">
-    <li>The guide gives these limits: 2 to 20000 points, at least 2 of them within the clip, a file of at most 4194304 bytes, a clip of at most 100000 frames, and at most 1000 keys. This page ran the point count, the clip length and the key count below. It did not run the file size or the &ldquo;2 within the clip&rdquo; limit.</li>
-    <li>On a <code>transform</code>, <code>x</code> and <code>y</code> are refused beside <code>follow</code> (run below).</li>
-    <li>A window that follows has a fixed <code>w</code> and <code>h</code>. <code>check</code> refuses it at any frame where the track puts it outside the picture (run below with a taller window).</li>
-    <li>Only the window of an effect on a clip can follow. The window of a <code>layer.add</code> effect cannot (run below).</li>
-    <li>Each refusal below names the file and the field. Each came from a copy of the project with one change, or from a project of one text clip, and <code>dalcy check</code> ended with exit code 1 each time.</li>
-  </ul>
-  <p class="prose">In a copy of the project that names <code>absent.track.json</code>, a file that does not exist, dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p missing.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p missing.dalcy.yaml</code></pre>
-  <pre><code>missing.dalcy.yaml:30:34: error: tracks[0].clips[0].effects[0].color.mask.window.follow.file: tracker file absent.track.json is not a readable file
-missing.dalcy.yaml:41:30: error: tracks[1].clips[0].effects[0].transform.follow.file: tracker file absent.track.json is not a readable file</code></pre>
-  <p class="prose">In a copy whose tracker file is empty (zero bytes), dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p empty.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p empty.dalcy.yaml</code></pre>
-  <pre><code>empty.dalcy.yaml:30:34: error: tracks[0].clips[0].effects[0].color.mask.window.follow.file: tracker file empty.track.json is empty; write {"points": [{"t": 0, "x": 100, "y": 80}, ...]}
-empty.dalcy.yaml:41:30: error: tracks[1].clips[0].effects[0].transform.follow.file: tracker file empty.track.json is empty; write {"points": [{"t": 0, "x": 100, "y": 80}, ...]}</code></pre>
-  <p class="prose">In a copy whose tracker file stops in the middle of the second point, dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p broken.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p broken.dalcy.yaml</code></pre>
-  <pre><code>broken.dalcy.yaml:30:34: error: tracks[0].clips[0].effects[0].color.mask.window.follow.file: tracker file broken.track.json is not valid: unexpected EOF; write {"points": [{"t": 0, "x": 100, "y": 80}, ...]}
-broken.dalcy.yaml:41:30: error: tracks[1].clips[0].effects[0].transform.follow.file: tracker file broken.track.json is not valid: unexpected EOF; write {"points": [{"t": 0, "x": 100, "y": 80}, ...]}</code></pre>
-  <p class="prose">In a copy whose tracker file has 20001 points, dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p many.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p many.dalcy.yaml</code></pre>
-  <pre><code>many.dalcy.yaml:30:34: error: tracks[0].clips[0].effects[0].color.mask.window.follow.file: tracker file many.track.json has 20001 points; it needs 2 to 20000
-many.dalcy.yaml:41:30: error: tracks[1].clips[0].effects[0].transform.follow.file: tracker file many.track.json has 20001 points; it needs 2 to 20000</code></pre>
-  <p class="prose">In a copy whose window is 190 pixels high, the track puts its top edge above the picture at frame 0, and the message says which file did it. The 90-pixel window above fits because the track&rsquo;s point is never closer than 48 pixels to the top (at 1.75 s). dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p outside.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p outside.dalcy.yaml</code></pre>
-  <pre><code>outside.dalcy.yaml:26:24: error: tracks[0].clips[0].effects[0].color.mask.window: the window must be a part of the 960x400 picture; at frame 0 of the clip it is not, where `follow` with head.track.json puts it</code></pre>
-  <p class="prose">In a copy of the project with a <code>layer.add</code> op whose window has <code>follow</code>, dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p layeradd.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p layeradd.dalcy.yaml</code></pre>
-  <pre><code>layeradd.dalcy.yaml:52:74: error: ops[0].effects[0].color.mask.window.follow: only a clip's window can follow a track</code></pre>
-  <p class="prose">In a copy of the project with <code>x: 100</code> beside the title&rsquo;s <code>follow</code>, dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p withx.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p withx.dalcy.yaml</code></pre>
-  <pre><code>withx.dalcy.yaml:41:18: error: tracks[1].clips[0].effects[0].transform.x: x and y come from `follow`; leave them out</code></pre>
-  <p class="prose">In a project of one text clip that is 4200 s long (100800 frames at 24 fps), dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p long.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p long.dalcy.yaml</code></pre>
-  <pre><code>long.dalcy.yaml:20:23: error: tracks[0].clips[0].effects[0].transform.follow: a clip of 100800 frames is too long to follow head.track.json; the most is 100000 frames</code></pre>
-  <p class="prose">In a project of one text clip 200 s long (4800 frames) whose file moves <code>x</code> by a random amount of up to 40 pixels at every frame (seeded random numbers, not a tracker&rsquo;s output), dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p jagged.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p jagged.dalcy.yaml</code></pre>
-  <pre><code>jagged.dalcy.yaml:20:23: error: tracks[0].clips[0].effects[0].transform.follow: the track in jagged.track.json needs 4748 keys to stay within 0.5px of its points; the most is 1000. Smooth the track or use a shorter clip</code></pre>
-
   <h2>The commands</h2>
   <pre><code>dalcy check -p follow.dalcy.yaml
 dalcy render -p follow.dalcy.yaml --json
@@ -214,6 +164,6 @@ dalcy still --at 2.9s -p follow.dalcy.yaml --json</code></pre>
 
   <h2>What to know</h2>
   <ul class="prose">
-    <li>The picture is what the tracker followed. dalcy moves the window and the title along the file&rsquo;s points, and nothing checks that a point sits on the subject (the guide says so). A file that is valid but puts the points in the wrong place can pass <code>check</code> and <code>verify</code>. A file that is missing, empty, cut off, has too many points, or puts the window outside the picture is refused by <code>check</code>, as the refusals above show.</li>
+    <li>The picture is what the tracker followed. dalcy moves the window and the title along the file&rsquo;s points, and nothing checks that a point sits on the subject (the guide says so). A file that is valid but puts the points in the wrong place can pass <code>check</code> and <code>verify</code>. A file that is missing, empty, cut off, has too many points, or puts the window outside the picture is refused by <code>check</code>.</li>
     <li>The tracker has to follow the render of the clip&rsquo;s span in the output picture. Time in the file counts from the start of the clip, and the points are in output pixels, so a change of the clip&rsquo;s <code>in</code>, its size or its fitting changes where the points belong.</li>
   </ul>

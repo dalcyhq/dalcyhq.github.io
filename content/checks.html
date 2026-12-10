@@ -71,13 +71,6 @@ pass container: file is "mov,mp4,m4a,3gp,3g2,mj2"; .mp4 should be "mov,mp4,m4a,3
 pass black: no black picture of 0.5s or more under a clip
 pass silence: no silence where a source has sound
 pass cuts: a cut is seen at every change of media that was checked</code></pre>
-  <p class="prose">To see a failure, the same render was cut to its first 8 seconds with
-  <code>ffmpeg -t 8 -c copy</code> and verified. dalcy ended with <span class="exit" data-exit="3" data-cmd="dalcy verify short.mp4">exit code 3</span>:</p>
-  <pre><code>dalcy verify short.mp4</code></pre>
-  <pre><code>short.mp4: error: picture is 8.125s; the timeline is 9.000s
-short.mp4: error: sound is 8.000s; the timeline's mix is 9.000s
-short.mp4: error: 194 frames; the timeline has 216
-exit 3</code></pre>
 
   <h2 id="report">Report files: <code>dalcy render --report</code></h2>
   <p class="prose">A full <code>render</code> always writes its output file and working files in <code>.dalcy</code>: the filter
@@ -140,11 +133,6 @@ measure.log
 preview
 probe
 render.sh</code></pre>
-  <p class="prose"><code>--report</code> only goes with a full render. With <code>--range</code> or <code>--draft</code>
-  dalcy refused it and ended with <span class="exit" data-exit="1" data-cmd="dalcy render --report --range 0s-3s">exit code 1</span>
-  (the same text for <code>--draft</code>):</p>
-  <pre><code>dalcy render --report --range 0s-3s</code></pre>
-  <pre><code>dalcy: --report only goes with a full render: it cannot be used with --range or --draft</code></pre>
 
   <h2>What to know</h2>
   <ul class="prose">

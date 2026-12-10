@@ -82,15 +82,8 @@ tracks:
   <code>feather</code> is more than half its smaller side at any frame, is an error that names the frame.</p>
 
   <h2>Limits</h2>
-  <p class="prose">A copy of the project with the last <code>x</code> key at 700 puts the window 700 + 300 pixels from the left at the end of the clip,
-  more than the 960-pixel picture. <code>check</code> refused it and dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p outside.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p outside.dalcy.yaml</code></pre>
-  <pre><code>outside.dalcy.yaml:25:24: error: tracks[0].clips[0].effects[0].color.mask.window: the window must be a part of the 960x400 picture; at frame 60 of the clip it is not</code></pre>
-  <p class="prose">A mask with a keyed window takes no <code>qualifier</code>. A copy of the project with a blue-hue qualifier added to the mask was refused, and dalcy ended with
-  <span class="exit" data-exit="1" data-cmd="dalcy check -p qualifier.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p qualifier.dalcy.yaml</code></pre>
-  <pre><code>qualifier.dalcy.yaml:24:26: error: tracks[0].clips[0].effects[0].color.mask: a mask with a keyed window takes no `qualifier`; use a fixed window or leave the qualifier out</code></pre>
-  <p class="prose">A window on a <code>layer.add</code> effect takes no keys either. Only the window of an effect on a clip does.</p>
+  <p class="prose">A mask with a keyed window takes no <code>qualifier</code>.
+  A window on a <code>layer.add</code> effect takes no keys either. Only the window of an effect on a clip does.</p>
 
   <h2>An edge between pixels</h2>
   <p class="prose">Keys are whole pixels, but the frames between two keys are not. This project runs <code>x</code> from 100 to 124 over the

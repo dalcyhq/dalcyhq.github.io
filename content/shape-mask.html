@@ -116,17 +116,6 @@ dalcy still --at 1s -p hole.dalcy.yaml --json</code></pre>
   <p class="prose">The line says size was not measured at frame 0, where the window is one pixel wide. The guide says size is judged only where the window is at least 8 pixels on both sides, and not for a feathered ellipse. The passing line covers only the positions and sizes the check measured, as its first words say, &ldquo;All measured positions and sizes match the keys.&rdquo;
   For a clip with a <code>shape_mask</code> the guide also says the <code>blend</code> check reports &ldquo;not measured&rdquo;.</p>
 
-  <h2>Limits</h2>
-  <p class="prose"><code>check</code> refuses <code>shape_mask</code> on a clip on the first video track. This copy of the project has the second shot alone on the first track, with its <code>shape_mask</code> unchanged, and dalcy ended with
-  <span class="exit" data-exit="1" data-cmd="dalcy check -p first.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p first.dalcy.yaml</code></pre>
-  <pre><code>first.dalcy.yaml:23:11: error: tracks[0].clips[0].effects: clip ship has a shape_mask on the first video track; a shape_mask shows the layers below, so put the clip on an upper track</code></pre>
-  <p class="prose">A clip takes a key or a <code>shape_mask</code>, not both. This copy of the project adds <code>- luma_key: {luma: 1}</code> before the <code>shape_mask</code> of the same clip, and dalcy ended with
-  <span class="exit" data-exit="1" data-cmd="dalcy check -p withkey.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p withkey.dalcy.yaml</code></pre>
-  <pre><code>withkey.dalcy.yaml:27:11: error: tracks[1].clips[0].effects: clip ship has a key and a shape_mask; give the key a `garbage` matte instead</code></pre>
-  <p class="prose">dalcy's design notes also list a refusal on an image, text or color clip, on a file with an alpha channel, and on a clip that already has a <code>shape_mask</code>. This page ran none of those.</p>
-
   <h2>OpenTimelineIO export</h2>
   <p class="prose">OpenTimelineIO has no standard effect for it, so the export keeps the <code>shape_mask</code> in the file's <code>metadata.dalcy</code> and warns, as it does for other effects
   (<a href="otio-export.html">OpenTimelineIO export</a>). The command was <code>dalcy export otio -p grow.dalcy.yaml</code>, which ended with exit code 0. The warning:</p>

@@ -64,8 +64,7 @@ tracks:
   <h2>The settings</h2>
   <ul class="prose">
     <li><strong><code>method</code></strong> is <code>hqdn3d</code>, the default, or <code>nlmeans</code>. A name that is neither is an error.</li>
-    <li><strong><code>strength</code></strong> runs from 0.1 to 1 and is 0.5 when left out. dalcy turns it into the numbers of the ffmpeg filter. <code>dalcy guide project</code> prints the result at 0.5:
-    <code>hqdn3d</code> gives <code>hqdn3d=4:3:6:4.5</code> and <code>nlmeans</code> gives <code>nlmeans=s=5:p=7:pc=7:r=15:rc=15</code>.</li>
+    <li><strong><code>strength</code></strong> runs from 0.1 to 1 and is 0.5 when left out.</li>
     <li>A clip takes one <code>video_denoise</code>, and it is a constant, not keyframed.</li>
   </ul>
 
@@ -100,22 +99,10 @@ dalcy verify -p weak.dalcy.yaml --json weak.mp4</code></pre>
   <p class="prose">The other checks of <code>verify</code> are on <a href="checks.html">Checks</a>.</p>
 
   <h2>Limits</h2>
-  <p class="prose">A copy of the project with a strength of 0.05, a method named <code>bm3d</code>, a second <code>video_denoise</code> on one clip, and
-  <code>speed: 0.5</code> on a clip that has the effect. <code>check</code> refused all four, and dalcy ended with
-  <span class="exit" data-exit="1" data-cmd="dalcy check -p bad.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p bad.dalcy.yaml</code></pre>
-  <pre><code>bad.dalcy.yaml:25:39: error: tracks[0].clips[1].effects[0].video_denoise.strength: write a strength from 0.1 to 1
-bad.dalcy.yaml:31:37: error: tracks[0].clips[2].effects[0].video_denoise.method: write one of hqdn3d, nlmeans
-bad.dalcy.yaml:38:28: error: tracks[0].clips[3].effects[1].video_denoise: the clip already has video_denoise
-bad.dalcy.yaml:45:28: error: tracks[0].clips[4].effects[0].video_denoise: clip slow has a speed; video_denoise does not work on a retimed clip</code></pre>
-  <p class="prose">dalcy&rsquo;s design notes list more limits. This page did not run them:</p>
+  <p class="prose">dalcy&rsquo;s design notes list these limits. This page did not run them:</p>
   <ul class="prose">
-    <li><code>check</code> also refuses a clip that is not a video file and a clip whose file has an alpha channel.</li>
     <li>There is no motion compensation, so a strong setting on a moving shot can leave ghost trails.</li>
     <li><code>nlmeans</code> is slow: the notes give 20.5 s for 3 s of 540p.</li>
-    <li><code>hqdn3d</code> also averages over neighbouring frames and keeps state from frame to frame, so the clip&rsquo;s filter starts at its first frame. A part of a <code>--chunks</code> render and a piece cut by a <code>range.cut</code> show the frames of the whole clip (<a href="chunked-rendering.html">Chunked rendering</a>).</li>
-    <li>The filter runs on the fitted picture before the stabilizing transform, the key, the grades and the bars (<a href="stabilizing.html">Stabilizing</a>, <a href="color-and-titles.html">Color and titles</a>).</li>
-    <li>The <code>noise</code> check counts a fitted picture under 16x16 pixels as too small to measure, says how many clips it measured, and the render goes on.</li>
   </ul>
 
   <h2>The commands</h2>

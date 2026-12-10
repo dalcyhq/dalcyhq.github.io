@@ -149,11 +149,6 @@ ops:
   <p class="prose"><code>check</code> before the edit printed <code>edit.dalcy.yaml: ok: 3 clips, 341 frames (14.208333333333334s) at 960x400, 24 fps</code>
   and after it <code>edit.dalcy.yaml: ok: 3 clips, 216 frames (9s) at 960x400, 24 fps</code>.</p>
 
-  <h2>An older project file</h2>
-  <p class="prose">The first key of a project file used to be <code>dalcy</code>. It is now <code>version</code>, and dalcy accepts no other name. A copy of the finished project that still began with <code>dalcy: 1</code> was refused by <code>check</code>, which ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p old.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p old.dalcy.yaml</code></pre>
-  <pre><code>old.dalcy.yaml:2:1: error: dalcy: the key `dalcy` was renamed to `version`; change `dalcy: 1` to `version: 1`</code></pre>
-
   <h2>What to know</h2>
   <ul class="prose">
     <li><code>init</code> places video files in name order, unless the files are named on the command line, in the order given.</li>

@@ -90,8 +90,6 @@ pass  loudness: integrated loudness is -15.9 LUFS; output.loudness is -16, withi
     <li><strong><code>audio_eq</code></strong> takes up to 8 <code>bands</code> of <code>type</code> (<code>highpass</code>, <code>lowpass</code> or <code>peak</code>), <code>freq</code> in Hz, and for <code>peak</code> a <code>gain</code> in dB and a <code>q</code>. The project above cuts the rumble below 80 Hz from the voice.</li>
     <li><strong><code>hum</code></strong> takes <code>freq</code> (50 or 60, the mains frequency), <code>harmonics</code> (1 to 8, default 4) and <code>width</code> as a Q (5 to 100, default 30). It puts <code>harmonics</code> notches, at <code>freq</code> and then at its multiples, so the base counts as the first. Any other tone is removed with <code>audio_eq</code>. The notches are fixed, so hum that drifts is not followed, and a notch also takes a little of any real sound near it: a low voice has energy at 120 Hz, and a lower <code>width</code> takes more of it. The <a href="#hum">hum section</a> below runs it.</li>
     <li><strong><code>denoise</code></strong> takes <code>strength</code> (0.01 to 1), <code>method</code> (<code>fft</code>, the default, or <code>nlm</code>) and, with <code>fft</code> only, <code>floor</code> in dB (-80 to -20, default -50). The <code>fft</code> method removes only noise near its <code>floor</code>, so set <code>floor</code> to the noise level of the recording. The default of -50 dB leaves louder noise alone. The <code>nlm</code> method has no noise level, and <code>floor</code> is refused with it. The <a href="#nlm">nlm section</a> below runs it. <code>denoise</code> works on sound only; the picture&rsquo;s effect is <code>video_denoise</code> (<a href="video-denoise.html">Video noise reduction</a>).</li>
-    <li><strong><code>compress</code></strong> takes <code>threshold</code> in dB (-60 to 0) and <code>ratio</code> (1.1 to 20), both required, and <code>attack</code> in ms (1 to 2000, default 20), <code>release</code> in ms (10 to 9000, default 250) and <code>makeup</code> in dB (0 to 36, default 0). It is a clip effect and a track field, and both take these values. The <a href="#compress">compress section</a> below runs it.</li>
-    <li><strong><code>pan</code></strong> takes a number from -1 (left) to 1 (right) or keyframes, and is refused on a clip that plays no sound. 0 changes nothing. The side it is panned toward keeps its level and the other side is lowered. The <a href="#pan">pan section</a> below runs it.</li>
     <li><strong><code>duck</code></strong> on a track lowers its sound by about <code>amount</code> dB (1 to 40) while the <code>key</code> track plays sound, with <code>attack</code> (default 20 ms) and <code>release</code> (default 400 ms). The key is another track that has no <code>duck</code>, and it stays at its own level. A stretch where the key or the ducked track has no sound is not ducked.</li>
     <li><strong><code>output.loudness</code></strong> (LUFS, -70 to -5) sets the loudness of a full render in two passes. The first pass measures the mix, and the render applies one constant gain, so the dynamics do not change. If that gain would take the true peak over -1.5 dBTP, dalcy stops with exit 1 and the numbers, and renders nothing.</li>
     <li><strong><code>output.limiter: true</code></strong> runs a peak limiter last on every render. With it the gain is not refused, and <code>verify</code> adds a <code>true_peak</code> check that fails when the file passes -1.5 dBTP.</li>
@@ -175,12 +173,6 @@ lowered     first 5 s -29.4 dB  last 5 s -18.3 dB
 compressed  first 5 s -30.6 dB  last 5 s -29.9 dB</code></pre>
   <p class="prose">From the lowered source to the render, the last half fell by 11.6 dB and the first half by 1.2 dB, so the halves are 0.7 dB apart instead of 11.1 dB. This is one measurement on one clip with these settings. The effect depends on the sound.</p>
 
-  <h3>When the check warns</h3>
-  <p class="prose">A copy of the project with <code>compress: {threshold: 0, ratio: 1.1}</code> and the output file <code>weak.mp4</code> leaves the spread where it was, and <code>verify</code> warns:</p>
-  <pre><code>dalcy render -p weak.dalcy.yaml --json
-dalcy verify -p weak.dalcy.yaml --json weak.mp4</code></pre>
-  <pre><code>warn  compress: clip interview from 0.00s to 10.00s has a level spread of 25.6 dB in the source and 25.6 dB in the render; compress should narrow it by 1 dB or more, so check that the threshold is under the loud part of the clip</code></pre>
-
   <h3>On a track</h3>
   <p class="prose">A track takes the same values in a <code>compress</code> field. The project below is a new one, not an edit of the clip project: its interview clip has no effect, so no clip has <code>compress</code>. It adds the music file under <code>media</code> and an audio track with <code>compress</code>, and it writes <code>track.mp4</code>. Music: &ldquo;Local Forecast - Elevator&rdquo;, Kevin MacLeod (<a href="https://incompetech.com">source</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
   <pre><code>version: 1
@@ -215,21 +207,6 @@ tracks:
 dalcy render -p track.dalcy.yaml --json
 dalcy verify -p track.dalcy.yaml --json track.mp4</code></pre>
   <p class="prose"><code>check</code> printed <code>track.dalcy.yaml: ok: 2 clips, 240 frames (10s) at 640x360, 24 fps</code>. The <code>verify</code> report of the render had 0 lines for <code>compress</code>. The project has no clip with <code>compress</code>, and dalcy does not check a track's <code>compress</code>.</p>
-
-  <h3>What dalcy refuses</h3>
-  <p class="prose">Three copies of the clip project, each with one change, were refused by <code>check</code>, and each ended with
-  <span class="exit" data-exit="1" data-cmd="dalcy check -p bad-threshold.dalcy.yaml">exit code 1</span>,
-  <span class="exit" data-exit="1" data-cmd="dalcy check -p bad-missing.dalcy.yaml">exit code 1</span> and
-  <span class="exit" data-exit="1" data-cmd="dalcy check -p bad-field.dalcy.yaml">exit code 1</span>. They set <code>threshold: 5</code>, leave out <code>ratio</code>, and write <code>gain</code> in place of <code>makeup</code>:</p>
-  <pre><code>dalcy check -p bad-threshold.dalcy.yaml</code></pre>
-  <pre><code>bad-threshold.dalcy.yaml:21:35: error: tracks[0].clips[0].effects[0].compress.threshold: write threshold from -60 to 0</code></pre>
-  <pre><code>dalcy check -p bad-missing.dalcy.yaml</code></pre>
-  <pre><code>bad-missing.dalcy.yaml:21:23: error: tracks[0].clips[0].effects[0].compress.ratio: compress needs ratio</code></pre>
-  <pre><code>dalcy check -p bad-field.dalcy.yaml</code></pre>
-  <pre><code>bad-field.dalcy.yaml:21:56: error: tracks[0].clips[0].effects[0].compress.gain: unknown field "gain"; use threshold, ratio, attack, release, makeup</code></pre>
-  <p class="prose">The OTIO export keeps a clip's <code>compress</code> in <code>metadata.dalcy</code> and prints this warning on stderr (<a href="otio-export.html">OTIO export</a>):</p>
-  <pre><code>dalcy export otio -o out.otio</code></pre>
-  <pre><code>warning: clip interview: compress kept in metadata.dalcy, not as OTIO effects</code></pre>
 
   <h2 id="pan">Pan the sound</h2>
   <p class="prose">The <code>pan</code> effect places a clip's sound between the left and the right speaker. It takes a number from -1 (left) to 1 (right), or keyframes
@@ -281,42 +258,6 @@ sweep, 5 s to 6 s        left -35.7 dB  right -20.4 dB</code></pre>
     source's level and the left side 15.4 dB under it.</li>
   </ul>
   <p class="prose">These are one clip of one interview, rendered once each. The page does not measure other sources.</p>
-
-  <h3>Limits</h3>
-  <p class="prose">A second project has two clips on the video track: the interview with <code>pan: 2</code>, and 6 seconds of gray picture with no sound track
-  (made by ffmpeg, <code>src/silent.mp4</code>) with <code>pan: 0.5</code>. <code>check</code> refused both, and dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p bad.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>version: 1
-
-output:
-  file: bad.mp4
-  size: 640x360
-  fps: 24
-  video: {codec: h264, crf: 30, preset: slow}
-
-media:
-  interview: media/interview.mp4
-  silent: src/silent.mp4
-
-tracks:
-  - name: main
-    kind: video
-    clips:
-      - id: interview
-        media: interview
-        in: 0s
-        out: 6s
-        effects:
-          - pan: 2
-      - id: silent
-        media: silent
-        in: 0s
-        out: 6s
-        effects:
-          - pan: 0.5</code></pre>
-  <pre><code>dalcy check -p bad.dalcy.yaml</code></pre>
-  <pre><code>bad.dalcy.yaml:22:18: error: tracks[0].clips[0].effects[0].pan: invalid value 2; write a number from -1 (left) to 1 (right)
-bad.dalcy.yaml:28:18: error: tracks[0].clips[1].effects[0].pan: the clip plays no sound to pan</code></pre>
-  <p class="prose">The range was run here on a single value only. The page did not run a keyframed <code>pan</code> past the range.</p>
 
   <h2>The commands</h2>
   <pre><code>dalcy check
