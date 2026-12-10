@@ -93,12 +93,15 @@ dalcy render --report --json</code></pre>
 {{< job-rows >}}
 
   <h2 id="start">Try it</h2>
-  <p class="prose">dalcy needs Go 1.26 and FFmpeg 9.1 or newer. There is no release yet: build it from a clone of the
-  <a href="https://github.com/dalcyhq/dalcy">dalcy repository</a>, which is private for now, so cloning needs access
-  to it.</p>
-<pre><code>examples/tos/fetch.sh
-go run ./cmd/dalcy check  -p examples/tos/edit.dalcy.yaml
-go run ./cmd/dalcy render --report -p examples/tos/edit.dalcy.yaml</code></pre>
+  <p class="prose">dalcy needs Go 1.26 to build and FFmpeg 9.1 or newer to run. Install it with Go:</p>
+<pre><code>go install github.com/dalcyhq/dalcy/cmd/dalcy@latest</code></pre>
+  <p class="prose">The example project is in the <a href="https://github.com/dalcyhq/dalcy">dalcy repository</a>.
+  <code>fetch.sh</code> downloads its footage and needs ffmpeg, curl and <code>bc</code>.</p>
+<pre><code>git clone https://github.com/dalcyhq/dalcy
+cd dalcy/examples/tos
+./fetch.sh
+dalcy check  -p edit.dalcy.yaml
+dalcy render --report -p edit.dalcy.yaml</code></pre>
   <p class="prose">To see a project in a browser, <a href="ui.html">dalcy-ui</a> opens a folder and shows its
   timeline, a viewer, scopes and dalcy&rsquo;s jobs. It is a separate program, in its first stage.</p>
   <p class="note">dalcy is source-available, not open source. Noncommercial use is free and commercial use needs a
