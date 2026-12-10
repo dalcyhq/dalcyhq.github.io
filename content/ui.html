@@ -25,14 +25,7 @@ dalcy-ui: open http://127.0.0.1:45421/launch?t=638db0ea52e687f5372d2aca061243241
   that run. Without <code>--no-open</code> it opens the URL with <code>$BROWSER</code>, <code>wslview</code> or
   <code>xdg-open</code>. Ctrl-C stops the server.</p>
   <p class="prose">At start-up dalcy-ui looks for the programs it needs, names each one that is missing and exits 1.
-  It warns, and still starts, when neither <code>claude</code> nor <code>codex</code> is installed. This is the
-  build&rsquo;s run with only <code>/usr/bin</code> and links to <code>ffmpeg</code> and <code>ffprobe</code> on
-  <code>PATH</code>, so <code>dalcy</code>, <code>claude</code> and <code>codex</code> are all missing:</p>
-<pre><code>$ dalcy-ui --no-open trip
-dalcy-ui: warning: neither claude nor codex is on PATH; the agent drawer will need one of them
-dalcy-ui: missing: dalcy is not on PATH; install it with: go install github.com/dalcyhq/dalcy/cmd/dalcy@latest
-dalcy-ui: cannot start until the programs above are installed
-exit 1</code></pre>
+  It warns, and still starts, when <code>claude</code> is not installed; the drawer needs it.</p>
 
   <h2 id="footage">The footage and the browser</h2>
   <p class="prose">The first folder, <code>trip</code>, holds the site&rsquo;s three H.264 shots
@@ -71,34 +64,6 @@ exit 1</code></pre>
     already has a project.&rdquo; The thumbnail note is about the screenshot browser, which cannot play H.264.
     dalcy-ui <code>14a7b5a</code>, dalcy <code>ee4f008</code>.</figcaption>
   </figure>
-  <p class="prose">dalcy-ui runs <code>dalcy init --json .</code> in the folder. The build ran the same command on the
-  same three files:</p>
-<pre><code>dalcy init --json .</code></pre>
-<pre><code>{
-  "clips": [
-    {
-      "id": "clip-1",
-      "media": "celia",
-      "frames": 98
-    },
-    {
-      "id": "clip-2",
-      "media": "ship",
-      "frames": 99
-    },
-    {
-      "id": "clip-3",
-      "media": "thom",
-      "frames": 144
-    }
-  ],
-  "frames": 341,
-  "project": "edit.dalcy.yaml"
-}</code></pre>
-  <p class="prose">Run again in the same folder, <code>dalcy init</code> refuses
-  (<span class="exit" data-exit="1" data-cmd="dalcy init .">exit code 1</span>):</p>
-<pre><code>dalcy init .</code></pre>
-<pre><code>dalcy: edit.dalcy.yaml exists; use --force to replace it and renumber its clips</code></pre>
 
   <h2 id="timeline">Timeline</h2>
   <p class="prose">The timeline shows the project&rsquo;s tracks and clips from <code>dalcy check</code>, before cuts:
@@ -119,7 +84,7 @@ exit 1</code></pre>
   mark a range. The chips under the timeline show the selected clip (by its ID, or by its place such as
   <code>tracks[0].clips[1]</code> when it has none), the marked range and the playhead, each with the coordinate
   (<code>base</code>) and the revision it was made in. The page sends the latest selection to dalcy-ui, which keeps it
-  for the agent&rsquo;s <code>get_selection</code>. When a send fails or gets no answer within 5 seconds, the page
+  for the agent&rsquo;s <code>get_selection</code>. When a send fails or gets no answer within 10 seconds, the page
   says so under the chips and sends again.</p>
   <figure>
     <p class="credit">Screenshot of dalcy-ui. Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
@@ -187,27 +152,31 @@ exit 1</code></pre>
   </figure>
 
   <h2 id="sandbox">The sandbox</h2>
-  <p class="prose">dalcy-ui&rsquo;s README states the boundary. Every <code>dalcy</code> command runs inside
-  bubblewrap. It sees the opened folder, <code>/usr</code>, the <code>dalcy</code>, <code>ffmpeg</code> and
-  <code>ffprobe</code> programs and five <code>/etc</code> entries. Of the host&rsquo;s files it may write only
-  <code>.dalcy/</code> inside the folder, except <code>dalcy init</code> for New edit, which writes in the folder. The
-  browser receives only the sheets, drafts, stills and scope images that dalcy wrote under
-  <code>.dalcy/preview/</code> for its own session, and the media files the project names. dalcy-ui refuses a folder
-  path that holds a symlink, and a <code>.dalcy</code> that is a symlink or a file.</p>
+  <p class="prose">Every <code>dalcy</code> command runs inside bubblewrap. Of the host&rsquo;s files it may write
+  only <code>.dalcy/</code> inside the folder, except <code>dalcy init</code> for New edit and <code>dalcy edit
+  apply</code> for a plan&rsquo;s Apply, which write in the folder. The browser receives only the sheets, drafts,
+  stills and scope images that dalcy wrote for its own session, and the media files the project names.</p>
   <p class="prose">This page&rsquo;s runs agree with that as far as they go. After both runs, the two folders held
   the three media files copied in before the runs, <code>edit.dalcy.yaml</code> (written by New edit in
   <code>trip</code>, and by a hand-run <code>dalcy init</code> in <code>trip-av1</code>), and files under
   <code>.dalcy/probe/</code> and <code>.dalcy/preview/</code>, nothing else. The runs did not try to break out of the
   sandbox.</p>
-  <p class="prose">The chat page (<code>/chat.html</code>, linked from the media page) talks to the user&rsquo;s
-  installed <code>claude</code>, which runs in bubblewrap too. The README says Claude can read the folder, ask for the
-  timeline&rsquo;s selection and propose a plan, and that plans are stubs: an allowed plan changes nothing. This page
-  did not open the chat page, so it shows no screenshot of it.</p>
+  <h2 id="drawer">Drawer and plan cards</h2>
+  <p class="prose">Builds after the one shown here add a drawer on the right that talks to the user&rsquo;s installed
+  <code>claude</code>, which runs in bubblewrap too. dalcy-ui&rsquo;s README at <code>e8b21ed</code> says Claude can
+  read the folder, ask for the timeline&rsquo;s selection and propose a plan, and the user allows or declines each
+  proposal. A plan is a list of dalcy ops at one project revision. The buttons under the timeline make plans too: Cut
+  (or B) cuts the marked range, and Grade the range adds a <code>color</code> layer over it with the contrast, gamma
+  and saturation typed beside it. Each plan shows as a card with its steps in program frames and a split still of the
+  project and the plan at the playhead&rsquo;s place in the program. Apply runs <code>dalcy edit apply</code> and
+  changes the project; it cannot be undone yet. This page did not run that build, so it shows no screenshot of the
+  drawer or the cards.</p>
 
   <h2>What to know</h2>
   <ul class="prose">
-    <li>dalcy-ui is in its first stage. Nothing on this page edits the project: the timeline, chips, viewer and
-    scopes read it, and New edit only writes the starting file.</li>
+    <li>dalcy-ui is in its first stage. Nothing in the screenshots edits the project: the timeline, chips, viewer
+    and scopes read it, and New edit only writes the starting file. A plan card&rsquo;s Apply, in later builds, does
+    edit it.</li>
     <li>The timeline is before cuts. The viewer&rsquo;s label gives the playhead&rsquo;s place in the program, after
     cuts, so the two can differ (0:06:12 on the timeline is program 0:05:12 above).</li>
     <li>The browser&rsquo;s scopes are approximate. Check with dalcy draws FFmpeg&rsquo;s scopes of the same frame.</li>
