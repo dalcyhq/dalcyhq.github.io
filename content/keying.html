@@ -40,16 +40,7 @@ card:
 
   <h2>Chroma key</h2>
   <p class="prose"><code>chroma_key</code> clears the pixels that are near one color. The distance is measured in the picture's chroma alone, so a darker or lighter shade of the key color is cleared too, as long as its chroma stays within <code>similarity</code> of the key color, and a pixel in the <code>softness</code> ramp past that is made only partly transparent, and a dark pixel with no color is kept.</p>
-  <table>
-    <thead><tr><th>Field</th><th>Range</th><th>Default</th></tr></thead>
-    <tbody>
-      <tr><td><code>color</code></td><td><code>#RRGGBB</code>, required</td><td>none</td></tr>
-      <tr><td><code>similarity</code></td><td>0.01 to 0.5, how far from <code>color</code> a pixel is still cleared</td><td>0.1</td></tr>
-      <tr><td><code>softness</code></td><td>0 to 0.5, the width of the ramp from cleared to kept</td><td>0.05</td></tr>
-      <tr><td><code>spill</code></td><td>0 to 1, how much of the key color's cast to take out of the kept pixels</td><td>0</td></tr>
-    </tbody>
-  </table>
-  <p class="prose"><code>spill</code> needs a key color that is mainly green or blue. A default applies only to a field that is left out.</p>
+  <p class="prose"><code>spill</code> needs a key color that is mainly green or blue.</p>
 
   <h2>Luma key</h2>
   <p class="prose"><code>luma_key</code> clears the pixels whose brightness is near <code>luma</code>, where 0 is the black and 1 the white of the source, whether the file is coded in limited or full range. <code>luma: 1</code> clears the highlights of a shot and <code>luma: 0</code> the shadows. Here the balcony shot is on the upper track over the green-screen shot, and its pale sky is keyed:</p>
@@ -68,14 +59,6 @@ card:
     <img src="media/keying/luma-1s.png" width="640" height="360" alt="The balcony shot with its pale sky replaced by bright green, and the candle flame and the paper at the lower left also replaced. The wall, the rope and the soldier are as before, and green shows through parts of the railing and the paper.">
     <figcaption>The frame at 1 s, written by <code>dalcy still --at 1s</code>. The sky, the railing against it, the candle flames and a sheet of paper let the green shot show through, because they are bright.</figcaption>
   </figure>
-  <table>
-    <thead><tr><th>Field</th><th>Range</th><th>Default</th></tr></thead>
-    <tbody>
-      <tr><td><code>luma</code></td><td>0 to 1, required</td><td>none</td></tr>
-      <tr><td><code>tolerance</code></td><td>0 to 1, how far from <code>luma</code> a pixel is still cleared</td><td>0.1</td></tr>
-      <tr><td><code>softness</code></td><td>0 to 1, the width of the ramp past the tolerance</td><td>0.05</td></tr>
-    </tbody>
-  </table>
 
   <h2 id="garbage">Garbage matte</h2>
   <p class="prose">Both keys take a <code>garbage</code> field. It is a garbage matte: a window, placed like a <code>mask</code> window in output pixels, whose outside the key clears.
@@ -115,14 +98,6 @@ dalcy still --at 1s -p invert.dalcy.yaml --json</code></pre>
     <img src="media/keying-garbage/invert-1s.png" width="640" height="360" alt="The keyed man at the left, in front of the balcony shot with its balustrade, a candle and a soldier aiming a rifle at the right. Orange flecks show at the far left, and a black mark at the top. The amber ball and the light scraps at the right are gone.">
     <figcaption>The frame at 1 s. The window cleared the amber ball and the light scraps inside it. The black mark at the top and the flecks at the left, which lie outside it, stay.</figcaption>
   </figure>
-  <p class="prose"><code>check</code> refuses a window that is not a part of the output picture. This copy of <code>garbage.dalcy.yaml</code> has x at 400, so the window reaches 400 + 280 pixels, more than the 640-pixel picture, and dalcy ended with
-  <span class="exit" data-exit="1" data-cmd="dalcy check -p outside.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p outside.dalcy.yaml</code></pre>
-  <pre><code>outside.dalcy.yaml:32:24: error: tracks[1].clips[0].effects[0].chroma_key.garbage: the window must be a part of the 640x360 picture; at frame 0 of the clip it is not</code></pre>
-  <p class="prose">A <code>garbage</code> with no fields is refused too. This copy has <code>garbage: {}</code> in place of the rectangle, and dalcy ended with
-  <span class="exit" data-exit="1" data-cmd="dalcy check -p empty.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p empty.dalcy.yaml</code></pre>
-  <pre><code>empty.dalcy.yaml:32:24: error: tracks[1].clips[0].effects[0].chroma_key.garbage: garbage takes the fields of a window and invert</code></pre>
   <p class="prose">To cut a clip's own picture to a window with no key, use <a href="shape-mask.html"><code>shape_mask</code></a>. A clip takes a key or a <code>shape_mask</code>, not both.</p>
 
   <h2>Check that the key found something</h2>
@@ -151,16 +126,6 @@ pass  key_coverage: every key clears between 2% and 98% of the picture</code></p
     <li>The key acts on the clip's fitted picture, before the bars and the grades, so the grades, <code>transform</code>, <code>opacity</code> and fades act on the picture that is left.</li>
     <li>The source must be YUV, with its color matrix tagged <code>smpte170m</code>, <code>bt470bg</code> or <code>bt709</code> and its range tagged <code>tv</code> or <code>pc</code>. A BT.2020 or untagged file is refused, so tag files when you encode them. <code>probe</code> shows the tags.</li>
   </ul>
-  <p class="prose"><code>check</code> refuses a key on:</p>
-  <ul class="prose">
-    <li>a clip on the first video track, because nothing is below it;</li>
-    <li>an image, text or color clip, or an audio track;</li>
-    <li>a file with an alpha channel;</li>
-    <li>a clip that also has <code>stabilize</code> or a masked grade;</li>
-    <li>a clip that already has a key, because a clip takes one key, or that has a <code>shape_mask</code> (<a href="shape-mask.html">Shape mask</a>);</li>
-    <li>a <code>layer.add</code> operation, which takes no key.</li>
-  </ul>
-  <p class="prose"><code>spill</code> is refused when the key color is neither mainly green nor mainly blue.</p>
 
   <h2>The commands</h2>
   <pre><code>dalcy check -p plate.dalcy.yaml

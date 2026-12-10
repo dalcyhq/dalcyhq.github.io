@@ -104,21 +104,7 @@ tracks:
   <p class="prose">The guide lists these modes, with the FFmpeg <code>blend</code> mode behind each in brackets: <code>add</code> (<code>addition</code>), <code>multiply</code>,
   <code>screen</code>, <code>overlay</code>, <code>softlight</code>, <code>hardlight</code>, <code>difference</code>, <code>exclusion</code>, <code>darken</code>,
   <code>lighten</code>, <code>dodge</code>, <code>burn</code>, <code>linearlight</code>, <code>vividlight</code>, <code>subtract</code> and <code>divide</code>. <code>normal</code> is the default.
-  The guide says the formulas are FFmpeg&rsquo;s, not another editor&rsquo;s. It also gives the step a mode runs. For <code>screen</code>:</p>
-  <pre><code>[a]format=yuv420p,split[c_u1][c_u2]; [b]split[c_o1][c_o2]; [c_o2]alphaextract[c_m]; [c_u1]format=gbrp[c_ug]; [c_o1]format=gbrp[c_og]; [c_og][c_ug]blend=all_mode=screen:eof_action=pass,format=yuv420p[c_b]; [c_b][c_m]alphamerge[c_ba]; [c_u2][c_ba]overlay=eof_action=pass:format=auto[c]</code></pre>
-
-  <h2>Limits</h2>
-  <p class="prose">A copy of the project with the unknown mode <code>colorize</code> on the <code>multiply</code> track gives one error, and a copy with
-  <code>blend: screen</code> on the first track gives another. A copy with <code>blend: normal</code> on the first track gives none. <code>check</code> refused the first two, and they ended with
-  <span class="exit" data-exit="1" data-cmd="dalcy check -p bad-mode.dalcy.yaml">exit code 1</span> and
-  <span class="exit" data-exit="1" data-cmd="dalcy check -p bad-first.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p bad-mode.dalcy.yaml</code></pre>
-  <pre><code>bad-mode.dalcy.yaml:25:12: error: tracks[1].blend: blend "colorize" is not supported; use normal, add, multiply, screen, overlay, softlight, hardlight, difference, exclusion, darken, lighten, dodge, burn, linearlight, vividlight, subtract, divide</code></pre>
-  <pre><code>dalcy check -p bad-first.dalcy.yaml</code></pre>
-  <pre><code>bad-first.dalcy.yaml:16:12: error: tracks[0].blend: blend mixes a track with the picture below it; the first track has none, so put the clip on an upper track</code></pre>
-  <p class="prose">With <code>blend: normal</code> on the first track, <code>check</code> printed:</p>
-  <pre><code>dalcy check -p normal-first.dalcy.yaml</code></pre>
-  <pre><code>normal-first.dalcy.yaml: ok: 11 clips, 288 frames (12s) at 960x400, 24 fps</code></pre>
+  The guide says the formulas are FFmpeg&rsquo;s, not another editor&rsquo;s.</p>
 
   <h2>Check that the mode shows</h2>
   <p class="prose"><code>verify</code> has a <code>blend</code> check. It runs only for a track with <code>blend</code>. The guide says it warns when a clip&rsquo;s middle shown frame
@@ -160,7 +146,7 @@ dalcy still --at 11s --json</code></pre>
 
   <h2>What to know</h2>
   <ul class="prose">
-    <li><code>blend</code> is for video tracks above the first. On the first track <code>check</code> refuses any mode other than <code>normal</code>, as shown above; <code>normal</code> there passes.</li>
+    <li><code>blend</code> is for video tracks above the first. On the first track <code>check</code> refuses any mode other than <code>normal</code>; <code>normal</code> there passes.</li>
     <li>It is set on the track, so one track has one mode. A second mode needs a second track.</li>
     <li><code>opacity</code>, fades and gaps work as they do for a normal track, because the track&rsquo;s alpha says how much of the mix shows.</li>
     <li>The formulas are FFmpeg&rsquo;s <code>blend</code> modes, not another editor&rsquo;s, so a mode can look different from the same name elsewhere.</li>

@@ -66,29 +66,6 @@ dalcy render -p mkv.dalcy.yaml --json</code></pre>
   <p class="prose">The sizes do not rank the codecs. The guide says a lower <code>crf</code> is better quality and a bigger file, and that the same
   <code>crf</code> gives a different size on each encoder.</p>
 
-  <h2>What each codec takes</h2>
-  <p class="prose">These values are the ones <code>dalcy guide project</code> printed. <code>preset</code> is the encoder&rsquo;s own speed setting, and <code>--draft</code> uses the fastest one.</p>
-  <table class="prose">
-    <thead><tr><th><code>output.video.codec</code></th><th>ffmpeg encoder</th><th><code>crf</code>, default</th><th><code>preset</code>, default</th><th><code>--draft</code></th><th><code>--chunks</code></th></tr></thead>
-    <tbody>
-      <tr><td><code>h264</code></td><td>libx264</td><td>0 to 51, 18</td><td>x264 names, <code>medium</code></td><td><code>ultrafast</code></td><td>yes</td></tr>
-      <tr><td><code>h265</code></td><td>libx265</td><td>0 to 51, 22</td><td>x264 names, <code>medium</code></td><td><code>ultrafast</code></td><td>yes</td></tr>
-      <tr><td><code>av1</code></td><td>libsvtav1</td><td>0 to 63, 30</td><td><code>0</code> to <code>13</code>, <code>8</code>; lower is slower</td><td><code>12</code></td><td>no</td></tr>
-      <tr><td><code>vp9</code></td><td>libvpx-vp9</td><td>0 to 63, 30</td><td><code>0</code> to <code>8</code> (cpu-used), <code>2</code>; lower is slower</td><td><code>8</code></td><td>no</td></tr>
-    </tbody>
-  </table>
-  <p class="prose">Sound is <code>aac</code> (default bitrate 192k, <code>audio_rate</code> one of 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000, 88200, 96000) or
-  <code>opus</code> (default bitrate 128k, <code>audio_rate</code> 48000 only). The mix is stereo.</p>
-  <table class="prose">
-    <thead><tr><th>Extension</th><th>Video</th><th>Sound</th></tr></thead>
-    <tbody>
-      <tr><td><code>.mp4</code></td><td><code>h264</code>, <code>h265</code>, <code>av1</code>, <code>vp9</code></td><td><code>aac</code>, <code>opus</code></td></tr>
-      <tr><td><code>.mkv</code></td><td><code>h264</code>, <code>h265</code>, <code>av1</code>, <code>vp9</code></td><td><code>aac</code>, <code>opus</code></td></tr>
-      <tr><td><code>.webm</code></td><td><code>av1</code>, <code>vp9</code></td><td><code>opus</code></td></tr>
-    </tbody>
-  </table>
-  <p class="prose">The guide says any other extension takes only <code>h264</code> with <code>aac</code>. That pair skips the container rules above, but the extension must still be one FFmpeg can write. A copy of the base project with <code>output.file: out.unknown</code> passed <code>check</code>, and <code>render</code> ended with exit code 2 because FFmpeg could not choose an output format for that name. That run was made in scratch and is not logged on this page.</p>
-
   <h2>What ffprobe sees in each file</h2>
   <p class="prose">The container, the codec of each stream and its MP4 tag, read from the five files with <code>ffprobe</code> (not a dalcy command):</p>
   <pre><code>out.mp4
@@ -167,24 +144,6 @@ pass  container: file is "matroska,webm"; .mkv should be "matroska,webm"</code><
 pass  format: file is 960x400 24 fps hevc, aac 48000 Hz 2 ch; output says 960x400 24 fps hevc, aac 48000 Hz 2 ch
 pass  container: file is "mov,mp4,m4a,3gp,3g2,mj2"; .mp4 should be "mov,mp4,m4a,3gp,3g2,mj2"
 pass  codec_tag: video tag is "hvc1"; h265 in MP4 needs "hvc1" to play in QuickTime and Safari</code></pre>
-  <p class="prose">The guide lists <code>--chunks</code> as &ldquo;no&rdquo; for <code>av1</code> and <code>vp9</code>. The same command on the AV1 project ended with
-  <span class="exit" data-exit="1" data-cmd="dalcy render -p av1.dalcy.yaml --chunks 2">exit code 1</span>:</p>
-  <pre><code>dalcy render -p av1.dalcy.yaml --chunks 2</code></pre>
-  <pre><code>dalcy: av1 cannot be joined from MPEG-TS parts; render in one pass or use h264 or h265</code></pre>
-
-  <h2>Limits</h2>
-  <p class="prose">The loader refuses a codec, an output rate or a file name the tables do not allow, and does not substitute another rate. This is about the <code>audio_rate</code> of the output: the sound of a source file is still resampled to the mix rate. Three copies of the base project, one with Opus at
-  44100 Hz, one that writes H.264 into a <code>.webm</code> and one with an H.265 <code>crf</code> of 60, ended with
-  <span class="exit" data-exit="1" data-cmd="dalcy check -p opus-44100.dalcy.yaml">exit code 1</span>,
-  <span class="exit" data-exit="1" data-cmd="dalcy check -p webm-h264.dalcy.yaml">exit code 1</span> and
-  <span class="exit" data-exit="1" data-cmd="dalcy check -p h265-crf.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p opus-44100.dalcy.yaml
-dalcy check -p webm-h264.dalcy.yaml
-dalcy check -p h265-crf.dalcy.yaml</code></pre>
-  <pre><code>opus-44100.dalcy.yaml:6:15: error: output.audio_rate: opus takes only the sample rates 48000, not 44100; change audio_rate or use aac
-webm-h264.dalcy.yaml:4:9: error: output.file: .webm holds av1, vp9, not h264; change the codec or the file name
-h265-crf.dalcy.yaml:7:29: error: output.video.crf: crf 60 is outside 0-51 for h265</code></pre>
-
   <h2>The commands</h2>
   <pre><code>dalcy check</code></pre>
   <p class="prose"><code>check</code> printed:</p>
@@ -194,6 +153,6 @@ h265-crf.dalcy.yaml:7:29: error: output.video.crf: crf 60 is outside 0-51 for h2
   <ul class="prose">
     <li>The same <code>crf</code> does not give the same quality or size on two encoders, and the ranges differ: 0 to 51 for <code>h264</code> and <code>h265</code>, 0 to 63 for <code>av1</code> and <code>vp9</code>.</li>
     <li>The render times above are one run each of a four-second project. They do not show how the encoders compare on a long one.</li>
-    <li>Opus takes only an <code>audio_rate</code> of 48000. <code>aac</code> takes the twelve rates listed above.</li>
+    <li>Opus takes only an <code>audio_rate</code> of 48000.</li>
     <li>A file name that is none of <code>.mp4</code>, <code>.mkv</code> and <code>.webm</code> skips the container rules for <code>h264</code> with <code>aac</code> only, and FFmpeg must still know the extension.</li>
   </ul>

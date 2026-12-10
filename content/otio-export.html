@@ -35,11 +35,7 @@ Audio  main sound  Clip.1  thom   48  72</code></pre>
   </figure>
 
   <h2>The file is never replaced by accident</h2>
-  <p class="prose">Running the same export again is refused, and the file stays as it was. The command was:</p>
-  <pre><code>dalcy check -p cut.dalcy.yaml
-dalcy export otio -p cut.dalcy.yaml</code></pre>
-  <p class="prose">dalcy said:</p>
-  <pre><code>dalcy: cut.otio exists; --force replaces a file that an earlier export wrote</code></pre>
+  <p class="prose">Running the same export again is refused, and the file stays as it was.</p>
   <p class="prose"><code>--force</code> replaces the file only when an earlier dalcy export wrote it. Any other file at that path is left alone.</p>
 
   <h2>What OTIO cannot hold</h2>
@@ -86,13 +82,4 @@ dalcy sheet -p cut.dalcy.yaml --json</code></pre>
     <li><code>range.cut</code> operations are applied before the export, so the file holds the program after the cuts. Their record stays in <code>metadata.dalcy.ops</code>.</li>
     <li>With <code>--plan</code> the export writes the plan's candidate into the plan's own folder, and <code>-o</code> is refused.</li>
   </ul>
-  <p class="prose">The export stops with exit code 1 and writes no file for:</p>
-  <ul class="prose">
-    <li>a project with <code>check</code> errors;</li>
-    <li>a clip whose <code>speed</code> changes its length, because exporting speed is not done yet;</li>
-    <li>a clip with a <code>pitch</code> effect (<a href="pitch.html">Pitch</a>);</li>
-    <li>a clip that a transition covers wholly;</li>
-    <li>a <code>range.cut</code> that starts or ends inside a transition, or leaves a transition without its outgoing clip;</li>
-    <li>a blend between a clip with sound and one without;</li>
-    <li>a format other than <code>otio</code>.</li>
-  </ul>
+  <p class="prose">A project the file cannot carry, such as one with a clip with a <code>pitch</code> effect (<a href="pitch.html">Pitch</a>), stops the export with exit code 1, and no file is written.</p>

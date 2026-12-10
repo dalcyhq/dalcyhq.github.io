@@ -159,32 +159,6 @@ pass  cuts: a cut is seen at every change of media that was checked</code></pre>
     <figcaption>The frame at 8 s of the English version, written by <code>dalcy still --at 8s</code>.</figcaption>
   </figure>
 
-  <h2>What import refuses</h2>
-  <p class="prose"><code>captions import</code> stops with exit 1 and writes nothing when a file breaks a rule. Here is a one-cue WebVTT file with voice markup, written for this page:</p>
-  <pre lang="ja"><code>WEBVTT
-
-00:01.000 --&gt; 00:03.000
-&lt;v Guide&gt;向こうに船が見えます&lt;/v&gt;</code></pre>
-  <pre><code>dalcy captions import -p ja.dalcy.yaml bad.vtt</code></pre>
-  <p class="prose">dalcy said:</p>
-  <pre><code>dalcy: bad.vtt: cue 1 (line 4): unknown tag &lt;v Guide&gt;; only &lt;i&gt;, &lt;b&gt; and &lt;u&gt; are supported</code></pre>
-  <p class="prose">It refuses, naming the cue and the line of the file, when:</p>
-  <ul class="prose">
-    <li>a cue ends at or before its start, starts before the previous cue ends, or ends after the end of the program;</li>
-    <li>there is any markup other than <code>&lt;i&gt;</code>, <code>&lt;b&gt;</code> and <code>&lt;u&gt;</code>, including <code>&lt;v&gt;</code>, <code>&lt;c&gt;</code>, <code>&lt;font&gt;</code>, timestamps, <code>{\an8}</code> overrides, WebVTT cue settings, and <code>STYLE</code> and <code>REGION</code> blocks;</li>
-    <li>WebVTT text has an <code>&amp;</code>, since SubRip has no character references;</li>
-    <li>a character is not printable (controls, a byte order mark in cue text, bidi marks, unassigned characters; one UTF-8 byte order mark before the file header is accepted) or the file is not valid UTF-8.</li>
-  </ul>
-
-  <h2>What to know</h2>
-  <ul class="prose">
-    <li>The destination must be an <code>.srt</code> file inside the project folder: the project's <code>captions.file</code>, or <code>captions.srt</code>, or <code>-o</code>. Import will not replace the project file, the file it reads, or a media file.</li>
-    <li>Times are <code>HH:MM:SS,mmm</code> in SubRip and <code>[HH:]MM:SS.mmm</code> in WebVTT, with three-digit milliseconds.</li>
-    <li><code>check</code> applies the same rules to a <code>captions.file</code> that ends in <code>.srt</code> or <code>.vtt</code>.</li>
-    <li>The captions are burned in with ffmpeg's <code>subtitles</code> filter at render, still and sheet time. A project has one caption file, so each language is a separate render.</li>
-    <li>For <code>ja</code>, <code>zh</code>, <code>yue</code> and <code>ko</code>, <code>check</code> looks for an installed font with those glyphs and fails on <code>captions.language</code> when there is none. <code>captions.font</code> names a font family of letters, digits, spaces and <code>- . _ /</code>.</li>
-  </ul>
-
   <h2>The commands</h2>
   <pre><code>dalcy captions import -p ja.dalcy.yaml --json ja.vtt
 dalcy check -p ja.dalcy.yaml
@@ -195,5 +169,4 @@ dalcy captions import -p en.dalcy.yaml --json en.srt
 dalcy check -p en.dalcy.yaml
 dalcy render -p en.dalcy.yaml --json
 dalcy verify -p en.dalcy.yaml --json en.mp4
-dalcy still -p en.dalcy.yaml --at 8s --json
-dalcy captions import -p ja.dalcy.yaml bad.vtt</code></pre>
+dalcy still -p en.dalcy.yaml --at 8s --json</code></pre>

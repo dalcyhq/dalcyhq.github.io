@@ -48,14 +48,7 @@ full decode render, median of 3: 11.9 s</code></pre>
   <p class="prose">The gain shows when the same clip is rendered again and again while editing. One render of a clip you never touch again gains nothing.</p>
 
   <h2>When a clip does not seek</h2>
-  <p class="prose">A clip decodes from the start, with the reason in its note, when any of these holds:</p>
-  <ul class="prose">
-    <li>the clip starts less than 12 s into its file, because the seek point is 2 s before the clip and at least 10 s in;</li>
-    <li>the container is not MP4 or Matroska;</li>
-    <li>the frame rate is not constant, the first picture frame is not at time 0, or the time base cannot hold each frame time exactly. Matroska's millisecond time base cannot hold 24 fps;</li>
-    <li>the frame at the seek point does not have the time that the rate gives;</li>
-    <li>the seek check fails: five frames of the clip (its first, quarter, middle, three-quarter and last), made by the clip's own filters, must have the same hashes when decoded from the seek point and from the start. The note then says <code>seek check failed</code>.</li>
-  </ul>
+  <p class="prose">A clip decodes from the start, with the reason in its note, when a check before seeking fails. The last of these is the seek check: five frames of the clip (its first, quarter, middle, three-quarter and last), made by the clip's own filters, must have the same hashes when decoded from the seek point and from the start. The note then says <code>seek check failed</code>.</p>
   <p class="prose">The five-frame check is a safeguard, not proof. On a source whose format changes in the middle it can miss a short flash. Set <code>seek: true</code> only for a file known to have one frame format and a constant rate from its first frame.</p>
 
   <h2>What to know</h2>

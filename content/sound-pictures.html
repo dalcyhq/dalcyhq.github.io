@@ -32,7 +32,7 @@ card:
   </ul>
   <p class="prose">With no file, the sound is the timeline&rsquo;s mix before <code>output.loudness</code> and <code>output.limiter</code>.
   With a file, it is the first audio stream of that file, so run the command on a render to see what the render holds. The pictures go to <code>.dalcy/preview/</code>,
-  named by the range and <code>--top</code>. The rest of the page runs both kinds of sound, then the refusals.</p>
+  named by the range and <code>--top</code>. The rest of the page runs both kinds of sound.</p>
 
   <h2>The timeline&rsquo;s mix</h2>
   <p class="prose">The project is the interview&rsquo;s first 6 seconds with <code>pan: -1</code>, the same as on <a href="audio-finishing.html#pan">Audio finishing</a>. dalcy printed
@@ -80,8 +80,8 @@ measured over 1s-4s of the timeline mix before output loudness and limiter, 2 ch
   so the number is that rate and not the sample rate of the file.</p>
 
   <h3>The same range in frames</h3>
-  <p class="prose">A project knows its frame rate, so it can take the range in frames. At 24 fps, <code>24f-96f</code> is the span <code>1s-4s</code>. The run needs <code>--force</code>, because the pictures of the run above exist
-  (see the refusal below). It printed exactly what the seconds run printed (<code>media/sound-pictures/pan-frames.txt</code> and <code>pan-sound.txt</code> are the same file, which the build checked with <code>cmp</code>).</p>
+  <p class="prose">A project knows its frame rate, so it can take the range in frames. At 24 fps, <code>24f-96f</code> is the span <code>1s-4s</code>. The run needs <code>--force</code>, because the pictures of the run above exist.
+  It printed exactly what the seconds run printed (<code>media/sound-pictures/pan-frames.txt</code> and <code>pan-sound.txt</code> are the same file, which the build checked with <code>cmp</code>).</p>
   <pre><code>dalcy sound --range 24f-96f --force</code></pre>
   <pre><code>./.dalcy/preview/sound-1-4-wave.png
 ./.dalcy/preview/sound-1-4-top8000-spectrum.png
@@ -171,67 +171,9 @@ dalcy sound --range 1s-3s --force --json src/zero.wav</code></pre>
 ./.dalcy/preview/sound-zero.wav-1-3-top8000-spectrum.png
 not measured: the span 1s-3s of zero.wav is silent (peak at or under -90 dBFS in every channel)</code></pre>
 
-  <h2 id="limits">Limits and refusals</h2>
-  <ul class="prose">
-    <li>The guide gives these limits: a span of 0.5 to 120 seconds, an end by 3600 s, a span inside the sound, and <code>--top</code> of 1000 to 24000 Hz. It says a request outside them exits with code 1 before ffmpeg runs, and that so does a project or file with no sound.</li>
-    <li>The guide says the command exits with code 1 rather than replace a picture that exists, unless <code>--force</code> is passed.</li>
-    <li>The guide says a range in frames needs the project, and a file takes seconds.</li>
-    <li>This page ran the span too short, too long and past the end of the sound, <code>--top</code> too low, no sound in a file and in a timeline, frames for a file, a missing <code>--range</code> and a picture that exists. It did not run an end later than 3600 s or a <code>--top</code> above 24000.</li>
-    <li>The guide lists exit code 2 as ffmpeg or ffprobe missing or failed. The source of the command also gives exit code 2 when ffmpeg ran but wrote an empty picture or printed no levels. This page did not run that.</li>
-  </ul>
-  <p class="prose">Each run below ended with exit code 1 and printed one line. The first repeats
-  the first run above with <code>--top 8000</code>, which is the default, so it asks for pictures that exist (<span class="exit" data-exit="1" data-cmd="dalcy sound --range 1s-4s --top 8000">exit code 1</span>):</p>
-  <pre><code>dalcy sound --range 1s-4s --top 8000</code></pre>
-  <pre><code>dalcy: ./.dalcy/preview/sound-1-4-wave.png exists; use --force to replace it</code></pre>
-  <p class="prose">A file with no audio stream (6 seconds of gray picture, <code>src/silent.mp4</code>), exit code 1 (<span class="exit" data-exit="1" data-cmd="dalcy sound --range 1s-3s src/silent.mp4">exit code 1</span>):</p>
-  <pre><code>dalcy sound --range 1s-3s src/silent.mp4</code></pre>
-  <pre><code>dalcy: src/silent.mp4 has no sound</code></pre>
-  <p class="prose">A project with no sound, which is the interview clip with <code>audio: false</code> and no effects (<code>nosound.dalcy.yaml</code>), exit code 1 (<span class="exit" data-exit="1" data-cmd="dalcy sound --range 1s-3s -p nosound.dalcy.yaml">exit code 1</span>):</p>
-  <pre><code>version: 1
-
-output:
-  file: nosound.mp4
-  size: 640x360
-  fps: 24
-  video: {codec: h264, crf: 30, preset: slow}
-
-media:
-  interview: media/interview.mp4
-
-tracks:
-  - name: main
-    kind: video
-    clips:
-      - id: interview
-        media: interview
-        in: 0s
-        out: 6s
-        audio: false</code></pre>
-  <pre><code>dalcy sound --range 1s-3s -p nosound.dalcy.yaml</code></pre>
-  <pre><code>dalcy: the timeline has no sound to draw</code></pre>
-  <p class="prose">A range that ends after the 8-second file does (<span class="exit" data-exit="1" data-cmd="dalcy sound --range 6s-10s src/humming.mp4">exit code 1</span>):</p>
-  <pre><code>dalcy sound --range 6s-10s src/humming.mp4</code></pre>
-  <pre><code>dalcy: the span ends at 10s but the sound lasts 8.000s</code></pre>
-  <p class="prose">A span of 0.2 seconds (<span class="exit" data-exit="1" data-cmd="dalcy sound --range 1s-1.2s src/humming.mp4">exit code 1</span>):</p>
-  <pre><code>dalcy sound --range 1s-1.2s src/humming.mp4</code></pre>
-  <pre><code>dalcy: the span 1s-1.2s must be 0.5 to 120 seconds long</code></pre>
-  <p class="prose">A span of 130 seconds on the 8-second file. dalcy refused the length before it compared the span with the file (<span class="exit" data-exit="1" data-cmd="dalcy sound --range 0s-130s src/humming.mp4">exit code 1</span>):</p>
-  <pre><code>dalcy sound --range 0s-130s src/humming.mp4</code></pre>
-  <pre><code>dalcy: the span 0s-130s must be 0.5 to 120 seconds long</code></pre>
-  <p class="prose">A <code>--top</code> of 500 Hz (<span class="exit" data-exit="1" data-cmd="dalcy sound --range 1s-3s --top 500 src/humming.mp4">exit code 1</span>):</p>
-  <pre><code>dalcy sound --range 1s-3s --top 500 src/humming.mp4</code></pre>
-  <pre><code>dalcy: --top 500 Hz must be 1000 to 24000</code></pre>
-  <p class="prose">A range in frames for a file (<span class="exit" data-exit="1" data-cmd="dalcy sound --range 24f-96f src/humming.mp4">exit code 1</span>):</p>
-  <pre><code>dalcy sound --range 24f-96f src/humming.mp4</code></pre>
-  <pre><code>dalcy: a time in frames needs a project; write the range in seconds, such as 10s-15s</code></pre>
-  <p class="prose">No <code>--range</code> (<span class="exit" data-exit="1" data-cmd="dalcy sound src/humming.mp4">exit code 1</span>):</p>
-  <pre><code>dalcy sound src/humming.mp4</code></pre>
-  <pre><code>dalcy: sound needs --range, such as --range 10s-15s</code></pre>
-
   <h2>The commands</h2>
   <pre><code>dalcy check
 dalcy sound --range 1s-4s
-dalcy sound --range 1s-4s --top 8000
 dalcy sound --range 24f-96f --force
 dalcy sound --range 1s-4s --force --json
 dalcy sound --range 1s-5s --top 1000 src/humming.mp4

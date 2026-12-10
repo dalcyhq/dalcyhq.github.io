@@ -46,8 +46,7 @@ dalcy scenes --json media/interview.mp4</code></pre>
 
   <h2>Captions: <code>captions</code></h2>
   <p class="prose"><code>captions</code> writes an SRT file from the transcripts of the media on the timeline. It moves each word to
-  program time through the clip's position and the project's cuts, so a word inside a cut is dropped. A line breaks at a pause of
-  0.6 s, at 42 characters, or at 5 s. The start of the file:</p>
+  program time through the clip's position and the project's cuts, so a word inside a cut is dropped. The start of the file:</p>
   <pre><code>1
 00:00:00,000 --&gt; 00:00:01,400
 So I think it was there from when I was
@@ -77,7 +76,6 @@ amazing. I love that.</code></pre>
   <h2>What to know</h2>
   <ul class="prose">
     <li><code>transcribe</code> needs an ffmpeg built with <code>--enable-whisper</code> and a whisper.cpp model, named by <code>--model</code> or <code>DALCY_WHISPER_MODEL</code>. Without the filter it fails and says so.</li>
-    <li>The language is set with <code>--language</code> and is <code>en</code> by default. <code>auto</code> is refused, because whisper then guesses for each chunk. An English-only model stops <code>transcribe</code> with exit 1 when given another language.</li>
     <li>The words are kept in <code>.dalcy/transcripts/</code>, so a second run costs nothing.</li>
     <li>Run <code>captions</code> again after the edit changes.</li>
   </ul>

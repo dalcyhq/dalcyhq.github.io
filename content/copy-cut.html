@@ -107,67 +107,28 @@ sound stream starts at, in seconds          0.000000</code></pre>
   <p class="prose">The run above is a different source, so it neither confirms nor extends these figures. Its lead was 45 pictures and it kept 2 after <code>out</code>.</p>
 
   <h2>What it refuses</h2>
-  <p class="prose">A project that cannot be copied is refused with a code and a reason, and it is never rendered with an encode. Each refusal below is a copy of the project above with one change, made by the build and checked there, and each was run for this page.
-  Every run exited with 1, and the build stops if one does not. The refused <code>render</code> of the project with an effect has its own output name, <code>bad-effect.mp4</code>. The build checked that this file does not exist afterwards and that <code>copy.mp4</code> from the successful render is unchanged.</p>
+  <p class="prose">A project that cannot be copied is refused with a code and a reason, and it is never rendered with an encode.</p>
 
   <h3 id="tracks">One clip only: <code>copy_tracks</code></h3>
-  <p class="prose">The guide says it is refused when the project has more than one clip, a clip placed after a gap, or a track other than one video track with one clip. Two clips, <code>two</code> added after the first (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-two.dalcy.yaml">exit code 1</span>):</p>
-  <pre><code>dalcy check -p bad-two.dalcy.yaml</code></pre>
-  <pre><code>dalcy: output.copy cannot copy this project (copy_tracks): it has 1 tracks and 2 clips; copy one clip, or render normally to join clips</code></pre>
-  <p class="prose">A gap in the middle: the second clip starts at <code>at: 4s</code>, after the first ends at 1.625 s (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-middle.dalcy.yaml">exit code 1</span>). dalcy gave the same line as for two clips with no gap, because it counts the clips first.</p>
-  <pre><code>dalcy check -p bad-middle.dalcy.yaml</code></pre>
-  <pre><code>dalcy: output.copy cannot copy this project (copy_tracks): it has 1 tracks and 2 clips; copy one clip, or render normally to join clips</code></pre>
-  <p class="prose">A gap at the start: the one clip has <code>at: 1s</code> (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-lead.dalcy.yaml">exit code 1</span>). This line names the gap:</p>
-  <pre><code>dalcy check -p bad-lead.dalcy.yaml</code></pre>
-  <pre><code>dalcy: output.copy cannot copy this project (copy_tracks): clip clip starts at frame 24, after a gap that a copy would drop; copy one clip, or render normally to join clips</code></pre>
-  <p class="prose">This page did not run a gap after the clip, or a second track.</p>
+  <p class="prose">The guide says it is refused when the project has more than one clip, a clip placed after a gap, or a track other than one video track with one clip.</p>
 
   <h3 id="effects">Effects and speed: <code>copy_effects</code>, <code>copy_retime</code></h3>
-  <p class="prose">The guide says <code>copy_effects</code> is refused when the clip or project has an effect, fade, volume, transition, caption, op or track setting that changes the picture or sound, and <code>copy_retime</code> when the clip has a <code>speed</code>. The first project adds <code>effects: [{color: {exposure: 0.2}}]</code> to the clip, the second <code>speed: 1.5</code>.
-  The first line below is the effect (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-effect.dalcy.yaml">exit code 1</span>), the second the speed (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-speed.dalcy.yaml">exit code 1</span>).</p>
-  <pre><code>dalcy check -p bad-effect.dalcy.yaml</code></pre>
-  <pre><code>dalcy: output.copy cannot copy this project (copy_effects): clip clip has an effect, volume or transition; remove it, or render normally</code></pre>
-  <pre><code>dalcy check -p bad-speed.dalcy.yaml</code></pre>
-  <pre><code>dalcy: output.copy cannot copy this project (copy_retime): clip clip has a speed; remove `speed`, or render normally</code></pre>
-  <p class="prose"><code>render</code> of the project with the effect stops at the same line and wrote no output file (<span class="exit" data-exit="1" data-cmd="dalcy render -p bad-effect.dalcy.yaml">exit code 1</span>):</p>
-  <pre><code>dalcy render -p bad-effect.dalcy.yaml</code></pre>
-  <pre><code>dalcy: output.copy cannot copy this project (copy_effects): clip clip has an effect, volume or transition; remove it, or render normally</code></pre>
+  <p class="prose">The guide says <code>copy_effects</code> is refused when the clip or project has an effect, fade, volume, transition, caption, op or track setting that changes the picture or sound, and <code>copy_retime</code> when the clip has a <code>speed</code>.</p>
 
   <h3 id="output">Encoding settings and size: <code>copy_output</code></h3>
-  <p class="prose">The guide says it is refused when an encoding setting is written, or when <code>size</code>, <code>fps</code> or <code>audio_rate</code> differs from the source&rsquo;s. The first project adds <code>video: {codec: h264, crf: 20}</code> to <code>output</code> (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-encoding.dalcy.yaml">exit code 1</span>).
-  The second sets <code>size: 320x134</code>, and the source is 640x266 (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-size.dalcy.yaml">exit code 1</span>). This page did not run a different <code>fps</code> or <code>audio_rate</code>.</p>
-  <pre><code>dalcy check -p bad-encoding.dalcy.yaml</code></pre>
-  <pre><code>dalcy: output.copy cannot copy this project (copy_output): output.video.codec, output.video.crf is written; remove the encoding setting, or set size, fps and audio_rate to the source's</code></pre>
-  <pre><code>dalcy check -p bad-size.dalcy.yaml</code></pre>
-  <pre><code>dalcy: output.copy cannot copy this project (copy_output): the source is 640x266 and output.size is 320x134; remove the encoding setting, or set size, fps and audio_rate to the source's</code></pre>
+  <p class="prose">The guide says it is refused when an encoding setting is written, or when <code>size</code>, <code>fps</code> or <code>audio_rate</code> differs from the source&rsquo;s.</p>
 
   <h3 id="matroska">Matroska sources: <code>copy_source</code></h3>
-  <p class="prose">The guide says it is refused when the source is not a constant-rate video file in an MP4 or MOV container, or its sound starts more than 0.05 s from its picture. It adds that Matroska sources are not cut, because a copy from Matroska into Matroska did not stop at its end (the guide&rsquo;s measure, not this page&rsquo;s).
-  <code>src/long.mkv</code> holds the same streams as <code>src/long.mp4</code>, copied into Matroska by ffmpeg. The project is the one above with <code>media: src/long.mkv</code> (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-matroska.dalcy.yaml">exit code 1</span>):</p>
-  <pre><code>dalcy check -p bad-matroska.dalcy.yaml</code></pre>
-  <pre><code>dalcy: output.copy cannot copy this project (copy_source): the file is "matroska,webm", not an MP4 or MOV file (measured: a copy from Matroska into Matroska did not stop at its end); render normally</code></pre>
-  <p class="prose">This page did not run an MOV source, a variable-rate source, or a source whose sound starts more than 0.05 s from its picture.</p>
+  <p class="prose">The guide says it is refused when the source is not a constant-rate video file in an MP4 or MOV container, or its sound starts more than 0.05 s from its picture. It adds that Matroska sources are not cut, because a copy from Matroska into Matroska did not stop at its end (the guide&rsquo;s measure, not this page&rsquo;s).</p>
 
   <h3 id="container">Only .mp4 output: <code>copy_container</code></h3>
-  <p class="prose">The guide says it is refused when the output file is not an mp4, or when the container does not hold the source&rsquo;s video or sound codec. It adds that a copy into Matroska started its sound 80 ms before its picture (the guide&rsquo;s measure). The project is the one above with <code>file: copy.mkv</code> (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-container.dalcy.yaml">exit code 1</span>):</p>
-  <pre><code>dalcy check -p bad-container.dalcy.yaml</code></pre>
-  <pre><code>dalcy: output.copy cannot copy this project (copy_container): output file "copy.mkv" is not an .mp4 file (measured: a copy into Matroska started its sound 80 ms before its picture); name an .mp4 output file, and use a source whose codecs MP4 holds</code></pre>
+  <p class="prose">The guide says it is refused when the output file is not an mp4, or when the container does not hold the source&rsquo;s video or sound codec. It adds that a copy into Matroska started its sound 80 ms before its picture (the guide&rsquo;s measure).</p>
 
   <h3 id="render">Render options: <code>copy_render</code></h3>
-  <p class="prose">The guide says it is refused when the render was asked for a range, a draft, chunks or a report. Each run below is the project above with one option, and each stops at the option it names:
-  <code>--range 0s-1s</code> (<span class="exit" data-exit="1" data-cmd="dalcy render -p copy.dalcy.yaml --range 0s-1s">exit code 1</span>), <code>--draft</code> (<span class="exit" data-exit="1" data-cmd="dalcy render -p copy.dalcy.yaml --draft">exit code 1</span>),
-  <code>--chunks 2</code> (<span class="exit" data-exit="1" data-cmd="dalcy render -p copy.dalcy.yaml --chunks 2">exit code 1</span>) and <code>--report</code> (<span class="exit" data-exit="1" data-cmd="dalcy render -p copy.dalcy.yaml --report">exit code 1</span>).</p>
-  <pre><code>dalcy render -p copy.dalcy.yaml --range 0s-1s
-dalcy render -p copy.dalcy.yaml --draft
-dalcy render -p copy.dalcy.yaml --chunks 2
-dalcy render -p copy.dalcy.yaml --report</code></pre>
-  <pre><code>dalcy: output.copy cannot copy this project (copy_render): --range was given; run a plain `dalcy render`
-dalcy: output.copy cannot copy this project (copy_render): --draft was given; run a plain `dalcy render`
-dalcy: output.copy cannot copy this project (copy_render): --chunks was given; run a plain `dalcy render`
-dalcy: output.copy cannot copy this project (copy_render): --report was given; run a plain `dalcy render`</code></pre>
+  <p class="prose">The guide says it is refused when the render was asked for a range, a draft, chunks or a report.</p>
 
   <h3 id="keyframes">Keyframes too far apart: <code>copy_keyframes</code></h3>
-  <p class="prose">The guide says it is refused when the keyframe at or before <code>in</code> cannot be found within 20000 packets, and that the fix is a source with closer keyframes or a normal render. This page did not run it.</p>
+  <p class="prose">The guide says it is refused when the keyframe at or before <code>in</code> cannot be found within 20000 packets, and that the fix is a source with closer keyframes or a normal render.</p>
 
   <h2>The commands</h2>
   <p class="prose">The source was made with these two ffmpeg lines. The other commands are dalcy&rsquo;s, in the order the build ran them.</p>
@@ -176,27 +137,13 @@ ffmpeg -hide_banner -loglevel error -y -i src/long.mp4 -c copy src/long.mkv</cod
   <pre><code>dalcy check -p copy.dalcy.yaml
 dalcy check -p copy.dalcy.yaml --json
 dalcy render -p copy.dalcy.yaml
-dalcy verify -p copy.dalcy.yaml copy.mp4
-dalcy check -p bad-two.dalcy.yaml
-dalcy check -p bad-lead.dalcy.yaml
-dalcy check -p bad-middle.dalcy.yaml
-dalcy check -p bad-effect.dalcy.yaml
-dalcy check -p bad-speed.dalcy.yaml
-dalcy check -p bad-encoding.dalcy.yaml
-dalcy check -p bad-matroska.dalcy.yaml
-dalcy check -p bad-container.dalcy.yaml
-dalcy check -p bad-size.dalcy.yaml
-dalcy render -p copy.dalcy.yaml --range 0s-1s
-dalcy render -p copy.dalcy.yaml --draft
-dalcy render -p copy.dalcy.yaml --chunks 2
-dalcy render -p copy.dalcy.yaml --report
-dalcy render -p bad-effect.dalcy.yaml</code></pre>
+dalcy verify -p copy.dalcy.yaml copy.mp4</code></pre>
 
   <h2>What to know</h2>
   <ul class="prose">
     <li>A copy cut is not frame-exact. It starts at the last keyframe at or before <code>in</code>, so it can show pictures from before the frame you named. In the run above that was 45 pictures, 1.875 s.</li>
     <li>It can keep a few pictures after <code>out</code>, up to the source&rsquo;s picture delay. The run above kept 2.</li>
-    <li>It copies one clip into an <code>.mp4</code>. The guide names MP4 and MOV sources, and this page ran an MP4 one. A Matroska source is refused, and so is an output file that is not <code>.mp4</code> (this page ran <code>.mkv</code>).</li>
+    <li>It copies one clip into an <code>.mp4</code>. The guide names MP4 and MOV sources, and this page ran an MP4 one. A Matroska source is refused, and so is an output file that is not <code>.mp4</code>.</li>
     <li>A project with more than one clip, a gap, an effect, a speed, an encoding setting or a changed size is refused. dalcy does not encode it instead.</li>
     <li><code>verify</code> compares the Adler-32 hashes of up to 32 picture packets from the planned keyframe. It compares no later picture.</li>
     <li>The guide&rsquo;s figures (lead up to 47 pictures, up to 2 kept after <code>out</code> and the furthest 5, sound start 0 ms) come from its own fixtures. Another source can differ.</li>

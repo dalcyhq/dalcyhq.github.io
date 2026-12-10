@@ -6,12 +6,14 @@
 # Environment: DALCY (default .tmp/bin/dalcy), SRC (default .tmp/src/tos/media).
 set -eu
 page=${1:?usage: render-media.sh <page>}
+# The page name becomes a directory under .tmp/work that is deleted below, so it must be one plain name.
+case "$page" in */* | . | .. | -*) echo "render-media.sh: bad page name '$page'" >&2; exit 2 ;; esac
 root=$(cd "$(dirname "$0")/.." && pwd)
 export DALCY=${DALCY:-$root/.tmp/bin/dalcy}
 export SRC=${SRC:-$root/.tmp/src/tos/media}
 export WORK=$root/.tmp/work/$page
 export OUT=${OUT_DIR:-$root/media/$page}   # OUT_DIR: write somewhere else, to compare without touching media/
-rm -rf "$WORK"; mkdir -p "$WORK" "$OUT"
+rm -rf -- "${WORK:?}"; mkdir -p "$WORK" "$OUT"
 cp "$root/media-src/$page/"* "$WORK/"
 ln -s "$SRC" "$WORK/media"
 # run: make.sh calls "run <dalcy args>". It writes the command to $OUT/commands.txt, which the pages show, and runs it.

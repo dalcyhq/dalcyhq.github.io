@@ -28,14 +28,10 @@ card:
     <li>Without <code>keep</code>, the pitch follows the clip&rsquo;s speed like tape, and <code>semitones</code> is added to that.</li>
     <li><code>keep: true</code> needs a constant <code>speed</code> on the clip. It plays the clip at that speed with the source&rsquo;s pitch.</li>
     <li>A speed ramp keeps tape pitch.</li>
-    <li>In dalcy&rsquo;s loader <code>semitones</code> defaults to 0 and <code>keep</code> to false. With <code>keep: true</code> an explicit <code>semitones</code> still applies, as in the 15000 Hz case below.</li>
+    <li>In dalcy&rsquo;s loader <code>semitones</code> defaults to 0 and <code>keep</code> to false. With <code>keep: true</code> an explicit <code>semitones</code> still applies.</li>
     <li>It needs an FFmpeg built with the <code>rubberband</code> filter, and <code>verify</code> does not check the pitch of a clip with the effect.</li>
   </ul>
-  <p class="prose">The guide also prints the filter each case gives: <code>rubberband=tempo=1:pitch=1.3348398541700344</code> for a shift of 5 semitones, and <code>rubberband=tempo=1.5:pitch=1</code> for <code>keep</code> at speed 1.5.
-  The ffmpeg that built this page lists the filter:</p>
-  <pre><code>ffmpeg -hide_banner -filters | grep ' rubberband '</code></pre>
-  <pre><code> .. rubberband        A-&gt;A       Apply time-stretching and pitch-shifting.</code></pre>
-  <p class="prose">The rest of the page runs a voice, a tone, <code>keep</code>, the limits the guide states, a burst near the top of the band, and the refusals.</p>
+  <p class="prose">The rest of the page runs a voice, a tone and <code>keep</code>.</p>
 
   <h2>A voice up 5 semitones</h2>
   <p class="prose">The project is the interview&rsquo;s first 6 seconds with <code>pitch: {semitones: 5}</code>. dalcy checked it, drew 3 seconds of the source (1 s to 4 s, with <code>--top 4000</code>), rendered it and drew the same 3 seconds of the render.
@@ -160,91 +156,10 @@ keep.dalcy.yaml: ok: 1 clips, 96 frames (4s) at 640x360, 24 fps</code></pre>
 
   <h3 id="ramp">A speed ramp</h3>
   <p class="prose">The guide says a speed ramp keeps tape pitch. <code>check</code> accepted a ramp from speed 1 at frame 0 to speed 1.5 at frame 48 with <code>pitch: {semitones: 3}</code> (<code>media/pitch/ramp.dalcy.yaml</code>). This page did not render it or measure its pitch.
-  <code>keep</code> on a ramp is refused, as the refusals below show.</p>
+  <code>keep</code> on a ramp is refused.</p>
   <pre><code>dalcy check -p ramp.dalcy.yaml</code></pre>
   <pre><code>ramp.dalcy.yaml: ok: 1 clips, 104 frames (4.333333333333333s) at 640x360, 24 fps</code></pre>
-
-  <h2 id="limits">What the guide states about limits</h2>
-  <p class="prose">dalcy refuses a <code>pitch</code> outside the table below. The values are the guide&rsquo;s text, and the table is named <code>PitchLimits</code> in dalcy&rsquo;s source.</p>
-  <table class="prose">
-    <thead><tr><th>Limit</th><th>Value the guide gives</th></tr></thead>
-    <tbody>
-      <tr><td>Audio rate</td><td>at least 44100 Hz</td></tr>
-      <tr><td>Speed of the clip</td><td>from 0.7 to 2, on every key of a ramp too</td></tr>
-      <tr><td><code>semitones</code></td><td>-12 to 12, up to 2 decimals</td></tr>
-      <tr><td>Sound the effect works on</td><td>at most 3600 seconds, for the clip&rsquo;s length and for its source range</td></tr>
-    </tbody>
-  </table>
-  <p class="prose">The sweep that sets the delay and level limits used one fixture: a 0.3 s burst of a 440 Hz tone at amplitude 0.4, at 1 s in a 3 s clip. Over 2060 settings of it the measured worst case was a start 55 ms early or late of where the speed puts it, and a peak
-  0.76 to 1.8 times the source&rsquo;s. The sweep fails above 80 ms or outside 0.5 to 2 times. The guide adds that other sound can differ: the pitch and speed change how loud a burst is, and short, high or sharp sound is smeared more, so the figures are the fixture&rsquo;s only. This page makes no
-  claim beyond that.</p>
-  <p class="prose">Two settings of a burst like that fixture, run here as separate examples of a decoded render. They are not points of the sweep. The sweep measures the raw float output of dalcy&rsquo;s sound stage, finds the start where the sound reaches one fifth of the burst&rsquo;s output peak, and divides that peak by the nominal amplitude 0.4. This page rendered an aac file, decoded it, and measured with ffmpeg, not dalcy, the first time the sound rises above -30 dBFS and the peak of the whole file against the measured peak of its lossless source. The figures are not comparable with the sweep&rsquo;s.</p>
-  <pre><code>dalcy check -p f1.dalcy.yaml
-dalcy check -p f2.dalcy.yaml
-dalcy render -p f1.dalcy.yaml --json
-dalcy render -p f2.dalcy.yaml --json</code></pre>
-  <pre><code>f1.dalcy.yaml: ok: 1 clips, 72 frames (3s) at 640x360, 24 fps
-f2.dalcy.yaml: ok: 1 clips, 48 frames (2s) at 640x360, 24 fps</code></pre>
-  <p class="prose"><code>f1.dalcy.yaml</code> is the burst at speed 1 with <code>pitch: {semitones: 5}</code>. <code>f2.dalcy.yaml</code> is the burst at speed 1.5 with <code>pitch: {keep: true}</code>.</p>
-  <pre><code>the 440 Hz burst, as made         starts 1.000042 s, peak -7.960656 dBFS
-speed 1, semitones 5              starts 0.986833 s (the speed puts it at 1.000 s, -13 ms), peak 1.34 times the source's
-speed 1.5, keep                   starts 0.671375 s (the speed puts it at 0.667 s, +5 ms), peak 1.09 times the source's</code></pre>
-  <p class="prose">These are two decoded-render examples. They are not compared with the guide&rsquo;s worst case, because the methods differ.</p>
-
-  <h3 id="high">A 15000 Hz burst</h3>
-  <p class="prose">The guide gives one case that leaves those figures. In its words, sound near the top of the band can leave them: a speed-up without <code>keep</code> moves it past half the sample rate, so at 48 kHz and speed 2 a 0.3 s 15000 Hz burst peaks at 1.07 times the source&rsquo;s with <code>keep</code> and 3 semitones,
-  and at 0.24 times with the same speed and no pitch effect. The guide makes no general bound for such sound.</p>
-  <p class="prose">This page ran that case. The source is the same burst at 15000 Hz, amplitude 0.4, starting at 1 s in 3 s of silence, in lossless sound. <code>h1.dalcy.yaml</code> is speed 2 with <code>pitch: {semitones: 3, keep: true}</code>. <code>h2.dalcy.yaml</code> is speed 2 and no effect.
-  The render encodes its sound as aac at 320k, and the peak is measured on the decoded render.</p>
-  <pre><code>dalcy check -p h1.dalcy.yaml
-dalcy check -p h2.dalcy.yaml
-dalcy render -p h1.dalcy.yaml --json
-dalcy render -p h2.dalcy.yaml --json</code></pre>
-  <pre><code>h1.dalcy.yaml: ok: 1 clips, 36 frames (1.5s) at 640x360, 24 fps
-h2.dalcy.yaml: ok: 1 clips, 36 frames (1.5s) at 640x360, 24 fps</code></pre>
-  <pre><code>the 15000 Hz burst, as made       peak -7.960656 dBFS
-speed 2, keep, semitones 3        peak 1.03 times the source's
-speed 2, no effect                peak 0.20 times the source's</code></pre>
-  <p class="prose">This run measured 1.03 times with <code>keep</code> and 0.20 times with the speed alone, where the guide states 1.07 and 0.24. The guide&rsquo;s figures come from dalcy&rsquo;s test <code>TestPitchHighBurst</code>, which measures raw float output against the amplitude 0.4. This page measures a decoded aac render against its source&rsquo;s measured peak. The methods differ, and this page does not claim the difference explains all of the gap.
-  This run agrees with the guide that the speed alone leaves the sweep&rsquo;s range, because 0.20 is under 0.5. Do not read 1.03 as a bound for other 15000 Hz sound, or for other speeds, shifts or sample rates.</p>
-
-  <h2>Refusals</h2>
-  <p class="prose"><code>check</code> refuses each of these with exit code 1 and one line, and a refused project is not rendered. The build made a project for each refusal, <code>bad-&lt;name&gt;.dalcy.yaml</code>, from the same one-clip layout as <code>tone.dalcy.yaml</code>. Each has the setting named, and some differ from <code>tone.dalcy.yaml</code> in more than one line.
-  The line:column in each message points into that file.</p>
-  <p class="prose"><code>semitones</code> of 13 (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-semitones.dalcy.yaml">exit code 1</span>):</p>
-  <pre><code>dalcy check -p bad-semitones.dalcy.yaml</code></pre>
-  <pre><code>bad-semitones.dalcy.yaml:22:32: error: tracks[0].clips[0].effects[0].pitch.semitones: write semitones from -12 to 12 with up to 2 decimal places</code></pre>
-  <p class="prose"><code>semitones: 0.125</code>, three decimals (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-decimals.dalcy.yaml">exit code 1</span>):</p>
-  <pre><code>dalcy check -p bad-decimals.dalcy.yaml</code></pre>
-  <pre><code>bad-decimals.dalcy.yaml:22:32: error: tracks[0].clips[0].effects[0].pitch.semitones: write semitones from -12 to 12 with up to 2 decimal places</code></pre>
-  <p class="prose"><code>pitch: {semitones: 0}</code>, which changes nothing (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-zero.dalcy.yaml">exit code 1</span>):</p>
-  <pre><code>dalcy check -p bad-zero.dalcy.yaml</code></pre>
-  <pre><code>bad-zero.dalcy.yaml:22:20: error: tracks[0].clips[0].effects[0].pitch: write semitones other than 0, or keep: true</code></pre>
-  <p class="prose"><code>pitch: {keep: true}</code> on a clip with no speed (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-keep-nospeed.dalcy.yaml">exit code 1</span>):</p>
-  <pre><code>dalcy check -p bad-keep-nospeed.dalcy.yaml</code></pre>
-  <pre><code>bad-keep-nospeed.dalcy.yaml:22:27: error: tracks[0].clips[0].effects[0].pitch.keep: keep needs a clip with a constant speed; a clip with no speed has no pitch change to keep, and a speed ramp keeps tape pitch</code></pre>
-  <p class="prose"><code>pitch: {keep: true}</code> on the speed ramp of the ramp project above (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-keep-ramp.dalcy.yaml">exit code 1</span>):</p>
-  <pre><code>dalcy check -p bad-keep-ramp.dalcy.yaml</code></pre>
-  <pre><code>bad-keep-ramp.dalcy.yaml:25:27: error: tracks[0].clips[0].effects[0].pitch.keep: keep needs a clip with a constant speed; a clip with no speed has no pitch change to keep, and a speed ramp keeps tape pitch</code></pre>
-  <p class="prose">Speed 2.5 with <code>pitch: {semitones: 5}</code> (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-fast.dalcy.yaml">exit code 1</span>):</p>
-  <pre><code>dalcy check -p bad-fast.dalcy.yaml</code></pre>
-  <pre><code>bad-fast.dalcy.yaml:23:20: error: tracks[0].clips[0].effects[0].pitch: pitch works on a clip whose speed is from 0.7 to 2, a ramp's keys included</code></pre>
-  <p class="prose">Speed 0.5 with <code>pitch: {semitones: 5}</code> (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-slow.dalcy.yaml">exit code 1</span>):</p>
-  <pre><code>dalcy check -p bad-slow.dalcy.yaml</code></pre>
-  <pre><code>bad-slow.dalcy.yaml:23:20: error: tracks[0].clips[0].effects[0].pitch: pitch works on a clip whose speed is from 0.7 to 2, a ramp's keys included</code></pre>
-  <p class="prose">An output <code>audio_rate</code> of 32000, which <code>aac</code> accepts, with <code>pitch: {semitones: 5}</code> (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-rate.dalcy.yaml">exit code 1</span>):</p>
-  <pre><code>dalcy check -p bad-rate.dalcy.yaml</code></pre>
-  <pre><code>bad-rate.dalcy.yaml:23:20: error: tracks[0].clips[0].effects[0].pitch: pitch needs an audio rate of at least 44100 Hz; the output's is 32000</code></pre>
-  <p class="prose">A clip of a file with no sound (6 seconds of gray picture, <code>src/silent.mp4</code>) with <code>pitch: {semitones: 5}</code> (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-nosound.dalcy.yaml">exit code 1</span>):</p>
-  <pre><code>dalcy check -p bad-nosound.dalcy.yaml</code></pre>
-  <pre><code>bad-nosound.dalcy.yaml:22:20: error: tracks[0].clips[0].effects[0].pitch: the clip plays no sound to shift</code></pre>
-  <p class="prose">A field the effect does not have, <code>pitch: {tone: 5}</code> (<span class="exit" data-exit="1" data-cmd="dalcy check -p bad-field.dalcy.yaml">exit code 1</span>):</p>
-  <pre><code>dalcy check -p bad-field.dalcy.yaml</code></pre>
-  <pre><code>bad-field.dalcy.yaml:22:27: error: tracks[0].clips[0].effects[0].pitch.tone: unknown field "tone"; use semitones, keep</code></pre>
-  <p class="prose">The OpenTimelineIO export of <code>tone.dalcy.yaml</code>, which has the effect. It stops with exit code 1 and the build checked that no file was written (<span class="exit" data-exit="1" data-cmd="dalcy export otio -p tone.dalcy.yaml -o tone.otio">exit code 1</span>; <a href="otio-export.html">OTIO export</a>):</p>
-  <pre><code>dalcy export otio -p tone.dalcy.yaml -o tone.otio</code></pre>
-  <pre><code>dalcy: clip clip has a pitch effect; the export does not carry pitch yet</code></pre>
-  <p class="prose">This page did not run a clip longer than 3600 seconds, which the guide says the effect does not work on, or a <code>keep</code> that is not true or false.</p>
+  <p class="prose">The OpenTimelineIO export does not carry the effect yet: it stops with exit code 1 on a clip with <code>pitch</code> (<a href="otio-export.html">OTIO export</a>).</p>
 
   <h2>The commands</h2>
   <pre><code>dalcy check
@@ -259,32 +174,11 @@ dalcy check -p tape.dalcy.yaml
 dalcy check -p keep.dalcy.yaml
 dalcy render -p tape.dalcy.yaml --json
 dalcy render -p keep.dalcy.yaml --json
-dalcy check -p ramp.dalcy.yaml
-dalcy check -p f1.dalcy.yaml
-dalcy check -p f2.dalcy.yaml
-dalcy render -p f1.dalcy.yaml --json
-dalcy render -p f2.dalcy.yaml --json
-dalcy check -p h1.dalcy.yaml
-dalcy check -p h2.dalcy.yaml
-dalcy render -p h1.dalcy.yaml --json
-dalcy render -p h2.dalcy.yaml --json
-dalcy check -p bad-semitones.dalcy.yaml
-dalcy check -p bad-decimals.dalcy.yaml
-dalcy check -p bad-zero.dalcy.yaml
-dalcy check -p bad-keep-nospeed.dalcy.yaml
-dalcy check -p bad-keep-ramp.dalcy.yaml
-dalcy check -p bad-fast.dalcy.yaml
-dalcy check -p bad-slow.dalcy.yaml
-dalcy check -p bad-rate.dalcy.yaml
-dalcy check -p bad-nosound.dalcy.yaml
-dalcy check -p bad-field.dalcy.yaml
-dalcy export otio -p tone.dalcy.yaml -o tone.otio</code></pre>
+dalcy check -p ramp.dalcy.yaml</code></pre>
 
   <h2>What to know</h2>
   <ul class="prose">
     <li>The pitch figures on this page are measures of the files this page made. They are not limits. The limits are the guide&rsquo;s.</li>
-    <li>The guide&rsquo;s delay and level figures are one fixture&rsquo;s. Sound that is short, high or sharp can fall outside them.</li>
-    <li>Near the top of the band a speed-up can move sound past half the sample rate, and the guide says the figures can then be left. It gives the 15000 Hz case and no general bound.</li>
     <li><code>verify</code> does not check the pitch of a clip with the effect. Listen to it, or draw it with <a href="sound-pictures.html">Sound pictures</a>.</li>
     <li>The OpenTimelineIO export refuses a clip with the effect.</li>
     <li>Plain <code>speed</code> without the effect still plays like tape (<a href="speed.html">Speed</a>).</li>

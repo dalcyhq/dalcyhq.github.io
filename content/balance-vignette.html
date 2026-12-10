@@ -103,14 +103,6 @@ tracks:
   <p class="prose">Both effects take the same <code>mask</code> field as <code>color</code>, <code>curves</code> and <code>lut</code>
   (<a href="masks.html">Masks and qualifiers</a>). This page does not show a masked one.</p>
 
-  <h2>Limits</h2>
-  <p class="prose">A copy of the project with an offset of 2, a <code>balance</code> whose offsets are all 0, and a vignette strength
-  of 0.01. <code>check</code> refused all three, and dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p bad.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p bad.dalcy.yaml</code></pre>
-  <pre><code>bad.dalcy.yaml:26:31: error: tracks[0].clips[1].effects[0].balance.shadows.blue: write an offset from -1 to 1
-bad.dalcy.yaml:34:22: error: tracks[0].clips[2].effects[0].balance: balance changes nothing; give a shadows, mids or highlights offset other than 0
-bad.dalcy.yaml:42:34: error: tracks[0].clips[3].effects[0].vignette.strength: write a strength from 0.05 to 1</code></pre>
-
   <h2>Check that the effect shows</h2>
   <p class="prose"><code>verify</code> has a <code>grade_effect</code> check. It runs only when a project has a <code>balance</code> or
   <code>vignette</code> on a media clip, and the guide says it covers an unmasked one. It compares the clip&rsquo;s middle frame with the same

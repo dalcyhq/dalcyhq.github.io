@@ -91,18 +91,12 @@ A text clip's `style` takes the fields above. Sizes are in output pixels. `outli
 
 A title's `style.bar` is a rectangle of a set size with the letters inside it, for a lower third: `height` is required, 1 to the picture height. `width` is 1 to the picture width, and the picture width if left out. `padding` is 0 to 200 (default 24), the gap from the bar's left or right edge to the letters. `color` is read as above. `position` and `margin` place the bar, and the letters are centred between its top and bottom and aligned to the same horizontal word. A bar and a `box` cannot be on one title, and a title needs text to have a bar. On a 1920x1080 picture, `position: bottom-left`, `margin: 60`, width 900 and height 150 give the bar x 60, y 870, 900 by 150.</code></pre>
 
-  <h2>An unknown topic</h2>
-  <p class="prose">A name that is not a topic is refused. dalcy printed the topics that exist and ended with <span class="exit" data-exit="1" data-cmd="dalcy guide nosuch">exit code 1</span>:</p>
-  <pre><code>dalcy guide nosuch</code></pre>
-  <pre><code>dalcy: unknown topic "nosuch"; use workflow, project, checks, commands</code></pre>
-
   <h2>What to know</h2>
   <ul class="prose">
     <li>The text comes from the program you run, not from a file beside it. A newer dalcy prints newer instructions.
     This page shows the output of the dalcy that made it.</li>
     <li>The guide tells the agent what to do. It does not judge the edit: a render can pass every check and still
     show the wrong shot, and the workflow says to compare each still on the sheet with the shot asked for.</li>
-    <li>Exit code 0 means the topics printed. Exit code 1 means a name was not a topic.</li>
     <li>To look at the same project yourself while an agent works on it, <a href="ui.html">dalcy-ui</a> shows its
     timeline, a viewer and scopes in a browser page. It runs dalcy for every picture. It writes a project only
     through New edit, in a folder that has none.</li>

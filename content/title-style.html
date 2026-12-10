@@ -188,54 +188,13 @@ dalcy still --at 3s -p bar.dalcy.yaml --json</code></pre>
       <div><img src="media/title-bar/wide.png" width="960" height="400" alt="The man on the bridge. A translucent blue-violet bar across the bottom of the picture holds the white letters FULL WIDTH BAR in the middle of its length." loading="lazy"><p>3 s. With no <code>width</code> the bar is as wide as the picture, as the guide says, and the letters are in the middle of it, as <code>bottom-center</code> asks.</p></div>
     </div>
   </figure>
-
-  <h3>Limits of the bar</h3>
-  <p class="prose">From <code>dalcy guide project</code>: <code>height</code> is 1 to the picture height. <code>width</code> is 1 to the picture width, and the picture width if left out.
-  <code>padding</code> is 0 to 200, default 24, the gap from the bar's left or right edge to the letters. <code>color</code> takes the colors above. A bar and a <code>box</code> cannot be on one title, and a title needs text to have a bar.
-  This page ran four of these rules, each on a copy of <code>bar.dalcy.yaml</code> with one change. A <code>box</code> added to the first title was refused, and dalcy ended with
-  <span class="exit" data-exit="1" data-cmd="dalcy check -p barbox.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p barbox.dalcy.yaml</code></pre>
-  <pre><code>barbox.dalcy.yaml:29:16: error: tracks[1].clips[0].style.bar: a title takes a `box` or a `bar`, not both</code></pre>
-  <p class="prose">With <code>height</code> left out of the first bar, <code>check</code> refused, and dalcy ended with
-  <span class="exit" data-exit="1" data-cmd="dalcy check -p noheight.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p noheight.dalcy.yaml</code></pre>
-  <pre><code>noheight.dalcy.yaml:29:16: error: tracks[1].clips[0].style.bar.height: bar height is in pixels, from 1 to the picture height (400)</code></pre>
-  <p class="prose">Two problems are warnings, and the project is still accepted. With <code>margin: 340</code> on the first title, <code>check</code> warned that the bar does not fit the picture:</p>
-  <pre><code>dalcy check -p fit.dalcy.yaml</code></pre>
-  <pre><code>fit.dalcy.yaml:31:19: warning: tracks[1].clips[0].style.margin: the bar does not fit the picture with this margin
-fit.dalcy.yaml: ok: 3 clips, 96 frames (4s) at 960x400, 24 fps</code></pre>
-  <p class="prose">With <code>height: 30</code> on the first bar, which is less than the 44-pixel letters, <code>check</code> warned:</p>
-  <pre><code>dalcy check -p short.dalcy.yaml</code></pre>
-  <pre><code>short.dalcy.yaml:29:45: warning: tracks[1].clips[0].style.bar.height: the bar is shorter than the 1 line(s) of 44-pixel letters
-short.dalcy.yaml: ok: 3 clips, 96 frames (4s) at 960x400, 24 fps</code></pre>
-  <p class="prose">Both warnings ended with exit code 0. <code>verify</code> has no check for the bar, so a render with a bar passes or fails on the other checks alone and nothing measures the bar.
+  <p class="prose"><code>verify</code> has no check for the bar, so a render with a bar passes or fails on the other checks alone and nothing measures the bar.
   Look at a still.</p>
 
   <h2>Where the title goes</h2>
   <p class="prose"><code>position</code> is a vertical word (<code>top</code>, <code>middle</code> or <code>bottom</code>), a
   <code>-</code>, and a horizontal word (<code>left</code>, <code>center</code> or <code>right</code>). The default is
   <code>middle-center</code>. <code>margin</code> is the gap from the picture edge, in pixels.</p>
-
-  <h2>Limits</h2>
-  <p class="prose">These are the limits <code>dalcy guide project</code> prints. Sizes are in output pixels.</p>
-  <ul class="prose">
-    <li><code>outline.width</code> is 1 to 50.</li>
-    <li><code>shadow.x</code> and <code>shadow.y</code> are -50 to 50, and not both 0.</li>
-    <li><code>box.padding</code> is 0 to 200, and 12 if unset.</li>
-    <li><code>margin</code> is 0 to 1000.</li>
-    <li>The three colors take <code>#RRGGBB</code>, <code>#RRGGBBAA</code> (alpha last), <code>white</code> or <code>black</code>. The default is <code>#000000</code>.</li>
-  </ul>
-  <p class="prose">A copy of the project with three values out of range, checked. dalcy ended with <span class="exit" data-exit="1" data-cmd="dalcy check -p bad.dalcy.yaml">exit code 1</span>:</p>
-  <pre><code>dalcy check -p bad.dalcy.yaml</code></pre>
-  <pre><code>bad.dalcy.yaml:34:28: error: tracks[1].clips[1].style.outline.width: outline width is in pixels, from 1 to 50
-bad.dalcy.yaml:43:19: error: tracks[1].clips[2].style.shadow: a shadow needs `x` or `y` other than 0, in pixels
-bad.dalcy.yaml:55:21: error: tracks[1].clips[3].style.position: invalid position "center-bottom"; write two words joined by `-`: top, middle, bottom, then left, center, right, such as bottom-left</code></pre>
-  <p class="prose"><code>check</code> refused all three. A copy with a margin of 130 and a box padding of 60 is accepted with a warning for each title that has them, and dalcy ended with <span class="exit" data-exit="0" data-cmd="dalcy check -p crowded.dalcy.yaml">exit code 0</span>:</p>
-  <pre><code>dalcy check -p crowded.dalcy.yaml</code></pre>
-  <pre><code>crowded.dalcy.yaml:45:19: warning: tracks[1].clips[2].style.margin: margin and decoration take 134 pixels from the edge; the title may be pushed off the picture
-crowded.dalcy.yaml:56:19: warning: tracks[1].clips[3].style.margin: margin and decoration take 190 pixels from the edge; the title may be pushed off the picture
-crowded.dalcy.yaml:69:19: warning: tracks[1].clips[4].style.margin: margin and decoration take 147 pixels from the edge; the title may be pushed off the picture
-crowded.dalcy.yaml: ok: 6 clips, 120 frames (5s) at 960x400, 24 fps</code></pre>
 
   <h2>The commands</h2>
   <pre><code>dalcy check
@@ -253,5 +212,5 @@ dalcy still --at 4.5s --json</code></pre>
     <li>In the stills the shadow is a hard copy of the letters with no blur, and the box has square corners.</li>
     <li>The outline, shadow and box are part of the title layer. A grade effect on the clip changes their colors along with the letters.</li>
     <li>A font name that fontconfig does not know is replaced with another font and <code>check</code> says nothing. A font file is checked.</li>
-    <li>When the margin and the decoration take too much of the picture, <code>check</code> warns that the title may be pushed off it, as above. It does not refuse the project.</li>
+    <li>When the margin and the decoration take too much of the picture, <code>check</code> warns that the title may be pushed off it. It does not refuse the project.</li>
   </ul>

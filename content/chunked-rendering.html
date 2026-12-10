@@ -106,25 +106,11 @@ sound identical: yes</code></pre>
   <p class="prose">In this run, under a 2-core cap, chunking was not faster. It used less than half the memory. The run does not show how it behaves with more cores. Frame count, duration and the sound hash matched the single pass, and <code>verify</code> passed 7 of 7. In a separate run the ffmpeg process of part 2 was killed. The next run started two part renders and the join, and ended with the same frame count and sound hash.</p>
 
   <h2>What it refuses</h2>
-  <p class="prose">These refusals exit with 1 before any part is rendered: <span class="exit" data-exit="1" data-cmd="dalcy render --chunks 8">exit code 1</span> for the first and <span class="exit" data-exit="1" data-cmd="dalcy render --chunks 2 --range 0-5">exit code 1</span> for the second.</p>
-  <pre><code>$ dalcy render --chunks 8
-dalcy: chunks 8 gives part 0 only 39 frames (1.62 s); each part needs at least 2 seconds, 48 frames
-exit 1
-$ dalcy render --chunks 2 --range 0-5
-dalcy: --chunks takes a count of 1 or more, with --jobs of 1 or more, and only a full render: it cannot be used with --range or --draft
-exit 1</code></pre>
-  <p class="prose">The commands for those two were:</p>
-  <pre><code>dalcy render --chunks 8
-dalcy render --chunks 2 --range 0-5</code></pre>
   <ul class="prose">
-    <li>A project with <code>ops</code> is refused, because the ops count frames from the start of the program and every part would have to compose all of it.</li>
-    <li><code>--range</code> and <code>--draft</code> cannot be combined with <code>--chunks</code>.</li>
     <li>A project with <code>output.copy</code> is refused with <code>--chunks</code>: a copy cut takes no <code>--chunks</code> (<a href="copy-cut.html#render">Copy cut</a>).</li>
     <li>A project with <code>output.video.hardware</code> is refused with <code>--chunks</code> (<a href="hardware-encoding.html#chunks-copy">Hardware encoding</a>).</li>
     <li>A project whose <code>output.video.codec</code> is <code>av1</code> or <code>vp9</code> is refused. <code>h264</code> and <code>h265</code> can be joined (<a href="delivery-codecs.html">Delivery codecs</a>).</li>
-    <li>A count below 1, a count above the frame count, a <code>--jobs</code> below 1, and a count that makes any part shorter than 2 seconds are refused.</li>
     <li>The length check of the join does not compare the time of each frame, so the join can differ from the nominal frame grid by a few ticks of a 90 kHz clock.</li>
-    <li>The part names do not cover a media file whose bytes change while its size and time stay the same. Such a change leaves a stale part.</li>
     <li>Each running part costs the memory of a render of its window, so <code>--jobs</code> multiplies the memory by up to J.</li>
     <li>There is no distributed rendering. All parts run on one machine.</li>
   </ul>
@@ -134,6 +120,4 @@ dalcy render --chunks 2 --range 0-5</code></pre>
 dalcy render -p single.dalcy.yaml --json
 dalcy render -p chunked.dalcy.yaml --chunks 3 --jobs 2 --json
 dalcy render --chunks 3 --jobs 2 --report --json
-dalcy verify --json out.mp4
-dalcy render --chunks 8
-dalcy render --chunks 2 --range 0-5</code></pre>
+dalcy verify --json out.mp4</code></pre>
