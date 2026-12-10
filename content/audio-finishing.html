@@ -207,6 +207,7 @@ tracks:
 dalcy render -p track.dalcy.yaml --json
 dalcy verify -p track.dalcy.yaml --json track.mp4</code></pre>
   <p class="prose"><code>check</code> printed <code>track.dalcy.yaml: ok: 2 clips, 240 frames (10s) at 640x360, 24 fps</code>. The <code>verify</code> report of the render had 0 lines for <code>compress</code>. The project has no clip with <code>compress</code>, and dalcy does not check a track's <code>compress</code>.</p>
+  <p class="prose">The OTIO export keeps a clip's <code>compress</code> in <code>metadata.dalcy</code> and prints a warning on stderr (<a href="otio-export.html">OTIO export</a>).</p>
 
   <h2 id="pan">Pan the sound</h2>
   <p class="prose">The <code>pan</code> effect places a clip's sound between the left and the right speaker. It takes a number from -1 (left) to 1 (right), or keyframes

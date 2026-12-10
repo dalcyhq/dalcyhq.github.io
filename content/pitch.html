@@ -159,6 +159,7 @@ keep.dalcy.yaml: ok: 1 clips, 96 frames (4s) at 640x360, 24 fps</code></pre>
   <code>keep</code> on a ramp is refused.</p>
   <pre><code>dalcy check -p ramp.dalcy.yaml</code></pre>
   <pre><code>ramp.dalcy.yaml: ok: 1 clips, 104 frames (4.333333333333333s) at 640x360, 24 fps</code></pre>
+  <p class="prose">The OpenTimelineIO export does not carry the effect yet: it stops with exit code 1 on a clip with <code>pitch</code> (<a href="otio-export.html">OTIO export</a>).</p>
 
   <h2>The commands</h2>
   <pre><code>dalcy check

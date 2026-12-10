@@ -103,6 +103,8 @@ dalcy verify -p weak.dalcy.yaml --json weak.mp4</code></pre>
   <ul class="prose">
     <li>There is no motion compensation, so a strong setting on a moving shot can leave ghost trails.</li>
     <li><code>nlmeans</code> is slow: the notes give 20.5 s for 3 s of 540p.</li>
+    <li><code>hqdn3d</code> also averages over neighbouring frames and keeps state from frame to frame, so the clip&rsquo;s filter starts at its first frame. A part of a <code>--chunks</code> render and a piece cut by a <code>range.cut</code> show the frames of the whole clip (<a href="chunked-rendering.html">Chunked rendering</a>).</li>
+    <li>The filter runs on the fitted picture before the stabilizing transform, the key, the grades and the bars (<a href="stabilizing.html">Stabilizing</a>, <a href="color-and-titles.html">Color and titles</a>).</li>
   </ul>
 
   <h2>The commands</h2>
