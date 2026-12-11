@@ -3,7 +3,9 @@ title: "Install dalcy-ui"
 description: "Install dalcy-ui and access it privately over Tailscale."
 ---
 <h1>Install dalcy-ui</h1>
-<p class="lead">dalcy-ui is work in progress. Run it on Linux or WSL and connect over your tailnet.</p>
+<p class="lead">Follow these steps yourself, or show this page to Claude Code or Codex and ask it to set up dalcy-ui
+with you.</p>
+<p class="prose">dalcy-ui is work in progress. Run it on Linux or WSL and connect over your tailnet.</p>
 <h2>Install the tools</h2>
 <ol class="prose">
   <li>Install <a href="https://go.dev/doc/install">Go</a> 1.26 or newer. Put its binary directory on your PATH.</li>
@@ -12,10 +14,12 @@ description: "Install dalcy-ui and access it privately over Tailscale."
 go install github.com/dalcyhq/dalcy-ui/cmd/dalcy-ui@latest</code></pre></li>
   <li>Install FFmpeg 9.1 or newer, including <code>ffprobe</code>, and bubblewrap (<code>bwrap</code>).
   Enable unprivileged user namespaces. Both programs must be on PATH.</li>
-  <li>For the default agent, install <a href="https://code.claude.com/docs/en/setup">Claude Code</a>, run
-  <code>claude</code> and sign in with <code>/login</code>. To use
-  <a href="https://developers.openai.com/codex/cli/">Codex</a> instead, install its CLI, run <code>codex login</code>,
-  and add <code>--agent codex</code> when starting dalcy-ui.</li>
+  <li>For the default agent, install <a href="https://code.claude.com/docs/en/setup">Claude Code</a>, then run:
+<pre><code>claude</code></pre>
+  Sign in with <code>/login</code> in Claude. To use <a href="https://developers.openai.com/codex/cli/">Codex</a>
+  instead, install its CLI and sign in:
+<pre><code>codex login</code></pre>
+  Add <code>--agent codex</code> when starting dalcy-ui.</li>
   <li>Install <a href="https://tailscale.com/download">Tailscale</a> on the machine and on your phone or laptop.
   Sign both in to the same tailnet. Enable HTTPS for the tailnet if prompted by Tailscale Serve.</li>
 </ol>
@@ -24,10 +28,12 @@ go install github.com/dalcyhq/dalcy-ui/cmd/dalcy-ui@latest</code></pre></li>
 <code>DALCY_WHISPER_MODEL</code>. Rendering does not need a model. See the
 <a href="https://github.com/dalcyhq/dalcy#readme">dalcy README</a> for model choices.</p>
 <h2>Start and sign in</h2>
-<p class="prose">Replace the placeholders with the Tailscale machine name, your Tailscale login and your video folder.
-Run these commands on the machine running dalcy-ui:</p>
+<p class="prose">Replace each placeholder in angle brackets before running the commands: <code>&lt;machine&gt;</code>
+and <code>&lt;tailnet&gt;</code> form the Tailscale hostname, <code>&lt;your-login&gt;</code> is your Tailscale login,
+and <code>&lt;video-folder&gt;</code> is the folder to edit. Keep the quotes around each value. Run these commands on
+the machine running dalcy-ui:</p>
 <pre><code>dalcy-ui --no-open --listen 127.0.0.1:8080 \
-  --allow-host &lt;machine&gt;.&lt;tailnet&gt;.ts.net --tailscale-user &lt;your-login&gt; &lt;video-folder&gt;
+  --allow-host '&lt;machine&gt;.&lt;tailnet&gt;.ts.net' --tailscale-user '&lt;your-login&gt;' '&lt;video-folder&gt;'
 # In another terminal:
 tailscale serve --bg 8080</code></pre>
 <p class="prose">Open <code>https://&lt;machine&gt;.&lt;tailnet&gt;.ts.net/</code> on a device signed in to the tailnet.
