@@ -1,191 +1,23 @@
 ---
 title: "dalcy-ui"
-description: "dalcy-ui is a browser page on your own machine that sits on top of dalcy: a timeline, a viewer, scopes and dalcy's jobs. Screenshots from a real run."
+description: "A work-in-progress browser editor for dalcy on your own machine."
 ---
-  <h1>dalcy-ui</h1>
-  <p class="lead">dalcy-ui is a browser page on your own machine that sits on top of dalcy and your own coding agent.
-  It opens a folder of footage, shows the project as a timeline and asks dalcy for every sheet, still, draft and
-  scope it shows. dalcy stays the front end to ffmpeg. dalcy-ui is in its first stage.</p>
-  <p class="prose">dalcy-ui is its own program, in the public
-  <a href="https://github.com/dalcyhq/dalcy-ui">dalcy-ui repository</a>. This page describes dalcy-ui main at commit
-  <code>14a7b5a</code>, run with dalcy main at <code>ee4f008</code>. Every screenshot below was taken of that build
-  with headless Chromium (Playwright&rsquo;s Chromium build 1194), at a window 1280 pixels wide, by the dalcy site
-  team. dalcy-ui&rsquo;s README names a Chromium-based browser (Edge, Chrome) as the one tested.</p>
-
-  <h2 id="start">Start it</h2>
-  <p class="prose">dalcy-ui needs Linux or WSL, Go 1.26, <code>dalcy</code>, FFmpeg 9.1 or newer with
-  <code>ffprobe</code> beside <code>ffmpeg</code>, and bubblewrap (<code>bwrap</code>) with unprivileged user
-  namespaces. The README installs it with <code>go install github.com/dalcyhq/dalcy-ui/cmd/dalcy-ui@latest</code>.
-  This page built it from a copy of the repository at <code>14a7b5a</code> with <code>go build -o
-  .tmp/bin/dalcy-ui ./cmd/dalcy-ui</code>, put the dalcy built from <code>ee4f008</code> first on
-  <code>PATH</code>, and ran it on a folder named <code>trip</code> that holds three shots of Tears of Steel:</p>
-<pre><code>$ dalcy-ui --no-open trip
-dalcy-ui: open http://127.0.0.1:45421/launch?t=638db0ea52e687f5372d2aca06124324164320036df0ae622e54ea7415ce6055</code></pre>
-  <p class="prose">dalcy-ui prints a one-time URL on <code>127.0.0.1</code>; the link above worked once and stopped with
-  that run. Without <code>--no-open</code> it opens the URL with <code>$BROWSER</code>, <code>wslview</code> or
-  <code>xdg-open</code>. Ctrl-C stops the server.</p>
-  <p class="prose">At start-up dalcy-ui looks for the programs it needs, names each one that is missing and exits 1.
-  It warns, and still starts, when <code>claude</code> is not installed; the drawer needs it.</p>
-
-  <h2 id="footage">The footage and the browser</h2>
-  <p class="prose">The first folder, <code>trip</code>, holds the site&rsquo;s three H.264 shots
-  (<code>celia.mp4</code>, <code>ship.mp4</code>, <code>thom.mp4</code>). Playwright&rsquo;s Chromium has no H.264
-  decoder, so in that folder dalcy-ui says the browser cannot play the files and the viewer shows stills from dalcy.
-  The second folder, <code>trip-av1</code>, holds AV1 copies of the same three shots, made with ffmpeg
-  (<code>libsvtav1</code>, Opus sound). Its project, made by <code>dalcy init</code>, was then edited by hand: the
-  output codec is <code>av1</code>, so dalcy&rsquo;s drafts play in this browser too, and two ops were added, a
-  <code>range.cut</code> from 3 s to 4 s and a gray <code>layer.add</code> from 8 s to 12 s. The screenshots say
-  which folder each comes from.</p>
-
-  <h2 id="media">Media page</h2>
-  <p class="prose">dalcy-ui lists the media files at the top level of the folder, with their size, picture size,
-  frame rate, length and codecs from <code>dalcy probe</code>, and each video&rsquo;s <code>dalcy sheet</code>, a
-  labelled still for every second.</p>
-  <figure>
-    <p class="credit">Screenshot of dalcy-ui. Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
-    <img src="media/ui/media-cards.png" width="1265" height="470" loading="lazy" alt="Three file cards. Each has a sheet of small labelled stills on the left and, on the right, the file name and its facts: celia.mp4, 4.5 MB, 0:04.08, 1920×800, 24 fps, h264, aac 48 kHz 2 ch; ship.mp4, 4.3 MB, 0:04.13; thom.mp4, 8.4 MB, 0:06.00.">
-    <figcaption>The <code>trip</code> folder&rsquo;s file cards. dalcy-ui <code>14a7b5a</code>, dalcy <code>ee4f008</code>.</figcaption>
-  </figure>
-
-  <h2 id="new-edit">New edit</h2>
-  <p class="prose">In a folder without a project, New edit runs <code>dalcy init</code>, which writes
-  <code>edit.dalcy.yaml</code>. In this page&rsquo;s folder of three video files with sound, it wrote one clip per
-  file. dalcy-ui refuses New edit when that file exists, and dalcy refuses too.</p>
-  <figure>
-    <p class="credit">Screenshot of dalcy-ui on a folder of <cite>Tears of Steel</cite> footage, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
-    <img src="media/ui/new-edit-before.png" width="1280" height="240" loading="lazy" alt="The top of the page before New edit: the heading dalcy-ui trip, the line 3 media files, the Timeline box saying This folder has no project yet, an enabled New edit button, and gray zoom buttons.">
-    <figcaption>Before: the folder has no project. dalcy-ui <code>14a7b5a</code>, dalcy <code>ee4f008</code>.</figcaption>
-  </figure>
-  <figure>
-    <p class="credit">Screenshot of dalcy-ui. Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
-    <img src="media/ui/new-edit-after.png" width="1217" height="261" loading="lazy" alt="The Timeline box after New edit: 3 clips, 0 ops, 24 fps, rev 1ff35b49. New edit is gray. One track holds clip-1 celia.mp4, clip-2 ship.mp4 and clip-3 thom.mp4, each labelled no thumbnails: the browser cannot play this file. clip-1 is outlined and a red playhead line crosses it. Two chips read clip-1 (celia.mp4, 0.00s–4.08s) · base · rev 1ff35b49 and playhead 0:01:18 · base · rev 1ff35b49.">
-    <figcaption>After: three clips, one per file, taken once clip-1 had been clicked for the still below. The
-    disabled New edit button&rsquo;s tooltip reads &ldquo;The folder
-    already has a project.&rdquo; The thumbnail note is about the screenshot browser, which cannot play H.264.
-    dalcy-ui <code>14a7b5a</code>, dalcy <code>ee4f008</code>.</figcaption>
-  </figure>
-  <p class="prose">New edit runs <code>dalcy init --json .</code> in the folder. On these three files it made
-  <code>clip-1</code> from <code>celia</code> (98 frames), <code>clip-2</code> from <code>ship</code> (99 frames) and
-  <code>clip-3</code> from <code>thom</code> (144 frames), 341 frames in all.</p>
-
-  <h2 id="timeline">Timeline</h2>
-  <p class="prose">The timeline shows the project&rsquo;s tracks and clips from <code>dalcy check</code>, before cuts:
-  clips stay at their base frames, and each op is a marker at the base frames it covers. Clips show frames that the
-  browser decodes from the media file. A clip whose file the browser cannot play, or is not sent, or that has a speed
-  ramp, shows its name and why. The timeline zooms from the whole project to single frames (Ctrl+wheel,
-  <code>+</code> and <code>-</code>).</p>
-  <figure>
-    <p class="credit">Screenshot of dalcy-ui. Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
-    <img src="media/ui/timeline.png" width="1217" height="273" loading="lazy" alt="The Timeline box for trip-av1: 3 clips, 2 ops, 24 fps, rev 3b184eb6. Above the track, a pink marker op 0 range.cut (listed 72–96) spans 0:03:00 to 0:04:00, and a gray marker op 1 layer.add grade (listed 192–288) spans about 0:09:00 to 0:13:00. The track shows frames of Celia, the ship scene and Thom walking.">
-    <figcaption>The <code>trip-av1</code> project with two ops. The gray layer is listed at frames 192&ndash;288 (8 s
-    to 12 s after the cut) and is drawn one second later, at the base frames it covers. dalcy-ui <code>14a7b5a</code>,
-    dalcy <code>ee4f008</code>.</figcaption>
-  </figure>
-
-  <h2 id="chips">Selection chips</h2>
-  <p class="prose">Space plays and pauses the playhead, J, K and L shuttle, the arrow keys step one frame, and I and O
-  mark a range. The chips under the timeline show the selected clip (by its ID, or by its place such as
-  <code>tracks[0].clips[1]</code> when it has none), the marked range and the playhead, each with the coordinate
-  (<code>base</code>) and the revision it was made in. The page sends the latest selection to dalcy-ui, which keeps it
-  for the agent&rsquo;s <code>get_selection</code>. When a send fails or gets no answer within 10 seconds, the page
-  says so under the chips and sends again.</p>
-  <figure>
-    <p class="credit">Screenshot of dalcy-ui. Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
-    <img src="media/ui/chips.png" width="1217" height="277" loading="lazy" alt="The timeline with clip-2 outlined, a shaded marked range and a red playhead line. Three chips below: clip-2 (ship.mp4, 4.08s–8.21s) · base · rev 3b184eb6; range 5.50s–6.54s · base · rev 3b184eb6; playhead 0:06:12 · base · rev 3b184eb6.">
-    <figcaption>After a click on clip-2, I, 24 presses of the right arrow and O. No send error showed under the chips.
-    dalcy-ui <code>14a7b5a</code>, dalcy <code>ee4f008</code>.</figcaption>
-  </figure>
-
-  <h2 id="viewer">Viewer</h2>
-  <p class="prose">The viewer under the timeline follows the playhead. Clicking a clip shows its source file at the
-  playhead. D (or Draft here) asks dalcy for a draft of the program from 1 second before the playhead to 4 seconds
-  after it (dalcy&rsquo;s <code>render --range --draft</code>), and the viewer shows it. In this page&rsquo;s run the
-  draft loaded paused; the README says that while the viewer&rsquo;s video plays, it moves the playhead. A clip whose file the browser cannot play shows a still from <code>dalcy still</code>
-  instead. Until the draft or still asked for last is ready, the viewer shows its state and no picture. The label says
-  what the viewer shows and the playhead&rsquo;s place in the program, after cuts.</p>
-  <figure>
-    <p class="credit">Screenshot of dalcy-ui. Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
-    <img src="media/ui/viewer-source.png" width="1217" height="478" loading="lazy" alt="The viewer labelled Source ship.mp4 · program 0:05:12, showing a white-haired man lying on his back with an armed man crouching behind him. Three sheet jobs are listed below.">
-    <figcaption>The source of clip-2 at the playhead, in <code>trip-av1</code>. dalcy-ui <code>14a7b5a</code>, dalcy <code>ee4f008</code>.</figcaption>
-  </figure>
-  <figure>
-    <p class="credit">Screenshot of dalcy-ui. Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
-    <img src="media/ui/viewer-draft.png" width="1217" height="497" loading="lazy" alt="The viewer labelled Draft 0:04:12–0:09:12 · program 0:05:12, showing the same frame of the lying man. The first job below reads Draft 0:04:12–0:09:12 · 120 frames · done in 0.8 s.">
-    <figcaption>After D: dalcy&rsquo;s draft of the program around the playhead. The browser reported the draft video
-    as 1152&times;480. dalcy-ui <code>14a7b5a</code>, dalcy <code>ee4f008</code>.</figcaption>
-  </figure>
-  <figure>
-    <p class="credit">Screenshot of dalcy-ui. Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
-    <img src="media/ui/viewer-still.png" width="1217" height="497" loading="lazy" alt="The viewer labelled Still from dalcy · program 0:01:18, showing a young man in a patterned shirt facing a woman seen from behind. The first job below reads Still 0:01:18 · done in 0.5 s.">
-    <figcaption>The still fallback in <code>trip</code>, where the browser cannot play the H.264 files. Play/pause
-    is gray, with the tooltip &ldquo;No video is in the viewer.&rdquo; dalcy-ui <code>14a7b5a</code>, dalcy
-    <code>ee4f008</code>.</figcaption>
-  </figure>
-
-  <h2 id="scopes">Scopes</h2>
-  <p class="prose">Scopes shows a waveform, a vectorscope and a luma histogram of the viewer&rsquo;s frame, drawn by
-  the browser and marked approximate. With WebGL2 they use every pixel, or every fourth pixel when a frame takes over
-  8 ms. Without WebGL2 they use canvas 2D at 480&times;270.</p>
-  <figure>
-    <p class="credit">Screenshot of dalcy-ui. Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
-    <img src="media/ui/scopes.png" width="1217" height="749" loading="lazy" alt="The draft frame in the viewer, and under it the line approximate · Browser scopes from the viewer's frame, WebGL2, every pixel, with a Check with dalcy button. Below are a green waveform, a small white vectorscope trace and a green luma histogram with a tall peak at the dark end.">
-    <figcaption>The browser&rsquo;s scopes of the draft frame, here with WebGL2 and every pixel. dalcy-ui
-    <code>14a7b5a</code>, dalcy <code>ee4f008</code>.</figcaption>
-  </figure>
-
-  <h2 id="check">Check with dalcy</h2>
-  <p class="prose">Check with dalcy runs <code>dalcy scope</code> on the same program frame and shows FFmpeg&rsquo;s
-  waveform and vectorscope beside the browser&rsquo;s.</p>
-  <figure>
-    <p class="credit">Screenshot of dalcy-ui. Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
-    <img src="media/ui/scope-check.png" width="1217" height="700" loading="lazy" alt="The browser's approximate scopes at the top, then the line dalcy scope at 0:05:12 (FFmpeg) · done in 0.4 s, a wide white FFmpeg waveform with green guide lines marked 235, 128 and 16, and a square FFmpeg vectorscope with color target labels.">
-    <figcaption>The result of Check with dalcy for the frame at program 0:05:12. dalcy-ui <code>14a7b5a</code>, dalcy
-    <code>ee4f008</code>.</figcaption>
-  </figure>
-
-  <h2 id="jobs">Progress strip</h2>
-  <p class="prose">The progress strip lists dalcy&rsquo;s jobs (sheets, drafts, stills and scope checks) with their
-  state and running time. Jobs run one at a time, and a new draft or still supersedes the one before it, which stops
-  first.</p>
-  <figure>
-    <p class="credit">Screenshot of dalcy-ui on a folder of <cite>Tears of Steel</cite> footage, &copy; Blender Foundation (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
-    <img src="media/ui/jobs.png" width="1206" height="95" loading="lazy" alt="Five lines: dalcy scope 0:05:12 · done in 0.4 s; Draft 0:04:12–0:09:12 · 120 frames · done in 0.8 s; Sheet thom.mp4 · done in 0.6 s; Sheet ship.mp4 · done in 0.5 s; Sheet celia.mp4 · done in 0.5 s.">
-    <figcaption>The strip after the run above, newest first. Every job had finished when it was taken. dalcy-ui
-    <code>14a7b5a</code>, dalcy <code>ee4f008</code>.</figcaption>
-  </figure>
-
-  <h2 id="sandbox">The sandbox</h2>
-  <p class="prose">Every <code>dalcy</code> command runs inside bubblewrap. Of the host&rsquo;s files it may write
-  only <code>.dalcy/</code> inside the folder, except <code>dalcy init</code> for New edit and <code>dalcy edit
-  apply</code> for a plan&rsquo;s Apply, which write in the folder. The browser receives only the sheets, drafts,
-  stills and scope images that dalcy wrote for its own session, and the media files the project names.</p>
-  <p class="prose">This page&rsquo;s runs agree with that as far as they go. After both runs, the two folders held
-  the three media files copied in before the runs, <code>edit.dalcy.yaml</code> (written by New edit in
-  <code>trip</code>, and by a hand-run <code>dalcy init</code> in <code>trip-av1</code>), and files under
-  <code>.dalcy/probe/</code> and <code>.dalcy/preview/</code>, nothing else. The runs did not try to break out of the
-  sandbox.</p>
-  <h2 id="drawer">Drawer and plan cards</h2>
-  <p class="prose">Builds after the one shown here add a drawer on the right that talks to the user&rsquo;s installed
-  <code>claude</code>, which runs in bubblewrap too. dalcy-ui&rsquo;s README at <code>e8b21ed</code> says Claude can
-  read the folder, ask for the timeline&rsquo;s selection and propose a plan, and the user allows or declines each
-  proposal. A plan is a list of dalcy ops at one project revision. The buttons under the timeline make plans too: Cut
-  (or B) cuts the marked range, and Grade the range adds a <code>color</code> layer over it with the contrast, gamma
-  and saturation typed beside it. Each plan shows as a card with its steps in program frames and a split still of the
-  project and the plan at the playhead&rsquo;s place in the program. Apply runs <code>dalcy edit apply</code> and
-  changes the project; it cannot be undone yet. This page did not run that build, so it shows no screenshot of the
-  drawer or the cards.</p>
-
-  <h2>What to know</h2>
-  <ul class="prose">
-    <li>dalcy-ui is in its first stage. Nothing in the screenshots edits the project: the timeline, chips, viewer
-    and scopes read it, and New edit only writes the starting file. A plan card&rsquo;s Apply, in later builds, does
-    edit it.</li>
-    <li>The timeline is before cuts. The viewer&rsquo;s label gives the playhead&rsquo;s place in the program, after
-    cuts, so the two can differ (0:06:12 on the timeline is program 0:05:12 above).</li>
-    <li>The browser&rsquo;s scopes are approximate. Check with dalcy draws FFmpeg&rsquo;s scopes of the same frame.</li>
-    <li>Only the page opened last can change the selection or ask for jobs. An older tab, or the page before a
-    reload, says it is out of date and asks for a reload.</li>
-    <li>A control that cannot work yet stays on the page, disabled, and its tooltip says why.</li>
-    <li>dalcy-ui is under the PolyForm Noncommercial License 1.0.0, the same as dalcy.</li>
-  </ul>
-  <p class="note">Every source and license is on the <a href="credits.html">credits page</a>.</p>
+<h1>dalcy-ui</h1>
+<p class="lead">dalcy-ui is work in progress. It runs on your own machine, and you can reach it from your phone or
+laptop over Tailscale. Do not expose it to the open internet.</p>
+<p class="prose">Open a folder of footage, ask Claude Code or Codex to edit, review the result, and render a video. dalcy
+reads the project and does the rendering. The browser shows previews, the conversation and the applied edits.</p>
+<h2>Get started</h2>
+<ul class="prose">
+  <li><a href="ui-install.html">Install dalcy-ui and connect over Tailscale</a></li>
+  <li><a href="ui-editing.html">Make an edit with an agent</a></li>
+</ul>
+<figure>
+  <p class="credit">Screenshot of dalcy-ui. Footage: <cite>Tears of Steel</cite>, &copy; Blender Foundation
+  (<a href="https://mango.blender.org">source</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+  <img src="media/ui/media-cards.png" width="1265" height="470" loading="lazy"
+  alt="Three media cards showing contact sheets and file details for clips from Tears of Steel.">
+  <figcaption>Media cards from an earlier dalcy-ui build. The current interface may differ.</figcaption>
+</figure>
+<p class="prose">See the <a href="https://github.com/dalcyhq/dalcy-ui">dalcy-ui repository</a> for current
+requirements and changes.</p>

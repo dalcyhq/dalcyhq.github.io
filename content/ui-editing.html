@@ -1,0 +1,30 @@
+---
+title: "Make an edit with an agent"
+description: "Ask an agent to edit a dalcy project in dalcy-ui."
+---
+<h1>Make an edit with an agent</h1>
+<p class="lead">Ask Claude or Codex for a change, then review the edit and preview.</p>
+<ol class="prose">
+  <li>Open a folder of footage in dalcy-ui. If it has no project, choose New edit to create
+  <code>edit.dalcy.yaml</code>.</li>
+  <li>In the conversation, ask: &ldquo;Cut the pause from 3 to 4 seconds.&rdquo; The agent edits a private copy of
+  the project. dalcy-ui checks the edit and sends errors back to the agent for correction. If the check passes and the
+  live project has not changed, dalcy-ui publishes the edit and refreshes the preview.</li>
+  <li>Open Applied edits to read recorded direct changes and the checked project's operations, followed by clip
+  transitions not already covered by the history. Ask the agent for another change if needed.
+  Render video makes the full output; Save to phone downloads it.</li>
+</ol>
+<p class="prose">The project file keeps the edit operations, so rendering the same project again repeats those
+operations on its named media. Cut times are measured in the program after earlier operations. Keep the project and
+its media together, and check the preview when the footage changes.</p>
+<h2>Use the edit on new footage</h2>
+<p class="prose">For example, copy <code>edit.dalcy.yaml</code> into a new folder and put new footage there under
+the same names and relative paths recorded in the project's <code>media</code> section. From that folder, run:</p>
+<pre><code>dalcy check -p edit.dalcy.yaml
+dalcy render -p edit.dalcy.yaml -o new-video.mp4</code></pre>
+<p class="prose">dalcy applies the same project and operations without another agent conversation. Alternatively,
+change the media paths in the copied project to name the new files. Check the result: a cut at 3 seconds may need
+adjustment when the action or duration differs.</p>
+<p class="prose">The copied project YAML contains the edit; you do not need to copy the Applied edits display
+history to render it again.</p>
+<p class="prose"><a href="ui.html">Back to dalcy-ui</a> · <a href="ui-install.html">Install dalcy-ui</a></p>
