@@ -10,8 +10,8 @@ description: "Ask an agent to edit a dalcy project in dalcy-ui."
   <li>In the conversation, ask: &ldquo;Cut the pause from 3 to 4 seconds.&rdquo; The agent edits a private copy of
   the project. dalcy-ui checks the edit and sends errors back to the agent for correction. If the check passes and the
   live project has not changed, dalcy-ui publishes the edit and refreshes the preview.</li>
-  <li>Open Applied edits to read the checked project's operations in order, followed by clip transitions. Ask the agent
-  for another change if needed.
+  <li>Open Applied edits to read recorded direct changes and the checked project's operations, followed by clip
+  transitions not already covered by the history. Ask the agent for another change if needed.
   Render video makes the full output; Save to phone downloads it.</li>
 </ol>
 <p class="prose">The project file keeps the edit operations, so rendering the same project again repeats those
@@ -25,4 +25,6 @@ dalcy render -p edit.dalcy.yaml -o new-video.mp4</code></pre>
 <p class="prose">dalcy applies the same project and operations without another agent conversation. Alternatively,
 change the media paths in the copied project to name the new files. Check the result: a cut at 3 seconds may need
 adjustment when the action or duration differs.</p>
+<p class="prose">The copied project YAML contains the edit; you do not need to copy the Applied edits display
+history to render it again.</p>
 <p class="prose"><a href="ui.html">Back to dalcy-ui</a> · <a href="ui-install.html">Install dalcy-ui</a></p>
