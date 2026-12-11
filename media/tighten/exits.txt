@@ -1,0 +1,6 @@
+0 dalcy tighten --clip speech --language en -p en.dalcy.yaml --json
+0 dalcy render -p en.dalcy.yaml -o before-en.mp4 --report
+0 dalcy render -p en.dalcy.yaml --plan 7988fe50c4fa6fb7 -o after-en.mp4 --report
+0 dalcy tighten --clip speech --language ja -p ja.dalcy.yaml --json
+0 dalcy render -p ja.dalcy.yaml -o before-ja.mp4 --report
+0 dalcy render -p ja.dalcy.yaml --plan 0f869fc077c1afab -o after-ja.mp4 --report
