@@ -1,0 +1,79 @@
+---
+title: "Tighten spoken clips"
+description: "Shorten long pauses and remove English and Japanese fillers as individual, editable cuts."
+group: "sound"
+weight: 25
+card:
+  image: "media/tighten/poster.jpg"
+  width: 640
+  height: 360
+  alt: "Japanese speech waveforms before and after trimming, on the same time scale"
+  text: "Shorten long pauses and cut fillers from spoken clips."
+  credit: "tighten-ja"
+---
+  <h1>Tighten spoken clips</h1>
+  <p class="lead">Shorten long pauses and remove fillers from a clip. Each removal is a cut you can preview and undo.</p>
+
+  <h2>English example</h2>
+  <figure>
+    <p class="credit">Original sample synthesized with <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a>.</p>
+    <div class="pair-grid">
+      <div>
+        <p>Before · 7.16 seconds</p>
+        <video controls preload="metadata" width="640" height="360" aria-label="English before tightening"
+          poster="media/tighten/before-en.jpg">
+          <source src="media/tighten/before-en.webm" type="video/webm">
+          <source src="media/tighten/before-en.mp4" type="video/mp4">
+          <track kind="captions" src="media/tighten/before-en.vtt" srclang="en" label="English">
+        </video>
+      </div>
+      <div>
+        <p>After · 4.08 seconds</p>
+        <video controls preload="metadata" width="640" height="360" aria-label="English after tightening"
+          poster="media/tighten/after-en.jpg">
+          <source src="media/tighten/after-en.webm" type="video/webm">
+          <source src="media/tighten/after-en.mp4" type="video/mp4">
+          <track kind="captions" src="media/tighten/after-en.vtt" srclang="en" label="English">
+        </video>
+      </div>
+    </div>
+    <figcaption>Two cuts remove a group of fillers and shorten a pause.</figcaption>
+  </figure>
+
+  <h2>Japanese example</h2>
+  <figure>
+    <p class="credit">Original sample synthesized with the <a href="https://open-jtalk.sourceforge.net/">Open JTalk
+      Nitech voice</a> by Nagoya Institute of Technology and Tokyo Institute of Technology,
+      <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+    <div class="pair-grid">
+      <div>
+        <p>Before · 8.80 seconds</p>
+        <video controls preload="metadata" width="640" height="360" aria-label="Japanese before tightening"
+          poster="media/tighten/before-ja.jpg">
+          <source src="media/tighten/before-ja.webm" type="video/webm">
+          <source src="media/tighten/before-ja.mp4" type="video/mp4">
+          <track kind="captions" src="media/tighten/before-ja.vtt" srclang="ja" label="Japanese">
+        </video>
+      </div>
+      <div>
+        <p>After · 5.16 seconds</p>
+        <video controls preload="metadata" width="640" height="360" aria-label="Japanese after tightening"
+          poster="media/tighten/after-ja.jpg">
+          <source src="media/tighten/after-ja.webm" type="video/webm">
+          <source src="media/tighten/after-ja.mp4" type="video/mp4">
+          <track kind="captions" src="media/tighten/after-ja.vtt" srclang="ja" label="Japanese">
+        </video>
+      </div>
+    </div>
+    <figcaption>Five cuts remove <span lang="ja">えーと、あのー、うーん</span> and shorten two pauses.</figcaption>
+  </figure>
+
+  <h2>Preview and apply the cuts</h2>
+  <p class="prose">Use a clip’s ID and its spoken language. For English and Japanese, set <code>DALCY_WHISPER_MODEL</code> to a Whisper model file.
+    With other languages, dalcy trims silence. By default it shortens pauses of at least 0.75 seconds, leaving a short
+    pad at each end.</p>
+  <pre><code>dalcy tighten --clip speech --language en -p en.dalcy.yaml --json
+dalcy tighten --clip speech --language ja -p ja.dalcy.yaml --json</code></pre>
+  <p class="prose">When it finds cuts, the command returns a plan ID. Preview the result with <code>dalcy render --plan</code> and apply
+    the plan with <code>dalcy edit apply --plan</code>. A cut removes that time across all tracks. To restore a cut,
+    remove its <code>range.cut</code> entry from the project.</p>

@@ -1,0 +1,49 @@
+{
+  "plan": "0f869fc077c1afab",
+  "base_revision": "2b94552e67b6ff97e94faa76cb6298eca02ae7a08f2fea4fdf93c60e6402a541",
+  "candidate_revision": "3201a3c6ae4a20c4ca7be732a3beb63739f6e8141d748e8b3c52639dd2b05140",
+  "frames": 129,
+  "steps": [
+    {
+      "index": 0,
+      "op": "range.cut",
+      "from_frame": 121,
+      "to_frame": 166,
+      "frames_before": 220,
+      "frames_after": 175
+    },
+    {
+      "index": 1,
+      "op": "range.cut",
+      "from_frame": 107,
+      "to_frame": 118,
+      "frames_before": 175,
+      "frames_after": 164
+    },
+    {
+      "index": 2,
+      "op": "range.cut",
+      "from_frame": 88,
+      "to_frame": 104,
+      "frames_before": 164,
+      "frames_after": 148
+    },
+    {
+      "index": 3,
+      "op": "range.cut",
+      "from_frame": 75,
+      "to_frame": 84,
+      "frames_before": 148,
+      "frames_after": 139
+    },
+    {
+      "index": 4,
+      "op": "range.cut",
+      "from_frame": 54,
+      "to_frame": 64,
+      "frames_before": 139,
+      "frames_after": 129
+    }
+  ],
+  "diagnostics": []
+}
