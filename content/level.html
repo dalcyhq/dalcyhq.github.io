@@ -1,0 +1,38 @@
+---
+title: "Level a tilted clip"
+description: "Correct a small camera tilt and crop the source to fit the output without empty corners."
+group: "picture"
+weight: 115
+card:
+  image: "media/level/poster.jpg"
+  width: 1280
+  height: 360
+  alt: "A sloping sea horizon at sunset beside the corrected view"
+  text: "Correct camera roll and crop the picture before resizing it."
+  credit: "atlantic-ambience-sea"
+---
+  <h1>Level a tilted clip</h1>
+  <p class="lead">Straighten a crooked shot and crop the picture so the rotated edges stay out of the frame.</p>
+
+  <figure>
+    <p class="credit"><cite>The Calm Sea and a Golden Sky</cite>, Atlantic Ambience
+      (<a href="https://www.pexels.com/video/the-calm-sea-and-a-golden-sky-7358099/">source</a>),
+      <a href="https://www.pexels.com/license/">Pexels License</a>.</p>
+    <video controls preload="metadata" width="1280" height="360" poster="media/level/poster.jpg"
+      aria-label="Sea horizon before and after leveling">
+      <source src="media/level/compare.webm" type="video/webm">
+      <source src="media/level/compare.mp4" type="video/mp4">
+    </video>
+    <figcaption>The left view adds 2.5° of tilt to the 4K footage. Dalcy measures 2.25° and corrects it on the right.
+      The upright crop fills 1080p without upscaling. This preview has no sound.</figcaption>
+  </figure>
+
+  <h2>Plan a correction</h2>
+  <p class="prose">Pass the clip ID to <code>dalcy level</code>. By default it looks for vertical lines. Use
+    <code>--water-horizon</code> for a shot like this one.</p>
+  <pre><code>dalcy level --clip horizon --water-horizon --json</code></pre>
+  <p class="prose">Preview the returned plan with <code>dalcy render --plan</code>, then apply it with
+    <code>dalcy edit apply --plan</code>. The correction stays editable as a <code>clip.level</code> entry in the
+    project YAML. Dalcy skips uncertain estimates and warns if the crop needs upscaling.</p>
+  <p class="prose">With too few usable samples, Dalcy returns <code>uncertain</code> and exits with status 0.
+    An FFmpeg error or an unreadable sample exits with status 2.</p>

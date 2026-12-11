@@ -1,0 +1,3 @@
+dalcy level --clip horizon --water-horizon --json
+dalcy render -o before.mp4 --report --json
+dalcy render --plan 60bb83d55acda4ce --report --json

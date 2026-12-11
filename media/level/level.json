@@ -1,0 +1,23 @@
+{
+  "level": {
+    "angle_degrees": 2.25,
+    "confidence": 0.8318124247504844,
+    "status": "planned"
+  },
+  "plan": "60bb83d55acda4ce",
+  "base_revision": "a767294ec0cafb6fbe4782ad1b00b7cad312570d11b4f16fb5188275f35b2915",
+  "candidate_revision": "35bc2e61001a7ced77896c3e097508e8abdf3c6beba7a7316c737a0b36345f6f",
+  "frames": 75,
+  "steps": [
+    {
+      "index": 0,
+      "op": "clip.level",
+      "id": "horizon",
+      "from_frame": 0,
+      "to_frame": 0,
+      "frames_before": 75,
+      "frames_after": 75
+    }
+  ],
+  "diagnostics": []
+}
