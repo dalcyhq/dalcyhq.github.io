@@ -30,8 +30,8 @@ go install github.com/dalcyhq/dalcy-ui/cmd/dalcy-ui@latest</code></pre></li>
 <h2>Start and sign in</h2>
 <p class="prose">Replace each placeholder in angle brackets before running the commands: <code>&lt;machine&gt;</code>
 and <code>&lt;tailnet&gt;</code> form the Tailscale hostname, <code>&lt;your-login&gt;</code> is your Tailscale login,
-and <code>&lt;video-folder&gt;</code> is the folder to edit. Keep the quotes around each value. Run these commands on
-the machine running dalcy-ui:</p>
+and <code>&lt;video-folder&gt;</code> is the full folder path to edit (a quoted <code>~</code> does not expand).
+Keep the quotes around each value. Run these commands on the machine running dalcy-ui:</p>
 <pre><code>dalcy-ui --no-open --listen 127.0.0.1:8080 \
   --allow-host '&lt;machine&gt;.&lt;tailnet&gt;.ts.net' --tailscale-user '&lt;your-login&gt;' '&lt;video-folder&gt;'
 # In another terminal:
