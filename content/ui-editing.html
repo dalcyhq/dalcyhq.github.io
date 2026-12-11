@@ -17,4 +17,12 @@ description: "Ask an agent to edit a dalcy project in dalcy-ui."
 <p class="prose">The project file keeps the edit operations, so rendering the same project again repeats those
 operations on its named media. Cut times are measured in the program after earlier operations. Keep the project and
 its media together, and check the preview when the footage changes.</p>
+<h2>Use the edit on new footage</h2>
+<p class="prose">For example, copy <code>edit.dalcy.yaml</code> into a new folder and put new footage there under
+the same names and relative paths recorded in the project's <code>media</code> section. From that folder, run:</p>
+<pre><code>dalcy check -p edit.dalcy.yaml
+dalcy render -p edit.dalcy.yaml -o new-video.mp4</code></pre>
+<p class="prose">dalcy applies the same project and operations without another agent conversation. Alternatively,
+change the media paths in the copied project to name the new files. Check the result: a cut at 3 seconds may need
+adjustment when the action or duration differs.</p>
 <p class="prose"><a href="ui.html">Back to dalcy-ui</a> · <a href="ui-install.html">Install dalcy-ui</a></p>
