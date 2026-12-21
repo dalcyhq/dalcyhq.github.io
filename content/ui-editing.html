@@ -19,6 +19,14 @@ description: "Ask an agent to edit a dalcy project in dalcy-ui."
 current section's end. Seek into a green section to play it from that position. dalcy-ui reuses a saved section only
 when the project revision, media inputs and render settings still match. After you reopen Result, dalcy-ui checks
 saved sections before marking them ready; changed inputs need a fresh preview.</p>
+<p class="prose">When starting at the beginning with no saved range ready, Full preview first prepares two seconds,
+then prepares missing sections
+of up to four seconds automatically. Each completed section becomes playable while rendering continues. Select a
+position on the timeline to see how much verified footage is
+ready continuously from there. Press Play to move through adjacent ready sections; playback waits when it reaches a
+section that is still preparing. If Full preview stops or fails, the button lets you resume or retry missing work.
+Stop cancels preparation and prevents automatic continuation; it does not erase saved sections or stop video already
+playing.</p>
 <p class="prose">Saved preview sections share up to 1 GiB per project. When that limit is reached, a new range can play
 now, but dalcy-ui must render it again when you return to it.</p>
 <p class="prose">The project file keeps the edit operations, so rendering the same project again repeats those
