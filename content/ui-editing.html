@@ -14,6 +14,13 @@ description: "Ask an agent to edit a dalcy project in dalcy-ui."
   transitions not already covered by the history. Ask the agent for another change if needed.
   Render video makes the full output; Save to phone downloads it.</li>
 </ol>
+<h2>Move through preview sections</h2>
+<p class="prose">The preview timeline marks ready sections in green. Next preview moves to the section at the current
+section's end. If that section is saved, dalcy-ui reuses it. Seek into a green section to play its saved preview from
+that position. dalcy-ui checks the project, media and render settings before reuse; changed inputs need a fresh
+preview.</p>
+<p class="prose">Saved preview sections share up to 1 GiB per project. When that limit is reached, a new range can play
+now, but dalcy-ui must render it again when you return to it.</p>
 <p class="prose">The project file keeps the edit operations, so rendering the same project again repeats those
 operations on its named media. Cut times are measured in the program after earlier operations. Keep the project and
 its media together, and check the preview when the footage changes.</p>
