@@ -1,0 +1,532 @@
+---
+title: "Track a face and check the mosaic in dalcy-ui"
+description: "Install a CPU face detector, read its mosaic plan, and inspect a real missed face in an opening dissolve."
+---
+<h1>Track a face and check the mosaic in dalcy-ui</h1>
+<p class="lead">Follow the face through the final close-up and inspect the join where it first appears.
+  The comparison clips are silent.</p>
+<p class="prose"><a href="dalcy-walkthrough.html">Walkthrough contents</a> ·
+  <a href="#detector">Install the detector</a> · <a href="#find-face">Find the face</a> ·
+  <a href="#review-mask">Read the first plan</a> · <a href="#check-frames">Find a missed face</a> ·
+  <a href="#replace-mosaic">Replace a mosaic</a> · <a href="#both-shots">Cover both shots</a> ·
+  <a href="#inspect-export">Check the final export</a> ·
+  <a href="#select-one">Select a face</a> · <a href="#face-returns">Check a returning face</a></p>
+<p class="prose">Start with the <a href="media/dalcy-walkthrough/projects/04-pace-final.dalcy.yaml" download>paced cut</a>
+  and the same three clips. The close-up overlaps the canal walk in a 12-frame dissolve.</p>
+
+<h2 id="detector">Install the CPU face detector</h2>
+<p class="prose">Dalcy's detector uses a local OpenVINO model. Paste this request into your signed-in
+  setup agent after installing dalcy and dalcy-ui.</p>
+<blockquote class="prose"><p>Install dalcy-ui&#x27;s CPU face detector for canal-relay. Follow the public README at github.com/dalcyhq/dalcy-ui.
+  Use Intel&#x27;s face-detection-retail-0004 FP32 model (SSD7, face class 1). Install OpenVINO, OpenCV and NumPy
+  in a virtual environment and keep the XML and BIN files together. Check imports and files only. Show me the
+  dalcy-ui launch command. Tell me before any command that needs administrator rights.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>...</p><ul>
+  <li>OpenVINO, OpenCV and NumPy imports passed in the virtual environment.</li>
+  <li>Intel’s FP32 XML and BIN files are together in <code>FP32/</code>. The BIN size matches the XML.</li>
+  <li>I did not run inference or launch the UI.</li>
+</ul><p>...</p></blockquote>
+<p class="prose">We tested the request in a fresh Ubuntu container with Python virtual environment support and
+  curl. Codex installed the Python packages and downloaded both model files. The model uses a face class of 1,
+  as listed in <a href="https://docs.openvino.ai/2023.3/omz_models_model_face_detection_retail_0004.html">Intel's
+  model documentation</a>.</p>
+<details><summary>See the agent’s installation commands</summary>
+<p class="prose">Run the following commands from your home directory so the relative paths match the launch command.</p>
+<pre><code>mkdir -p .tmp .local/share/dalcy/FP32
+python3 -m venv .local/share/dalcy/venv
+.local/share/dalcy/venv/bin/pip install --only-binary=:all: \
+  openvino opencv-python-headless numpy --progress-bar off
+
+m=face-detection-retail-0004
+for ext in xml bin; do
+  curl -fsSL "https://storage.openvinotoolkit.org/repositories/open_model_zoo/2023.0/models_bin/1/$m/FP32/$m.$ext" \
+    -o ".tmp/$m.$ext"
+done
+mv .tmp/face-detection-retail-0004.{xml,bin} .local/share/dalcy/FP32/</code></pre>
+</details>
+<p class="prose">The setup test checked the packages and files. The separate editor run below used the same
+  model and a real Python environment directory. Stop the editor for this project, then restart it with the detector.
+  Replace the last argument with the full path to your own <code>canal-relay</code> folder if it is elsewhere.</p>
+<pre><code>dalcy-ui \
+  --detect-runtime "$HOME/.local/share/dalcy/venv" \
+  --detect-face-model "$HOME/.local/share/dalcy/FP32/face-detection-retail-0004.xml" \
+  --detect-face-format ssd7 \
+  --detect-face-classes face:1 \
+  "$HOME/canal-relay"</code></pre>
+<p class="prose">Open the local address printed by dalcy-ui. The detector runs on the CPU.</p>
+
+<h2 id="find-face">Find the face before drawing a mask</h2>
+<p class="prose">Ask for a scan first so you can compare the reported detections with the shot. If there are
+  several people or faces turning away, a confident detection on one person tells you little about the others.</p>
+<blockquote class="prose"><p>Use the face detector on the final close-up. Which face does it find, and where
+  in the shot? Leave the edit as it is.</p></blockquote>
+<p class="prose">Claude replied:</p>
+<blockquote class="prose"><p>The detector finds one clear face in the final close-up ...: <strong>the
+  dark-haired person in the blue jacket, facing the camera</strong>. It doesn&#x27;t find the person with the brown ponytail,
+  who is seen from behind.</p>
+  <p>...</p>
+  <p><strong>Likely false hit:</strong> at 0.5 s there was also a weak detection (28%) in the top-left corner ... It
+  appears in only that one sample, and the preview stills show only trees there.</p>
+  <p><strong>Limits of the check:</strong> my first scan of the full 4 s failed with an ffmpeg error, so I scanned 0–3.4 s
+  and 3.4–3.9 s separately. The last 0.1 s wasn&#x27;t scanned, and neither were the frames between samples.</p>
+</blockquote>
+<p class="prose">The scan left the timeline unchanged. Compare the likely false hit with the background before
+  using a detection to cover part of the image.</p>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpt.</p>
+  <a href="media/dalcy-walkthrough/mosaic/face-detect.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/mosaic/face-detect.webp" width="1240" height="940"
+      alt="The detection report beside the unedited close-up."></a>
+  <figcaption>The main detection is on the man facing the camera.
+    Claude retried the scan in two parts after the first try failed.</figcaption>
+</figure>
+
+<h2 id="review-mask">Read the plan and compare both sides</h2>
+<p class="prose">A tracked mask follows the face as the actor moves. Padding gives the mask room around the detection,
+  which helps at the edge of the face but may cover nearby details. Ask for a review when you need to see what
+  the mask covers before accepting the change.</p>
+<blockquote class="prose"><p>Pixelate the visible face throughout the final close-up. Give the mask enough margin for
+  movement. Show me a review plan and preview before applying it.</p></blockquote>
+<p class="prose">Claude replied:</p>
+<blockquote class="prose"><p>The review plan is ready, and <strong>nothing in your project has changed
+  yet</strong>. It pixelates the face of the dark-haired person in the blue jacket for the whole final close-up, about 4.9 s
+  to 8.9 s in the finished video. ...</p>
+  <ul>
+    <li><strong>Mosaic:</strong> 24-pixel blocks, the detector&#x27;s suggested size, since you didn&#x27;t name one.</li>
+    <li><strong>Margin:</strong> I set the padding around the face box to 70%, up from the default 50%. ...</li>
+    <li><strong>Coverage:</strong> ... All 96 frames of the shot have a mask box, with no gaps reported.</li>
+  </ul>
+  <p>...</p>
+</blockquote>
+<p class="prose">The layer runs from frame 118, where the dissolve starts, to the end of the film. The chat also
+  warned that frames 118 to 129 still show the canal walk, which has no mosaic.</p>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpt.</p>
+  <a href="media/dalcy-walkthrough/mosaic/face-plan-review.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/mosaic/face-plan-review.webp" width="1240" height="940"
+      alt="The plan review compares the first frame of the dissolve before and after the change."></a>
+  <figcaption>Drag the divider to compare the original and the mosaic.
+    On this first frame, the walking man’s face is still clear.</figcaption>
+</figure>
+
+<h2 id="check-frames">Check the dissolve frame by frame</h2>
+<p class="prose">Pause the preview, focus the preview timeline, and use the left and right arrow keys to move by one
+  frame. Start before the join and continue past it. Then check the last frame of the shot and anywhere the person
+  turns, leaves the picture, or comes back. Look for eyes and other features through the blocks and around the
+  mask's edges.</p>
+<p class="prose">If you can see a missed face in a review, leave the plan unapplied and check both shots in the join.</p>
+
+<h2 id="correct-dissolve">See how much small blocks leave visible</h2>
+<p class="prose">The next steps start from the <a href="media/dalcy-walkthrough/projects/06-voice-final.dalcy.yaml"
+  download>voiceover checkpoint</a>. It has the same shots and dissolve. Try small blocks to see how much detail
+  they preserve. A mosaic can be too fine even when its mask reaches every frame.</p>
+
+<blockquote class="prose"><p>Pixelate the man’s face throughout the final close-up, including the dissolve into it. Start with small blocks,
+about 8 pixels wide, and leave a little margin. Show me the plan before applying it.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose">
+<p>The plan is ready for review. Nothing has been applied.</p>
+<p>Subject: The man’s face on the left. Mosaic: 8 × 8 pixel blocks with 15% padding. Duration: All 96 frames of the
+close-up, including the 12-frame dissolve.</p>
+<p>The detector generated a mask for every frame, with no reported gaps. The weak background detection was
+excluded.</p>
+<p>Review the preview before clicking Apply. Small blocks may leave facial features recognizable.</p>
+</blockquote>
+
+<details><summary>Saved operations</summary><pre><code>- op: layer.add
+  id: closeup-face
+  from: 118f
+  to: 214f
+  size_px: 8.0</code></pre></details>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/mosaic/small-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/small-chat.webp" width="1240" height="940" alt="Codex’s plan for eight-pixel blocks, beside the finely pixelated close-up."></a>
+    <video controls preload="none" width="640" height="266"
+      poster="media/dalcy-walkthrough/mosaic/small-poster.webp" src="media/dalcy-walkthrough/mosaic/small-excerpt.mp4"></video>
+  </div>
+  <figcaption>The close-up has eight-pixel blocks through the join.</figcaption>
+</figure>
+
+<h2 id="replace-mosaic">Replace the mosaic with larger blocks</h2>
+<p class="prose">The mask sets the area covered. Block size controls how much detail remains inside it.
+  Keep the mask when the area is right and the blocks need to be stronger.</p>
+
+<blockquote class="prose"><p>The blocks are too fine. Replace that mosaic with 36-pixel blocks. Keep the same mask and cover the face through
+the whole dissolve. Show me the change before applying it.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose">
+<p>Replacement plan ready for review.</p>
+<p>Block size increases from 8 to 36 pixels. Same mask, verified pixel-for-pixel, with 15% padding. All 96 frames
+covered, including the entire 12-frame dissolve. Replaces the existing mosaic without stacking another layer.</p>
+<p>Nothing has been applied. Review the plan and click Apply when satisfied.</p>
+</blockquote>
+
+<details><summary>Saved operations</summary><pre><code>- op: layer.add
+  id: closeup-face
+  from: 118f
+  to: 214f
+  size_px: 36.0</code></pre></details>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/mosaic/replace-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/replace-chat.webp" width="1240" height="940" alt="Codex’s replacement plan, beside the close-up with larger blocks."></a>
+    <video controls preload="none" width="640" height="266"
+      poster="media/dalcy-walkthrough/mosaic/replace-poster.webp" src="media/dalcy-walkthrough/mosaic/replace-excerpt.mp4"></video>
+  </div>
+  <figcaption>There is still one mosaic layer. The blocks are larger, but part of the outgoing face is still visible.</figcaption>
+</figure>
+
+<p class="prose">To go back, use <strong>Undo last change</strong> in Applied changes immediately after
+  applying the replacement, or ask the chat to change the block size again.</p>
+<h2 id="outgoing-face">Look at both shots in the overlap</h2>
+<p class="prose">A dissolve shows two pictures at once. A close-up mask may cover the incoming face while the
+  face from the earlier shot is still visible beside it. Pause on the join and compare the two sides by eye.</p>
+
+<blockquote class="prose"><p>Check the mosaic from the first frame of the dissolve to the last frame of the close-up. Check for any exposed
+facial features or patches away from his face. Tell me what I still need to check in the player. Leave the edit as
+it is.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose">
+<p>The mosaic appears over the outgoing canal shot before the close-up becomes visible. Part of the walking man’s
+face remains exposed to the right of the mosaic.</p>
+<p>...</p>
+<p>The edit is unchanged.</p>
+</blockquote>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/mosaic/first-check-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/first-check-chat.webp" width="1240" height="940" alt="Chat names the exposed outgoing face."></a>
+    <a href="media/dalcy-walkthrough/mosaic/one-mask-frames.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/one-mask-frames.webp" width="840" height="960" alt="Twelve exported overlap frames with one mask."></a>
+  </div>
+  <figcaption>The close-up mask stays on. Look just to its right for the uncovered walking face in the first rows.</figcaption>
+</figure>
+
+<h2 id="normal-walk">Keep the walk at 1.25× and mask it too</h2>
+<p class="prose">A mosaic follows a clip that plays at one constant speed, so the faster walk can keep its pace.
+  It cannot follow a speed that changes within the clip, or slow motion with filled-in frames. It stays on its
+  clip through a dissolve, a fade or a wipe, but not through a slide, zoom or cover. The chat names those frames.</p>
+
+<blockquote class="prose"><p>The walking face also shows through during the dissolve. Add a separate mosaic to the canal walk and keep it at
+1.25 times speed. Keep the close-up mosaic and the 12-frame dissolve. Use 36-pixel blocks and 50 percent padding, and
+show me the plan before applying it.</p></blockquote>
+<p class="prose">Claude replied:</p>
+<blockquote class="prose">
+<p>...</p>
+<ul>
+  <li><strong>Speed:</strong> the canal walk stays at 1.25x, and the mosaic&#x27;s matte runs at the same speed so it
+    follows the face.</li>
+  <li><strong>Unchanged:</strong> the close-up mosaic (4.92s to 8.92s) and the 12-frame dissolve stay as they are.</li>
+  <li><strong>Detection:</strong> the walking face was found at every sampled time, and every frame of the matte has a
+    box.</li>
+</ul>
+<p>...</p>
+<ul>
+  <li><strong>Coverage:</strong> the matte is built from detections about every 0.1 seconds of source video, not every
+    frame. Fast movement could briefly expose an edge of the face, so this doesn&#x27;t guarantee complete
+    anonymization.</li>
+</ul>
+<p>...</p>
+</blockquote>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/mosaic/retimed-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/retimed-chat.webp" width="1240" height="940" alt="Claude’s reply on speed, detection and coverage, beside the masked dissolve."></a>
+    <video controls preload="none" width="640" height="266"
+      poster="media/dalcy-walkthrough/mosaic/retimed-poster.webp" src="media/dalcy-walkthrough/mosaic/retimed-excerpt.mp4"></video>
+  </div>
+  <figcaption>The walk plays at 1.25× with its own mosaic. Watch both faces as the close-up takes over.</figcaption>
+</figure>
+
+<p class="prose">Undo last change immediately after applying the 1.25× walking mosaic restores the close-up-only
+  project and leaves the walk at 1.25×. For the normal-speed branch below, start a separate copy from the
+  <a href="media/dalcy-walkthrough/projects/06-voice-final.dalcy.yaml" download>voiceover checkpoint</a>, as in
+  the recorded run. This copy has neither mosaic yet. The normal-speed walk still lasts 58 frames and keeps
+  the same last source frame and dissolve.</p>
+
+<blockquote class="prose"><p>For this version, put the canal walk at normal speed. Keep its last source frame and its 58-frame length on the
+timeline. Keep the 12-frame dissolve into the close-up and leave the title, voice and captions as they are.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose">
+<p>Prepared the canal walk at 1× speed, using source frames 26–83 to preserve its last frame and 58-frame timeline
+length.</p>
+<p>The 12-frame dissolve, title, voiceover, and captions remain unchanged.</p>
+</blockquote>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/mosaic/normal-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/normal-chat.webp" width="1240" height="940" alt="Codex’s reply about source frames 26 to 83, beside the walk."></a>
+  </div>
+  <figcaption>The normal-speed clip uses source frames 26 to 83.</figcaption>
+</figure>
+
+<h2 id="both-shots">Mask the walking face and the close-up separately</h2>
+<p class="prose">Ask for a separate mask on each contributing shot. A wider mask helps when a face moves
+  between samples. It can also cover nearby scenery, especially in a dissolve.</p>
+
+<blockquote class="prose"><p>Mosaic the man’s face in both the canal walk and the close-up. Use separate 36-pixel masks for the two shots and
+include the whole dissolve on both sides. Keep enough margin to cover the eyes, nose and mouth. Show me the
+proposed plan and tell me if any frames stay uncovered.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose">
+<p>The proposed plan is ready for review. Both shots use separate 36-pixel mosaics with 50% padding around detected
+faces.</p>
+<p>...</p>
+<p>Both masks span the entire 12-frame dissolve (frames 118–129).</p>
+</blockquote>
+
+<details><summary>Saved operations</summary><pre><code>- op: layer.add
+  id: canal-face-mosaic
+  from: 72f
+  to: 130f
+  size_px: 36.0
+- op: layer.add
+  id: face-face-mosaic
+  from: 118f
+  to: 214f
+  size_px: 36.0</code></pre></details>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/mosaic/both-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/both-chat.webp" width="1240" height="940" alt="Codex’s plan for two separate masks, beside the preview."></a>
+  </div>
+  <figcaption>The two masks cover both images of the face through the dissolve.</figcaption>
+</figure>
+
+<h2 id="cut-bare-frames">Remove the three uncovered frames</h2>
+<p class="prose">The plan named frames 72 to 74 at the start of the walk. We found the face visible in all three.
+  Cut uncovered frames when the shot can lose them. If the detector found a face there, try extending the mask
+  over those frames before deciding to cut. Check the new first frame after either change.</p>
+
+<blockquote class="prose"><p>The first three frames of the canal walk still show his face. Cut just program frames 72, 73 and 74 so the walk
+starts on the first masked frame. Keep both mosaics and the 12-frame dissolve. Show me the plan before applying it.</p></blockquote>
+<p class="prose">Claude replied:</p>
+<blockquote class="prose">
+<p>The plan is ready to review, and nothing in your project has changed yet. It makes one ripple cut that removes
+program frames 72, 73 and 74.</p>
+<p>...</p>
+<ul>
+  <li><strong>Mosaics:</strong> both layers stay with their settings unchanged. The cut comes after them in the edit
+    order, so each mask should stay lined up with its picture.</li>
+</ul>
+<p>...</p>
+<p>I haven&#x27;t checked the footage myself, so I&#x27;m relying on your frame numbers for where the mask starts. ...</p>
+</blockquote>
+<p class="prose">The film is now 211 frames long. The mosaics keep their original frame numbers in the project file
+  because the cut is applied after them.</p>
+
+<details><summary>Saved operations</summary><pre><code>- op: layer.add
+  id: canal-face-mosaic
+  from: 72f
+  to: 130f
+  size_px: 36.0
+- op: layer.add
+  id: face-face-mosaic
+  from: 118f
+  to: 214f
+  size_px: 36.0
+- op: range.cut
+  from: 72f
+  to: 75f</code></pre></details>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/mosaic/cut-after-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/cut-after-chat.webp" width="1240" height="940" alt="Claude’s reply about the three-frame cut, beside the masked first frame of the walk."></a>
+  </div>
+  <figcaption>The player shows the new first frame of the walk. Its face is already pixelated.</figcaption>
+</figure>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/mosaic/walk-before.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/walk-before.webp" width="960" height="400" alt="Unpixelated walking face in the old first frame."></a>
+    <a href="media/dalcy-walkthrough/mosaic/walk-after.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/walk-after.webp" width="960" height="400" alt="Pixelated face in the new first frame."></a>
+  </div>
+  <figcaption>The old first frame is clear. After the cut, the new first frame already has a mask.</figcaption>
+</figure>
+
+<h2 id="inspect-export">Inspect every frame of the final exported join</h2>
+<p class="prose">The cut moved the still-12-frame dissolve three frames earlier. We checked both images of the
+  face in exported frames 115 to 126 and the start of the shortened walk.</p>
+
+<blockquote class="prose"><p>Check the exported clip at the start of the walk and on every frame of the dissolve. Do you see either man’s face
+show through unpixelated? Name any exposed frames. Leave the edit as it is.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose">
+<p>No exposed frames found. I visually checked the exported video frame by frame.</p>
+<p>Walk start (72–83): The walking man’s face remains pixelated. Entire dissolve (115–126): Neither man’s face
+shows through unpixelated.</p>
+<p>The edit remains unchanged.</p>
+</blockquote>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/mosaic/final-dissolve-frames.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/final-dissolve-frames.webp" width="1080" height="800" alt="Both faces are pixelated throughout the twelve-frame dissolve."></a>
+    <video controls preload="none" width="640" height="266"
+      poster="media/dalcy-walkthrough/mosaic/final-poster.webp" src="media/dalcy-walkthrough/mosaic/final-excerpt.mp4"></video>
+  </div>
+  <figcaption>The twelve crops are consecutive exported frames, left to right and top to bottom.</figcaption>
+</figure>
+
+<p class="prose">Download the <a href="media/dalcy-walkthrough/mosaic/10-face-project.zip" download>final project and its two mattes</a>.
+  Extract them beside the three picture sources, two WAVs, and English SRT from the voiceover chapter.</p>
+
+<h2 id="select-one">Check whether the detector can select one face</h2>
+<p class="prose">Two faces can share a frame. Check what the tool can select before asking for one person to be
+  covered. In this test, the automatic mosaic could describe two tracks but could not select only the left one.</p>
+<p class="prose">Add <a href="media/dalcy-walkthrough/mosaic/bridge-pair.mp4" download>bridge-pair.mp4</a>
+  to Sources for the comparison.</p>
+
+<blockquote class="prose"><p>Check the bridge-pair clip in Sources. What faces are visible, and can you select just the person on the left for a
+mosaic if both faces share a frame? Leave the edit as it is.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose">
+<p>Both were detected with over 99% confidence.</p>
+<p>...</p>
+<p>It cannot isolate Track 1 alone.</p>
+</blockquote>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/mosaic/bridge-two-profiles.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/bridge-two-profiles.webp" width="960" height="400" alt="Two people facing each other on the bridge."></a>
+    <a href="media/dalcy-walkthrough/mosaic/bridge-reply.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/bridge-reply.webp" width="1240" height="940" alt="The detector reply for the two profiles."></a>
+  </div>
+  <figcaption>The source shows two profiles. The chat names two detections while leaving the edit unchanged.</figcaption>
+</figure>
+
+<h2 id="face-returns">Check a face that leaves and comes back</h2>
+<p class="prose">A track number follows a set of boxes, and it can jump to someone else across a cut.
+  Look at the cut frames before using a track to decide which times to cover.</p>
+<p class="prose">We added <a href="media/dalcy-walkthrough/mosaic/face-return.mp4" download>face-return.mp4</a>
+  to a separate comparison copy. The first man is present from 0 to 1.25 seconds of this clip, the camera
+  cuts away, and he returns at 2.5 seconds.</p>
+
+<blockquote class="prose"><p>Scan this last clip for faces. Where does the first man leave the picture and come back? Can the detector tell
+whether it is the same person across both cuts? Leave the edit as it is.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose">
+<p>The first man leaves at 6.67s and returns at 7.92s on the timeline.</p>
+<p>...</p>
+<p>Track IDs are heuristic, so they cannot establish that the returning face belongs to the same person.</p>
+</blockquote>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/mosaic/return-check-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/return-check-chat.webp" width="1240" height="940" alt="Codex’s times for the man leaving and returning, beside the clear reverse angle."></a>
+  </div>
+  <figcaption>The middle passage is clear while we check the cut positions.</figcaption>
+</figure>
+
+<h2 id="return-masks">Choose each time range and inspect the edges</h2>
+<p class="prose">When appearances happen in different shots, ask for each range separately. Leaving the middle
+  clear also lets you check that each mask stops at the camera's cut.</p>
+
+<blockquote class="prose"><p>Mosaic the man’s face for the first 1.25 seconds of face-return.mp4 and again from 2.5 seconds to the end. Keep the
+reverse angle between them clear. Use 36-pixel blocks and show me the plan before applying.</p></blockquote>
+<p class="prose">Claude replied:</p>
+<blockquote class="prose">
+<p>The plan is ready in a review card. Nothing in the project changes unless you choose Apply.</p>
+<table>
+  <thead><tr><th>Part</th><th>In face-return.mp4</th><th>In the finished video</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Man&#x27;s face, first shot</td><td>0–1.25 s</td><td>5.42–6.67 s</td><td>36-pixel mosaic</td></tr>
+    <tr><td>Reverse angle</td><td>1.25–2.5 s</td><td>6.67–7.92 s</td><td>Clear</td></tr>
+    <tr><td>Man&#x27;s face, return shot</td><td>2.5–4 s</td><td>7.92–9.42 s</td><td>36-pixel mosaic</td></tr>
+  </tbody>
+</table>
+<p>... The face detection was sampled about every 0.1 s, not on every frame, so this doesn&#x27;t guarantee that his face
+is fully hidden throughout.</p>
+<p>...</p>
+</blockquote>
+
+<details><summary>Saved operations</summary><pre><code>- op: layer.add
+  id: face-mosaic-start
+  from: 130f
+  to: 160f
+  size_px: 36.0
+- op: layer.add
+  id: face-mosaic-return
+  from: 190f
+  to: 226f
+  size_px: 36.0</code></pre></details>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/mosaic/return-mask-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/return-mask-chat.webp" width="1240" height="940" alt="Claude’s table of ranges and advice on the two cuts, beside the pixelated man on his return."></a>
+    <video controls preload="none" width="640" height="266"
+      poster="media/dalcy-walkthrough/mosaic/return-mask-poster.webp" src="media/dalcy-walkthrough/mosaic/return-mask-excerpt.mp4"></video>
+  </div>
+  <figcaption>The man is pixelated at the start and on his return. The intervening shots stay clear.</figcaption>
+</figure>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/mosaic/return-last.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/return-last.webp" width="960" height="400" alt="The mosaic covers the man’s face on the last frame before the cut."></a>
+    <a href="media/dalcy-walkthrough/mosaic/return-clear.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/return-clear.webp" width="960" height="400" alt="The reverse angle is intentionally clear on the next frame."></a>
+  </div>
+  <figcaption>The mosaic stays on the face up to the last frame before the first internal cut. The next frame is the reverse angle.</figcaption>
+</figure>
+
+<p class="prose">Check the first and last frames of each range in the actual export. If a box follows
+  the wrong person or drifts over the background, review the source in shorter shot ranges or use a
+  face-specific matte before delivering the edit.</p>
