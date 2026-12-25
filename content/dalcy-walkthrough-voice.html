@@ -1,0 +1,1026 @@
+---
+title: "Add and tighten the radio voiceover in dalcy-ui"
+description: "Mix a short radio dispatch, review a speech cut, and check the resulting captions."
+---
+
+<h1>Add and tighten the radio voiceover in dalcy-ui</h1>
+<p class="lead">Add a dispatch to the titled cut, make room for the radio sound, and tighten a pause without
+  rushing the words. Turn sound on for these comparisons.</p>
+<p class="prose"><a href="dalcy-walkthrough.html">Walkthrough contents</a> · Start with the
+  <a href="media/dalcy-walkthrough/projects/05-titles-final.dalcy.yaml" download>title project file</a>.</p>
+<p class="prose">The English voice is a local synthetic voice from <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a>
+  1.52.0, licensed under the GNU General Public License version 3 or later. It imitates nobody. The radio sound is
+  filtered noise. The sample uses only these two sounds.</p>
+
+<h2 id="speech-setup">Check that Whisper runs on the CPU</h2>
+<p class="prose">You can edit and mix the voice with the normal editor setup. To transcribe and detect English fillers,
+  use FFmpeg 9.1 or newer with the Whisper filter and a local <code>ggml-base.en.bin</code> model. FFmpeg also
+  needs the Whisper and ggml runtime libraries if your build links them separately.</p>
+<p class="prose">A listed filter only tells you that FFmpeg was built with Whisper. Run the voice sample through it
+  before opening the editor with <code>--whisper-models</code>. In the Ubuntu test, CPU transcription returned
+  “Canal relay.” and “Umm...”. The quiet interval between them lasted 1.34 seconds. It also misheard
+  “The ship is in view.” as “A ship is in view.”</p>
+
+<ul class="prose">
+  <li><a href="#voice-add">Put the dispatch on its own track</a></li>
+  <li><a href="#radio-add">Give the radio sound room before the first word</a></li>
+  <li><a href="#source-sound">Listen to sound embedded in a video clip</a></li>
+  <li><a href="#source-sound-off">Switch off the embedded sound</a></li>
+  <li><a href="#radio-level">Turn down the burst and fade its tail</a></li>
+  <li><a href="#radio-pan">Pan the radio sound</a></li>
+  <li><a href="#voice-eq">Shape the voice with EQ</a></li>
+  <li><a href="#voice-compress">Keep changes in speech level manageable</a></li>
+  <li><a href="#voice-gains">Raise one phrase with a short gain change</a></li>
+  <li><a href="#voice-hum">Bring in a sample with hum</a></li>
+  <li><a href="#voice-hum-off">Reduce a steady electrical hum</a></li>
+  <li><a href="#voice-denoise">Reduce the remaining hiss</a></li>
+  <li><a href="#voice-pitch">Try a small pitch change</a></li>
+  <li><a href="#voice-duck">Lower the bed automatically under speech</a></li>
+  <li><a href="#voice-restore">Restore the cleaner mix</a></li>
+  <li><a href="#voice-sound-check">Inspect the sound with a waveform and spectrum</a></li>
+  <li><a href="#voice-tighten">Review a pause and filler cut</a></li>
+  <li><a href="#voice-caption">Generate and check the captions</a></li>
+  <li><a href="#voice-only-cut">Correct the cut without shortening the picture</a></li>
+  <li><a href="#voice-srt">Use an edited SRT file</a></li>
+  <li><a href="#voice-vtt-ja">Try Japanese captions from WebVTT</a></li>
+  <li><a href="#voice-final">Return to the English delivery version</a></li>
+</ul>
+
+<p class="prose">Download <a href="media/dalcy-walkthrough/voice/dispatch-raw.wav" download>dispatch-raw.wav</a>
+  and <a href="media/dalcy-walkthrough/voice/radio.wav" download>radio.wav</a>, then choose <strong>Add clips</strong> in Sources to upload the dispatch WAV. Add the radio WAV the same way
+  before the next request.</p>
+
+<h2 id="voice-add">Put the dispatch on its own track</h2>
+<p class="prose">Keep speech on a separate track so a gain or timing change affects only the voice. If the picture
+carries important production sound, leave it audible on its own track as well.</p>
+<blockquote class="prose"><p>Add dispatch-raw.wav as a voiceover starting at the beginning. Keep it on its own track
+and name the clip dispatch-voiceover.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared dispatch-voiceover on its own voiceover audio track, starting at 0:00 and
+using the full 6.19-second WAV. Publication is pending dalcy-ui validation.</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>voiceover:
+  name: voiceover
+  kind: audio
+  clips:
+  - id: dispatch-voiceover
+    media: dispatch
+    at: 0s
+    in: 0s
+    out: 6.192925s
+media:
+  dispatch: dispatch-raw.wav</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/voice-add-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/voice-add-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+    <video controls preload="none" width="640" height="266" poster="media/dalcy-walkthrough/voice/voice-add-poster.webp"
+      src="media/dalcy-walkthrough/voice/voice-add-excerpt.mp4">
+      <track kind="captions" srclang="en" label="English" src="media/dalcy-walkthrough/voice/voice-add.vtt">
+    </video>
+  </div>
+  <figcaption>Listen for the long pause and the word “um” after “Canal relay”.</figcaption>
+</figure>
+
+<h2 id="radio-add">Give the radio sound room before the first word</h2>
+<p class="prose">A short radio burst tells the listener where the voice is coming from. Leave a gap when the burst
+would cover a consonant, but keep it short enough that the delay sounds intentional.</p>
+<blockquote class="prose"><p>Put radio.wav first on a separate audio track. Start the voiceover half a second into
+the film so the radio sound does not cover the first word.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared the edit with radio.wav on its own track at 0:00 and dispatch-voiceover
+starting at 0:00.5. The radio ends at 0.35 seconds, leaving a 0.15-second gap before the voiceover.
+...</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>radio:
+  name: radio
+  kind: audio
+  clips:
+  - id: radio-intro
+    media: radio
+    at: 0s
+    in: 0s
+    out: 0.35s
+voiceover:
+  clips:
+    dispatch-voiceover:
+      at: 0.5s
+media:
+  radio: radio.wav</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/radio-add-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/radio-add-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+    <div>
+      <audio controls preload="none" src="media/dalcy-walkthrough/voice/radio-add.m4a"></audio>
+      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+    </div>
+  </div>
+  <figcaption>The burst ends before the voice starts. Listen for the gap between them.</figcaption>
+</figure>
+
+<h2 id="source-sound">Listen to sound embedded in a video clip</h2>
+<p class="prose">A video file can carry its own sound. Use it when its timing belongs to the picture, but mute the
+separate version of that sound so the two copies do not play together. Use <strong>Add clips</strong> to import the
+sample below before sending this request.</p>
+<blockquote class="prose"><p>For a comparison, replace the opening ship with ship-with-sound.mp4 at the same in and
+out points. Use its embedded radio sound instead of the separate radio clip. Leave the voiceover and title where
+they are.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared the comparison edit using ship-with-sound.mp4 with the original 12f–84f trim
+and embedded audio enabled. Removed the separate radio track. ...</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>main:
+  clips:
+    clip-3:
+      audio: true
+media:
+  ship: ship-with-sound.mp4
+  radio: removed
+radio: removed</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    The edited ship excerpt carries generated radio noise.</p>
+  <p class="prose"><a href="media/dalcy-walkthrough/voice/ship-with-sound.mp4" download>Download ship-with-sound.mp4</a>.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/source-sound-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/source-sound-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+    <div>
+      <audio controls preload="none" src="media/dalcy-walkthrough/voice/source-sound.m4a"></audio>
+      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+    </div>
+  </div>
+  <figcaption>The opening shot carries the radio burst in its own audio stream.</figcaption>
+</figure>
+
+<h2 id="source-sound-off">Switch off the embedded sound</h2>
+<p class="prose">Mute a source when you need control over the same effect on its own track. When the sound needs to
+stay locked to action in the frame, keep the source audio or check the sync after separating it.</p>
+<blockquote class="prose"><p>Mute the ship’s embedded sound and bring back the separate radio WAV. Leave the ship
+picture, voice timing and title in place.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared the edit with the ship’s embedded audio muted and radio.wav restored on its
+own track at 0:00. ...</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>main:
+  clips:
+    clip-3:
+      audio: false
+radio:
+  name: radio
+  kind: audio
+  clips:
+  - id: radio-intro
+    media: radio
+    at: 0s
+    in: 0s
+    out: 0.35s
+media:
+  radio: radio.wav</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/source-sound-off-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/source-sound-off-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+    <div>
+      <audio controls preload="none" src="media/dalcy-walkthrough/voice/source-sound-off.m4a"></audio>
+      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+    </div>
+  </div>
+  <figcaption>The same ship stays on screen while the separate WAV supplies the burst.</figcaption>
+</figure>
+
+<h2 id="radio-level">Turn down the burst and fade its tail</h2>
+<p class="prose">Turn down a sound effect when it grabs attention before the story begins. A short fade can soften
+its tail, but too long a fade can erase the snap that makes the sound recognizable.</p>
+<blockquote class="prose"><p>The radio sound is too loud. Turn it down about 12 dB and fade its tail out. Keep the
+voice clear.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared a 12 dB reduction on the radio clip with a 125 ms fade-out. The voiceover
+level and timing remain unchanged, preserving the gap before the first word.</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>radio:
+  clips:
+    radio-intro:
+      volume: -12dB
+      effects:
+      - fade_out:
+          length: 0.125s</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/radio-level-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/radio-level-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+    <div>
+      <audio controls preload="none" src="media/dalcy-walkthrough/voice/radio-level.m4a"></audio>
+      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+    </div>
+  </div>
+  <figcaption>Compare the quieter burst and its softer ending with the previous version.</figcaption>
+</figure>
+
+<h3>Undo and redo the radio edit</h3>
+<p class="prose">In Applied changes, <strong>Undo last change</strong> restored the previous radio level.
+  <strong>Redo</strong> restored the quieter edit. You can also ask chat to change the gain or fade again.</p>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <a href="media/dalcy-walkthrough/voice/radio-level-undo.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/voice/radio-level-undo.webp" width="1240" height="940"
+      alt="The Applied changes list with Undo last change and Redo after undoing the radio level adjustment."></a>
+  <figcaption>Redo is available after Undo restores the previous settings.</figcaption>
+</figure>
+
+<h2 id="radio-pan">Pan the radio sound</h2>
+<p class="prose">A slight pan can make the effect feel separate from the centered speech. Avoid relying on where a
+sound sits if the audience may listen on a single speaker.</p>
+<blockquote class="prose"><p>Pan the radio sound slightly to the left. Keep the dispatch centered.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared a 20% left pan for the radio. The dispatch stays centered, and the existing
+volume and fade-out are unchanged.</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>radio:
+  clips:
+    radio-intro:
+      effects:
+      - pan: -0.2
+      - fade_out:
+          length: 0.125s</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/radio-pan-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/radio-pan-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+    <div>
+      <audio controls preload="none" src="media/dalcy-walkthrough/voice/radio-pan.m4a"></audio>
+      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+    </div>
+  </div>
+  <figcaption>Use headphones and listen for the burst on the left. The words stay centered.</figcaption>
+</figure>
+
+<h2 id="voice-eq">Shape the voice with EQ</h2>
+<p class="prose">Cut bass and high frequencies for the effect of a small radio speaker. A narrower frequency range
+can also make speech harder to understand, so compare the words before and after the change.</p>
+<blockquote class="prose"><p>Make the dispatch sound like a small radio speaker. Roll off the low bass and the high
+frequencies in the voice only.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared a small-radio speaker effect on the dispatch voice only, rolling off
+frequencies below 300 Hz and above 3,400 Hz. The voice stays centered, and the radio intro is
+unchanged.</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>voiceover:
+  clips:
+    dispatch-voiceover:
+      effects:
+      - audio_eq:
+          bands:
+          - type: highpass
+            freq: 300
+          - type: lowpass
+            freq: 3400</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/voice-eq-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/voice-eq-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+    <div>
+      <audio controls preload="none" src="media/dalcy-walkthrough/voice/voice-eq.m4a"></audio>
+      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+    </div>
+  </div>
+  <figcaption>Listen for the thinner, narrower voice while the radio burst keeps its tone.</figcaption>
+</figure>
+
+<h2 id="voice-compress">Keep changes in speech level manageable</h2>
+<p class="prose">Light compression can bring loud and quiet words closer in level. Heavy compression can flatten
+emphasis and bring background noise forward.</p>
+<blockquote class="prose"><p>Try light compression so the quieter words are easier to hear. Keep the track&#x27;s
+level about where it is now.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared gentle 1.6:1 compression on the dispatch voice, with 2 dB of makeup gain to
+bring quieter words forward while keeping overall loudness close to its previous level. The radio intro remains
+unchanged.</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>voiceover:
+  clips:
+    dispatch-voiceover:
+      effects:
+      - audio_eq:
+          bands:
+          - type: highpass
+            freq: 300
+          - type: lowpass
+            freq: 3400
+      - compress:
+          threshold: -21
+          ratio: 1.6
+          attack: 15
+          release: 140
+          makeup: 2</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/voice-compress-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/voice-compress-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+    <div>
+      <audio controls preload="none" src="media/dalcy-walkthrough/voice/voice-compress.m4a"></audio>
+      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+    </div>
+  </div>
+  <figcaption>Listen to the difference between softer and louder words.</figcaption>
+</figure>
+
+<h2 id="voice-gains">Raise one phrase with a short gain change</h2>
+<p class="prose">Use gain keys when only one phrase needs help. If the whole recording is quiet, a track-level
+adjustment is simpler and keeps its original dynamics.</p>
+<blockquote class="prose"><p>Lift the phrase ‘The ship is in view’ a little. Use smooth level changes on either side
+of it.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared a 2 dB lift on “The ship is in view,” with smooth 290 ms ramps on either side.
+The rest of the dispatch stays at its previous level.</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>voiceover:
+  clips:
+    dispatch-voiceover:
+      volume:
+      - at: 0s
+        value: 0dB
+      - at: 2.54s
+        value: 0dB
+        ease: in_out
+      - at: 2.83s
+        value: 2dB
+        ease: in_out
+      - at: 3.96s
+        value: 2dB
+        ease: in_out
+      - at: 4.25s
+        value: 0dB
+        ease: in_out</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/voice-gains-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/voice-gains-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+    <div>
+      <audio controls preload="none" src="media/dalcy-walkthrough/voice/voice-gains.m4a"></audio>
+      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+    </div>
+  </div>
+  <figcaption>Listen for the small lift on the ship line.</figcaption>
+</figure>
+
+<p class="prose">For the following sound comparisons, we opened a copy of the mix made so far. The test recording adds a 60 Hz tone and pink noise to the same spoken dispatch.</p>
+
+<h2 id="voice-hum">Bring in a sample with hum</h2>
+<p class="prose">A steady low note can come from a power supply or a bad cable. Compare with speech alone before
+guessing the source of a noise that changes through the clip.</p>
+<blockquote class="prose"><p>Can you show how to remove the electrical hum? Put the noisy dispatch in place of the
+clean one for this test, identify the hum, and show me the version before you remove it.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>The hum is 60 Hz, confirmed by comparing the noisy and clean recordings. I’ve staged
+the noisy dispatch in place of the clean one, preserving the existing mix. The audio above is the unfiltered source
+for comparison. The next step is to add a targeted hum filter at 60 Hz. I’ve left it off so you can hear the before
+version first.</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>media:
+  dispatch: dispatch-hum.wav</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/voice-hum-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/voice-hum-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+    <div>
+      <audio controls preload="none" src="media/dalcy-walkthrough/voice/voice-hum.m4a"></audio>
+      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+    </div>
+  </div>
+  <figcaption>Listen under the voice for the added low tone and hiss.</figcaption>
+</figure>
+
+<h2 id="voice-hum-off">Reduce a steady electrical hum</h2>
+<p class="prose">A narrow cut at the hum frequency can leave nearby tones alone. If the noise is broad or it changes
+pitch, one fixed notch may have little effect.</p>
+<blockquote class="prose"><p>Clean up the hum you found. Keep the spoken words and the timing as they
+are.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>I’ve staged a targeted 60 Hz hum filter on the noisy dispatch. All spoken words,
+pauses, timing, and existing mix settings are preserved.</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>voiceover:
+  clips:
+    dispatch-voiceover:
+      effects:
+      - hum:
+          freq: 60
+          harmonics: 1
+      - audio_eq:
+          bands:
+          - type: highpass
+            freq: 300
+          - type: lowpass
+            freq: 3400
+      - compress:
+          threshold: -21
+          ratio: 1.6
+          attack: 15
+          release: 140
+          makeup: 2</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/voice-hum-off-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/voice-hum-off-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+    <div>
+      <audio controls preload="none" src="media/dalcy-walkthrough/voice/voice-hum-off.m4a"></audio>
+      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+    </div>
+  </div>
+  <figcaption>Compare the low tone with the previous excerpt.</figcaption>
+</figure>
+
+<h2 id="voice-denoise">Reduce the remaining hiss</h2>
+<p class="prose">Use a modest amount of denoise when a steady hiss masks quiet speech. Too much denoise can make
+consonants sound watery or clipped.</p>
+<blockquote class="prose"><p>There’s still a hiss under the words. Apply a light audio denoise and leave the radio
+effect on its own track.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Staged light FFT denoising at 20% strength on the dispatch only. The 60 Hz hum filter
+remains in place, and the radio effect stays on its own untouched track. Speech timing is
+unchanged.</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>voiceover:
+  clips:
+    dispatch-voiceover:
+      effects:
+      - hum:
+          freq: 60
+          harmonics: 1
+      - denoise:
+          method: fft
+          strength: 0.2
+      - audio_eq:
+          bands:
+          - type: highpass
+            freq: 300
+          - type: lowpass
+            freq: 3400
+      - compress:
+          threshold: -21
+          ratio: 1.6
+          attack: 15
+          release: 140
+          makeup: 2</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/voice-denoise-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/voice-denoise-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+    <div>
+      <audio controls preload="none" src="media/dalcy-walkthrough/voice/voice-denoise.m4a"></audio>
+      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+    </div>
+  </div>
+  <figcaption>Listen for the noise between phrases as well as the consonants.</figcaption>
+</figure>
+
+<h2 id="voice-pitch">Try a small pitch change</h2>
+<p class="prose">Pitch changes the tone while keeping the timing. Use a small change when testing character or
+clarity. An obvious shift calls attention to the processing.</p>
+<blockquote class="prose"><p>Try lowering the voice one semitone without slowing it down. Leave the other audio and
+the picture alone.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Staged a one-semitone drop in the dispatch voice. Playback speed and duration are
+unchanged. The other audio and picture are untouched.</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>voiceover:
+  clips:
+    dispatch-voiceover:
+      effects:
+      - hum:
+          freq: 60
+          harmonics: 1
+      - denoise:
+          method: fft
+          strength: 0.2
+      - pitch:
+          semitones: -1
+      - audio_eq:
+          bands:
+          - type: highpass
+            freq: 300
+          - type: lowpass
+            freq: 3400
+      - compress:
+          threshold: -21
+          ratio: 1.6
+          attack: 15
+          release: 140
+          makeup: 2</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/voice-pitch-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/voice-pitch-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+    <div>
+      <audio controls preload="none" src="media/dalcy-walkthrough/voice/voice-pitch.m4a"></audio>
+      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+    </div>
+  </div>
+  <figcaption>Compare the lower voice with the previous recording at the same speed.</figcaption>
+</figure>
+
+<h2 id="voice-duck">Lower the bed automatically under speech</h2>
+<p class="prose">Ducking can keep a steady bed from covering a voice that comes and goes. Use a fixed lower level if
+the bed is already quiet enough or if it sounds like it pumps between words.</p>
+<blockquote class="prose"><p>Put the steady radio-bed.wav under the dispatch and turn it down automatically while
+the voice speaks. Keep the short radio click from before.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Corrected the radio bed’s timing to exactly 149 frames and specified the automatic
+ducking settings. The dispatch and original radio click remain unchanged. The edit is ready for dalcy-ui to
+recheck.</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>radio-bed:
+  name: radio-bed
+  kind: audio
+  duck:
+    key: voiceover
+    amount: 6
+    attack: 20
+    release: 300
+  clips:
+  - id: dispatch-bed
+    media: radio-bed
+    at: 12f
+    in: 0f
+    out: 149f
+    effects:
+    - fade_in:
+        length: 2f
+    - fade_out:
+        length: 3f
+media:
+  radio-bed: radio-bed.wav</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/voice-duck-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/voice-duck-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+    <div>
+      <audio controls preload="none" src="media/dalcy-walkthrough/voice/voice-duck.m4a"></audio>
+      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+    </div>
+  </div>
+  <figcaption>Listen to the steady noise beneath the words and in the pause.</figcaption>
+</figure>
+
+<h2 id="voice-restore">Restore the cleaner mix</h2>
+<p class="prose">Keep a short sound effect if it sets the scene. Take away background noise or pitch processing when
+the dispatch itself already gives the scene enough texture.</p>
+<blockquote class="prose"><p>Go back to the clean voice at its original pitch and take out the steady radio noise.
+Keep the quieter short click before the dispatch.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Staged the original clean dispatch at its natural pitch and removed the steady radio
+bed. The short click stays at −12 dB before the voice. The picture and speech timing are unchanged.</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>voiceover:
+  clips:
+    dispatch-voiceover:
+      effects:
+      - audio_eq:
+          bands:
+          - type: highpass
+            freq: 300
+          - type: lowpass
+            freq: 3400
+      - compress:
+          threshold: -21
+          ratio: 1.6
+          attack: 15
+          release: 140
+          makeup: 2
+media:
+  dispatch: dispatch-raw.wav
+  radio-bed: removed
+radio-bed: removed</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/voice-restore-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/voice-restore-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+    <div>
+      <audio controls preload="none" src="media/dalcy-walkthrough/voice/voice-restore.m4a"></audio>
+      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+    </div>
+  </div>
+  <figcaption>The short radio burst remains before the clean recording.</figcaption>
+</figure>
+
+<h2 id="voice-sound-check">Inspect the sound with a waveform and spectrum</h2>
+<p class="prose">Use a waveform to see the gap between the burst and the words. Use a spectrum to see where the
+energy sits, then listen before deciding to change the tone.</p>
+<blockquote class="prose"><p>Can you show me a waveform and spectrum for the first four seconds of this mix? I want
+to check the level and the radio burst. Leave the edit as it is.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>The radio burst is about 34 dB quieter than the voice. It fades out before the dispatch
+begins at 0.50 seconds. ...</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>The saved project is unchanged.</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/voice-sound-check-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/voice-sound-check-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+  </div>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/sound-waveform.webp"><img loading="lazy" src="media/dalcy-walkthrough/voice/sound-waveform.webp"
+      width="1200" height="240" alt="Stereo waveform with a low radio burst and a gap in speech."></a>
+    <a href="media/dalcy-walkthrough/voice/sound-spectrum.webp"><img loading="lazy" src="media/dalcy-walkthrough/voice/sound-spectrum.webp"
+      width="1460" height="640" alt="Frequency over time for the first four seconds of the same mix."></a>
+  </div>
+  <figcaption>The level check leaves the timeline unchanged.</figcaption>
+</figure>
+
+<p class="prose">Back in the main edit, the review suggested a program range cut. Watch what happens to the pictures as well as the sound.</p>
+
+<h2 id="voice-tighten">Review a pause and filler cut</h2>
+<p class="prose">Cut a pause when it holds up the message, but keep enough space for the next phrase. Check the join
+by ear. A plausible transcript can still miss a word or put a boundary too close to it.</p>
+<blockquote class="prose"><p>The pause after ‘Canal relay’ feels too long and I can hear an ‘um’. Find the pause and
+filler and show me a review before cutting them. Keep a little room between the phrases.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>The adjusted review is ready. It proposes removing the “um” and excess silence from
+1.625–3.250 seconds, leaving about 0.4 seconds between phrases. This also shortens the picture and opening title.
+Nothing has been cut yet. Review the adjusted plan before choosing Apply.</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>ops:
+- op: range.cut
+  from: 39f
+  to: 78f</code></pre>
+</details>
+<p class="prose">I reopened that checkpoint in a new chat and checked what viewers would see.</p>
+<blockquote class="prose"><p>Check what the saved cut removed. Did it shorten the whole picture timeline or just the voiceover? Leave the cut as it is.</p></blockquote>
+<blockquote class="prose"><p>The saved cut shortened the whole timeline, including the picture and voiceover. ...</p></blockquote>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/voice-tighten-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/voice-tighten-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+    <video controls preload="none" width="640" height="266" poster="media/dalcy-walkthrough/voice/voice-tighten-poster.webp"
+      src="media/dalcy-walkthrough/voice/voice-tighten-excerpt.mp4">
+      <track kind="captions" srclang="en" label="English" src="media/dalcy-walkthrough/voice/voice-tighten.vtt">
+    </video>
+  </div>
+  <figcaption>Listen to the join after “Canal relay” and check that the beginning of the next line is intact.</figcaption>
+</figure>
+
+<h2 id="voice-caption">Generate and check the captions</h2>
+<p class="prose">Captions let readers follow the recording without sound. Compare the text with the words you can
+hear, especially after cutting a pause or at a place where two sounds meet.</p>
+<blockquote class="prose"><p>Add English captions for the tightened voiceover. Check the words and put the captions
+low enough to read without colliding with the opening title.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared English captions for the tightened voiceover and checked all three lines
+against the audio. “Canal Relay.”“The ship is in view.”“Keep the channel clear.”The captions use white text on a
+dark backing. The first sits above the opening title to avoid overlap, and the remaining lines sit low and
+centered.</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>captions-en:
+  name: captions-en
+  kind: video
+  clips:
+  - id: caption-en-1
+    text: Canal Relay.
+    at: 12f
+    length: 26f
+    style:
+      position: bottom-center
+      margin: 94
+      font: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+      size: 26
+      color: white
+      box:
+        color: &#x27;#000000CC&#x27;
+        padding: 7
+  - id: caption-en-2
+    text: The ship is in view.
+    at: 80f
+    length: 34f
+    style:
+      position: bottom-center
+      margin: 32
+      font: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+      size: 26
+      color: white
+      box:
+        color: &#x27;#000000CC&#x27;
+        padding: 7
+  - id: caption-en-3
+    text: Keep the channel clear.
+    at: 115f
+    length: 38f
+    style:
+      position: bottom-center
+      margin: 32
+      font: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+      size: 26
+      color: white
+      box:
+        color: &#x27;#000000CC&#x27;
+        padding: 7</code></pre>
+</details>
+<p class="prose">I reopened that checkpoint in a new chat and checked what viewers would see.</p>
+<blockquote class="prose"><p>Check whether captions are attached to this saved edit yet. Tell me what the viewer will see. Leave the project as it is.</p></blockquote>
+<blockquote class="prose"><p>Yes, the saved edit already includes English captions. They’re burned into the video as text overlays, so viewers cannot toggle them off. ...</p></blockquote>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/voice-caption-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/voice-caption-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+    <video controls preload="none" width="640" height="266" poster="media/dalcy-walkthrough/voice/voice-caption-poster.webp"
+      src="media/dalcy-walkthrough/voice/voice-caption-excerpt.mp4">
+      <track kind="captions" srclang="en" label="English" src="media/dalcy-walkthrough/voice/voice-caption.vtt">
+    </video>
+  </div>
+  <figcaption>Follow the first two phrases and check where their captions appear.</figcaption>
+</figure>
+
+<p class="prose">The test export removed 39 frames from the full timeline. We reopened the uncut checkpoint for the next request. You can use Undo last change immediately after applying such a plan.</p>
+
+<h2 id="voice-only-cut">Correct the cut without shortening the picture</h2>
+<p class="prose">Make the cut on the audio track when the pictures need to stay in sync. Restart from the uncut
+checkpoint and remove the same span from the voice alone.</p>
+<blockquote class="prose"><p>The test cut from 1.625 to 3.25 seconds also shortened the picture. Start from this
+uncut version and remove that span from the voiceover only. Close the audio gap and keep the picture, title and
+radio timing as they are.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared the voiceover-only cut from 1.625s to 3.25s, closing the audio gap. The
+picture, title, and radio timing remain unchanged. The edit is ready for dalcy-ui to validate and
+publish.</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>voiceover:
+  clips:
+    dispatch-voiceover:
+      out: 1.125s
+      volume: 0dB
+    dispatch-voiceover-tail:
+      id: dispatch-voiceover-tail
+      media: dispatch
+      at: 1.625s
+      in: 2.75s
+      out: 6.192925s
+      volume:
+      - at: 0s
+        value: 1.6dB
+        ease: in_out
+      - at: 0.08s
+        value: 2dB
+        ease: in_out
+      - at: 1.21s
+        value: 2dB
+        ease: in_out
+      - at: 1.5s
+        value: 0dB
+        ease: in_out
+      effects:
+      - audio_eq:
+          bands:
+          - type: highpass
+            freq: 300
+          - type: lowpass
+            freq: 3400
+      - compress:
+          threshold: -21
+          ratio: 1.6
+          attack: 15
+          release: 140
+          makeup: 2</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/voice-only-cut-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/voice-only-cut-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+    <video controls preload="none" width="640" height="266" poster="media/dalcy-walkthrough/voice/voice-only-cut-poster.webp"
+      src="media/dalcy-walkthrough/voice/voice-only-cut-excerpt.mp4">
+      <track kind="captions" srclang="en" label="English" src="media/dalcy-walkthrough/voice/voice-only-cut.vtt">
+    </video>
+  </div>
+  <figcaption>The next phrase comes earlier while the opening title and the ship shot keep their previous timing.</figcaption>
+</figure>
+
+<h2 id="voice-srt">Use an edited SRT file</h2>
+<p class="prose">Import an SRT when you already have words and timings you trust. A file timed to a different
+version of the cut will need retiming before it matches.</p>
+<p class="prose">Download <a href="media/dalcy-walkthrough/voice/dispatch-en.srt" download>dispatch-en.srt</a> and
+  save it beside <code>edit.dalcy.yaml</code>.</p>
+<blockquote class="prose"><p>Use dispatch-en.srt for the voiceover captions. Keep the words as written, and make
+sure the early caption and the opening title can both be read.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared captions using dispatch-en.srt, preserving all wording and timing. Raised the
+captions above the opening title so both remain readable, leaving the title and audio unchanged.</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>captions:
+  file: dispatch-en.srt
+  size: 28
+  color: white
+  margin: 96</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/voice-srt-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/voice-srt-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+    <video controls preload="none" width="640" height="266" poster="media/dalcy-walkthrough/voice/voice-srt-poster.webp"
+      src="media/dalcy-walkthrough/voice/voice-srt-excerpt.mp4">
+      <track kind="captions" srclang="en" label="English" src="media/dalcy-walkthrough/voice/voice-srt.vtt">
+    </video>
+  </div>
+  <figcaption>Look for the English caption above the opening title, then the next line lower on the picture.</figcaption>
+</figure>
+
+<h2 id="voice-vtt-ja">Try Japanese captions from WebVTT</h2>
+<p class="prose">A second caption file lets you keep the original recording and change the language on screen. Open
+a few frames in the preview to check that the chosen font includes the characters.</p>
+<p class="prose">Save <a href="media/dalcy-walkthrough/voice/dispatch-ja.vtt" download>dispatch-ja.vtt</a> beside
+  the project. This example uses the Noto Sans CJK font from the system.</p>
+<blockquote class="prose"><p>For the Japanese version, use dispatch-ja.vtt instead of the English captions. Use a
+font that displays Japanese. Keep the English voice and the opening title.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Corrected the voiceover endpoint to frame 149, matching Dalcy’s diagnostic. The
+Japanese captions, Japanese font, English voiceover, and opening title are preserved. The revised file is ready for
+validation.</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>voiceover:
+  clips:
+    dispatch-voiceover-tail:
+      out: 149f
+captions:
+  file: dispatch-ja.vtt
+  font: /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
+  size: 28
+  color: white
+  margin: 96</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/voice-vtt-ja-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/voice-vtt-ja-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+    <video controls preload="none" width="640" height="266" poster="media/dalcy-walkthrough/voice/voice-vtt-ja-poster.webp"
+      src="media/dalcy-walkthrough/voice/voice-vtt-ja-excerpt.mp4">
+      <track kind="captions" srclang="en" label="English" src="media/dalcy-walkthrough/voice/voice-vtt-ja.vtt">
+    </video>
+  </div>
+  <figcaption>Check that the Japanese glyphs render clearly while the original English voice plays.</figcaption>
+</figure>
+
+<h2 id="voice-final">Return to the English delivery version</h2>
+<p class="prose">Keep a checkpoint with the caption language intended for this audience. Render a new comparison
+after switching languages so you can catch leftover or duplicate captions.</p>
+<blockquote class="prose"><p>Switch back to our English captions for the main version, using dispatch-en.srt. Keep
+the tighter audio, original picture timing and title.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared the main version with dispatch-en.srt and the original English caption
+styling. Verified that the tighter audio, picture timing, and opening title are unchanged.</p></blockquote>
+<details><summary>Changed sound or caption settings</summary>
+<pre><code>captions:
+  file: dispatch-en.srt
+  size: 28
+  color: white
+  margin: 96</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+    Edited picture.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/voice/voice-final-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/voice/voice-final-chat.webp" width="1240" height="940"
+        alt="The audio editing request, Codex reply, and editor preview."></a>
+  </div>
+  <figcaption>The English text is back over the corrected audio.</figcaption>
+</figure>
+
+<p class="prose">Continue with the <a href="media/dalcy-walkthrough/projects/06-voice-final.dalcy.yaml"
+  download>voiceover project file</a>. Keep both WAV files and <code>dispatch-en.srt</code> beside it.</p>
+
+<details id="comparison-sources"><summary>Make the sound comparison files with FFmpeg</summary>
+<p class="prose">From a folder containing <code>dispatch-raw.wav</code>, create the same noisy recording and
+  radio bed used above. Add the resulting WAVs through Add clips.</p>
+<pre><code>ffmpeg -nostdin -hide_banner -loglevel error -y -i dispatch-raw.wav \
+  -f lavfi -i 'sine=frequency=60:sample_rate=48000:duration=6.193' \
+  -f lavfi -i 'anoisesrc=color=pink:amplitude=0.035:d=6.193:r=48000:seed=52' \
+  -filter_complex '[1:a]volume=0.75[hum];[0:a][hum][2:a]amix=inputs=3:duration=first:normalize=0' \
+  -ar 48000 dispatch-hum.wav
+ffmpeg -nostdin -hide_banner -loglevel error -y \
+  -f lavfi -i 'anoisesrc=color=pink:amplitude=0.11:d=6.6:r=48000:seed=64' \
+  -af 'highpass=f=800,lowpass=f=3200' radio-bed.wav</code></pre>
+</details>

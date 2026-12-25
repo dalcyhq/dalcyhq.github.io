@@ -1,0 +1,590 @@
+---
+title: "Grade the canal shot in dalcy-ui"
+description: "Compare exposure, color, curves and selective adjustments on one frame of the canal walk."
+---
+<h1>Grade the canal shot in dalcy-ui</h1>
+<p class="lead">Scrub to 0:04.00 on the canal walk and compare the grades on the same frame. Keep the ship,
+  close-up, title, voice and captions in place. The comparison clip is silent.</p>
+<p class="prose"><a href="dalcy-walkthrough.html">Walkthrough contents</a> · Start with the
+  <a href="media/dalcy-walkthrough/projects/06-voice-final.dalcy.yaml" download>voiceover checkpoint</a>.</p>
+
+<ul class="prose">
+  <li><a href="#grade-original">Look at the shot before grading</a></li>
+  <li><a href="#grade-exposure">Lift exposure</a></li>
+  <li><a href="#grade-contrast">Adjust contrast</a></li>
+  <li><a href="#grade-saturation">Reduce saturation</a></li>
+  <li><a href="#grade-gamma">Adjust the middle tones</a></li>
+  <li><a href="#grade-temperature">Warm the shot</a></li>
+  <li><a href="#grade-curves">Try a master curve</a></li>
+  <li><a href="#grade-balance">Adjust shadows separately</a></li>
+  <li><a href="#grade-vignette">Darken the edges</a></li>
+  <li><a href="#grade-wrong-shot">Check what the plan targets</a></li>
+  <li><a href="#grade-selective">Limit a change to brighter parts</a></li>
+  <li><a href="#grade-hue">Limit a change to one color range</a></li>
+  <li><a href="#grade-lut">Try a saved color transform</a></li>
+  <li><a href="#grade-final">Keep a lighter grade</a></li>
+</ul>
+
+<h2 id="grade-original">Look at the shot before grading</h2>
+<p class="prose">Pick one frame to compare after every change. Check the brighter buildings, the darker clothing and
+how much detail you can see in each. A single frame can miss changes in light during the walk.</p>
+<blockquote class="prose"><p>Look at the canal walk before grading it. What do you see in the shadows and
+highlights? If you can, use a scope or histogram. Keep the edit as it is.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>The canal walk has slightly lifted shadows and restrained highlights, giving it a soft,
+muted look. ...</p></blockquote>
+
+<details><summary>Changed picture settings</summary>
+<pre><code>The saved grade is unchanged.</code></pre>
+</details>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/grade/grade-original-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/grade/grade-original-chat.webp" width="1240" height="940" alt="The grade request, Codex reply, and canal frame in the preview."></a>
+
+  </div>
+  <figcaption>Use this frame as the reference for the look changes below.</figcaption>
+</figure>
+
+<p class="prose">Codex measured the brightness across the 72 source frames of the walk. On the
+  8-bit luma scale, the darkest 1% was at 33, the median was 105, the brightest 1% was at 182 and the highest
+  value was 228. This left room to lift the shot without starting with clipped highlights.</p>
+
+<h2 id="grade-exposure">Lift exposure</h2>
+<p class="prose">A small exposure lift can make an underlit subject easier to see. If the brighter parts of the shot
+already look washed out, lifting the whole image can make them harder to read.</p>
+<blockquote class="prose"><p>Lift the exposure of the canal walk by about half a stop so we can see more of the
+person. Keep the rest of the film unchanged.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared a +0.5-stop exposure lift for the canal walk only. Everything else remains
+unchanged.</p></blockquote>
+
+<details><summary>Changed picture settings</summary>
+<pre><code>effects:
+- color:
+    exposure: 0.5</code></pre>
+</details>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/grade/grade-exposure-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/grade/grade-exposure-chat.webp" width="1240" height="940" alt="The grade request, Codex reply, and canal frame in the preview."></a>
+
+  </div>
+  <figcaption>Compare the jacket and the bright building with the original frame.</figcaption>
+</figure>
+
+<h2 id="grade-contrast">Adjust contrast</h2>
+<p class="prose">Contrast changes the separation between light and dark. A large increase can bury shadow detail you
+just recovered with the exposure lift.</p>
+<blockquote class="prose"><p>The brighter version feels a little flat. Bring back a touch of contrast without
+burying the darker parts of the walk.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared a subtle 4% contrast boost on the canal walk, keeping the half-stop exposure
+lift to help preserve shadow detail. The rest of the film remains unchanged.</p></blockquote>
+
+<details><summary>Changed picture settings</summary>
+<pre><code>effects:
+- color:
+    exposure: 0.5
+    contrast: 1.04</code></pre>
+</details>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/grade/grade-contrast-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/grade/grade-contrast-chat.webp" width="1240" height="940" alt="The grade request, Codex reply, and canal frame in the preview."></a>
+
+  </div>
+  <figcaption>Compare the dark railing and the light wall on the same frame.</figcaption>
+</figure>
+
+<h2 id="grade-saturation">Reduce saturation</h2>
+<p class="prose">Pull back saturation if colorful details compete with the subject. Leave enough color to
+distinguish the parts of the image that matter, such as the jacket against the background.</p>
+<blockquote class="prose"><p>Try a more muted look on the canal walk. Bring the saturation down slightly without
+making it black and white.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared a 12% saturation reduction on the canal walk for a subtly muted look that
+retains color. Exposure, contrast, and the rest of the film remain unchanged.</p></blockquote>
+
+<details><summary>Changed picture settings</summary>
+<pre><code>effects:
+- color:
+    exposure: 0.5
+    contrast: 1.04
+    saturation: 0.88</code></pre>
+</details>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/grade/grade-saturation-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/grade/grade-saturation-chat.webp" width="1240" height="940" alt="The grade request, Codex reply, and canal frame in the preview."></a>
+
+  </div>
+  <figcaption>The colors are quieter, particularly the greenery and blue jacket.</figcaption>
+</figure>
+
+<h2 id="grade-gamma">Adjust the middle tones</h2>
+<p class="prose">Use gamma when the middle of the tonal range needs more light. If the whole image is dark, an
+exposure lift may get you closer with one adjustment.</p>
+<blockquote class="prose"><p>Lift the middle tones a little so the person is easier to see. Keep the bright sky and
+deep shadows close to where they are.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared a gentle gamma lift to 1.06 on the canal walk to brighten the person while
+keeping highlights and deep shadows close to their current levels. All other settings remain
+unchanged.</p></blockquote>
+
+<details><summary>Changed picture settings</summary>
+<pre><code>effects:
+- color:
+    exposure: 0.5
+    contrast: 1.04
+    saturation: 0.88
+    gamma: 1.06</code></pre>
+</details>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/grade/grade-gamma-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/grade/grade-gamma-chat.webp" width="1240" height="940" alt="The grade request, Codex reply, and canal frame in the preview."></a>
+
+  </div>
+  <figcaption>Look at the difference in the middle tones around the subject.</figcaption>
+</figure>
+
+<h2 id="grade-temperature">Warm the shot</h2>
+<p class="prose">A warmer white balance can make a cool frame look closer to daylight. Check skin and any surface
+you expect to be neutral so they do not pick up a distracting cast.</p>
+<blockquote class="prose"><p>Give the canal walk a slightly warmer white balance. Keep the other shots as they
+are.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared a slightly warmer white balance for the canal walk at 6000 K, preserving its
+existing grade and leaving the other shots unchanged.</p></blockquote>
+
+<details><summary>Changed picture settings</summary>
+<pre><code>effects:
+- color:
+    exposure: 0.5
+    contrast: 1.04
+    saturation: 0.88
+    gamma: 1.06
+    temperature: 6000</code></pre>
+</details>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/grade/grade-temperature-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/grade/grade-temperature-chat.webp" width="1240" height="940" alt="The grade request, Codex reply, and canal frame in the preview."></a>
+
+  </div>
+  <figcaption>Compare the warmth of the wall and the skin tones.</figcaption>
+</figure>
+
+<h2 id="grade-curves">Try a master curve</h2>
+<p class="prose">A curve gives you more control over which levels of the shot change. A steep curve is easy to
+overdo. Watch for dark areas that turn into solid shapes.</p>
+<blockquote class="prose"><p>Let’s compare the basic grade with a gentle S-curve. Replace the contrast and gamma
+changes with a subtle master curve and preserve the rest.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared a gentle master S-curve in place of contrast and gamma, with slightly deeper
+shadows, a small midtone lift, and brighter upper tones. Exposure, saturation, white balance, and all other shots
+remain unchanged.</p></blockquote>
+
+<details><summary>Changed picture settings</summary>
+<pre><code>effects:
+- color:
+    exposure: 0.5
+    saturation: 0.88
+    temperature: 6000
+- curves:
+    master:
+    - - 0
+      - 0
+    - - 0.25
+      - 0.235
+    - - 0.5
+      - 0.505
+    - - 0.75
+      - 0.77
+    - - 1
+      - 1</code></pre>
+</details>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/grade/grade-curves-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/grade/grade-curves-chat.webp" width="1240" height="940" alt="The grade request, Codex reply, and canal frame in the preview."></a>
+
+  </div>
+  <figcaption>Compare the midtones and the darker rail with the previous settings.</figcaption>
+</figure>
+
+<h2 id="grade-balance">Adjust shadows separately</h2>
+<p class="prose">Color balance can cool the shadows without warming or cooling the rest of the picture by the same
+amount. A large shift will make a neutral shadow look colored.</p>
+<blockquote class="prose"><p>Try slightly cooler shadows and leave the highlights alone. Keep the apparent
+brightness of the walk.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared a subtle cooling of the canal walk’s shadows, with lightness preservation
+enabled. Highlights and the existing grade remain unchanged.</p></blockquote>
+
+<details><summary>Changed picture settings</summary>
+<pre><code>effects:
+- color:
+    exposure: 0.5
+    saturation: 0.88
+    temperature: 6000
+- curves:
+    master:
+    - - 0
+      - 0
+    - - 0.25
+      - 0.235
+    - - 0.5
+      - 0.505
+    - - 0.75
+      - 0.77
+    - - 1
+      - 1
+- balance:
+    shadows:
+      red: -0.015
+      blue: 0.025
+    keep_lightness: true</code></pre>
+</details>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/grade/grade-balance-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/grade/grade-balance-chat.webp" width="1240" height="940" alt="The grade request, Codex reply, and canal frame in the preview."></a>
+
+  </div>
+  <figcaption>Look at the shaded areas and compare them with the bright wall.</figcaption>
+</figure>
+
+<h2 id="grade-vignette">Darken the edges</h2>
+<p class="prose">A gentle vignette can keep attention near the center. On a shot where the subject moves to an edge,
+the same vignette can hide the part you want viewers to follow.</p>
+<blockquote class="prose"><p>Add a soft dark vignette to lead the eye toward the person in the canal shot. Keep it
+subtle.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared a soft, subtle vignette on the canal shot to gently darken the edges and draw
+attention toward the person. The existing grade and other shots remain unchanged.</p></blockquote>
+
+<details><summary>Changed picture settings</summary>
+<pre><code>effects:
+- color:
+    exposure: 0.5
+    saturation: 0.88
+    temperature: 6000
+- curves:
+    master:
+    - - 0
+      - 0
+    - - 0.25
+      - 0.235
+    - - 0.5
+      - 0.505
+    - - 0.75
+      - 0.77
+    - - 1
+      - 1
+- balance:
+    shadows:
+      red: -0.015
+      blue: 0.025
+    keep_lightness: true
+- vignette:
+    strength: 0.2</code></pre>
+</details>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/grade/grade-vignette-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/grade/grade-vignette-chat.webp" width="1240" height="940" alt="The grade request, Codex reply, and canal frame in the preview."></a>
+
+  </div>
+  <figcaption>Compare the corners with the area around the walker.</figcaption>
+</figure>
+
+<h2 id="grade-wrong-shot">Check what the plan targets</h2>
+<p class="prose">I first asked about a bright area without naming the shot. The plan card showed the ship
+  and program frames 0–72. I went back to the vignette checkpoint before asking again.</p>
+<blockquote class="prose"><p>Make the bright area of the sky a little less saturated without taking
+  color out of the darker part of the picture. Can you show a comparison?</p></blockquote>
+<p class="prose">Claude replied:</p>
+<blockquote class="prose"><p>The sky is in the opening ship shot (0–72f), so I&#x27;ll limit the change to the brighter tones
+  in the upper part of that shot.</p>
+  <p>...</p>
+  <ul>
+    <li><strong>Shot:</strong> only the opening ship shot, 0–3s (frames 0–72), since that&#x27;s the one with visible
+      sky.</li>
+    <li><strong>Amount:</strong> saturation drops to 75% in the bright sky.</li>
+  </ul>
+  <p>...</p></blockquote>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+    <a href="media/dalcy-walkthrough/grade/grade-wrong-shot.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/grade/grade-wrong-shot.webp" width="1240" height="940" alt="The review card shows the ship and program frames 0 to 72."></a>
+  <figcaption>The ship in the review card shows that the proposed range starts too early.</figcaption>
+</figure>
+
+<h2 id="grade-selective">Limit a change to brighter parts</h2>
+<p class="prose">A luminance qualifier selects pixels by brightness. Other objects with the same brightness may be
+selected too, so check the skin and clothing before accepting the result.</p>
+<blockquote class="prose"><p>On the canal walk only, reduce saturation a little in the bright upper background. The
+walk starts at 3 seconds. If you use a layer, run it from frame 72 to frame 118, just before the dissolve. Keep the
+ship shot as it is. Let me review the change before applying it.</p></blockquote>
+<p class="prose">Claude replied:</p>
+<blockquote class="prose"><p>The plan is ready to review, and nothing in the project has changed yet. ...</p>
+  <ul>
+    <li><strong>Amount:</strong> saturation drops by 20% (0.8), on top of the clip&#x27;s existing grade.</li>
+    <li><strong>Area:</strong> only the brighter tones in the upper right are affected, mainly the leaves and the
+      building behind them. ...</li>
+    <li><strong>Left out on purpose:</strong> the bright stone wall on the left keeps its color. The man walks through
+      the left half, and its tones are close to his skin, so including it could make his face look dull.</li>
+  </ul>
+  <p>...</p></blockquote>
+<p class="prose">Open Review plans to compare the pictures. Choose Apply to keep the change.</p>
+<details><summary>Planned picture settings</summary>
+<pre><code>layers:
+  canal-background-desat:
+    from: 72f
+    to: 118f
+    effects:
+    - color:
+        saturation: 0.8
+        mask:
+          qualifier:
+            luma: [0.45, 1]
+            soft: 0.1
+          window:
+            shape: rect
+            x: 480
+            y: 0
+            w: 480
+            h: 180
+            feather: 40</code></pre>
+</details>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/grade/grade-selective-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/grade/grade-selective-chat.webp" width="1240" height="940" alt="The request, Claude’s plan and the unchanged canal walk in the preview."></a>
+
+  </div>
+  <figcaption>The preview still shows the walk before the change. The plan names the layer, its amount and its frames.</figcaption>
+</figure>
+
+<h2 id="grade-hue">Limit a change to one color range</h2>
+<p class="prose">I used the vignette checkpoint again so I could judge the change without the earlier luminance
+mask. A hue qualifier selects a band of colors. It can catch green reflections elsewhere in frame, so compare areas
+outside the foliage as well.</p>
+<blockquote class="prose"><p>Tone down the green foliage during the canal walk before the dissolve, from program
+frame 72 to frame 118. Use a green hue qualifier and leave the blue jacket and skin tones as they are. Give me a
+plan I can review and apply.</p></blockquote>
+<p class="prose">Claude replied:</p>
+<blockquote class="prose"><p>The plan is ready to review, and nothing in the project has changed yet. ...</p>
+  <ul>
+    <li><strong>Change:</strong> saturation drops to 0.6 (40% less colour) inside the mask only. ...</li>
+    <li><strong>Green qualifier:</strong> hue 62–150 with saturation of at least 0.2 and a soft edge. ...</li>
+    <li><strong>Jacket and skin:</strong> I set the range to stop short of the blue jacket and the orange-red skin tones. ...</li>
+  </ul>
+  <p>I chose the range by eye from a still at frame 72 and a contact sheet of the source clip, and I haven&#x27;t seen the
+  graded result. ...</p></blockquote>
+<p class="prose">We added the planned layer to the project and rendered the walk with dalcy.</p>
+<details><summary>Changed picture settings</summary>
+<pre><code>layers:
+  canal-foliage-desat:
+    from: 72f
+    to: 118f
+    effects:
+    - color:
+        saturation: 0.6
+        mask:
+          qualifier:
+            hue: [62, 150]
+            sat: [0.2, 1]
+            soft: 0.05</code></pre>
+</details>
+
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/grade/grade-hue-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/grade/grade-hue-chat.webp" width="1240" height="940" alt="The request, Claude’s plan and the unchanged canal walk in the preview."></a>
+
+    <video controls preload="none" width="640" height="266"
+      poster="media/dalcy-walkthrough/grade/grade-hue-poster.webp" src="media/dalcy-walkthrough/grade/grade-hue-excerpt.mp4"></video>
+
+  </div>
+  <figcaption>Watch the green foliage and any green highlights in the rest of the frame.</figcaption>
+</figure>
+
+<p class="prose">I returned to the vignette checkpoint to try the saved transform on its own.
+  Put <a href="media/dalcy-walkthrough/grade/warm-neutral.cube" download>warm-neutral.cube</a>
+  beside the project file to try this transform.</p>
+
+<h2 id="grade-lut">Try a saved color transform</h2>
+<p class="prose">A LUT applies a set of color changes in one step. Check it on your footage before keeping it. A
+transform made for a different source can push shadows or highlights much further than you wanted.</p>
+<blockquote class="prose"><p>Show me how warm-neutral.cube looks on the canal walk. Use it in place of the shadow
+balance and leave the rest of the edit as it is.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Left — existing grade · Right — Warm Neutral LUT The LUT gives the stonework and skin a
+slightly warmer tone while softening the blue cast in the jacket. I’ve prepared the LUT replacement for the canal
+walk only, preserving the exposure, saturation, temperature, S-curve, vignette, and everything else in the
+edit.</p></blockquote>
+
+<details><summary>Changed picture settings</summary>
+<pre><code>effects:
+- color:
+    exposure: 0.5
+    saturation: 0.88
+    temperature: 6000
+- curves:
+    master:
+    - - 0
+      - 0
+    - - 0.25
+      - 0.235
+    - - 0.5
+      - 0.505
+    - - 0.75
+      - 0.77
+    - - 1
+      - 1
+- lut:
+    file: warm-neutral.cube
+- vignette:
+    strength: 0.2</code></pre>
+</details>
+<p class="prose">I reopened that saved grade and asked a fresh chat to check it.</p>
+<blockquote class="prose"><p>Which color transform is active on the canal walk here? Tell me what it changes, and
+leave the edit as it is.</p></blockquote>
+<blockquote class="prose"><p>The canal walk (clip-1) uses the Warm neutral 3D LUT (warm-neutral.cube).
+...</p></blockquote>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/grade/grade-lut-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/grade/grade-lut-chat.webp" width="1240" height="940" alt="The canal frame and a check of the grade in a new chat."></a>
+
+  </div>
+  <figcaption>Compare the supplied warm transform with the earlier manual settings.</figcaption>
+</figure>
+
+<h2 id="grade-final">Keep a lighter grade</h2>
+<p class="prose">Watch the edit with the neighboring shots before choosing a grade. A strong look on one frame can
+call attention to its cut, especially when the next shot is graded differently.</p>
+<blockquote class="prose"><p>The last look is more stylized than I want. Keep just a small exposure lift and a
+subtle shadow adjustment on the canal walk. Remove the other test grades and leave the other shots
+alone.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared a more natural canal grade with just +0.25 stops of exposure and a subtle cool
+shadow adjustment. Removed the LUT, S-curve, vignette, saturation and temperature adjustments. All other shots
+remain unchanged.</p></blockquote>
+
+<details><summary>Changed picture settings</summary>
+<pre><code>effects:
+- color:
+    exposure: 0.25
+- balance:
+    shadows:
+      red: -0.008
+      blue: 0.012
+    keep_lightness: true</code></pre>
+</details>
+<p class="prose">I reopened that saved grade and asked a fresh chat to check it.</p>
+<blockquote class="prose"><p>What grade is left on the canal walk after we backed out the stronger look? Check the
+settings and tell me which shots it applies to. Do not change the edit.</p></blockquote>
+<blockquote class="prose"><p>The canal walk retains a subtle exposure lift and slightly cooler shadows.
+...</p></blockquote>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/grade/grade-final-chat.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/grade/grade-final-chat.webp" width="1240" height="940" alt="The canal frame and a check of the grade in a new chat."></a>
+
+    <video controls preload="none" width="640" height="266"
+      poster="media/dalcy-walkthrough/grade/grade-final-poster.webp" src="media/dalcy-walkthrough/grade/grade-final-excerpt.mp4"></video>
+
+  </div>
+  <figcaption>Watch the calmer canal look as the edit approaches the close-up.</figcaption>
+</figure>
+
+<h2>Read the scopes after grading</h2>
+<p class="prose">I ran <code>dalcy scope --at 4s --json</code> in the project folder to make these two plots. The
+  waveform shows brightness from left to right across the picture. The vectorscope shows which colors are present
+  and how saturated they are. Use both to check what changed, then play the shot to check the grade in motion.</p>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/grade/grade-waveform.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/grade/grade-waveform.webp" width="960" height="256" alt="Brightness waveform of the canal walk at four seconds."></a>
+    <a href="media/dalcy-walkthrough/grade/grade-vectorscope.webp">
+      <img loading="lazy" src="media/dalcy-walkthrough/grade/grade-vectorscope.webp" width="512" height="512" alt="Color vectorscope of the canal walk at four seconds."></a>
+  </div>
+</figure>
+
+<h2>Compare the controls</h2>
+<table>
+  <thead><tr><th>Ask for</th><th>What it changes</th><th>What to watch</th></tr></thead>
+  <tbody>
+    <tr><td>Exposure</td><td>Light across the frame</td><td>Washed-out highlights</td></tr>
+    <tr><td>Contrast</td><td>Separation of light and dark</td><td>Loss of detail below or above the middle tones</td></tr>
+    <tr><td>Saturation</td><td>Strength of the colors</td><td>Colors that compete with the subject</td></tr>
+    <tr><td>Temperature</td><td>Warmth of the picture</td><td>Skin and neutral surfaces</td></tr>
+    <tr><td>Gamma</td><td>Mostly the middle tones</td><td>Changes around the subject</td></tr>
+    <tr><td>Curves</td><td>Selected parts of the tonal range</td><td>Detail at either end</td></tr>
+    <tr><td>Qualifier</td><td>Pixels with the chosen color or brightness</td><td>Similar colors elsewhere in frame</td></tr>
+    <tr><td>Balance</td><td>Color in shadows, middle tones or highlights</td><td>A color cast in neutral areas</td></tr>
+    <tr><td>LUT</td><td>A reusable set of color changes</td><td>How it fits the source shot</td></tr>
+    <tr><td>Vignette</td><td>Brightness at the edges</td><td>Subjects that move into the corners</td></tr>
+  </tbody>
+</table>
+<p class="prose">Use <strong>Undo last change</strong> to return to the previous grade or ask for a smaller
+  change in chat. Download the <a href="media/dalcy-walkthrough/projects/07-grade-final.dalcy.yaml"
+  download>graded project file</a> to continue.</p>
