@@ -2,7 +2,7 @@ set -eu
 # Re-render the viewing copy from the downloadable delivery project. The chapter screenshots and excerpts are
 # captures of the actual dalcy-ui sessions. The captures are retained as media because a new chat can reply differently.
 site=$(dirname "$WORK")
-published="$site/media/dalcy-walkthrough"
+published="$site/media/walkthrough"
 cd "$WORK"
 mkdir -p canal-relay "$OUT/export"
 python3 - "$published" "$OUT/export" <<'PY'

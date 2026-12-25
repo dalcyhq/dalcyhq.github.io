@@ -1,17 +1,19 @@
 ---
+url: "/walkthrough/mosaic.html"
+aliases: ["/dalcy-walkthrough-mosaic.html"]
 title: "Track a face and check the mosaic in dalcy-ui"
 description: "Install a CPU face detector, read its mosaic plan, and inspect a real missed face in an opening dissolve."
 ---
 <h1>Track a face and check the mosaic in dalcy-ui</h1>
 <p class="lead">Follow the face through the final close-up and inspect the join where it first appears.
   The comparison clips are silent.</p>
-<p class="prose"><a href="dalcy-walkthrough.html">Walkthrough contents</a> ·
+<p class="prose"><a href="./">Walkthrough contents</a> ·
   <a href="#detector">Install the detector</a> · <a href="#find-face">Find the face</a> ·
   <a href="#review-mask">Read the first plan</a> · <a href="#check-frames">Find a missed face</a> ·
   <a href="#replace-mosaic">Replace a mosaic</a> · <a href="#both-shots">Cover both shots</a> ·
   <a href="#inspect-export">Check the final export</a> ·
   <a href="#select-one">Select a face</a> · <a href="#face-returns">Check a returning face</a></p>
-<p class="prose">Start with the <a href="media/dalcy-walkthrough/projects/04-pace-final.dalcy.yaml" download>paced cut</a>
+<p class="prose">Start with the <a href="../media/walkthrough/projects/04-pace-final.dalcy.yaml" download>paced cut</a>
   and the same three clips. The close-up overlaps the canal walk in a 12-frame dissolve.</p>
 
 <h2 id="detector">Install the CPU face detector</h2>
@@ -77,8 +79,8 @@ mv .tmp/face-detection-retail-0004.{xml,bin} .local/share/dalcy/FP32/</code></pr
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpt.</p>
-  <a href="media/dalcy-walkthrough/mosaic/face-detect.webp">
-    <img loading="lazy" src="media/dalcy-walkthrough/mosaic/face-detect.webp" width="1240" height="940"
+  <a href="../media/walkthrough/mosaic/face-detect.webp">
+    <img loading="lazy" src="../media/walkthrough/mosaic/face-detect.webp" width="1240" height="940"
       alt="The detection report beside the unedited close-up."></a>
   <figcaption>The main detection is on the man facing the camera.
     Claude retried the scan in two parts after the first try failed.</figcaption>
@@ -107,8 +109,8 @@ mv .tmp/face-detection-retail-0004.{xml,bin} .local/share/dalcy/FP32/</code></pr
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpt.</p>
-  <a href="media/dalcy-walkthrough/mosaic/face-plan-review.webp">
-    <img loading="lazy" src="media/dalcy-walkthrough/mosaic/face-plan-review.webp" width="1240" height="940"
+  <a href="../media/walkthrough/mosaic/face-plan-review.webp">
+    <img loading="lazy" src="../media/walkthrough/mosaic/face-plan-review.webp" width="1240" height="940"
       alt="The plan review compares the first frame of the dissolve before and after the change."></a>
   <figcaption>Drag the divider to compare the original and the mosaic.
     On this first frame, the walking man’s face is still clear.</figcaption>
@@ -122,7 +124,7 @@ mv .tmp/face-detection-retail-0004.{xml,bin} .local/share/dalcy/FP32/</code></pr
 <p class="prose">If you can see a missed face in a review, leave the plan unapplied and check both shots in the join.</p>
 
 <h2 id="correct-dissolve">See how much small blocks leave visible</h2>
-<p class="prose">The next steps start from the <a href="media/dalcy-walkthrough/projects/06-voice-final.dalcy.yaml"
+<p class="prose">The next steps start from the <a href="../media/walkthrough/projects/06-voice-final.dalcy.yaml"
   download>voiceover checkpoint</a>. It has the same shots and dissolve. Try small blocks to see how much detail
   they preserve. A mosaic can be too fine even when its mask reaches every frame.</p>
 
@@ -149,10 +151,10 @@ excluded.</p>
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
   <div class="pair-grid">
-    <a href="media/dalcy-walkthrough/mosaic/small-chat.webp">
-      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/small-chat.webp" width="1240" height="940" alt="Codex’s plan for eight-pixel blocks, beside the finely pixelated close-up."></a>
+    <a href="../media/walkthrough/mosaic/small-chat.webp">
+      <img loading="lazy" src="../media/walkthrough/mosaic/small-chat.webp" width="1240" height="940" alt="Codex’s plan for eight-pixel blocks, beside the finely pixelated close-up."></a>
     <video controls preload="none" width="640" height="266"
-      poster="media/dalcy-walkthrough/mosaic/small-poster.webp" src="media/dalcy-walkthrough/mosaic/small-excerpt.mp4"></video>
+      poster="../media/walkthrough/mosaic/small-poster.webp" src="../media/walkthrough/mosaic/small-excerpt.mp4"></video>
   </div>
   <figcaption>The close-up has eight-pixel blocks through the join.</figcaption>
 </figure>
@@ -182,10 +184,10 @@ covered, including the entire 12-frame dissolve. Replaces the existing mosaic wi
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
   <div class="pair-grid">
-    <a href="media/dalcy-walkthrough/mosaic/replace-chat.webp">
-      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/replace-chat.webp" width="1240" height="940" alt="Codex’s replacement plan, beside the close-up with larger blocks."></a>
+    <a href="../media/walkthrough/mosaic/replace-chat.webp">
+      <img loading="lazy" src="../media/walkthrough/mosaic/replace-chat.webp" width="1240" height="940" alt="Codex’s replacement plan, beside the close-up with larger blocks."></a>
     <video controls preload="none" width="640" height="266"
-      poster="media/dalcy-walkthrough/mosaic/replace-poster.webp" src="media/dalcy-walkthrough/mosaic/replace-excerpt.mp4"></video>
+      poster="../media/walkthrough/mosaic/replace-poster.webp" src="../media/walkthrough/mosaic/replace-excerpt.mp4"></video>
   </div>
   <figcaption>There is still one mosaic layer. The blocks are larger, but part of the outgoing face is still visible.</figcaption>
 </figure>
@@ -212,10 +214,10 @@ face remains exposed to the right of the mosaic.</p>
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
   <div class="pair-grid">
-    <a href="media/dalcy-walkthrough/mosaic/first-check-chat.webp">
-      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/first-check-chat.webp" width="1240" height="940" alt="Chat names the exposed outgoing face."></a>
-    <a href="media/dalcy-walkthrough/mosaic/one-mask-frames.webp">
-      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/one-mask-frames.webp" width="840" height="960" alt="Twelve exported overlap frames with one mask."></a>
+    <a href="../media/walkthrough/mosaic/first-check-chat.webp">
+      <img loading="lazy" src="../media/walkthrough/mosaic/first-check-chat.webp" width="1240" height="940" alt="Chat names the exposed outgoing face."></a>
+    <a href="../media/walkthrough/mosaic/one-mask-frames.webp">
+      <img loading="lazy" src="../media/walkthrough/mosaic/one-mask-frames.webp" width="840" height="960" alt="Twelve exported overlap frames with one mask."></a>
   </div>
   <figcaption>The close-up mask stays on. Look just to its right for the uncovered walking face in the first rows.</figcaption>
 </figure>
@@ -252,17 +254,17 @@ show me the plan before applying it.</p></blockquote>
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
   <div class="pair-grid">
-    <a href="media/dalcy-walkthrough/mosaic/retimed-chat.webp">
-      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/retimed-chat.webp" width="1240" height="940" alt="Claude’s reply on speed, detection and coverage, beside the masked dissolve."></a>
+    <a href="../media/walkthrough/mosaic/retimed-chat.webp">
+      <img loading="lazy" src="../media/walkthrough/mosaic/retimed-chat.webp" width="1240" height="940" alt="Claude’s reply on speed, detection and coverage, beside the masked dissolve."></a>
     <video controls preload="none" width="640" height="266"
-      poster="media/dalcy-walkthrough/mosaic/retimed-poster.webp" src="media/dalcy-walkthrough/mosaic/retimed-excerpt.mp4"></video>
+      poster="../media/walkthrough/mosaic/retimed-poster.webp" src="../media/walkthrough/mosaic/retimed-excerpt.mp4"></video>
   </div>
   <figcaption>The walk plays at 1.25× with its own mosaic. Watch both faces as the close-up takes over.</figcaption>
 </figure>
 
 <p class="prose">Undo last change immediately after applying the 1.25× walking mosaic restores the close-up-only
   project and leaves the walk at 1.25×. For the normal-speed branch below, start a separate copy from the
-  <a href="media/dalcy-walkthrough/projects/06-voice-final.dalcy.yaml" download>voiceover checkpoint</a>, as in
+  <a href="../media/walkthrough/projects/06-voice-final.dalcy.yaml" download>voiceover checkpoint</a>, as in
   the recorded run. This copy has neither mosaic yet. The normal-speed walk still lasts 58 frames and keeps
   the same last source frame and dissolve.</p>
 
@@ -280,8 +282,8 @@ length.</p>
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
   <div class="pair-grid">
-    <a href="media/dalcy-walkthrough/mosaic/normal-chat.webp">
-      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/normal-chat.webp" width="1240" height="940" alt="Codex’s reply about source frames 26 to 83, beside the walk."></a>
+    <a href="../media/walkthrough/mosaic/normal-chat.webp">
+      <img loading="lazy" src="../media/walkthrough/mosaic/normal-chat.webp" width="1240" height="940" alt="Codex’s reply about source frames 26 to 83, beside the walk."></a>
   </div>
   <figcaption>The normal-speed clip uses source frames 26 to 83.</figcaption>
 </figure>
@@ -317,8 +319,8 @@ faces.</p>
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
   <div class="pair-grid">
-    <a href="media/dalcy-walkthrough/mosaic/both-chat.webp">
-      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/both-chat.webp" width="1240" height="940" alt="Codex’s plan for two separate masks, beside the preview."></a>
+    <a href="../media/walkthrough/mosaic/both-chat.webp">
+      <img loading="lazy" src="../media/walkthrough/mosaic/both-chat.webp" width="1240" height="940" alt="Codex’s plan for two separate masks, beside the preview."></a>
   </div>
   <figcaption>The two masks cover both images of the face through the dissolve.</figcaption>
 </figure>
@@ -364,8 +366,8 @@ program frames 72, 73 and 74.</p>
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
   <div class="pair-grid">
-    <a href="media/dalcy-walkthrough/mosaic/cut-after-chat.webp">
-      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/cut-after-chat.webp" width="1240" height="940" alt="Claude’s reply about the three-frame cut, beside the masked first frame of the walk."></a>
+    <a href="../media/walkthrough/mosaic/cut-after-chat.webp">
+      <img loading="lazy" src="../media/walkthrough/mosaic/cut-after-chat.webp" width="1240" height="940" alt="Claude’s reply about the three-frame cut, beside the masked first frame of the walk."></a>
   </div>
   <figcaption>The player shows the new first frame of the walk. Its face is already pixelated.</figcaption>
 </figure>
@@ -375,10 +377,10 @@ program frames 72, 73 and 74.</p>
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
   <div class="pair-grid">
-    <a href="media/dalcy-walkthrough/mosaic/walk-before.webp">
-      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/walk-before.webp" width="960" height="400" alt="Unpixelated walking face in the old first frame."></a>
-    <a href="media/dalcy-walkthrough/mosaic/walk-after.webp">
-      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/walk-after.webp" width="960" height="400" alt="Pixelated face in the new first frame."></a>
+    <a href="../media/walkthrough/mosaic/walk-before.webp">
+      <img loading="lazy" src="../media/walkthrough/mosaic/walk-before.webp" width="960" height="400" alt="Unpixelated walking face in the old first frame."></a>
+    <a href="../media/walkthrough/mosaic/walk-after.webp">
+      <img loading="lazy" src="../media/walkthrough/mosaic/walk-after.webp" width="960" height="400" alt="Pixelated face in the new first frame."></a>
   </div>
   <figcaption>The old first frame is clear. After the cut, the new first frame already has a mask.</figcaption>
 </figure>
@@ -402,21 +404,21 @@ shows through unpixelated.</p>
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
   <div class="pair-grid">
-    <a href="media/dalcy-walkthrough/mosaic/final-dissolve-frames.webp">
-      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/final-dissolve-frames.webp" width="1080" height="800" alt="Both faces are pixelated throughout the twelve-frame dissolve."></a>
+    <a href="../media/walkthrough/mosaic/final-dissolve-frames.webp">
+      <img loading="lazy" src="../media/walkthrough/mosaic/final-dissolve-frames.webp" width="1080" height="800" alt="Both faces are pixelated throughout the twelve-frame dissolve."></a>
     <video controls preload="none" width="640" height="266"
-      poster="media/dalcy-walkthrough/mosaic/final-poster.webp" src="media/dalcy-walkthrough/mosaic/final-excerpt.mp4"></video>
+      poster="../media/walkthrough/mosaic/final-poster.webp" src="../media/walkthrough/mosaic/final-excerpt.mp4"></video>
   </div>
   <figcaption>The twelve crops are consecutive exported frames, left to right and top to bottom.</figcaption>
 </figure>
 
-<p class="prose">Download the <a href="media/dalcy-walkthrough/mosaic/10-face-project.zip" download>final project and its two mattes</a>.
+<p class="prose">Download the <a href="../media/walkthrough/mosaic/10-face-project.zip" download>final project and its two mattes</a>.
   Extract them beside the three picture sources, two WAVs, and English SRT from the voiceover chapter.</p>
 
 <h2 id="select-one">Check whether the detector can select one face</h2>
 <p class="prose">Two faces can share a frame. Check what the tool can select before asking for one person to be
   covered. In this test, the automatic mosaic could describe two tracks but could not select only the left one.</p>
-<p class="prose">Add <a href="media/dalcy-walkthrough/mosaic/bridge-pair.mp4" download>bridge-pair.mp4</a>
+<p class="prose">Add <a href="../media/walkthrough/mosaic/bridge-pair.mp4" download>bridge-pair.mp4</a>
   to Sources for the comparison.</p>
 
 <blockquote class="prose"><p>Check the bridge-pair clip in Sources. What faces are visible, and can you select just the person on the left for a
@@ -433,10 +435,10 @@ mosaic if both faces share a frame? Leave the edit as it is.</p></blockquote>
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
   <div class="pair-grid">
-    <a href="media/dalcy-walkthrough/mosaic/bridge-two-profiles.webp">
-      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/bridge-two-profiles.webp" width="960" height="400" alt="Two people facing each other on the bridge."></a>
-    <a href="media/dalcy-walkthrough/mosaic/bridge-reply.webp">
-      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/bridge-reply.webp" width="1240" height="940" alt="The detector reply for the two profiles."></a>
+    <a href="../media/walkthrough/mosaic/bridge-two-profiles.webp">
+      <img loading="lazy" src="../media/walkthrough/mosaic/bridge-two-profiles.webp" width="960" height="400" alt="Two people facing each other on the bridge."></a>
+    <a href="../media/walkthrough/mosaic/bridge-reply.webp">
+      <img loading="lazy" src="../media/walkthrough/mosaic/bridge-reply.webp" width="1240" height="940" alt="The detector reply for the two profiles."></a>
   </div>
   <figcaption>The source shows two profiles. The chat names two detections while leaving the edit unchanged.</figcaption>
 </figure>
@@ -444,7 +446,7 @@ mosaic if both faces share a frame? Leave the edit as it is.</p></blockquote>
 <h2 id="face-returns">Check a face that leaves and comes back</h2>
 <p class="prose">A track number follows a set of boxes, and it can jump to someone else across a cut.
   Look at the cut frames before using a track to decide which times to cover.</p>
-<p class="prose">We added <a href="media/dalcy-walkthrough/mosaic/face-return.mp4" download>face-return.mp4</a>
+<p class="prose">We added <a href="../media/walkthrough/mosaic/face-return.mp4" download>face-return.mp4</a>
   to a separate comparison copy. The first man is present from 0 to 1.25 seconds of this clip, the camera
   cuts away, and he returns at 2.5 seconds.</p>
 
@@ -462,8 +464,8 @@ whether it is the same person across both cuts? Leave the edit as it is.</p></bl
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
   <div class="pair-grid">
-    <a href="media/dalcy-walkthrough/mosaic/return-check-chat.webp">
-      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/return-check-chat.webp" width="1240" height="940" alt="Codex’s times for the man leaving and returning, beside the clear reverse angle."></a>
+    <a href="../media/walkthrough/mosaic/return-check-chat.webp">
+      <img loading="lazy" src="../media/walkthrough/mosaic/return-check-chat.webp" width="1240" height="940" alt="Codex’s times for the man leaving and returning, beside the clear reverse angle."></a>
   </div>
   <figcaption>The middle passage is clear while we check the cut positions.</figcaption>
 </figure>
@@ -506,10 +508,10 @@ is fully hidden throughout.</p>
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
   <div class="pair-grid">
-    <a href="media/dalcy-walkthrough/mosaic/return-mask-chat.webp">
-      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/return-mask-chat.webp" width="1240" height="940" alt="Claude’s table of ranges and advice on the two cuts, beside the pixelated man on his return."></a>
+    <a href="../media/walkthrough/mosaic/return-mask-chat.webp">
+      <img loading="lazy" src="../media/walkthrough/mosaic/return-mask-chat.webp" width="1240" height="940" alt="Claude’s table of ranges and advice on the two cuts, beside the pixelated man on his return."></a>
     <video controls preload="none" width="640" height="266"
-      poster="media/dalcy-walkthrough/mosaic/return-mask-poster.webp" src="media/dalcy-walkthrough/mosaic/return-mask-excerpt.mp4"></video>
+      poster="../media/walkthrough/mosaic/return-mask-poster.webp" src="../media/walkthrough/mosaic/return-mask-excerpt.mp4"></video>
   </div>
   <figcaption>The man is pixelated at the start and on his return. The intervening shots stay clear.</figcaption>
 </figure>
@@ -519,10 +521,10 @@ is fully hidden throughout.</p>
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
   <div class="pair-grid">
-    <a href="media/dalcy-walkthrough/mosaic/return-last.webp">
-      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/return-last.webp" width="960" height="400" alt="The mosaic covers the man’s face on the last frame before the cut."></a>
-    <a href="media/dalcy-walkthrough/mosaic/return-clear.webp">
-      <img loading="lazy" src="media/dalcy-walkthrough/mosaic/return-clear.webp" width="960" height="400" alt="The reverse angle is intentionally clear on the next frame."></a>
+    <a href="../media/walkthrough/mosaic/return-last.webp">
+      <img loading="lazy" src="../media/walkthrough/mosaic/return-last.webp" width="960" height="400" alt="The mosaic covers the man’s face on the last frame before the cut."></a>
+    <a href="../media/walkthrough/mosaic/return-clear.webp">
+      <img loading="lazy" src="../media/walkthrough/mosaic/return-clear.webp" width="960" height="400" alt="The reverse angle is intentionally clear on the next frame."></a>
   </div>
   <figcaption>The mosaic stays on the face up to the last frame before the first internal cut. The next frame is the reverse angle.</figcaption>
 </figure>

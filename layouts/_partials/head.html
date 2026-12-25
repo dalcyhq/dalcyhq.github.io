@@ -1,3 +1,4 @@
+{{- $root := partial "site-root.html" . -}}
 {{- $title := .Params.html_title | default (printf "%s | dalcy" .Title) -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,6 +14,6 @@
 <meta name="twitter:title" content="{{ $title }}">
 <meta name="twitter:description" content="{{ .Description }}">
 <meta name="twitter:image" content="https://dalcyhq.github.io/media/og.png">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
-<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+<link rel="stylesheet" href="{{ $root }}style.css">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ $root }}logo/favicon-32.png">
+<link rel="apple-touch-icon" href="{{ $root }}logo/apple-touch-icon.png">

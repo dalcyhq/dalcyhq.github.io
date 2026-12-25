@@ -1,4 +1,6 @@
 ---
+url: "/walkthrough/"
+aliases: ["/dalcy-walkthrough.html"]
 title: "Dalcy walkthrough"
 description: "Use dalcy-ui and a coding agent to cut, preview and export a short video with a face mosaic."
 ---
@@ -14,9 +16,9 @@ then watch each change in the player. You keep the project file and can open it 
     <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL v3 or later</a>.
     The radio noise is generated.</p>
   <video controls preload="none" width="640" height="266"
-    poster="media/dalcy-walkthrough/export/canal-relay-poster.webp"
-    src="media/dalcy-walkthrough/export/canal-relay.mp4">
-    <track kind="captions" src="media/dalcy-walkthrough/export/canal-relay.vtt" srclang="en" label="English">
+    poster="../media/walkthrough/export/canal-relay-poster.webp"
+    src="../media/walkthrough/export/canal-relay.mp4">
+    <track kind="captions" src="../media/walkthrough/export/canal-relay.vtt" srclang="en" label="English">
   </video>
   <figcaption><cite>Canal Relay</cite>. Listen for the radio dispatch and watch how the face mosaic covers
     the walk and the close-up through the dissolve. The last four seconds are silent on purpose.</figcaption>
@@ -30,32 +32,32 @@ includes the <cite>Canal Relay</cite> project file from that step.</p>
     agent installed and how it checked the first preview.</li>
   <li><strong><a href="#open">Open the folder</a>.</strong> Find the missing shot, add it through the browser
     and use chat to place it. See the source sheet and the updated player.</li>
-  <li><strong><a href="dalcy-walkthrough-cut.html">Make the first cut</a>.</strong> Find scene boundaries, choose
+  <li><strong><a href="cut.html">Make the first cut</a>.</strong> Find scene boundaries, choose
     shot ranges, reorder the footage, crop and frame, add a cutaway, then split and rejoin the walk.</li>
-  <li><strong><a href="dalcy-walkthrough-pace.html">Set the pace</a>.</strong> Change the speed of the walk
+  <li><strong><a href="pace.html">Set the pace</a>.</strong> Change the speed of the walk
     and compare eight ways to join it to the close-up. See the agent's replies and three-second clips from the editor's exports.</li>
-  <li><strong><a href="dalcy-walkthrough-titles.html">Give the dispatch a title</a>.</strong> Add the opening title and style it for a bright picture.
+  <li><strong><a href="titles.html">Give the dispatch a title</a>.</strong> Add the opening title and style it for a bright picture.
     Watch the title fade in and compare title and caption placement.</li>
-  <li><strong><a href="dalcy-walkthrough-voice.html">Add and tighten the radio voiceover</a>.</strong> Mix the narration with a radio effect, shorten an audible
+  <li><strong><a href="voice.html">Add and tighten the radio voiceover</a>.</strong> Mix the narration with a radio effect, shorten an audible
     pause and check the captions against what is heard. Compare the joins before accepting a speech cut.</li>
-  <li><strong><a href="dalcy-walkthrough-grade.html">Grade the canal shot</a>.</strong> Compare exposure,
+  <li><strong><a href="grade.html">Grade the canal shot</a>.</strong> Compare exposure,
     balance, curves, a vignette and color qualifiers on the same frame. Check the final look in motion and on scopes.</li>
-  <li><strong><a href="dalcy-walkthrough-layers.html">Put a graphic over the ship</a>.</strong> Key away a solid background and blend or mask the graphic.
+  <li><strong><a href="layers.html">Put a graphic over the ship</a>.</strong> Key away a solid background and blend or mask the graphic.
     Watch an overlay move and inspect its edges against the shot.</li>
-  <li><strong><a href="dalcy-walkthrough-repair.html">Repair a shot</a>.</strong> Try a level adjustment, stabilization, noise reduction and softening or sharpening
+  <li><strong><a href="repair.html">Repair a shot</a>.</strong> Try a level adjustment, stabilization, noise reduction and softening or sharpening
     on short comparisons. Inspect the change at the edge of the picture.</li>
-  <li><strong><a href="dalcy-walkthrough-mosaic.html">Pixelate the face</a>.</strong> Inspect detector boxes and the mosaic, including missed frames, stray patches
+  <li><strong><a href="mosaic.html">Pixelate the face</a>.</strong> Inspect detector boxes and the mosaic, including missed frames, stray patches
     and a face leaving and returning. Change the block size and check the whole close-up before export.</li>
-  <li><strong><a href="dalcy-walkthrough-review.html">Review changes and go back</a>.</strong> Compare a plan and draft, and
+  <li><strong><a href="review.html">Review changes and go back</a>.</strong> Compare a plan and draft, and
     use the timeline to check a change before you keep it.
     Try switching a single edit off and back on, and ask chat to reverse a change.</li>
-  <li><strong><a href="dalcy-walkthrough-export.html">Check and export</a>.</strong> Verify the film and export a playback MP4.
+  <li><strong><a href="export.html">Check and export</a>.</strong> Verify the film and export a playback MP4.
     Compare another delivery format and see where a timeline handoff fits.</li>
 </ol>
 
 <h2 id="coverage">Capability map</h2>
 <p class="prose">This map follows the four topics in <code>dalcy guide --list</code>, the installed
-<code>dalcy --help</code>, and the site's <a href="guide.html">Guide</a> and <a href="features.html">Features</a>.
+<code>dalcy --help</code>, and the site's <a href="../guide.html">Guide</a> and <a href="../features.html">Features</a>.
 The last column says how each capability was tested. Everything here ran on a CPU.</p>
 <table>
   <thead><tr><th scope="col">Capability</th><th scope="col">Chapter</th><th scope="col">Route</th></tr></thead>
@@ -99,12 +101,12 @@ The last column says how each capability was tested. Everything here ran on a CP
 <h2 id="setup">Set up with an agent</h2>
 <p class="prose">Use Linux or Windows Subsystem for Linux (WSL) and a browser. The setup tests run on clean Ubuntu 26.04
   containers. Native Windows and macOS were outside these tests. See the
-  <a href="ui-install.html">dalcy-ui installation guide</a> for platform requirements.</p>
+  <a href="../ui-install.html">dalcy-ui installation guide</a> for platform requirements.</p>
 <ol class="prose">
   <li>Install the <a href="https://developers.openai.com/codex/cli/">Codex CLI</a> or
     <a href="https://code.claude.com/docs/en/quickstart">Claude Code</a> and sign in with an account that has
     access to that agent. Start the agent in a directory where it can create the project folder.</li>
-  <li>Download <a href="media/dalcy-walkthrough/source/ship.mp4" download>ship.mp4</a>, the opening shot of the film, and
+  <li>Download <a href="../media/walkthrough/source/ship.mp4" download>ship.mp4</a>, the opening shot of the film, and
     put it in that directory. The agent uses it to check the first preview.</li>
   <li>Paste this request into the agent. Review any administrator command before approving it.</li>
 </ol>
@@ -132,7 +134,7 @@ preview of the provided ship.mp4. Tell me before any command that needs administ
 <blockquote class="prose"><p>... Transcription, caption generation and filler detection need a different FFmpeg build and a
   whisper.cpp model. ...</p></blockquote>
 <p class="prose">You can edit, preview and render without Whisper. Before the filler-word step, follow the
-  <a href="dalcy-walkthrough-voice.html#speech-setup">Whisper check in the voiceover chapter</a>.</p>
+  <a href="voice.html#speech-setup">Whisper check in the voiceover chapter</a>.</p>
 
 <h3 id="setup-codex">Codex checks the preview</h3>
 <p class="prose">Codex named each administrator command before running it, installed the tools and started the editor.</p>
@@ -162,9 +164,9 @@ preview of the provided ship.mp4. Tell me before any command that needs administ
 <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
 Excerpts cut and resized from the <a href="https://media.xiph.org/tearsofsteel/tearsofsteel-1080-png/README.txt">2012 PNG sequence</a>.</p>
 <ul class="prose">
-  <li><a href="media/dalcy-walkthrough/source/canal.mp4" download>canal.mp4</a></li>
-  <li><a href="media/dalcy-walkthrough/source/face.mp4" download>face.mp4</a></li>
-  <li><a href="media/dalcy-walkthrough/source/ship.mp4" download>ship.mp4</a></li>
+  <li><a href="../media/walkthrough/source/canal.mp4" download>canal.mp4</a></li>
+  <li><a href="../media/walkthrough/source/face.mp4" download>face.mp4</a></li>
+  <li><a href="../media/walkthrough/source/ship.mp4" download>ship.mp4</a></li>
 </ul>
 <p class="prose">Setup leaves a <code>canal-relay</code> folder with the preview test. Stop the editor and rename that
 folder. Put the canal and close-up files in a new folder called <code>canal-relay</code>, and keep the ship file
@@ -186,7 +188,7 @@ in Sources when you want the inventory. Use Add clips for something still outsid
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
-  <img loading="lazy" src="media/dalcy-walkthrough/open/intake-before.webp" width="1240" height="940"
+  <img loading="lazy" src="../media/walkthrough/open/intake-before.webp" width="1240" height="940"
     alt="An eight-second preview beside Claude’s table of the two clips and the steps for adding the ship.">
   <figcaption>The initial project plays the canal walk and close-up.</figcaption>
 </figure>
@@ -206,10 +208,10 @@ All three sources are four seconds, 960 × 400 pixels and 24 frames per second. 
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
   <div class="pair-grid">
-    <img loading="lazy" src="media/dalcy-walkthrough/open/intake-after.webp" width="1240" height="940"
+    <img loading="lazy" src="../media/walkthrough/open/intake-after.webp" width="1240" height="940"
       alt="The twelve-second preview includes the ship. Claude lists timing and video properties for all three sources.">
-    <video controls preload="none" width="640" height="266" poster="media/dalcy-walkthrough/open/intake-after-poster.webp"
-      src="media/dalcy-walkthrough/open/intake-after-excerpt.mp4"></video>
+    <video controls preload="none" width="640" height="266" poster="../media/walkthrough/open/intake-after-poster.webp"
+      src="../media/walkthrough/open/intake-after-excerpt.mp4"></video>
   </div>
   <figcaption>The preview is at the newly added last shot. Watch the ship grow larger in this silent excerpt.</figcaption>
 </figure>
@@ -221,27 +223,27 @@ you find promising in and out points. Use the player when a fast change falls be
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
-  <img loading="lazy" src="media/dalcy-walkthrough/open/intake-sheet.webp" width="1240" height="940"
+  <img loading="lazy" src="../media/walkthrough/open/intake-sheet.webp" width="1240" height="940"
     alt="A ship contact sheet with four frames labelled from zero to three seconds.">
   <figcaption>The ship is closer to the porthole edge in the fourth frame.</figcaption>
 </figure>
 <p class="prose">To return to the earlier timeline, save the
-<a href="media/dalcy-walkthrough/projects/02-before-import.dalcy.yaml" download>two-clip project</a>
+<a href="../media/walkthrough/projects/02-before-import.dalcy.yaml" download>two-clip project</a>
 as <code>edit.dalcy.yaml</code> beside the clips. For the next chapter, use the
-<a href="media/dalcy-walkthrough/projects/02-open.dalcy.yaml" download>three-clip project with the ship</a>.</p>
+<a href="../media/walkthrough/projects/02-open.dalcy.yaml" download>three-clip project with the ship</a>.</p>
 
 <h2 id="first-cut">Make the first cut</h2>
-<p class="prose"><a href="dalcy-walkthrough-cut.html">Open Chapter 3</a> to check source cuts, reorder and trim the shots,
+<p class="prose"><a href="cut.html">Open Chapter 3</a> to check source cuts, reorder and trim the shots,
 try a tighter frame, and split and join the canal walk. Take the final 10-second project into Chapter 4.</p>
 
 <h2 id="pace">Set the pace</h2>
-<p class="prose"><a href="dalcy-walkthrough-pace.html">Compare speed and transitions in Chapter 4</a>. See the
+<p class="prose"><a href="pace.html">Compare speed and transitions in Chapter 4</a>. See the
 agent's speed changes, the plain and interpolated slow-motion passes, and eight ways into the same close-up.
 Download the selected pacing project at the end of the chapter.</p>
 
 <h2 id="advanced">Advanced editing from the command line</h2>
 <p class="prose">The browser editor and the terminal use the same dalcy project format. From the folder with
-<code>edit.dalcy.yaml</code>, use <a href="guide.html">the installed guide</a> to inspect the timeline fields
+<code>edit.dalcy.yaml</code>, use <a href="../guide.html">the installed guide</a> to inspect the timeline fields
 and check the project. If you keep the file under another name, pass that name with <code>-p</code>.</p>
 
 <p class="prose">The public Go installs checked in clean Ubuntu 26.04 were:</p>

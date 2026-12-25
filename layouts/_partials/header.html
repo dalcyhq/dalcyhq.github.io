@@ -1,13 +1,14 @@
+{{- $root := partial "site-root.html" . -}}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
-  <a class="name" href="index.html"><img class="logo" src="logo/dalcy-logo-256.png" alt="" width="37" height="44">dalcy</a>
+  <a class="name" href="{{ $root }}index.html"><img class="logo" src="{{ $root }}logo/dalcy-logo-256.png" alt="" width="37" height="44">dalcy</a>
   <nav aria-label="Site">
-    <a href="agents.html">Agentic editing</a>
-    <a href="guide.html">Guide</a>
-    <a href="editing-as-code.html">Editing as code</a>
-    <a href="features.html">Features</a>
-    <a href="ui.html">dalcy-ui</a>
-    <a href="index.html#start">Try it</a>
-    <a href="credits.html">Credits</a>
+    <a href="{{ $root }}agents.html">Agentic editing</a>
+    <a href="{{ $root }}guide.html">Guide</a>
+    <a href="{{ $root }}editing-as-code.html">Editing as code</a>
+    <a href="{{ $root }}features.html">Features</a>
+    <a href="{{ $root }}ui.html">dalcy-ui</a>
+    <a href="{{ $root }}index.html#start">Try it</a>
+    <a href="{{ $root }}credits.html">Credits</a>
   </nav>
 </header>

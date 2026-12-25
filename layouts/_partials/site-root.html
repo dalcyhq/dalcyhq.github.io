@@ -1,0 +1,5 @@
+{{- $root := "" -}}
+{{- range findRE "/" (strings.TrimPrefix "/" .RelPermalink) -}}
+  {{- $root = print $root "../" -}}
+{{- end -}}
+{{- return $root -}}
