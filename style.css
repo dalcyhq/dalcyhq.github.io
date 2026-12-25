@@ -183,3 +183,67 @@ details pre { margin-top: 8px; }
   .jobs h3, .jobs .job p { grid-column: 2; }
   .jobs .job p.links { grid-column: 1 / -1; }
 }
+
+.walkthrough-jump {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.25rem 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.walkthrough-jump summary {
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  color: var(--accent);
+}
+.walkthrough-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: min(100%, 30rem);
+  max-height: min(45vh, 24rem);
+  margin: 0;
+  padding: 0.45rem;
+  overflow: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0 0 0.4rem 0.4rem;
+  list-style: none;
+}
+.walkthrough-menu a {
+  display: block;
+  padding: 0.3rem 0.6rem;
+}
+.walkthrough-menu a[aria-current="page"] {
+  font-weight: 700;
+  background: var(--bg);
+}
+.walkthrough-menu .walkthrough-subsection { padding-left: 1rem; }
+.walkthrough-jump ~ [id] { scroll-margin-top: 3.5rem; }
+.walkthrough-jump:has(details[open]) ~ [id] { scroll-margin-top: calc(3.5rem + min(45vh, 24rem)); }
+.walkthrough-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 0.75rem 0;
+  font-size: 0.95rem;
+}
+.walkthrough-pager a {
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+}
+.walkthrough-pager span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.walkthrough-next {
+  grid-column: 2;
+  text-align: right;
+}
+.walkthrough-chapters li { margin-bottom: 0.25rem; }

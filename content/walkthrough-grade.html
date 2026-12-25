@@ -1,6 +1,7 @@
 ---
 url: "/walkthrough/grade.html"
 aliases: ["/dalcy-walkthrough-grade.html"]
+walkthrough: true
 title: "Grade the canal shot in dalcy-ui"
 description: "Compare exposure, color, curves and selective adjustments on one frame of the canal walk."
 ---
@@ -10,22 +11,6 @@ description: "Compare exposure, color, curves and selective adjustments on one f
 <p class="prose"><a href="./">Walkthrough contents</a> · Start with the
   <a href="../media/walkthrough/projects/06-voice-final.dalcy.yaml" download>voiceover checkpoint</a>.</p>
 
-<ul class="prose">
-  <li><a href="#grade-original">Look at the shot before grading</a></li>
-  <li><a href="#grade-exposure">Lift exposure</a></li>
-  <li><a href="#grade-contrast">Adjust contrast</a></li>
-  <li><a href="#grade-saturation">Reduce saturation</a></li>
-  <li><a href="#grade-gamma">Adjust the middle tones</a></li>
-  <li><a href="#grade-temperature">Warm the shot</a></li>
-  <li><a href="#grade-curves">Try a master curve</a></li>
-  <li><a href="#grade-balance">Adjust shadows separately</a></li>
-  <li><a href="#grade-vignette">Darken the edges</a></li>
-  <li><a href="#grade-wrong-shot">Check what the plan targets</a></li>
-  <li><a href="#grade-selective">Limit a change to brighter parts</a></li>
-  <li><a href="#grade-hue">Limit a change to one color range</a></li>
-  <li><a href="#grade-lut">Try a saved color transform</a></li>
-  <li><a href="#grade-final">Keep a lighter grade</a></li>
-</ul>
 
 <h2 id="grade-original">Look at the shot before grading</h2>
 <p class="prose">Pick one frame to compare after every change. Check the brighter buildings, the darker clothing and
@@ -555,7 +540,7 @@ settings and tell me which shots it applies to. Do not change the edit.</p></blo
   <figcaption>Watch the calmer canal look as the edit approaches the close-up.</figcaption>
 </figure>
 
-<h2>Read the scopes after grading</h2>
+<h2 id="read-the-scopes-after-grading">Read the scopes after grading</h2>
 <p class="prose">I ran <code>dalcy scope --at 4s --json</code> in the project folder to make these two plots. The
   waveform shows brightness from left to right across the picture. The vectorscope shows which colors are present
   and how saturated they are. Use both to check what changed, then play the shot to check the grade in motion.</p>
@@ -571,7 +556,7 @@ settings and tell me which shots it applies to. Do not change the edit.</p></blo
   </div>
 </figure>
 
-<h2>Compare the controls</h2>
+<h2 id="compare-the-controls">Compare the controls</h2>
 <table>
   <thead><tr><th>Ask for</th><th>What it changes</th><th>What to watch</th></tr></thead>
   <tbody>

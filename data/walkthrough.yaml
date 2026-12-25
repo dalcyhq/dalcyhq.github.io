@@ -1,0 +1,28 @@
+- path: /walkthrough/
+  title: Overview
+- path: /walkthrough/setup.html
+  title: Set up with an agent
+- path: /walkthrough/open.html
+  title: Open the project folder
+- path: /walkthrough/cut.html
+  title: Make the first cut
+- path: /walkthrough/pace.html
+  title: Set the pace
+- path: /walkthrough/titles.html
+  title: Add a title
+- path: /walkthrough/voice.html
+  title: Add voiceover and captions
+- path: /walkthrough/grade.html
+  title: Grade the footage
+- path: /walkthrough/layers.html
+  title: Add a graphic
+- path: /walkthrough/repair.html
+  title: Repair a shot
+- path: /walkthrough/mosaic.html
+  title: Mask a face with a mosaic
+- path: /walkthrough/review.html
+  title: Review and undo changes
+- path: /walkthrough/export.html
+  title: Check and export
+- path: /walkthrough/capabilities.html
+  title: Capability map

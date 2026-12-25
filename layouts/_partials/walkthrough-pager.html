@@ -1,0 +1,12 @@
+<nav class="walkthrough-pager" aria-label="Previous and next walkthrough pages">
+  {{ if gt .current 0 }}
+    {{ with index .pages (sub .current 1) }}
+      <a class="walkthrough-previous" rel="prev" href="{{ .path }}"><span>Previous</span>{{ .title }}</a>
+    {{ end }}
+  {{ end }}
+  {{ if lt (add .current 1) (len .pages) }}
+    {{ with index .pages (add .current 1) }}
+      <a class="walkthrough-next" rel="next" href="{{ .path }}"><span>Next</span>{{ .title }}</a>
+    {{ end }}
+  {{ end }}
+</nav>
