@@ -1,0 +1,49 @@
+---
+url: "/walkthrough/capabilities.html"
+walkthrough: true
+title: "Capability map"
+description: "Find the walkthrough example for each dalcy editing capability."
+---
+<h1 id="coverage">Capability map</h1>
+<p class="prose">This map follows the four topics in <code>dalcy guide --list</code>, the installed
+<code>dalcy --help</code>, and the site's <a href="../guide.html">Guide</a> and <a href="../features.html">Features</a>.
+The last column says how each capability was tested. Everything here ran on a CPU.</p>
+<h2 id="capability-table">Editing capabilities by chapter</h2>
+<table>
+  <thead><tr><th scope="col">Capability</th><th scope="col">Chapter</th><th scope="col">Route</th></tr></thead>
+  <tbody>
+    <tr><td>Install, check versions, initialize a folder, probe and list sources, add media</td>
+      <td>Set up with an agent · Open the folder</td><td>Codex and Claude Code each installed the editor in a clean container and decoded its preview. Source list, probe and import verified in the browser.</td></tr>
+    <tr><td>Discover scene boundaries, choose in and out points, crop, frame and place clips, cut and join shots</td>
+      <td>Make the first cut</td><td>Verified in browser chat and checked against the saved projects.</td></tr>
+    <tr><td>Speed, ramps, constant and variable retiming, smooth slow motion, keyframes,
+      cut, dissolve, fade, wipe and other transition presets, custom transitions</td>
+      <td>Set the pace</td><td>Speed, keyframes, interpolation, presets and a custom transition verified in dalcy-ui.</td></tr>
+    <tr><td>Titles, color and size, fonts, positioning, boxes, bars, outlines, shadows and opacity</td>
+      <td>Give the dispatch a title</td><td>Title styling and fades verified through chat.</td></tr>
+    <tr><td>Audio and video tracks, source sound, volume keys, fades, pan, pitch, EQ, hum removal, audio denoise,
+      ducking and compression</td><td>Add and tighten the radio voiceover</td>
+      <td>Voice, sound filtering, pitch and ducking verified in the editor. Pitch uses FFmpeg's rubberband filter.</td></tr>
+    <tr><td>Silence and filler detection, transcription, caption generation, SRT and VTT import, Japanese captions, sound pictures</td>
+      <td>Add and tighten the radio voiceover</td><td>English filler detection and English SRT and Japanese WebVTT verified. The chapter includes waveform and spectrum views.</td></tr>
+    <tr><td>Exposure, contrast, saturation, gamma, temperature, curves, LUTs, color balance,
+      vignette, qualifiers and selective color</td><td>Grade the canal shot</td>
+      <td>Tested in browser chat. The scope examples use the terminal.</td></tr>
+    <tr><td>Transforms, opacity, blends, chroma and luma keys, garbage mattes, shape masks,
+      moving windows, tracker targets, external matte files</td><td>Put a graphic over the ship</td>
+      <td>Browser graphics, keys, masks and movement verified. The chapter includes downloadable inputs.</td></tr>
+    <tr><td>Level, blur, sharpen, stabilize and video denoise</td>
+      <td>Repair a shot</td><td>Repair comparisons verified in the editor.</td></tr>
+    <tr><td>Face and object detection, coordinates and tracks, matte coverage, mosaic size and mask</td>
+      <td>Pixelate the face</td><td>CPU detection, one-step replacement and coverage through the dissolve are verified in the export.</td></tr>
+    <tr><td>Ordered cuts, layers and leveling ops, checked plan, preview, apply, edit toggles,
+      delete, replacement, revisions and changed inputs</td><td>Review changes and go back</td>
+      <td>The editor offers Undo last change and Redo for up to 20 chat edits and applied plans, plus switches and deletes for single edits.</td></tr>
+    <tr><td>Stills, sheets, drafts, preview ranges, waveform, vectorscope, histogram,
+      render graph, preflight, measure, output verification and diagnostics</td><td>Review changes and go back · Check and export</td>
+      <td>Browser preview, stills and a range draft verified. The review shows graph and scope commands.</td></tr>
+    <tr><td>Video and audio codecs, playback MP4, WebM, editing and lossless formats, OpenTimelineIO,
+      input seeking, stream copy, chunked rendering, GPU encoding</td><td>Check and export</td>
+      <td>Browser MP4 verified. The chapter compares CPU delivery formats and explains the tested terminal commands.</td></tr>
+  </tbody>
+</table>

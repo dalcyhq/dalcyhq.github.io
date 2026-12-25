@@ -1,6 +1,7 @@
 ---
 url: "/walkthrough/voice.html"
 aliases: ["/dalcy-walkthrough-voice.html"]
+walkthrough: true
 title: "Add and tighten the radio voiceover in dalcy-ui"
 description: "Mix a short radio dispatch, review a speech cut, and check the resulting captions."
 ---
@@ -14,30 +15,6 @@ description: "Mix a short radio dispatch, review a speech cut, and check the res
   1.52.0, licensed under the GNU General Public License version 3 or later. It imitates nobody. The radio sound is
   filtered noise. The sample uses only these two sounds.</p>
 
-<ul class="prose">
-  <li><a href="#voice-add">Put the dispatch on its own track</a></li>
-  <li><a href="#radio-add">Give the radio sound room before the first word</a></li>
-  <li><a href="#source-sound">Listen to sound embedded in a video clip</a></li>
-  <li><a href="#source-sound-off">Switch off the embedded sound</a></li>
-  <li><a href="#radio-level">Turn down the burst and fade its tail</a></li>
-  <li><a href="#radio-pan">Pan the radio sound</a></li>
-  <li><a href="#voice-eq">Shape the voice with EQ</a></li>
-  <li><a href="#voice-compress">Keep changes in speech level manageable</a></li>
-  <li><a href="#voice-gains">Raise one phrase with a short gain change</a></li>
-  <li><a href="#voice-hum">Bring in a sample with hum</a></li>
-  <li><a href="#voice-hum-off">Reduce a steady electrical hum</a></li>
-  <li><a href="#voice-denoise">Reduce the remaining hiss</a></li>
-  <li><a href="#voice-pitch">Try a small pitch change</a></li>
-  <li><a href="#voice-duck">Lower the bed automatically under speech</a></li>
-  <li><a href="#voice-restore">Restore the cleaner mix</a></li>
-  <li><a href="#voice-sound-check">Inspect the sound with a waveform and spectrum</a></li>
-  <li><a href="#voice-tighten">Review a pause and filler cut</a></li>
-  <li><a href="#voice-caption">Generate and check the captions</a></li>
-  <li><a href="#voice-only-cut">Correct the cut without shortening the picture</a></li>
-  <li><a href="#voice-srt">Use an edited SRT file</a></li>
-  <li><a href="#voice-vtt-ja">Try Japanese captions from WebVTT</a></li>
-  <li><a href="#voice-final">Return to the English delivery version</a></li>
-</ul>
 
 <p class="prose">Download <a href="../media/walkthrough/voice/dispatch-raw.wav" download>dispatch-raw.wav</a>
   and <a href="../media/walkthrough/voice/radio.wav" download>radio.wav</a>, then choose <strong>Add clips</strong> in Sources to upload the dispatch WAV. Add the radio WAV the same way
@@ -238,7 +215,7 @@ level and timing remain unchanged, preserving the gap before the first word.</p>
   <figcaption>Compare the quieter burst and its softer ending with the previous version.</figcaption>
 </figure>
 
-<h3>Undo and redo the radio edit</h3>
+<h3 id="undo-and-redo-the-radio-edit">Undo and redo the radio edit</h3>
 <p class="prose">In Applied changes, <strong>Undo last change</strong> restored the previous radio level.
   <strong>Redo</strong> restored the quieter edit. You can also ask chat to change the gain or fade again.</p>
 <figure>

@@ -1,0 +1,79 @@
+---
+url: "/walkthrough/open.html"
+walkthrough: true
+title: "Open the project folder"
+description: "Check the source clips, add the ship, and open a contact sheet."
+---
+<h1 id="open">Open the project folder</h1>
+<p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+<a href="https://mango.blender.org/">mango.blender.org</a>,
+<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+Excerpts cut and resized from the <a href="https://media.xiph.org/tearsofsteel/tearsofsteel-1080-png/README.txt">2012 PNG sequence</a>.</p>
+<ul class="prose">
+  <li><a href="../media/walkthrough/source/canal.mp4" download>canal.mp4</a></li>
+  <li><a href="../media/walkthrough/source/face.mp4" download>face.mp4</a></li>
+  <li><a href="../media/walkthrough/source/ship.mp4" download>ship.mp4</a></li>
+</ul>
+<p class="prose">Setup leaves a <code>canal-relay</code> folder with the preview test. Stop the editor and rename that
+folder. Put the canal and close-up files in a new folder called <code>canal-relay</code>, and keep the ship file
+beside it until the import. Start dalcy-ui from the directory containing <code>canal-relay</code>:</p>
+<pre><code>dalcy-ui --agent claude --no-open --listen 127.0.0.1:18784 canal-relay</code></pre>
+<p class="prose">Use <code>--agent codex</code> to chat with Codex. The examples name the agent that answered.</p>
+<p class="prose">Open the local address dalcy-ui prints. The editor initializes a project file and previews the two clips.</p>
+
+<h2 id="inventory">Check the sources</h2>
+<p class="prose">Check the number and duration of your sources before you decide what to cut. Ask about the files
+in Sources when you want the inventory. Use Add clips for something still outside the project.</p>
+<blockquote class="prose"><p>Which clips are in this project, and how long is each one? I expected a ship shot as well. Can you add it from my computer?</p></blockquote>
+<p class="prose">Claude replied:</p>
+<blockquote class="prose"><p>The timeline has two clips, 8 seconds in total at 24 fps: ...</p>
+  <p>There&#x27;s no ship shot on the timeline, and those two are the only video files in the project folder. ...</p>
+  <p>I can&#x27;t copy files from your computer into the project, so you&#x27;ll need to do that part: ...</p></blockquote>
+<p class="prose">Claude checked the timeline and the files in the folder. Chat can only access files in the opened project.</p>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <img loading="lazy" src="../media/walkthrough/open/intake-before.webp" width="1240" height="940"
+    alt="An eight-second preview beside Claude’s table of the two clips and the steps for adding the ship.">
+  <figcaption>The initial project plays the canal walk and close-up.</figcaption>
+</figure>
+
+<h2 id="import">Add the missing shot</h2>
+<p class="prose">Select <strong>Add clips</strong> and choose <code>ship.mp4</code>. Add a source to the timeline
+when you want it to play in the film. Leave a reference take in Sources until you decide to use it.</p>
+<blockquote class="prose"><p>I added ship.mp4 to Sources. Add it at the end of the preview, and tell me the duration, dimensions and frame rate of each source.</p></blockquote>
+<p class="prose">Claude replied:</p>
+<blockquote class="prose"><p>I&#x27;ve added all of <code>ship.mp4</code> to the end of the timeline in the project file,
+  as <code>clip-3</code>. ... Once it does, the ship shot plays from 8 to 12 s, straight after the face clip with a hard
+  cut, and the program is 12 seconds long. ...</p></blockquote>
+<p class="prose">Claude checked the media, then added <code>ship.mp4</code> and its full 96-frame clip to the project.
+All three sources are four seconds, 960 × 400 pixels and 24 frames per second. The preview gained four seconds.</p>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <img loading="lazy" src="../media/walkthrough/open/intake-after.webp" width="1240" height="940"
+      alt="The twelve-second preview includes the ship. Claude lists timing and video properties for all three sources.">
+    <video controls preload="none" width="640" height="266" poster="../media/walkthrough/open/intake-after-poster.webp"
+      src="../media/walkthrough/open/intake-after-excerpt.mp4"></video>
+  </div>
+  <figcaption>The preview is at the newly added last shot. Watch the ship grow larger in this silent excerpt.</figcaption>
+</figure>
+
+<h2 id="source-sheet">Open the contact sheet</h2>
+<p class="prose">Select the ship’s thumbnail in Sources to compare frames a second apart. The sheet helps
+you find promising in and out points. Use the player when a fast change falls between the stills.</p>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <img loading="lazy" src="../media/walkthrough/open/intake-sheet.webp" width="1240" height="940"
+    alt="A ship contact sheet with four frames labelled from zero to three seconds.">
+  <figcaption>The ship is closer to the porthole edge in the fourth frame.</figcaption>
+</figure>
+<p class="prose">To return to the earlier timeline, save the
+<a href="../media/walkthrough/projects/02-before-import.dalcy.yaml" download>two-clip project</a>
+as <code>edit.dalcy.yaml</code> beside the clips. For the next chapter, use the
+<a href="../media/walkthrough/projects/02-open.dalcy.yaml" download>three-clip project with the ship</a>.</p>

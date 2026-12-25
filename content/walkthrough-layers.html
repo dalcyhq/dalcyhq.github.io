@@ -1,6 +1,7 @@
 ---
 url: "/walkthrough/layers.html"
 aliases: ["/dalcy-walkthrough-layers.html"]
+walkthrough: true
 title: "Put a graphic over the ship in dalcy-ui"
 description: "Import a graphic, key its backing and compare blending, masking and movement."
 ---
@@ -16,22 +17,6 @@ description: "Import a graphic, key its backing and compare blending, masking an
   the <a href="../media/walkthrough/layers/panel-path.track.json" download>points file</a> and the
   <a href="../media/walkthrough/layers/panel-matte.mp4" download>matte video</a> for the steps below.</p>
 
-<ul class="prose">
-  <li><a href="#layer-add">Add a label above the footage</a></li>
-  <li><a href="#layer-still-key">Check whether a still can be keyed</a></li>
-  <li><a href="#layer-chroma">Remove a solid green backing</a></li>
-  <li><a href="#layer-transform">Place the label</a></li>
-  <li><a href="#layer-opacity">Animate the opacity</a></li>
-  <li><a href="#layer-luma">Key out a dark backing</a></li>
-  <li><a href="#layer-blend">Compare a Screen blend</a></li>
-  <li><a href="#layer-garbage">Limit the keyed area</a></li>
-  <li><a href="#layer-shape">Show footage through a soft shape</a></li>
-  <li><a href="#layer-window">Animate the shape</a></li>
-  <li><a href="#layer-follow">Use points from a tracker file</a></li>
-  <li><a href="#layer-matte">Apply a matte from a video</a></li>
-  <li><a href="#layer-remove-inset">Remove the moving inset</a></li>
-  <li><a href="#layer-final">Keep the final keyed label</a></li>
-</ul>
 
 <h2 id="layer-add">Add a label above the footage</h2>
 <p class="prose">Put the graphic on its own track so you can edit it without touching the source footage. If you
@@ -653,7 +638,7 @@ timing.</p></blockquote>
   <figcaption>The title stays at the lower left. The keyed label sits at the upper right.</figcaption>
 </figure>
 
-<h2>Choose an overlay tool</h2>
+<h2 id="choose-an-overlay-tool">Choose an overlay tool</h2>
 <table>
   <thead><tr><th>Ask for</th><th>What to look for</th><th>When it helps</th></tr></thead>
   <tbody>
@@ -667,6 +652,6 @@ timing.</p></blockquote>
   </tbody>
 </table>
 
-<h2>Continue the edit</h2>
+<h2 id="continue-the-edit">Continue the edit</h2>
 <p class="prose">Use <strong>Undo last change</strong> to get back to the previous result or ask the chat to
   remove the last change. Download the <a href="../media/walkthrough/projects/08-layers-final.dalcy.yaml" download>saved project</a> to continue.</p>

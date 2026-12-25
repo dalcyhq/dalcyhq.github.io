@@ -5,7 +5,18 @@
   <title>Page moved</title>
   <link rel="canonical" href="{{ .Permalink }}">
   <script>
-    location.replace(document.querySelector('link[rel="canonical"]').href + location.hash);
+    const target = new URL(document.querySelector('link[rel="canonical"]').href);
+    if (target.pathname === '/walkthrough/') {
+      const movedSections = new Map([
+        ['setup', 'setup.html'], ['setup-checks', 'setup.html'],
+        ['setup-codex', 'setup.html'], ['setup-claude', 'setup.html'], ['advanced', 'setup.html'],
+        ['open', 'open.html'], ['inventory', 'open.html'], ['import', 'open.html'], ['source-sheet', 'open.html'],
+        ['coverage', 'capabilities.html'], ['first-cut', 'cut.html'], ['pace', 'pace.html'],
+      ]);
+      target.pathname += movedSections.get(location.hash.slice(1)) ?? '';
+    }
+    target.hash = location.hash;
+    location.replace(target.href);
   </script>
   <noscript><meta http-equiv="refresh" content="0; url={{ .Permalink }}"></noscript>
 </head>
