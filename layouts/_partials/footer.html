@@ -1,10 +1,11 @@
+{{- $root := partial "site-root.html" . -}}
 <footer class="site">
   <nav aria-label="Footer">
-    <a href="features.html">Features</a>
-    <a href="agents.html">Agentic editing</a>
-    <a href="guide.html">Guide for agents</a>
-    <a href="credits.html">Credits</a>
-    <a href="credits.html#license">License</a>
+    <a href="{{ $root }}features.html">Features</a>
+    <a href="{{ $root }}agents.html">Agentic editing</a>
+    <a href="{{ $root }}guide.html">Guide for agents</a>
+    <a href="{{ $root }}credits.html">Credits</a>
+    <a href="{{ $root }}credits.html#license">License</a>
     <a href="https://github.com/dalcyhq">GitHub</a>
   </nav>
 </footer>

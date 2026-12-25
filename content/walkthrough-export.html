@@ -1,11 +1,13 @@
 ---
+url: "/walkthrough/export.html"
+aliases: ["/dalcy-walkthrough-export.html"]
 title: "Check and export Canal Relay in dalcy-ui"
 description: "Run preflight, export a playback MP4 and check the saved result, then compare delivery formats."
 ---
 <h1>Check and export Canal Relay in dalcy-ui</h1>
 <p class="lead">Check the masked cut, render a playback file, and verify the saved result.</p>
-<p class="prose"><a href="dalcy-walkthrough.html">Walkthrough contents</a> · Start from the
-  <a href="media/dalcy-walkthrough/review/11-review-project.zip" download>review checkpoint</a>.</p>
+<p class="prose"><a href="./">Walkthrough contents</a> · Start from the
+  <a href="../media/walkthrough/review/11-review-project.zip" download>review checkpoint</a>.</p>
 
 <ul class="prose">
   <li><a href="#export-check">Check the picture and sound</a></li>
@@ -40,8 +42,8 @@ intentional.</p>
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpt.
     The narration is a synthetic eSpeak NG voice and the radio noise is generated.</p>
-  <a href="media/dalcy-walkthrough/export/export-check.webp">
-    <img loading="lazy" src="media/dalcy-walkthrough/export/export-check.webp" width="1024" height="776"
+  <a href="../media/walkthrough/export/export-check.webp">
+    <img loading="lazy" src="../media/walkthrough/export/export-check.webp" width="1024" height="776"
       alt="Codex reports on timing, captions and sound. The player shows the mosaic during the dissolve."></a>
   <figcaption>Look at the overlap, the caption, and the faces in the player.</figcaption>
 </figure>
@@ -65,8 +67,8 @@ earlier (125 ms).</p>
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpt.
     The narration is a synthetic eSpeak NG voice and the radio noise is generated.</p>
-  <a href="media/dalcy-walkthrough/export/export-fix-caption.webp">
-    <img loading="lazy" src="media/dalcy-walkthrough/export/export-fix-caption.webp" width="1024" height="776"
+  <a href="../media/walkthrough/export/export-fix-caption.webp">
+    <img loading="lazy" src="../media/walkthrough/export/export-fix-caption.webp" width="1024" height="776"
       alt="The caption “Keep the channel clear.” under the masked walk, beside Codex’s reply about the new SRT."></a>
   <figcaption>At this point in the walk the corrected caption is already on screen.</figcaption>
 </figure>
@@ -95,8 +97,8 @@ your browser&#x27;s downloads folder, and you can move it to the desktop from th
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpt.
     The narration is a synthetic eSpeak NG voice and the radio noise is generated.</p>
-  <a href="media/dalcy-walkthrough/export/export-local-save.webp">
-    <img loading="lazy" src="media/dalcy-walkthrough/export/export-local-save.webp" width="1240" height="940"
+  <a href="../media/walkthrough/export/export-local-save.webp">
+    <img loading="lazy" src="../media/walkthrough/export/export-local-save.webp" width="1240" height="940"
       alt="Claude names Render video and Save video. The Save video link is beside the finished render."></a>
   <figcaption>The corrected render is ready, and Save video is beside it.</figcaption>
 </figure>
@@ -112,7 +114,7 @@ your browser&#x27;s downloads folder, and you can move it to the desktop from th
   The shadow balance changes color only slightly. I checked the keyed lettering and the graded walk in the player.</p>
 
 <p class="prose">Play the whole file once. I checked both sides of the dissolve frame by frame in the
-  <a href="dalcy-walkthrough-mosaic.html#inspect-export">mask check</a>. A successful verifier result cannot
+  <a href="mosaic.html#inspect-export">mask check</a>. A successful verifier result cannot
   judge face coverage by itself. The last four seconds are deliberately silent.</p>
 
 <h2 id="delivery">Advanced delivery and checks</h2>
@@ -154,15 +156,15 @@ additional lossy compression. It cannot recover detail already lost in the origi
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpt.
     The narration is a synthetic eSpeak NG voice and the radio noise is generated.</p>
-  <a href="media/dalcy-walkthrough/export/export-alternatives.webp">
-    <img loading="lazy" src="media/dalcy-walkthrough/export/export-alternatives.webp" width="1024" height="776"
+  <a href="../media/walkthrough/export/export-alternatives.webp">
+    <img loading="lazy" src="../media/walkthrough/export/export-alternatives.webp" width="1024" height="776"
       alt="Codex lists WebM, ProRes and FFV1 versions in a table, beside the opening ship shot."></a>
   <figcaption>The current playback MP4 stays available while chat discusses the other formats.</figcaption>
 </figure>
 
 <p class="prose">I compared the alternate encoders before the final caption correction. The measurements
   use the same shots, effects and mix. The finished MP4 on the
-  <a href="dalcy-walkthrough.html#film">walkthrough page</a> includes the caption correction.</p>
+  <a href="./#film">walkthrough page</a> includes the caption correction.</p>
 <table>
   <thead><tr><th scope="col">File</th><th scope="col">Picture and sound</th><th scope="col">Bytes</th></tr></thead>
   <tbody>
@@ -188,7 +190,7 @@ dalcy render -p delivery-archive.dalcy.yaml --json</code></pre>
 </details>
 <p class="prose">The finished project has ordered operations, including the mosaics and the cut. Dalcy
   refused to split that project into chunks. I ran a three-chunk H.264 render of the
-  <a href="dalcy-walkthrough-cut.html">earlier three-shot checkpoint</a>, one part at a time.</p>
+  <a href="cut.html">earlier three-shot checkpoint</a>, one part at a time.</p>
 <pre><code>dalcy render -p 03-cut.dalcy.yaml --chunks 3 --jobs 1 -o chunked.mp4 --json</code></pre>
 <p class="prose">These runs used CPU encoding. GPU presets require a supported GPU encoder.</p>
 
@@ -206,6 +208,6 @@ dalcy render -p delivery-archive.dalcy.yaml --json</code></pre>
 <pre><code>dalcy check -p delivery-copy.dalcy.yaml --json
 dalcy render -p delivery-copy.dalcy.yaml --json</code></pre>
 
-<p class="prose">Download the <a href="media/dalcy-walkthrough/export/12-export-project.zip" download>delivery
+<p class="prose">Download the <a href="../media/walkthrough/export/12-export-project.zip" download>delivery
   project, mattes, captions and sample encoder settings</a>. Extract them beside the same source picture,
   graphics and sound.</p>
