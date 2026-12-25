@@ -1,0 +1,670 @@
+---
+title: "Put a graphic over the ship in dalcy-ui"
+description: "Import a graphic, key its backing and compare blending, masking and movement."
+---
+<h1>Put a graphic over the ship in dalcy-ui</h1>
+<p class="lead">Import a graphic, key its backing and compare blending, masking and movement. The comparison clips have no sound.</p>
+<p class="prose"><a href="dalcy-walkthrough.html">Walkthrough contents</a> · Start with the
+  <a href="media/dalcy-walkthrough/projects/07-grade-final.dalcy.yaml" download>graded project</a>.</p>
+
+<p class="prose">Download the
+  <a href="media/dalcy-walkthrough/layers/dispatch-green.png" download>green-backed CANAL 04 label</a>,
+  the <a href="media/dalcy-walkthrough/layers/dispatch-green.mp4" download>green video version</a>,
+  the <a href="media/dalcy-walkthrough/layers/dispatch-dark.mp4" download>dark video version</a>,
+  the <a href="media/dalcy-walkthrough/layers/panel-path.track.json" download>points file</a> and the
+  <a href="media/dalcy-walkthrough/layers/panel-matte.mp4" download>matte video</a> for the steps below.</p>
+
+<ul class="prose">
+  <li><a href="#layer-add">Add a label above the footage</a></li>
+  <li><a href="#layer-still-key">Check whether a still can be keyed</a></li>
+  <li><a href="#layer-chroma">Remove a solid green backing</a></li>
+  <li><a href="#layer-transform">Place the label</a></li>
+  <li><a href="#layer-opacity">Animate the opacity</a></li>
+  <li><a href="#layer-luma">Key out a dark backing</a></li>
+  <li><a href="#layer-blend">Compare a Screen blend</a></li>
+  <li><a href="#layer-garbage">Limit the keyed area</a></li>
+  <li><a href="#layer-shape">Show footage through a soft shape</a></li>
+  <li><a href="#layer-window">Animate the shape</a></li>
+  <li><a href="#layer-follow">Use points from a tracker file</a></li>
+  <li><a href="#layer-matte">Apply a matte from a video</a></li>
+  <li><a href="#layer-remove-inset">Remove the moving inset</a></li>
+  <li><a href="#layer-final">Keep the final keyed label</a></li>
+</ul>
+
+<h2 id="layer-add">Add a label above the footage</h2>
+<p class="prose">Put the graphic on its own track so you can edit it without touching the source footage. If you
+only need a line of type, a title is easier to revise than a flattened image.</p>
+<blockquote class="prose"><p>Put the CANAL 04 graphic from dispatch-green.png on a layer over the opening ship shot
+for two seconds. Keep our opening title.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Fixed the duplicate color effects. The two-second overlay and opening title remain
+intact in the staged YAML. Validation and visual confirmation are pending.</p></blockquote>
+<p class="prose">The first attempt used a chroma key on the PNG and Dalcy rejected it. Codex then used a color
+adjustment and Screen blending, fixing a duplicate color effect before the edit applied.</p>
+<details><summary>Changes in the saved project</summary>
+<pre><code>@@ -13,4 +13,5 @@
+
+   face: face.mp4
+   ship: ship.mp4
++  canal04: dispatch-green.png
+   dispatch: dispatch-raw.wav
+   radio: radio.wav
+@@ -44,4 +45,18 @@
+
+       kind: dissolve
+       length: 12f
++- name: dispatch-graphic
++  kind: video
++  blend: screen
++  clips:
++  - id: canal-04
++    media: canal04
++    at: 0s
++    length: 2s
++    effects:
++    - color:
++        saturation: 0
++        exposure: -0.5
++        contrast: 2
++        gamma: 0.5
+ - name: titles
+   kind: video</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/layers/layer-add-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/layers/layer-add-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <figcaption>The opening title stays below the new label. The first two seconds of the player had rendered when
+this picture was taken.</figcaption>
+</figure>
+
+<h2 id="layer-still-key">Check whether a still can be keyed</h2>
+<p class="prose">Start with the simplest source you have. Here the label is a PNG, so I asked whether the same
+image could take a key before preparing a video version.</p>
+<blockquote class="prose"><p>Can I remove the green with a chroma key directly on this PNG? Check whether this
+project can do it and leave the edit as it is.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>No. Dalcy’s chroma_key requires a video file and rejects PNG images, as confirmed by
+the earlier validation error.  Your current overlay uses Screen blending and color adjustments. For a true chroma
+key, you’d need to convert the PNG into a video clip first.  I left the project unchanged.</p></blockquote>
+<p class="prose">Dalcy keys opaque video clips. Use a PNG with transparency already in it when you need just a
+still graphic.</p>
+<p class="prose">The saved project stayed the same.</p>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/layers/layer-still-key-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/layers/layer-still-key-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <figcaption>The label in the player is the Screen-blended PNG, with the ship visible underneath.</figcaption>
+</figure>
+
+<h2 id="layer-chroma">Remove a solid green backing</h2>
+<p class="prose">A chroma key can remove a backing with a distinct color. If the lettering has that same color, the
+key can eat into the lettering too.</p>
+<blockquote class="prose"><p>Replace the CANAL 04 still with dispatch-green.mp4 on the same track. This copy is
+tagged BT.709. Key out the green so the ship shows through. Keep the writing and outline.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared the replacement on the same track, preserving the original two-second timing.
+The green is keyed out so the ship shows through. A test composite confirmed the CANAL 04 lettering and outline
+remain visible.</p></blockquote>
+<p class="prose">The first video copy had no color tags, so Dalcy refused the key. The replacement used here
+declares a BT.709 matrix and limited color range.</p>
+<details><summary>Changes in the saved project</summary>
+<pre><code>@@ -13,5 +13,5 @@
+
+   face: face.mp4
+   ship: ship.mp4
+-  canal04: dispatch-green.png
++  canal04: dispatch-green.mp4
+   dispatch: dispatch-raw.wav
+   radio: radio.wav
+@@ -47,16 +47,16 @@
+
+ - name: dispatch-graphic
+   kind: video
+-  blend: screen
+   clips:
+   - id: canal-04
+     media: canal04
+     at: 0s
+-    length: 2s
++    in: 0s
++    out: 2s
+     effects:
+-    - color:
+-        saturation: 0
+-        exposure: -0.5
+-        contrast: 2
+-        gamma: 0.5
++    - chroma_key:
++        color: &#x27;#00FF00&#x27;
++        similarity: 0.1
++        softness: 0.09
++        spill: 0.5
+ - name: titles
+   kind: video</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/layers/layer-chroma-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/layers/layer-chroma-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <figcaption>Look for green fringes around the pale strokes.</figcaption>
+</figure>
+
+<h2 id="layer-transform">Place the label</h2>
+<p class="prose">Use scale, rotation and position together when a label needs to fit in part of the shot. A steep
+angle or small scale can make a short label hard to read at playback size.</p>
+<blockquote class="prose"><p>Make the CANAL 04 graphic a little smaller, tilt it slightly and move it toward the
+upper right. Keep it clear of the title.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared the CANAL 04 graphic at 85% size with a 4° clockwise tilt in the upper right.
+The test composite shows it clearly separated from the title, with the lettering and outline
+intact.</p></blockquote>
+<details><summary>Changes in the saved project</summary>
+<pre><code>@@ -59,4 +59,9 @@
+
+         softness: 0.09
+         spill: 0.5
++    - transform:
++        scale: 0.85
++        rotate: 4
++        x: 610
++        y: -12
+ - name: titles
+   kind: video</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/layers/layer-transform-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/layers/layer-transform-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <figcaption>Check how much space is left between the label and the title.</figcaption>
+</figure>
+
+<h2 id="layer-opacity">Animate the opacity</h2>
+<p class="prose">A fade brings attention to a graphic without introducing a new cut. If the label carries an urgent
+cue, show it sooner so the viewer has time to read it.</p>
+<blockquote class="prose"><p>Bring the CANAL 04 layer up slowly from transparent over its first second. Leave the
+ship and title at their current levels.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared a smooth one-second fade-in for CANAL 04, from fully transparent to fully
+opaque. The ship and title levels remain unchanged.</p></blockquote>
+<details><summary>Changes in the saved project</summary>
+<pre><code>@@ -64,4 +64,10 @@
+
+         x: 610
+         y: -12
++    - opacity:
++      - at: 0s
++        value: 0
++        ease: in_out
++      - at: 1s
++        value: 1
+ - name: titles
+   kind: video</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/layers/layer-opacity-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/layers/layer-opacity-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <video controls preload="none" width="640" height="266"
+    poster="media/dalcy-walkthrough/layers/layer-opacity-poster.webp" src="media/dalcy-walkthrough/layers/layer-opacity-excerpt.mp4"></video>
+  <figcaption>Watch the label enter while the ship stays visible.</figcaption>
+</figure>
+
+<h2 id="layer-luma">Key out a dark backing</h2>
+<p class="prose">A luminance key is useful when bright lettering sits on an evenly dark backing. It can also remove
+darker details you want to keep, so check the stroke edges and shadows.</p>
+<blockquote class="prose"><p>Try dispatch-dark.mp4 in the same layer, replacing the green-backed clip. Use a luma
+key so the dark background disappears and the bright writing remains.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared dispatch-dark.mp4 on the same layer with a luma key. The test composite shows
+the dark background removed and the bright lettering and outline intact. The size, tilt, position, and one-second
+fade remain unchanged.</p></blockquote>
+<details><summary>Changes in the saved project</summary>
+<pre><code>@@ -13,5 +13,5 @@
+
+   face: face.mp4
+   ship: ship.mp4
+-  canal04: dispatch-green.mp4
++  canal04: dispatch-dark.mp4
+   dispatch: dispatch-raw.wav
+   radio: radio.wav
+@@ -54,9 +54,8 @@
+
+     out: 2s
+     effects:
+-    - chroma_key:
+-        color: &#x27;#00FF00&#x27;
+-        similarity: 0.1
+-        softness: 0.09
+-        spill: 0.5
++    - luma_key:
++        luma: 0
++        tolerance: 0.14
++        softness: 0.22
+     - transform:
+         scale: 0.85</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/layers/layer-luma-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/layers/layer-luma-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <figcaption>Compare the dark areas of the original with the remaining pale lettering.</figcaption>
+</figure>
+
+<h2 id="layer-blend">Compare a Screen blend</h2>
+<p class="prose">Screen mix is useful for a light detail on a dark field. It blends that detail with the shot
+below, so it is the wrong choice when the graphic has to keep a fixed color against different backgrounds.</p>
+<blockquote class="prose"><p>Compare that with Screen blend. Remove the luma key for this version and keep the
+graphic timing and placement.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared the Screen blend version with the luma key removed. Timing, placement, tilt,
+and fade are unchanged.  In the comparison, Screen gives the lettering and outline slightly softer, brighter edges.
+The ship remains visible through the dark background.</p></blockquote>
+<details><summary>Changes in the saved project</summary>
+<pre><code>@@ -47,4 +47,5 @@
+
+ - name: dispatch-graphic
+   kind: video
++  blend: screen
+   clips:
+   - id: canal-04
+@@ -54,8 +55,4 @@
+
+     out: 2s
+     effects:
+-    - luma_key:
+-        luma: 0
+-        tolerance: 0.14
+-        softness: 0.22
+     - transform:
+         scale: 0.85</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/layers/layer-blend-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/layers/layer-blend-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <figcaption>Compare the same part of the shot with the keyed version.</figcaption>
+</figure>
+
+<h2 id="layer-garbage">Limit the keyed area</h2>
+<p class="prose">Use a garbage matte when unwanted marks or parts of the backing are outside the subject. Its edge
+can cut into the subject if it is too tight or if the subject later moves.</p>
+<blockquote class="prose"><p>Switch back to dispatch-green.mp4 and normal blending. Give the green key a
+rectangular garbage matte around the lettering and outline so it discards everything outside the
+label.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared dispatch-green.mp4 with normal blending and a green chroma key. The
+rectangular garbage matte discards everything outside the label, leaving a small margin around the outline across
+all 48 frames.  Placement, tilt, size, and fade are unchanged.</p></blockquote>
+<details><summary>Changes in the saved project</summary>
+<pre><code>@@ -13,5 +13,5 @@
+
+   face: face.mp4
+   ship: ship.mp4
+-  canal04: dispatch-dark.mp4
++  canal04: dispatch-green.mp4
+   dispatch: dispatch-raw.wav
+   radio: radio.wav
+@@ -47,5 +47,5 @@
+
+ - name: dispatch-graphic
+   kind: video
+-  blend: screen
++  blend: normal
+   clips:
+   - id: canal-04
+@@ -55,4 +55,15 @@
+
+     out: 2s
+     effects:
++    - chroma_key:
++        color: &#x27;#00FF00&#x27;
++        similarity: 0.1
++        softness: 0.09
++        spill: 0.5
++        garbage:
++          shape: rect
++          x: 46
++          y: 46
++          w: 220
++          h: 84
+     - transform:
+         scale: 0.85</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/layers/layer-garbage-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/layers/layer-garbage-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <figcaption>Check the boundaries against the keyed graphic.</figcaption>
+</figure>
+
+<h2 id="layer-shape">Show footage through a soft shape</h2>
+<p class="prose">An oval lets you show a small piece of another shot without replacing the whole picture. It can
+feel busy when the lower shot already has an important subject or title.</p>
+<blockquote class="prose"><p>For a separate comparison, add the first two seconds of the canal clip on an upper
+video track over the ship. Give the canal overlay a small, soft oval shape mask high in the picture. Keep the CANAL
+04 layer and opening title.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared a separate two-second canal overlay with a small, softly feathered oval high
+in the picture. The CANAL 04 graphic, opening title, and existing audio remain unchanged.  Pending Dalcy
+validation.</p></blockquote>
+<p class="prose">For these window comparisons I worked from the Screen-blended label, before the tagged-video
+keying test.</p>
+<details><summary>Changes in the saved project</summary>
+<pre><code>@@ -45,4 +45,21 @@
+
+       kind: dissolve
+       length: 12f
++- name: canal-overlay
++  kind: video
++  clips:
++  - id: canal-oval
++    media: canal
++    at: 0s
++    in: 0s
++    out: 2s
++    audio: false
++    effects:
++    - shape_mask:
++        shape: ellipse
++        x: 232
++        y: 6
++        w: 232
++        h: 152
++        feather: 16
+ - name: dispatch-graphic
+   kind: video</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/layers/layer-shape-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/layers/layer-shape-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <figcaption>Look at how the edges of the oval blend into the ship.</figcaption>
+</figure>
+
+<h2 id="layer-window">Animate the shape</h2>
+<p class="prose">Keyframe the dimensions when a window should reveal more of the image over time. If viewers need
+to read a graphic beside it, a widening window can split their attention.</p>
+<blockquote class="prose"><p>Animate that same canal window: make the oval widen over the first second. Keep the
+ship, CANAL 04 label and opening title steady.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared a smooth widening animation from 232 to 360 pixels over the first second. The
+oval stays centered, with its height and soft edges unchanged.  The ship, CANAL 04 label, and opening title remain
+untouched. Pending Dalcy validation.</p></blockquote>
+<details><summary>Changes in the saved project</summary>
+<pre><code>@@ -57,7 +57,17 @@
+
+     - shape_mask:
+         shape: ellipse
+-        x: 232
++        x:
++        - at: 0s
++          value: 232
++          ease: in_out
++        - at: 1s
++          value: 168
+         y: 6
+-        w: 232
++        w:
++        - at: 0s
++          value: 232
++          ease: in_out
++        - at: 1s
++          value: 360
+         h: 152
+         feather: 16</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/layers/layer-window-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/layers/layer-window-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <video controls preload="none" width="640" height="266"
+    poster="media/dalcy-walkthrough/layers/layer-window-poster.webp" src="media/dalcy-walkthrough/layers/layer-window-excerpt.mp4"></video>
+  <figcaption>Watch the window widen during the first second.</figcaption>
+</figure>
+
+<h2 id="layer-follow">Use points from a tracker file</h2>
+<p class="prose">A track file can move a window along a supplied path without changing the video below it. Dalcy
+reads the points and interpolates between them. Check the coordinates against the output picture before using a
+track on a moving subject.</p>
+<blockquote class="prose"><p>Try moving the canal oval with the points in panel-path.track.json beside the project.
+Use that file as the window tracker, remove its size keyframes and keep the window small.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared the canal oval to follow panel-path.track.json at a fixed 160 × 88 pixels.
+Removed the size keyframes and preserved the soft edges.  All five tracking points fit within the picture. Other
+layers are unchanged. Pending Dalcy validation.</p></blockquote>
+<details><summary>Changes in the saved project</summary>
+<pre><code>@@ -57,18 +57,11 @@
+
+     - shape_mask:
+         shape: ellipse
+-        x:
+-        - at: 0s
+-          value: 232
+-          ease: in_out
+-        - at: 1s
+-          value: 168
+-        y: 6
+-        w:
+-        - at: 0s
+-          value: 232
+-          ease: in_out
+-        - at: 1s
+-          value: 360
+-        h: 152
++        follow:
++          file: panel-path.track.json
++          offset:
++          - 0
++          - 0
++        w: 160
++        h: 88
+         feather: 16
+ - name: dispatch-graphic</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/layers/layer-follow-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/layers/layer-follow-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <video controls preload="none" width="640" height="266"
+    poster="media/dalcy-walkthrough/layers/layer-follow-poster.webp" src="media/dalcy-walkthrough/layers/layer-follow-excerpt.mp4"></video>
+  <figcaption>The supplied points were drawn for this example and move the inset to the right.</figcaption>
+</figure>
+
+<h2 id="layer-matte">Apply a matte from a video</h2>
+<p class="prose">An external matte lets you use shapes or motion you made in another tool. White shows the overlay
+and black hides it. If the matte fits a different crop or has different timing, it can reveal the wrong part of the
+picture.</p>
+<blockquote class="prose"><p>Try panel-matte.mp4 as the shape matte for the canal overlay. Replace the tracker and
+oval with the matte file, with white revealing the canal and black showing the ship.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Replaced the tracked oval in the staged edit with panel-matte.mp4. White reveals the
+canal, and black shows the ship.  The matte matches the project’s resolution and two-second duration. Other layers
+are unchanged. Pending Dalcy validation.</p></blockquote>
+<details><summary>Changes in the saved project</summary>
+<pre><code>@@ -56,13 +56,6 @@
+
+     effects:
+     - shape_mask:
+-        shape: ellipse
+-        follow:
+-          file: panel-path.track.json
+-          offset:
+-          - 0
+-          - 0
+-        w: 160
+-        h: 88
+-        feather: 16
++        matte:
++          file: panel-matte.mp4
+ - name: dispatch-graphic
+   kind: video</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/layers/layer-matte-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/layers/layer-matte-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <figcaption>Check that the canal shows through the two white regions of the supplied matte.</figcaption>
+</figure>
+
+<h2 id="layer-remove-inset">Remove the moving inset</h2>
+<p class="prose">Play the opening once from the start and notice where your eye goes. Here, the animated inset
+competes with the opening title, so the final cut keeps the label and drops the inset.</p>
+<blockquote class="prose"><p>The moving inset draws too much attention. Remove the canal inset track. Keep only a
+small, steady CANAL 04 label in the upper right over the ship, using the keyed dispatch-green.mp4 video. Leave the
+ship and opening title as they are.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared the edit with the canal inset removed and a small, steady CANAL 04 label in
+the upper right. The ship and opening title are unchanged.  The green MP4 still lacks required color metadata, so I
+used Screen blending and color adjustments as a fallback. True chroma keying remains unavailable.  Pending Dalcy
+validation.</p></blockquote>
+<details><summary>Changes in the saved project</summary>
+<pre><code>@@ -13,5 +13,5 @@
+
+   face: face.mp4
+   ship: ship.mp4
+-  canal04: dispatch-dark.mp4
++  canal04: dispatch-green.mp4
+   dispatch: dispatch-raw.wav
+   radio: radio.wav
+@@ -45,17 +45,4 @@
+
+       kind: dissolve
+       length: 12f
+-- name: canal-overlay
+-  kind: video
+-  clips:
+-  - id: canal-oval
+-    media: canal
+-    at: 0s
+-    in: 0s
+-    out: 2s
+-    audio: false
+-    effects:
+-    - shape_mask:
+-        matte:
+-          file: panel-matte.mp4
+ - name: dispatch-graphic
+   kind: video
+@@ -69,15 +56,13 @@
+
+     audio: false
+     effects:
++    - color:
++        saturation: 0
++        exposure: -0.5
++        contrast: 2
++        gamma: 0.5
+     - transform:
+-        scale: 0.85
+-        rotate: 4
+-        x: 610
+-        y: -6
+-    - opacity:
+-      - at: 0s
+-        value: 0
+-        ease: in_out
+-      - at: 1s
+-        value: 1
++        scale: 0.68
++        x: 598
++        y: -68
+ - name: titles
+   kind: video</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/layers/layer-remove-inset-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/layers/layer-remove-inset-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <figcaption>The inset is gone. This comparison still uses the Screen-blended label from the first
+run.</figcaption>
+</figure>
+
+<h2 id="layer-final">Keep the final keyed label</h2>
+<p class="prose">A small steady label leaves room for the title and the picture. I returned to the tagged video
+after comparing the inset.</p>
+<blockquote class="prose"><p>Keep a small, steady CANAL 04 label in the upper right on the opening ship shot. Keep
+the green key. Remove any crop or fade that makes the letters hard to read, and leave the opening title where it
+is.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared CANAL 04 as a steady, fully visible upper-right label. Removed the crop and
+fade, retained the green key, and left the opening title untouched. The label keeps its existing two-second
+timing.</p></blockquote>
+<details><summary>Changes in the saved project</summary>
+<pre><code>@@ -60,10 +60,4 @@
+
+         softness: 0.09
+         spill: 0.5
+-        garbage:
+-          shape: rect
+-          x: 46
+-          y: 46
+-          w: 220
+-          h: 84
+     - transform:
+         scale: 0.85
+@@ -71,10 +65,4 @@
+
+         x: 610
+         y: -12
+-    - opacity:
+-      - at: 0s
+-        value: 0
+-        ease: in_out
+-      - at: 1s
+-        value: 1
+ - name: titles
+   kind: video</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/layers/layer-final-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/layers/layer-final-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <figcaption>The title stays at the lower left. The keyed label sits at the upper right.</figcaption>
+</figure>
+
+<h2>Choose an overlay tool</h2>
+<table>
+  <thead><tr><th>Ask for</th><th>What to look for</th><th>When it helps</th></tr></thead>
+  <tbody>
+    <tr><td>Chroma key</td><td>A single backing color disappears</td><td>Opaque video with a solid backing</td></tr>
+    <tr><td>Luma key</td><td>Pixels at the chosen brightness disappear</td><td>Bright lettering on dark video</td></tr>
+    <tr><td>Screen</td><td>Light details blend into the picture</td><td>Labels that should pick up the scene's colors</td></tr>
+    <tr><td>Garbage matte</td><td>Everything outside the window disappears</td><td>Keep unwanted edges out of a key</td></tr>
+    <tr><td>Shape mask</td><td>A soft window lets part of an upper shot through</td><td>Put a small inset over another shot</td></tr>
+    <tr><td>Tracker points</td><td>A window follows the points you supplied</td><td>Move an inset or keep a window on a subject</td></tr>
+    <tr><td>Matte video</td><td>White areas reveal the upper shot</td><td>Reuse shapes made in another tool</td></tr>
+  </tbody>
+</table>
+
+<h2>Continue the edit</h2>
+<p class="prose">Use <strong>Undo last change</strong> to get back to the previous result or ask the chat to
+  remove the last change. Download the <a href="media/dalcy-walkthrough/projects/08-layers-final.dalcy.yaml" download>saved project</a> to continue.</p>

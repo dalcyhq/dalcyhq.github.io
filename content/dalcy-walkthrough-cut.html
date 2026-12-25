@@ -1,0 +1,288 @@
+---
+title: "Make the first cut in dalcy-ui"
+description: "Find source cuts, choose ranges, order shots, adjust framing, add a cutaway, and split and rejoin a clip."
+---
+<h1>Make the first cut in dalcy-ui</h1>
+<p class="lead">Turn the three sources into a short sequence. Try a crop, a cutaway and a split, then keep a
+clean cut for the pacing chapter. The comparison clips are silent.</p>
+<p class="prose"><a href="dalcy-walkthrough.html#open">Back to the source notes</a>. Start from the
+<a href="media/dalcy-walkthrough/projects/02-open.dalcy.yaml" download>three-clip project file</a>.</p>
+<p class="prose"><a href="#scenes">Find scene boundaries</a> · <a href="#reorder">Order and trim</a> ·
+<a href="#crop">Crop and frame</a> · <a href="#insert">Add a cutaway</a> · <a href="#split">Split and join</a> ·
+<a href="#cut-final">Restore the clean cut</a></p>
+
+<h2 id="scenes">Look for cuts inside a source</h2>
+<p class="prose">Run a scene check when a file may already contain several shots. A sudden change in picture content gives you a candidate cut point; watch around it before making a split.</p>
+<blockquote class="prose"><p>Before we cut, check the three source clips for scene changes within each file. Do any of the clips contain a cut of their own? Leave the edit as it is.</p></blockquote>
+<p class="prose">Claude replied:</p>
+<blockquote class="prose"><p>I don&#x27;t see a clear cut in any of the three, but
+  <strong><code>ship.mp4</code> needs a closer look between 2 and 3 s</strong>. I have no scene-change detector here, so I
+  only compared dalcy-ui&#x27;s still frames at 0, 1, 2 and 3 s of each file. ...</p>
+  <p>To settle the ship shot, play the preview from 10 to 11 s ... If the ship grows smoothly, it&#x27;s one shot; if it
+  jumps in size on a single frame, that&#x27;s a cut. ...</p></blockquote>
+
+<p class="prose">Stills a second apart can miss a short cutaway, so play the part the chat names. In a separate run,
+  Codex scanned all 96 frames of each file for scene changes and found no cut. The project file stayed as it was.</p>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/cut/scenes-chat.webp"><img loading="lazy" src="media/dalcy-walkthrough/cut/scenes-chat.webp" width="1240" height="940" alt="Claude’s table on the canal walk and close-up, and the note about the ship shot."></a>
+
+  </div>
+  <figcaption>Use the source report to decide whether each file can be treated as one shot.</figcaption>
+</figure>
+
+<h2 id="reorder">Put the shots in story order</h2>
+<p class="prose">The ship establishes the dispatch before you meet the walker. Starting with the close-up would work for a reaction, but would change when the audience learns what is approaching.</p>
+<blockquote class="prose"><p>Put the ship first, the canal walk second, and the close-up last. Keep each shot at its full length for now.</p></blockquote>
+<p class="prose">Claude replied:</p>
+<blockquote class="prose"><p>I&#x27;ve reordered the shots in the project file, each at its full 4 seconds. ...</p></blockquote>
+
+<details><summary>Changed clip lines</summary>
+<pre><code>changed:
+- id: clip-3
+  position: 1
+- id: clip-1
+  position: 2
+- id: clip-2
+  position: 3</code></pre></details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/cut/reorder-chat.webp"><img loading="lazy" src="media/dalcy-walkthrough/cut/reorder-chat.webp" width="1240" height="940" alt="Claude’s table of the new order, beside the opening ship shot."></a>
+    <video controls preload="none" width="640" height="266"
+      poster="media/dalcy-walkthrough/cut/reorder-poster.webp" src="media/dalcy-walkthrough/cut/reorder-excerpt.mp4"></video>
+  </div>
+  <figcaption>The ship leads and gives way to the canal walk.</figcaption>
+</figure>
+
+<h2 id="trim">Choose where each shot starts and ends</h2>
+<p class="prose">A trim keeps the part of the source that serves the sequence. Keep a full shot when the action needs the extra time, as it does in the close-up here.</p>
+<blockquote class="prose"><p>Make a short cut with the ship first, then the canal walk, then the close-up. Trim a little off the start and end of the first two shots. Keep the whole close-up.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared an 11-second cut, trimming 0.25 seconds from each end of the first two shots. ...</p></blockquote>
+<p class="prose"><code>6f</code> means frame 6. At 24 frames per second, that is a quarter second.</p>
+<details><summary>Changed clip lines</summary>
+<pre><code>changed:
+- id: clip-3
+  in: 6f
+  out: 90f
+- id: clip-1
+  in: 6f
+  out: 90f</code></pre></details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+
+    <video controls preload="none" width="640" height="266"
+      poster="media/dalcy-walkthrough/cut/trim-poster.webp" src="media/dalcy-walkthrough/cut/trim-excerpt.mp4"></video>
+  </div>
+  <figcaption>Watch the first cut into the canal walk. The following close-up keeps all four seconds of its original source.</figcaption>
+</figure>
+
+<h2 id="crop">Try a tighter frame</h2>
+<p class="prose">Zoom in when a subject is too small to read at the delivery size. A large zoom costs the background and can cut off the visual context that makes the subject readable.</p>
+<blockquote class="prose"><p>Tighten the framing on the ship. Zoom in about 50% and keep it centred. Leave the other two shots alone.</p></blockquote>
+<p class="prose">Claude replied:</p>
+<blockquote class="prose"><p>I set a 1.5× zoom (50% larger) on the ship shot, <code>clip-3</code>, for its whole
+  length, and left the canal and face shots alone. ...</p>
+  <ul><li><strong>Centring:</strong> I added no sideways or vertical shift. ... It drifts slightly as it approaches, and
+  the zoom doesn&#x27;t track it.</li></ul></blockquote>
+
+<details><summary>Changed clip lines</summary>
+<pre><code>changed:
+- id: clip-3
+  effects:
+  - transform:
+      scale: 1.5</code></pre></details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/cut/crop-chat.webp"><img loading="lazy" src="media/dalcy-walkthrough/cut/crop-chat.webp" width="1240" height="940" alt="Claude’s notes on centring and fit, beside the ship at a 1.5× zoom."></a>
+
+  </div>
+  <figcaption>Look at how much of the porthole remains around the ship.</figcaption>
+</figure>
+
+<h2 id="crop-fix">Restore room around the subject</h2>
+<p class="prose">A smaller zoom preserves more of the rim and still brings the ship closer. Use this correction when the setting matters as much as the subject.</p>
+<blockquote class="prose"><p>The ship looks too tight and I’ve lost too much of the porthole. Back off to a 10% zoom and keep it centred.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared a 10% zoom (1.1×) on the ship, keeping it centred and restoring more of the porthole. Everything else remains unchanged.</p></blockquote>
+
+<details><summary>Changed clip lines</summary>
+<pre><code>changed:
+- id: clip-3
+  effects:
+  - transform:
+      scale: 1.1
+      x: 0
+      y: 0</code></pre></details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/cut/crop-fix-chat.webp"><img loading="lazy" src="media/dalcy-walkthrough/cut/crop-fix-chat.webp" width="1240" height="940" alt="Codex’s reply on the 10% zoom, beside the wider view of the ship."></a>
+
+  </div>
+  <figcaption>Compare the amount of the rim visible around the ship with the tighter version.</figcaption>
+</figure>
+
+<h2 id="insert">Add a cutaway</h2>
+<p class="prose">A cutaway briefly returns to another angle or location and gives a viewer something new to look at. A cutaway can interrupt a reaction you want to hold in one shot.</p>
+<blockquote class="prose"><p>Try a half-second cutaway back to the ship between the canal walk and the close-up. Use the first half-second of the ship source.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared a 0.5-second ship cutaway at 0:07–0:07.5, using the first 12 source frames and matching the centred 10% zoom. ...</p></blockquote>
+
+<details><summary>Changed clip lines</summary>
+<pre><code>changed:
+- id: ship-cutaway
+  position: 3
+  media: ship
+  in: 0f
+  out: 12f
+  effects:
+  - transform:
+      scale: 1.1
+      x: 0
+      y: 0
+- id: clip-2
+  position: 4</code></pre></details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/cut/insert-chat.webp"><img loading="lazy" src="media/dalcy-walkthrough/cut/insert-chat.webp" width="1240" height="940" alt="Codex’s reply on the half-second cutaway, beside the preview."></a>
+    <video controls preload="none" width="640" height="266"
+      poster="media/dalcy-walkthrough/cut/insert-poster.webp" src="media/dalcy-walkthrough/cut/insert-excerpt.mp4"></video>
+  </div>
+  <figcaption>The ship appears briefly between the canal walk and the close-up.</figcaption>
+</figure>
+
+<h2 id="split">Split a shot for a local edit</h2>
+<p class="prose">Split a shot when only one part needs an edit. Keeping the source ranges adjacent preserves playback, so you can check the split before adjusting either half.</p>
+<blockquote class="prose"><p>Split the canal walk halfway through. Keep both pieces next to each other with no gap or transition so I can edit them separately.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared the canal walk split at 0:05.25 on the timeline. ...</p></blockquote>
+
+<details><summary>Changed clip lines</summary>
+<pre><code>changed:
+- id: clip-1
+  out: 48f
+- id: canal-second
+  position: 3
+  media: canal
+  in: 48f
+  out: 90f
+- id: ship-cutaway
+  position: 4
+- id: clip-2
+  position: 5</code></pre></details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/cut/split-chat.webp"><img loading="lazy" src="media/dalcy-walkthrough/cut/split-chat.webp" width="1240" height="940" alt="Codex’s reply on the split at 5.25 seconds, beside the canal walk."></a>
+
+  </div>
+  <figcaption>The timeline has two clips for the walk, although its motion continues across the split.</figcaption>
+</figure>
+
+<h2 id="join">Join the two pieces again</h2>
+<p class="prose">Join adjacent ranges when they come from the same source and should share one set of settings. Keep them separate when the two parts need different timing or effects.</p>
+<blockquote class="prose"><p>Join those two halves of the canal walk back into a single clip. Keep the same frames in the same place.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared the canal walk as a single 3.5-second clip again. Verified that all 276 timeline frames remain in exactly the same positions. Total duration is unchanged at 11.5 seconds.</p></blockquote>
+
+<details><summary>Changed clip lines</summary>
+<pre><code>removed:
+- canal-second
+changed:
+- id: clip-1
+  out: 90f
+- id: ship-cutaway
+  position: 3
+- id: clip-2
+  position: 4</code></pre></details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/cut/join-chat.webp"><img loading="lazy" src="media/dalcy-walkthrough/cut/join-chat.webp" width="1240" height="940" alt="Codex’s reply that the walk is one clip again, beside the preview."></a>
+
+  </div>
+  <figcaption>The walk is one clip again, with the same source frames.</figcaption>
+</figure>
+
+<h2 id="cut-final">Keep the clean three-shot cut</h2>
+<p class="prose">Return to the simpler version once you have compared the crop and cutaway. The straight joins give you a clean starting point for the next chapter&#x27;s pacing changes.</p>
+<blockquote class="prose"><p>For the main edit, remove the half-second ship cutaway and restore the framing of the opening shot. Keep the trimmed ship, the trimmed walk, and the full close-up with straight cuts.</p></blockquote>
+<p class="prose">Claude replied:</p>
+<blockquote class="prose"><p>I removed the half-second ship cutaway and took the 1.1× zoom off the opening ship
+  shot, so it returns to its original framing. ...</p></blockquote>
+
+<details><summary>Changed clip lines</summary>
+<pre><code>removed:
+- ship-cutaway
+changed:
+- id: clip-3
+  effects: null
+- id: clip-2
+  position: 3</code></pre></details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/cut/cut-final-chat.webp"><img loading="lazy" src="media/dalcy-walkthrough/cut/cut-final-chat.webp" width="1240" height="940" alt="Claude’s table of the three clips, beside the ship at its original framing."></a>
+
+  </div>
+  <figcaption>The ship opens at its original framing, then the walk leads directly to the close-up.</figcaption>
+</figure>
+
+<h2 id="trim-exact">Set the final trim precisely</h2>
+<p class="prose">The first trim was a quarter second on either end. A full half-second makes the first two shots three seconds each and gives the unit a ten-second duration.</p>
+<blockquote class="prose"><p>The first cut still feels a little long. Take a full half-second off each end of the ship and canal walk, and keep the whole close-up. Keep the ship first and use straight cuts.</p></blockquote>
+<p class="prose">Claude replied:</p>
+<blockquote class="prose"><p>The total goes from 11s to 10s, with straight cuts throughout.</p>
+  <p>I read &quot;a full half-second&quot; as the total trim from each end of the original footage. ... If you meant a
+  half-second on top of that, the ship and canal walk would each be 2.5s, for 9s total. ...</p></blockquote>
+
+<details><summary>Changed clip lines</summary>
+<pre><code>changed:
+- id: clip-3
+  in: 12f
+  out: 84f
+- id: clip-1
+  in: 12f
+  out: 84f</code></pre></details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <div class="pair-grid">
+    <a href="media/dalcy-walkthrough/cut/trim-exact-chat.webp"><img loading="lazy" src="media/dalcy-walkthrough/cut/trim-exact-chat.webp" width="1240" height="940" alt="Claude’s before-and-after lengths, beside the ship."></a>
+    <video controls preload="none" width="640" height="266"
+      poster="media/dalcy-walkthrough/cut/trim-exact-poster.webp" src="media/dalcy-walkthrough/cut/trim-exact-excerpt.mp4"></video>
+  </div>
+  <figcaption>The complete 10-second preview opens on the ship and cuts at 0:03 and 0:06.</figcaption>
+</figure>
+
+<h2 id="back">Go back or continue</h2>
+<p class="prose">To use the original three full sources again, restore the
+<a href="media/dalcy-walkthrough/projects/02-open.dalcy.yaml" download>three-clip project</a>.
+Continue with the <a href="media/dalcy-walkthrough/projects/03-cut.dalcy.yaml" download>clean first-cut project</a>
+and go to <a href="dalcy-walkthrough-pace.html">Chapter 4, Set the pace</a>.</p>
+<p class="prose"><a href="dalcy-walkthrough.html#chapters">Return to the chapter list</a>.</p>
