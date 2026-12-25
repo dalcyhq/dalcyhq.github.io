@@ -32,6 +32,7 @@ description: "Install a CPU face detector, read its mosaic plan, and inspect a r
   as listed in <a href="https://docs.openvino.ai/2023.3/omz_models_model_face_detection_retail_0004.html">Intel's
   model documentation</a>.</p>
 <details><summary>See the agent’s installation commands</summary>
+<p class="prose">Run the following commands from your home directory so the relative paths match the launch command.</p>
 <pre><code>mkdir -p .tmp .local/share/dalcy/FP32
 python3 -m venv .local/share/dalcy/venv
 .local/share/dalcy/venv/bin/pip install --only-binary=:all: \
@@ -45,7 +46,8 @@ done
 mv .tmp/face-detection-retail-0004.{xml,bin} .local/share/dalcy/FP32/</code></pre>
 </details>
 <p class="prose">The setup test checked the packages and files. The separate editor run below used the same
-  model and a real Python environment directory. Codex gave this command to open the project with the detector:</p>
+  model and a real Python environment directory. Stop the editor for this project, then restart it with the detector.
+  Replace the last argument with the full path to your own <code>canal-relay</code> folder if it is elsewhere.</p>
 <pre><code>dalcy-ui \
   --detect-runtime "$HOME/.local/share/dalcy/venv" \
   --detect-face-model "$HOME/.local/share/dalcy/FP32/face-detection-retail-0004.xml" \
@@ -258,8 +260,11 @@ show me the plan before applying it.</p></blockquote>
   <figcaption>The walk plays at 1.25× with its own mosaic. Watch both faces as the close-up takes over.</figcaption>
 </figure>
 
-<p class="prose">The finished film uses a normal-speed walk instead. The shot still lasts 58 frames and keeps the
-  same last source frame and dissolve.</p>
+<p class="prose">Undo last change immediately after applying the 1.25× walking mosaic restores the close-up-only
+  project and leaves the walk at 1.25×. For the normal-speed branch below, start a separate copy from the
+  <a href="media/dalcy-walkthrough/projects/06-voice-final.dalcy.yaml" download>voiceover checkpoint</a>, as in
+  the recorded run. This copy has neither mosaic yet. The normal-speed walk still lasts 58 frames and keeps
+  the same last source frame and dissolve.</p>
 
 <blockquote class="prose"><p>For this version, put the canal walk at normal speed. Keep its last source frame and its 58-frame length on the
 timeline. Keep the 12-frame dissolve into the close-up and leave the title, voice and captions as they are.</p></blockquote>

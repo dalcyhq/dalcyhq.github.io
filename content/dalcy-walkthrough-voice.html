@@ -12,15 +12,6 @@ description: "Mix a short radio dispatch, review a speech cut, and check the res
   1.52.0, licensed under the GNU General Public License version 3 or later. It imitates nobody. The radio sound is
   filtered noise. The sample uses only these two sounds.</p>
 
-<h2 id="speech-setup">Check that Whisper runs on the CPU</h2>
-<p class="prose">You can edit and mix the voice with the normal editor setup. To transcribe and detect English fillers,
-  use FFmpeg 9.1 or newer with the Whisper filter and a local <code>ggml-base.en.bin</code> model. FFmpeg also
-  needs the Whisper and ggml runtime libraries if your build links them separately.</p>
-<p class="prose">A listed filter only tells you that FFmpeg was built with Whisper. Run the voice sample through it
-  before opening the editor with <code>--whisper-models</code>. In the Ubuntu test, CPU transcription returned
-  “Canal relay.” and “Umm...”. The quiet interval between them lasted 1.34 seconds. It also misheard
-  “The ship is in view.” as “A ship is in view.”</p>
-
 <ul class="prose">
   <li><a href="#voice-add">Put the dispatch on its own track</a></li>
   <li><a href="#radio-add">Give the radio sound room before the first word</a></li>
@@ -727,7 +718,27 @@ begins at 0.50 seconds. ...</p></blockquote>
 
 <p class="prose">Back in the main edit, the review suggested a program range cut. Watch what happens to the pictures as well as the sound.</p>
 
+<h2 id="speech-setup">Optional setup for English filler detection</h2>
+<p class="prose">Use the normal editor setup for the earlier voice editing and mixing steps. Before detecting fillers,
+  give your setup agent this request from the folder that contains <code>canal-relay</code>:</p>
+<blockquote class="prose"><p>Set up English speech recognition for dalcy-ui using the public dalcy-ui README.
+  Install FFmpeg and FFprobe 9.1 or newer with the Whisper filter in FFmpeg. Make both programs and any runtime
+  libraries available inside dalcy-ui's bubblewrap sandbox. Get the official whisper.cpp
+  <code>ggml-base.en.bin</code> model and put it in a <code>speech-models</code> folder beside <code>canal-relay</code>.
+  Use the CPU to transcribe <code>canal-relay/dispatch-raw.wav</code> with the FFmpeg Whisper filter and show me
+  the transcript. Show me how to select this FFmpeg and FFprobe in the shell that will launch dalcy-ui.
+  Tell me before any command that needs administrator rights.</p></blockquote>
+<p class="prose">Check that the transcript contains speech before continuing. In the Ubuntu run, Whisper returned
+  “Canal relay.” and “Umm...”. It misheard “The ship is in view.” as “A ship is in view.”</p>
+<p class="prose">Stop the editor you opened for this project. In the shell configured for the new FFmpeg and FFprobe,
+  run this from the parent of <code>canal-relay</code> and open the address it prints. If you use Claude Code,
+  keep <code>--agent claude</code> in place of <code>--agent codex</code>.</p>
+<pre><code>dalcy-ui --agent codex --no-open --listen 127.0.0.1:18784 \
+  --whisper-models "$(realpath -e speech-models)" canal-relay</code></pre>
+
 <h2 id="voice-tighten">Review a pause and filler cut</h2>
+<p class="prose">Complete the <a href="#speech-setup">Whisper setup</a> before asking for filler detection.
+  Without the model, clip tightening detects silence only.</p>
 <p class="prose">Cut a pause when it holds up the message, but keep enough space for the next phrase. Check the join
 by ear. A plausible transcript can still miss a word or put a boundary too close to it.</p>
 <blockquote class="prose"><p>The pause after ‘Canal relay’ feels too long and I can hear an ‘um’. Find the pause and
