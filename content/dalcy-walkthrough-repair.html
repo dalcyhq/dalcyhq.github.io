@@ -1,0 +1,302 @@
+---
+title: "Repair a shot in dalcy-ui"
+description: "Compare level, stabilization, denoise, blur and sharpening on the canal walk."
+---
+<h1>Repair a shot in dalcy-ui</h1>
+<p class="lead">Compare level, stabilization, denoise, blur and sharpening on the canal walk. The comparison clips have no sound.</p>
+<p class="prose"><a href="dalcy-walkthrough.html">Walkthrough contents</a> · Start with the
+  <a href="media/dalcy-walkthrough/projects/08-layers-final.dalcy.yaml" download>graphics project</a>.</p>
+
+<ul class="prose">
+  <li><a href="#repair-original">Look for a trustworthy reference</a></li>
+  <li><a href="#repair-level">Rotate to level the shot</a></li>
+  <li><a href="#repair-stabilize">Check stabilization in motion</a></li>
+  <li><a href="#repair-denoise">Reduce video noise</a></li>
+  <li><a href="#repair-blur">Compare a softer picture</a></li>
+  <li><a href="#repair-sharpen">Compare sharpening</a></li>
+  <li><a href="#repair-final">Restore the original framing</a></li>
+  <li><a href="#repair-steady-ship">Stabilize a normal-speed shot</a></li>
+  <li><a href="#repair-ship-correction">Keep the original ship framing</a></li>
+  <li><a href="#repair-denoise-ship">Clean up the normal-speed shot</a></li>
+</ul>
+
+<h2 id="repair-original">Look for a trustworthy reference</h2>
+<p class="prose">Find something that really should be level before rotating the shot. A rail that recedes into the
+distance can look tilted even when the camera is straight. A long vertical edge closer to the center can make a
+better reference.</p>
+<blockquote class="prose"><p>Look for visible changes we could make to straighten or steady the canal shot. Use the
+top of the rail as a reference, and tell me when it does not give you a reliable level. Leave the edit as it
+is.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>The canal shot runs from 3.00 to 5.42 seconds. Straightening: The top rail rises
+toward the right by roughly 6–7° at the start. A slight clockwise correction could help, but I’d use the lamppost
+and building edges to judge the final angle. Level reference: Around 4.6 seconds onward, the rail curves and
+flattens toward the right. It becomes unreliable as a level reference. Even earlier, perspective affects its slope.
+Steadiness: The pan accelerates and develops some vertical drift near the end. Light stabilization could help
+preserve the tracking movement. The source also contains repeated frame pairs, so stabilization alone won&#x27;t
+eliminate the visible judder. ...</p></blockquote>
+<p class="prose">The saved project stayed the same.</p>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/repair/repair-original-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/repair/repair-original-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <figcaption>Look at the railing and the vertical parts of the near building.</figcaption>
+</figure>
+
+<h2 id="repair-level">Rotate to level the shot</h2>
+<p class="prose">Leveling can make a small tilt less distracting. Rotation reveals empty corners unless you crop or
+zoom, so check what you lose at the top and bottom of the picture.</p>
+<blockquote class="prose"><p>Try leveling the canal shot using the clearest straight reference you found. Keep
+enough of the picture to see the whole person.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared a 2.5° clockwise correction using the lamppost as the vertical reference.  I
+kept the original zoom to preserve the visible person. This leaves small black wedges at the corners. The source
+already crops the lower legs and feet, so a full-body view isn&#x27;t possible.</p></blockquote>
+<details><summary>Changes in the saved project</summary>
+<pre><code>@@ -38,4 +38,6 @@
+
+           blue: 0.012
+         keep_lightness: true
++    - transform:
++        rotate: 2.5
+   - id: clip-2
+     media: face</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/repair/repair-level-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/repair/repair-level-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <figcaption>The lamppost is closer to vertical, but the rotation reveals black wedges near the
+corners.</figcaption>
+</figure>
+
+<h2 id="repair-stabilize">Check stabilization in motion</h2>
+<p class="prose">Use stabilization when camera shake makes the subject hard to follow. On a shot with an
+intentional pan, a strong setting can fight the motion or crop away useful picture.</p>
+<blockquote class="prose"><p>Try a modest stabilization on the canal walk. Show what changes at the edge of the
+frame as the shot moves.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Fixed the YAML by removing the incompatible stabilization effect. The 1.25× speed and
+2.5° rotation remain intact. I verified that the file matches the last accepted project revision.</p></blockquote>
+<p class="prose">Dalcy cannot stabilize a clip with a speed change.</p>
+<p class="prose">The saved project stayed the same.</p>
+<blockquote class="prose"><p>dalcy check refused the edit: clip clip-1 has a speed; stabilize does not work on a retimed clip</p></blockquote>
+
+<h2 id="repair-denoise">Reduce video noise</h2>
+<p class="prose">Light noise reduction can help a dark or grainy shot. Check hair, clothes and pavement, because
+stronger settings can erase texture or smear detail across moving frames.</p>
+<blockquote class="prose"><p>Try light video noise reduction on the canal shot. Keep the fine texture in the
+pavement and jacket if you can.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Removed the incompatible noise reduction and verified that the YAML matches the last
+accepted revision. The 1.25× speed, rotation, and color adjustments remain unchanged.</p></blockquote>
+<p class="prose">Dalcy cannot apply video noise reduction to a retimed clip.</p>
+<p class="prose">The saved project stayed the same.</p>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/repair/repair-denoise-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/repair/repair-denoise-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <figcaption>The chat reported that the retimed walk could not take the filter, and its preview stayed the
+same.</figcaption>
+</figure>
+
+<h2 id="repair-blur">Compare a softer picture</h2>
+<p class="prose">A little blur can soften an over-detailed background or a harsh edge. Applying it to the whole
+clip will soften the subject too, so compare it at normal playback size.</p>
+<blockquote class="prose"><p>Soften the canal picture just a little. Leave the captions sharp, and describe the
+adjustment in a sentence or two without file links.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>I’ve prepared a subtle 0.7-pixel Gaussian blur for the canal footage alone, leaving
+the captions sharp.</p></blockquote>
+<details><summary>Changes in the saved project</summary>
+<pre><code>@@ -38,4 +38,6 @@
+
+           blue: 0.012
+         keep_lightness: true
++    - blur:
++        radius: 0.7
+     - transform:
+         rotate: 2.5</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/repair/repair-blur-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/repair/repair-blur-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <figcaption>Look at the outline of the walker against the rail.</figcaption>
+</figure>
+
+<h2 id="repair-sharpen">Compare sharpening</h2>
+<p class="prose">Small sharpening can make existing edges easier to see. Too much puts a bright or dark outline on
+edges and can bring the noise back.</p>
+<blockquote class="prose"><p>Try a modest sharpen instead of that blur. I want to see jacket detail without a
+bright rim. Reply briefly, without file links.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>I’ve prepared a modest sharpen in place of the blur, using a small 3×3 kernel to bring
+out jacket detail while minimizing bright halos. Captions remain untouched.</p></blockquote>
+<details><summary>Changes in the saved project</summary>
+<pre><code>@@ -38,6 +38,7 @@
+
+           blue: 0.012
+         keep_lightness: true
+-    - blur:
+-        radius: 0.7
++    - sharpen:
++        amount: 0.3
++        size: 3
+     - transform:
+         rotate: 2.5</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/repair/repair-sharpen-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/repair/repair-sharpen-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <figcaption>Compare the edge of the jacket and the lettering in the caption.</figcaption>
+</figure>
+
+<h2 id="repair-final">Restore the original framing</h2>
+<p class="prose">A straightened test can leave more distracting corners than the original tilt. I asked to return
+to the original framing here so the black wedges would go away without zooming in on the walker.</p>
+<blockquote class="prose"><p>I can see dark wedges at the edges of the rotated picture. Remove the test rotation
+and sharpening so the canal shot has its original framing. Keep its color, speed and everything else we already
+had. A short reply is fine.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared the canal shot with its original framing restored and sharpening removed.
+Color, speed, and everything else are unchanged.</p></blockquote>
+<details><summary>Changes in the saved project</summary>
+<pre><code>@@ -38,9 +38,4 @@
+
+           blue: 0.012
+         keep_lightness: true
+-    - sharpen:
+-        amount: 0.3
+-        size: 3
+-    - transform:
+-        rotate: 2.5
+   - id: clip-2
+     media: face</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/repair/repair-final-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/repair/repair-final-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <figcaption>Compare the corners with the rotated version. The final canal shot keeps its earlier grade and
+retiming.</figcaption>
+</figure>
+
+<h2 id="repair-steady-ship">Stabilize a normal-speed shot</h2>
+<p class="prose">The ship shot plays at normal speed, so it can take the same kind of stabilization. Check the
+round porthole at the edges to see what the effect changes. On an already steady shot, the added movement or crop
+can be more distracting than the original.</p>
+<blockquote class="prose"><p>Try a light stabilization on the opening ship shot instead. It plays at normal speed.
+Keep the label and title steady and keep the canal walk at 1.25 times speed.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Corrected the stabilization duration to 5f (five frames). Everything else remains
+unchanged.</p></blockquote>
+<p class="prose">Dalcy refused the bare smoothing number. Codex corrected it to 5f, meaning five frames of
+smoothing, and the project applied.</p>
+<details><summary>Changes in the saved project</summary>
+<pre><code>@@ -24,4 +24,7 @@
+
+     in: 12f
+     out: 84f
++    effects:
++    - stabilize:
++        smoothing: 5f
+   - id: clip-1
+     media: canal</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/repair/repair-steady-ship-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/repair/repair-steady-ship-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <video controls preload="none" width="640" height="266"
+    poster="media/dalcy-walkthrough/repair/repair-steady-ship-poster.webp" src="media/dalcy-walkthrough/repair/repair-steady-ship-excerpt.mp4"></video>
+  <figcaption>Play the two-second comparison and watch the porthole and buildings as the ship moves.</figcaption>
+</figure>
+
+<h2 id="repair-ship-correction">Keep the original ship framing</h2>
+<p class="prose">Watch the entire shot once after a repair. When the change helps less than expected, removing just
+that effect preserves the rest of the edit.</p>
+<blockquote class="prose"><p>I prefer the original framing for this cut. Remove only the stabilization from the
+ship so I can keep the opening as it was. Keep the graphic, title and canal walk where they are.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared the ship shot with its original framing and no stabilization. The graphic,
+title, and canal walk remain unchanged.</p></blockquote>
+<details><summary>Changes in the saved project</summary>
+<pre><code>@@ -24,7 +24,4 @@
+
+     in: 12f
+     out: 84f
+-    effects:
+-    - stabilize:
+-        smoothing: 5f
+   - id: clip-1
+     media: canal</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/repair/repair-ship-correction-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/repair/repair-ship-correction-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <figcaption>The opening ship shot, graphic and title are in their original framing.</figcaption>
+</figure>
+
+<h2 id="repair-denoise-ship">Clean up the normal-speed shot</h2>
+<p class="prose">Apply a light dose when noise draws attention in a dark part of a shot. Too much can soften fine
+texture and leave smears behind moving details.</p>
+<blockquote class="prose"><p>Apply light video noise reduction to just the opening ship shot. Keep the detail
+around the porthole and leave the canal walk, label, title and timing alone.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose"><p>Prepared light noise reduction on the opening ship shot only, using a low strength to
+preserve porthole detail. The canal walk, label, title, and timing are unchanged.</p></blockquote>
+<details><summary>Changes in the saved project</summary>
+<pre><code>@@ -24,4 +24,8 @@
+
+     in: 12f
+     out: 84f
++    effects:
++    - video_denoise:
++        method: nlmeans
++        strength: 0.2
+   - id: clip-1
+     media: canal</code></pre>
+</details>
+<figure>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <a href="media/dalcy-walkthrough/repair/repair-denoise-ship-chat.webp">
+    <img loading="lazy" src="media/dalcy-walkthrough/repair/repair-denoise-ship-chat.webp" width="1024" height="776" alt="The dalcy-ui player and chat after the request."></a>
+  <figcaption>Compare the ring and darker building details with the earlier picture of the opening.</figcaption>
+</figure>
+
+<h2>Choose a repair</h2>
+<table>
+  <thead><tr><th>Ask for</th><th>What to judge</th><th>Best reference</th></tr></thead>
+  <tbody>
+    <tr><td>Level</td><td>Tilt and empty corners</td><td>A vertical edge in a still</td></tr>
+    <tr><td>Stabilize</td><td>Shake, crop and intentional motion</td><td>Several seconds of playback</td></tr>
+    <tr><td>Video noise reduction</td><td>Noise, texture and smearing</td><td>Dark details over several frames</td></tr>
+    <tr><td>Blur</td><td>Softness across the frame</td><td>The edges you need to keep clear</td></tr>
+    <tr><td>Sharpen</td><td>Extra contrast and halos at edges</td><td>Clothing and other strong outlines</td></tr>
+  </tbody>
+</table>
+
+<h2>Continue the edit</h2>
+<p class="prose">Use <strong>Undo last change</strong> to get back to the previous result or ask the chat to
+  remove the last change. Download the <a href="media/dalcy-walkthrough/projects/09-repair-final.dalcy.yaml" download>saved project</a> to continue.</p>
