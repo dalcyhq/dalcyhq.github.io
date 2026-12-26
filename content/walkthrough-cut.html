@@ -6,12 +6,18 @@ title: "Make the first cut in dalcy-ui"
 description: "Find source cuts, choose ranges, order shots, adjust framing, add a cutaway, and split and rejoin a clip."
 ---
 <h1 id="first-cut">Make the first cut in dalcy-ui</h1>
-<p class="lead">Turn the three sources into a short sequence. Try a crop, a cutaway and a split, then keep a
-clean cut for the pacing chapter. The comparison clips are silent.</p>
-<p class="prose"><a href="open.html#open">Back to the source notes</a>. Start from the
-<a href="../media/walkthrough/projects/02-open.dalcy.yaml" download>three-clip project file</a>.</p>
+<p class="lead" id="cut-inputs">Make the first cut of <cite>Canal Relay</cite> from three silent shots: a ship, a walk along the canal and a close-up. Put the ship first to show what is approaching. Compare trims and framing, then save the ten-second sequence for the pacing chapter.</p>
+<p class="prose">You need:</p>
+<ul class="prose">
+  <li><a href="setup.html#setup">dalcy-ui and a signed-in coding agent</a>.</li>
+  <li><a href="../media/walkthrough/projects/02-open.dalcy.yaml" download>The three-clip project</a> saved in <a href="open.html#import">Open the project folder</a>.</li>
+  <li><a href="open.html#open">the three picture sources</a>. <a href="open.html#project-files">Load the project and its sources</a>.</li>
+</ul>
+<p class="prose">The saved settings below are excerpts from the project file.
+  The <a href="../guide.html">installed guide</a> documents the full YAML fields and command flags.</p>
 
 <h2 id="scenes">Look for cuts inside a source</h2>
+<p class="prose">Each source is four seconds at 24 frames per second, or 96 frames. A scene check looks for a change inside a source file.</p>
 <p class="prose">Run a scene check when a file may already contain several shots. A sudden change in picture content gives you a candidate cut point; watch around it before making a split.</p>
 <blockquote class="prose"><p>Before we cut, check the three source clips for scene changes within each file. Do any of the clips contain a cut of their own? Leave the edit as it is.</p></blockquote>
 <p class="prose">Claude replied:</p>
@@ -35,7 +41,7 @@ clean cut for the pacing chapter. The comparison clips are silent.</p>
 </figure>
 
 <h2 id="reorder">Put the shots in story order</h2>
-<p class="prose">The ship establishes the dispatch before you meet the walker. Starting with the close-up would work for a reaction, but would change when the audience learns what is approaching.</p>
+<p class="prose">The ship is <code>clip-3</code> in the saved project. It establishes the dispatch before you meet the walker. Starting with the close-up would work for a reaction, but would change when the audience learns what is approaching.</p>
 <blockquote class="prose"><p>Put the ship first, the canal walk second, and the close-up last. Keep each shot at its full length for now.</p></blockquote>
 <p class="prose">Claude replied:</p>
 <blockquote class="prose"><p>I&#x27;ve reordered the shots in the project file, each at its full 4 seconds. ...</p></blockquote>
@@ -61,6 +67,7 @@ clean cut for the pacing chapter. The comparison clips are silent.</p>
 </figure>
 
 <h2 id="trim">Choose where each shot starts and ends</h2>
+<p class="prose">An in point and an out point select the source range. Times in the preview refer to the whole cut, not to the clock in a source file.</p>
 <p class="prose">A trim keeps the part of the source that serves the sequence. Keep a full shot when the action needs the extra time, as it does in the close-up here.</p>
 <blockquote class="prose"><p>Make a short cut with the ship first, then the canal walk, then the close-up. Trim a little off the start and end of the first two shots. Keep the whole close-up.</p></blockquote>
 <p class="prose">Codex replied:</p>
@@ -253,6 +260,7 @@ changed:
 </figure>
 
 <h2 id="trim-exact">Set the final trim precisely</h2>
+<p class="prose">This trim produces the <a href="../media/walkthrough/projects/03-cut.dalcy.yaml" download>checkpoint for Set the pace</a>.</p>
 <p class="prose">The first trim was a quarter second on either end. A full half-second makes the first two shots three seconds each and gives the unit a ten-second duration.</p>
 <blockquote class="prose"><p>The first cut still feels a little long. Take a full half-second off each end of the ship and canal walk, and keep the whole close-up. Keep the ship first and use straight cuts.</p></blockquote>
 <p class="prose">Claude replied:</p>

@@ -6,10 +6,16 @@ description: "Use dalcy-ui and a coding agent to cut, preview and export a short
 walkthrough: true
 ---
 <h1>Dalcy walkthrough</h1>
-<p class="lead">This walkthrough is for editors who want to make a short video by asking a coding agent for edits.
-  By the end, you’ll have cut, titled and graded a film, added voiceover and captions, checked a face mosaic, and
-  exported the result. You’ll need Linux or Windows Subsystem for Linux, a browser, and a signed-in Codex CLI or Claude
-  Code.</p>
+<p class="lead" id="workflow">Make <cite>Canal Relay</cite>, a short radio dispatch told with a ship shot, a walk
+  along the canal and a close-up. Ask a coding agent for edits in dalcy-ui, the browser editor. The agent changes
+  the <a href="open.html#project-files">project file</a>, and dalcy uses FFmpeg to render the picture and sound.</p>
+<p class="prose">You need:</p>
+<ul class="prose">
+  <li>Linux or Windows Subsystem for Linux, a browser, and
+    <a href="setup.html#setup">dalcy, dalcy-ui and a signed-in Codex CLI or Claude Code</a>.</li>
+  <li>The <a href="open.html#open">three source clips</a>. Later chapters link to the extra files they need and the
+    saved project you can use to start there.</li>
+</ul>
 
 <figure id="film">
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
@@ -23,8 +29,8 @@ walkthrough: true
     src="../media/walkthrough/export/canal-relay.mp4">
     <track kind="captions" src="../media/walkthrough/export/canal-relay.vtt" srclang="en" label="English">
   </video>
-  <figcaption><cite>Canal Relay</cite>. Listen for the radio dispatch and watch how the face mosaic covers
-    the walk and the close-up through the dissolve. The last four seconds are silent on purpose.</figcaption>
+  <figcaption><cite>Canal Relay</cite>. Listen for the radio dispatch and watch how the <a href="mosaic.html#review-mask">face mosaic</a> covers
+    the walk and the close-up through the <a href="pace.html#constant">dissolve</a>. The last four seconds are silent on purpose.</figcaption>
 </figure>
 
 <h2 id="chapters">Chapters</h2>

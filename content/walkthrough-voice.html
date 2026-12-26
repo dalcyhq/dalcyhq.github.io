@@ -7,20 +7,24 @@ description: "Mix a short radio dispatch, review a speech cut, and check the res
 ---
 
 <h1>Add and tighten the radio voiceover in dalcy-ui</h1>
-<p class="lead">Add a dispatch to the titled cut, make room for the radio sound, and tighten a pause without
-  rushing the words. Turn sound on for these comparisons.</p>
-<p class="prose"><a href="./">Walkthrough contents</a> · Start with the
-  <a href="../media/walkthrough/projects/05-titles-final.dalcy.yaml" download>title project file</a>.</p>
-<p class="prose">The English voice is a local synthetic voice from <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a>
-  1.52.0, licensed under the GNU General Public License version 3 or later. It imitates nobody. The radio sound is
-  filtered noise. The sample uses only these two sounds.</p>
+<p class="lead" id="voice-inputs">Give the titled cut of <cite>Canal Relay</cite> a radio dispatch. Mix a burst of static and synthetic speech, shorten a pause, and use timed text so viewers can follow the words without sound. Turn sound on to compare the edits.</p>
+<p class="prose">You need:</p>
+<ul class="prose">
+  <li><a href="setup.html#setup">dalcy-ui and a signed-in coding agent</a>.</li>
+  <li><a href="../media/walkthrough/projects/05-titles-final.dalcy.yaml" download>The title checkpoint</a> from <a href="titles.html#title-add">Give the dispatch a title</a>.</li>
+  <li><a href="open.html#open">the three picture sources</a>. <a href="open.html#project-files">Load the project and its sources</a>. The saved title uses <a href="titles.html#title-inputs">DejaVu Sans Bold</a>.</li>
+  <li><a href="../media/walkthrough/voice/dispatch-raw.wav" download>dispatch-raw.wav</a> (the unedited English speech) and <a href="../media/walkthrough/voice/radio.wav" download>radio.wav</a> (a burst of filtered noise). Import both with <strong>Add clips</strong> in Sources.</li>
+  <li>For optional comparisons, <a href="#source-sound">get the ship clip with sound</a>, <a href="#comparison-sources">make the two test WAVs</a> or <a href="#speech-setup">set up speech recognition</a>.</li>
+</ul>
+<p class="prose">The saved settings below are excerpts from the project file.
+  The <a href="../guide.html">installed guide</a> documents the full YAML fields and command flags.</p>
 
-
-<p class="prose">Download <a href="../media/walkthrough/voice/dispatch-raw.wav" download>dispatch-raw.wav</a>
-  and <a href="../media/walkthrough/voice/radio.wav" download>radio.wav</a>, then choose <strong>Add clips</strong> in Sources to upload the dispatch WAV. Add the radio WAV the same way
-  before the next request.</p>
+<p class="prose">The walkthrough supplies both WAVs for the voiceover and sound examples below. The narration
+  credit is <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> 1.52.0, software licensed under
+  <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL v3 or later</a>.</p>
 
 <h2 id="voice-add">Put the dispatch on its own track</h2>
+<p class="prose">A <a href="open.html#project-files">track</a> groups clips. Gain changes their level and is expressed in decibels (dB). The dispatch name in the saved settings identifies the media. The clip ID identifies this use of it on the timeline.</p>
 <p class="prose">Keep speech on a separate track so a gain or timing change affects only the voice. If the picture
 carries important production sound, leave it audible on its own track as well.</p>
 <blockquote class="prose"><p>Add dispatch-raw.wav as a voiceover starting at the beginning. Keep it on its own track
@@ -104,7 +108,7 @@ media:
 <h2 id="source-sound">Listen to sound embedded in a video clip</h2>
 <p class="prose">A video file can carry its own sound. Use it when its timing belongs to the picture, but mute the
 separate version of that sound so the two copies do not play together. Use <strong>Add clips</strong> to import the
-sample below before sending this request.</p>
+<a href="../media/walkthrough/voice/ship-with-sound.mp4" download>ship shot with a burst of static embedded in its audio</a> before sending this request.</p>
 <blockquote class="prose"><p>For a comparison, replace the opening ship with ship-with-sound.mp4 at the same in and
 out points. Use its embedded radio sound instead of the separate radio clip. Leave the voiceover and title where
 they are.</p></blockquote>
@@ -263,6 +267,7 @@ volume and fade-out are unchanged.</p></blockquote>
 </figure>
 
 <h2 id="voice-eq">Shape the voice with EQ</h2>
+<p class="prose">Equalization (EQ) raises or lowers parts of the frequency range. A high-pass filter cuts low frequencies and a low-pass filter cuts high frequencies.</p>
 <p class="prose">Cut bass and high frequencies for the effect of a small radio speaker. A narrower frequency range
 can also make speech harder to understand, so compare the words before and after the change.</p>
 <blockquote class="prose"><p>Make the dispatch sound like a small radio speaker. Roll off the low bass and the high
@@ -389,7 +394,7 @@ The rest of the dispatch stays at its previous level.</p></blockquote>
   <figcaption>Listen for the small lift on the ship line.</figcaption>
 </figure>
 
-<p class="prose">For the following sound comparisons, we opened a copy of the mix made so far. The test recording adds a 60 Hz tone and pink noise to the same spoken dispatch.</p>
+<p class="prose">For the following sound comparisons, we opened a copy of the mix made so far. <a href="#comparison-sources">Make dispatch-hum.wav and radio-bed.wav</a> before opening this copy. The noisy recording adds a 60 Hz tone (60 cycles per second) and pink noise to the spoken dispatch. The bed is steady filtered noise.</p>
 
 <h2 id="voice-hum">Bring in a sample with hum</h2>
 <p class="prose">A steady low note can come from a power supply or a bad cable. Compare with speech alone before
@@ -519,6 +524,7 @@ unchanged.</p></blockquote>
 </figure>
 
 <h2 id="voice-pitch">Try a small pitch change</h2>
+<p class="prose">A semitone is one step on a twelve-note scale. This test uses the Rubber Band pitch filter. Check for it with <code>ffmpeg -h filter=rubberband</code> in the shell that launches the editor. This asks FFmpeg for help on the named filter.</p>
 <p class="prose">Pitch changes the tone while keeping the timing. Use a small change when testing character or
 clarity. An obvious shift calls attention to the processing.</p>
 <blockquote class="prose"><p>Try lowering the voice one semitone without slowing it down. Leave the other audio and
@@ -666,8 +672,7 @@ radio-bed: removed</code></pre>
 </figure>
 
 <h2 id="voice-sound-check">Inspect the sound with a waveform and spectrum</h2>
-<p class="prose">Use a waveform to see the gap between the burst and the words. Use a spectrum to see where the
-energy sits, then listen before deciding to change the tone.</p>
+<p class="prose">A waveform shows level over time. Use it to see the gap between the burst and the words. A spectrum shows which frequencies carry the energy, then listen before deciding to change the tone.</p>
 <blockquote class="prose"><p>Can you show me a waveform and spectrum for the first four seconds of this mix? I want
 to check the level and the radio burst. Leave the edit as it is.</p></blockquote>
 <p class="prose">Codex replied:</p>
@@ -698,6 +703,7 @@ begins at 0.50 seconds. ...</p></blockquote>
 <p class="prose">Back in the main edit, the review suggested a program range cut. Watch what happens to the pictures as well as the sound.</p>
 
 <h2 id="speech-setup">Optional setup for English filler detection</h2>
+<p class="prose">Whisper turns recorded speech into timed text. Use the <a href="setup.html#setup-checks">FFmpeg and FFprobe checks</a>, then run <code>ffmpeg -h filter=whisper</code> to check the filter. The <code>ggml-base.en.bin</code> file contains the English model. Get it from the model source linked in the <a href="https://github.com/dalcyhq/dalcy#readme">dalcy README</a>.</p>
 <p class="prose">Use the normal editor setup for the earlier voice editing and mixing steps. Before detecting fillers,
   give your setup agent this request from the folder that contains <code>canal-relay</code>:</p>
 <blockquote class="prose"><p>Set up English speech recognition for dalcy-ui using the public dalcy-ui README.
@@ -710,12 +716,13 @@ begins at 0.50 seconds. ...</p></blockquote>
 <p class="prose">Check that the transcript contains speech before continuing. In the Ubuntu run, Whisper returned
   “Canal relay.” and “Umm...”. It misheard “The ship is in view.” as “A ship is in view.”</p>
 <p class="prose">Stop the editor you opened for this project. In the shell configured for the new FFmpeg and FFprobe,
-  run this from the parent of <code>canal-relay</code> and open the address it prints. If you use Claude Code,
+  run this from the parent of <code>canal-relay</code> and open the address it prints. <code>--whisper-models</code> points at the model directory. <code>realpath -e</code> resolves its full path and requires the directory to exist. See <a href="open.html#open">the other editor flags</a>. If you use Claude Code,
   keep <code>--agent claude</code> in place of <code>--agent codex</code>.</p>
 <pre><code>dalcy-ui --agent codex --no-open --listen 127.0.0.1:18784 \
   --whisper-models "$(realpath -e speech-models)" canal-relay</code></pre>
 
 <h2 id="voice-tighten">Review a pause and filler cut</h2>
+<p class="prose">Save an uncut copy of <code>edit.dalcy.yaml</code> beside its source files before applying a cut. Reopen it to try the voice-only comparison.</p>
 <p class="prose">Complete the <a href="#speech-setup">Whisper setup</a> before asking for filler detection.
   Without the model, clip tightening detects silence only.</p>
 <p class="prose">Cut a pause when it holds up the message, but keep enough space for the next phrase. Check the join
@@ -898,6 +905,7 @@ publish.</p></blockquote>
 </figure>
 
 <h2 id="voice-srt">Use an edited SRT file</h2>
+<p class="prose">SRT is a text file with a start time, end time and caption for each cue. The supplied SRT is for the voice-only cut.</p>
 <p class="prose">Import an SRT when you already have words and timings you trust. A file timed to a different
 version of the cut will need retiming before it matches.</p>
 <p class="prose">Download <a href="../media/walkthrough/voice/dispatch-en.srt" download>dispatch-en.srt</a> and
@@ -932,10 +940,11 @@ captions above the opening title so both remain readable, leaving the title and 
 </figure>
 
 <h2 id="voice-vtt-ja">Try Japanese captions from WebVTT</h2>
+<p class="prose">WebVTT is another timed text format. The Japanese file translates the sample captions. Use an installed <a href="https://github.com/notofonts/noto-cjk">Noto Sans CJK font</a> for Japanese characters.</p>
 <p class="prose">A second caption file lets you keep the original recording and change the language on screen. Open
 a few frames in the preview to check that the chosen font includes the characters.</p>
 <p class="prose">Save <a href="../media/walkthrough/voice/dispatch-ja.vtt" download>dispatch-ja.vtt</a> beside
-  the project. This example uses the Noto Sans CJK font from the system.</p>
+  the project.</p>
 <blockquote class="prose"><p>For the Japanese version, use dispatch-ja.vtt instead of the English captions. Use a
 font that displays Japanese. Keep the English voice and the opening title.</p></blockquote>
 <p class="prose">Codex replied:</p>
@@ -1003,8 +1012,12 @@ styling. Verified that the tighter audio, picture timing, and opening title are 
   download>voiceover project file</a>. Keep both WAV files and <code>dispatch-en.srt</code> beside it.</p>
 
 <details id="comparison-sources"><summary>Make the sound comparison files with FFmpeg</summary>
-<p class="prose">From a folder containing <code>dispatch-raw.wav</code>, create the same noisy recording and
-  radio bed used above. Add the resulting WAVs through Add clips.</p>
+<p class="prose">Use the <a href="setup.html#setup-checks">installed FFmpeg</a> in a folder containing <code>dispatch-raw.wav</code>.
+  The first command mixes the dispatch, a sine tone and seeded pink noise at 48 kHz. The second filters seeded
+  noise to the radio band. The commands overwrite their named WAV outputs (<code>-y</code>) and do not wait for
+  keyboard input (<code>-nostdin</code>). <code>-f lavfi</code> creates an input from filters.
+  <code>-filter_complex</code> mixes inputs, <code>-af</code> filters one stream, and <code>-ar</code> sets the
+  output sample rate. The remaining flags limit log output. Add both resulting files through Add clips.</p>
 <pre><code>ffmpeg -nostdin -hide_banner -loglevel error -y -i dispatch-raw.wav \
   -f lavfi -i 'sine=frequency=60:sample_rate=48000:duration=6.193' \
   -f lavfi -i 'anoisesrc=color=pink:amplitude=0.035:d=6.193:r=48000:seed=52' \

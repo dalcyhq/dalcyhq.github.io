@@ -6,13 +6,19 @@ title: "Grade the canal shot in dalcy-ui"
 description: "Compare exposure, color, curves and selective adjustments on one frame of the canal walk."
 ---
 <h1>Grade the canal shot in dalcy-ui</h1>
-<p class="lead">Scrub to 0:04.00 on the canal walk and compare the grades on the same frame. Keep the ship,
-  close-up, title, voice and captions in place. The comparison clip is silent.</p>
-<p class="prose"><a href="./">Walkthrough contents</a> · Start with the
-  <a href="../media/walkthrough/projects/06-voice-final.dalcy.yaml" download>voiceover checkpoint</a>.</p>
-
+<p class="lead" id="grade-inputs">In the narrated cut of <cite>Canal Relay</cite>, grade the canal walk by changing its light and color. Compare each change at 0:04.00 in the preview timeline, then play the shot to see how the grade holds in motion. The comparison clip is silent.</p>
+<p class="prose">You need:</p>
+<ul class="prose">
+  <li><a href="setup.html#setup">dalcy-ui and a signed-in coding agent</a>.</li>
+  <li><a href="../media/walkthrough/projects/06-voice-final.dalcy.yaml" download>The saved voiceover project</a> from <a href="voice.html#voice-final">Add and tighten the radio voiceover</a>.</li>
+  <li><a href="open.html#open">the three picture sources</a>, <a href="voice.html#voice-inputs">both WAV files</a> and <a href="voice.html#voice-srt">the English SRT</a>. <a href="open.html#project-files">Load the project and its sources</a>. The saved title uses <a href="titles.html#title-inputs">DejaVu Sans Bold</a>.</li>
+  <li>For the saved color transform, download <a href="../media/walkthrough/grade/warm-neutral.cube" download>warm-neutral.cube</a> and keep it beside the project file.</li>
+</ul>
+<p class="prose">The saved settings below are excerpts from the project file.
+  The <a href="../guide.html">installed guide</a> documents the full YAML fields and command flags.</p>
 
 <h2 id="grade-original">Look at the shot before grading</h2>
+<p class="prose">Highlights are the brightest parts of a frame. Shadows are the darkest. A histogram counts pixels at each level. In the example below, luma is the brightness signal on a scale from 0 to 255.</p>
 <p class="prose">Pick one frame to compare after every change. Check the brighter buildings, the darker clothing and
 how much detail you can see in each. A single frame can miss changes in light during the walk.</p>
 <blockquote class="prose"><p>Look at the canal walk before grading it. What do you see in the shadows and
@@ -324,6 +330,7 @@ attention toward the person. The existing grade and other shots remain unchanged
 </figure>
 
 <h2 id="grade-wrong-shot">Check what the plan targets</h2>
+<p class="prose">Save a copy of <code>edit.dalcy.yaml</code> after the vignette. Reopen that copy for each selective comparison. In <a href="review.html#review-marker">Review plans</a>, check the shot and the affected timeline frames before applying the change.</p>
 <p class="prose">I first asked about a bright area without naming the shot. The plan card showed the ship
   and program frames 0–72. I went back to the vignette checkpoint before asking again.</p>
 <blockquote class="prose"><p>Make the bright area of the sky a little less saturated without taking
@@ -449,7 +456,7 @@ plan I can review and apply.</p></blockquote>
   beside the project file to try this transform.</p>
 
 <h2 id="grade-lut">Try a saved color transform</h2>
-<p class="prose">A LUT applies a set of color changes in one step. Check it on your footage before keeping it. A
+<p class="prose">A lookup table (LUT) maps input colors to new colors. The downloadable <code>.cube</code> file supplies that map. Check it on your footage before keeping it. A
 transform made for a different source can push shadows or highlights much further than you wanted.</p>
 <blockquote class="prose"><p>Show me how warm-neutral.cube looks on the canal walk. Use it in place of the shadow
 balance and leave the rest of the edit as it is.</p></blockquote>
@@ -541,7 +548,7 @@ settings and tell me which shots it applies to. Do not change the edit.</p></blo
 </figure>
 
 <h2 id="read-the-scopes-after-grading">Read the scopes after grading</h2>
-<p class="prose">I ran <code>dalcy scope --at 4s --json</code> in the project folder to make these two plots. The
+<p class="prose">Run <code>dalcy scope --at 4s --json</code> in the project folder to save plots. <code>--at 4s</code> selects the frame at four seconds. <a href="setup.html#advanced">The JSON flag</a> prints the result as structured text. The
   waveform shows brightness from left to right across the picture. The vectorscope shows which colors are present
   and how saturated they are. Use both to check what changed, then play the shot to check the grade in motion.</p>
 <figure>

@@ -6,15 +6,19 @@ title: "Give the dispatch a title in dalcy-ui"
 description: "Add an opening title, compare type and background styles, and animate its opacity in dalcy-ui."
 ---
 <h1>Give the dispatch a title in dalcy-ui</h1>
-<p class="lead">Make a two-second opening title over the ship. Compare treatments on the same picture,
-  then give the title a short fade. The comparison clips are silent.</p>
-<p class="prose"><a href="./">Walkthrough contents</a> ·
-  Start from the <a href="../media/walkthrough/projects/04-pace-final.dalcy.yaml" download>paced cut</a>.</p>
-
-<p class="prose">These pictures show rendered previews. A loading circle is visible in some captures as the browser
-  finishes seeking to the selected frame.</p>
+<p class="lead" id="title-inputs">Give <cite>Canal Relay</cite> a two-second opening title so viewers can place the radio dispatch that follows. Try several styles over the same ship shot and keep a short fade. The comparisons are silent.</p>
+<p class="prose">You need:</p>
+<ul class="prose">
+  <li><a href="setup.html#setup">dalcy-ui and a signed-in coding agent</a>.</li>
+  <li><a href="../media/walkthrough/projects/04-pace-final.dalcy.yaml" download>The saved pacing project</a> with the <a href="pace.html#pace-final">dissolve into the close-up</a>.</li>
+  <li><a href="open.html#open">the three picture sources</a>. <a href="open.html#project-files">Load the project and its sources</a>.</li>
+  <li><a href="../title-style.html">Title style fields</a> and DejaVu Sans Bold for the saved title. If the saved font path differs on your system, ask chat to select your installed copy.</li>
+</ul>
+<p class="prose">The saved settings below are excerpts from the project file.
+  The <a href="../guide.html">installed guide</a> documents the full YAML fields and command flags.</p>
 
 <h2 id="title-add">Start with a title over the opening shot</h2>
+<p class="prose">A title can go on its own <a href="open.html#project-files">track</a>. Its opacity controls how much of the lettering and backdrop you see. The <a href="../title-style.html">title style reference</a> explains the position, size, shadow and color fields in the examples.</p>
 <p class="prose">An opening title tells the viewer what they are watching while the action gets underway. Centered
 text is quick to read, but it can cover the part of the image that should introduce the scene.</p>
 <blockquote class="prose"><p>Put “Canal Relay” in large white letters in the middle of the opening ship shot. Show

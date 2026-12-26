@@ -6,19 +6,21 @@ title: "Put a graphic over the ship in dalcy-ui"
 description: "Import a graphic, key its backing and compare blending, masking and movement."
 ---
 <h1>Put a graphic over the ship in dalcy-ui</h1>
-<p class="lead">Import a graphic, key its backing and compare blending, masking and movement. The comparison clips have no sound.</p>
-<p class="prose"><a href="./">Walkthrough contents</a> · Start with the
-  <a href="../media/walkthrough/projects/07-grade-final.dalcy.yaml" download>graded project</a>.</p>
-
-<p class="prose">Download the
-  <a href="../media/walkthrough/layers/dispatch-green.png" download>green-backed CANAL 04 label</a>,
-  the <a href="../media/walkthrough/layers/dispatch-green.mp4" download>green video version</a>,
-  the <a href="../media/walkthrough/layers/dispatch-dark.mp4" download>dark video version</a>,
-  the <a href="../media/walkthrough/layers/panel-path.track.json" download>points file</a> and the
-  <a href="../media/walkthrough/layers/panel-matte.mp4" download>matte video</a> for the steps below.</p>
-
+<p class="lead" id="layer-inputs">Put a CANAL 04 label over the ship in the graded cut of <cite>Canal Relay</cite>. Use a layer, a picture placed above the footage, so you can change the label independently. Compare ways to remove its backing and control what shows through. The comparisons are silent.</p>
+<p class="prose">You need:</p>
+<ul class="prose">
+  <li><a href="setup.html#setup">dalcy-ui and a signed-in coding agent</a>.</li>
+  <li><a href="../media/walkthrough/projects/07-grade-final.dalcy.yaml" download>The saved grade</a> from <a href="grade.html#grade-final">Grade the canal shot</a>.</li>
+  <li><a href="open.html#open">the three picture sources</a>, <a href="voice.html#voice-inputs">both WAV files</a> and <a href="voice.html#voice-srt">the English SRT</a>. <a href="open.html#project-files">Load the project and its sources</a>. The saved title uses <a href="titles.html#title-inputs">DejaVu Sans Bold</a>.</li>
+  <li><a href="../media/walkthrough/layers/dispatch-green.png" download>dispatch-green.png</a> (the green-backed label as a still), <a href="../media/walkthrough/layers/dispatch-green.mp4" download>dispatch-green.mp4</a> (the green label as video), and <a href="../media/walkthrough/layers/dispatch-dark.mp4" download>dispatch-dark.mp4</a> (the label on a dark backing).</li>
+  <li><a href="../media/walkthrough/layers/panel-path.track.json" download>panel-path.track.json</a> (timed window positions) and <a href="../media/walkthrough/layers/panel-matte.mp4" download>panel-matte.mp4</a> (a black-and-white video that controls which parts of the overlay show). Keep these beside the project file.</li>
+</ul>
+<p class="prose">The walkthrough supplies the CANAL 04 files for the overlay comparisons below.
+  The saved settings below are excerpts from the project file.
+  The <a href="../guide.html">installed guide</a> documents the full YAML fields and command flags.</p>
 
 <h2 id="layer-add">Add a label above the footage</h2>
+<p class="prose">PNG is the still-image format used for the first label. A <a href="#layer-chroma">chroma key</a> removes a chosen color from a video layer. Here the first attempt switches to <a href="#layer-blend">Screen blending</a> after the still fails the key check.</p>
 <p class="prose">Put the graphic on its own track so you can edit it without touching the source footage. If you
 only need a line of type, a title is easier to revise than a flattened image.</p>
 <blockquote class="prose"><p>Put the CANAL 04 graphic from dispatch-green.png on a layer over the opening ship shot
@@ -76,7 +78,7 @@ project can do it and leave the edit as it is.</p></blockquote>
 <blockquote class="prose"><p>No. Dalcy’s chroma_key requires a video file and rejects PNG images, as confirmed by
 the earlier validation error.  Your current overlay uses Screen blending and color adjustments. For a true chroma
 key, you’d need to convert the PNG into a video clip first.  I left the project unchanged.</p></blockquote>
-<p class="prose">Dalcy keys opaque video clips. Use a PNG with transparency already in it when you need just a
+<p class="prose">Dalcy keys opaque video clips. In the first test, the dispatch graphic is a still; the video copies let you compare green and dark backings. Use a PNG with transparency already in it when you need just a
 still graphic.</p>
 <p class="prose">The saved project stayed the same.</p>
 <figure>
@@ -98,7 +100,7 @@ tagged BT.709. Key out the green so the ship shows through. Keep the writing and
 The green is keyed out so the ship shows through. A test composite confirmed the CANAL 04 lettering and outline
 remain visible.</p></blockquote>
 <p class="prose">The first video copy had no color tags, so Dalcy refused the key. The replacement used here
-declares a BT.709 matrix and limited color range.</p>
+declares the BT.709 color matrix and limited range, tags that tell dalcy how to interpret the video’s color values.</p>
 <details><summary>Changes in the saved project</summary>
 <pre><code>@@ -13,5 +13,5 @@
 
@@ -175,6 +177,7 @@ intact.</p></blockquote>
 </figure>
 
 <h2 id="layer-opacity">Animate the opacity</h2>
+<p class="prose">Opacity is how much of the graphic shows. Set <a href="../keyframes.html">keyframes</a> at two times to let Dalcy change opacity between them.</p>
 <p class="prose">A fade brings attention to a graphic without introducing a new cut. If the label carries an urgent
 cue, show it sooner so the viewer has time to read it.</p>
 <blockquote class="prose"><p>Bring the CANAL 04 layer up slowly from transparent over its first second. Leave the
@@ -342,6 +345,7 @@ all 48 frames.  Placement, tilt, size, and fade are unchanged.</p></blockquote>
 </figure>
 
 <h2 id="layer-shape">Show footage through a soft shape</h2>
+<p class="prose">Save a separate copy of the Screen-blended comparison for the window tests. A mask limits an effect or overlay to a region, such as this oval.</p>
 <p class="prose">An oval lets you show a small piece of another shot without replacing the whole picture. It can
 feel busy when the lower shot already has an important subject or title.</p>
 <blockquote class="prose"><p>For a separate comparison, add the first two seconds of the canal clip on an upper
