@@ -1,24 +1,16 @@
 {
-  "plan": "7988fe50c4fa6fb7",
-  "base_revision": "6b7114cfd4a7cb8a157b08019bb5e7a67ac8a7e1a44a60ead2388ab16f0d68bd",
-  "candidate_revision": "58ddd6f4abc9fb97dcb624b1ecb16e046c01abd9ee99e8412902ffd11a7b0b89",
-  "frames": 102,
+  "plan": "ece56a778859754e",
+  "base_revision": "1adaea835a3689c261c0823c407a8e7b740eb7c645ca761c67ecc287e9cc9052",
+  "candidate_revision": "0527add81c829606f02029f234a671dda01a0b4ee216db353d5b3974aea2ae26",
+  "frames": 80,
   "steps": [
     {
       "index": 0,
       "op": "range.cut",
-      "from_frame": 86,
-      "to_frame": 128,
-      "frames_before": 179,
-      "frames_after": 137
-    },
-    {
-      "index": 1,
-      "op": "range.cut",
-      "from_frame": 48,
-      "to_frame": 83,
-      "frames_before": 137,
-      "frames_after": 102
+      "from_frame": 41,
+      "to_frame": 101,
+      "frames_before": 140,
+      "frames_after": 80
     }
   ],
   "diagnostics": []

@@ -80,7 +80,7 @@ tracks:
         media: dispatch
         at: 0.5s
         in: 0s
-        out: 1.125s
+        out: 25f
         volume: 0dB
         effects:
           - audio_eq:
@@ -95,14 +95,14 @@ tracks:
               makeup: 2
       - id: dispatch-voiceover-tail
         media: dispatch
-        at: 1.625s
-        in: 2.75s
-        out: 149f
+        at: 37f
+        in: 72f
+        out: 5.585208s
         volume:
           - {at: 0s, value: 1.6dB, ease: in_out}
           - {at: 0.08s, value: 2dB, ease: in_out}
-          - {at: 1.21s, value: 2dB, ease: in_out}
-          - {at: 1.5s, value: 0dB, ease: in_out}
+          - {at: 1.10s, value: 2dB, ease: in_out}
+          - {at: 1.34s, value: 0dB, ease: in_out}
         effects:
           - audio_eq:
               bands:

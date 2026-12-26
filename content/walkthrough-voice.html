@@ -24,8 +24,8 @@ description: "Mix a short radio dispatch, review a speech cut, and check the res
     href="#comparison-sources">make the two test WAVs</a> or <a href="#speech-setup">set up speech recognition</a>.</li>
 </ul>
 
-<p class="prose">The narration credit is <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> 1.52.0, software licensed under
-  <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL v3 or later</a>.</p>
+<p class="prose">Kokoro 0.9.4 synthesizes the dispatch with the af_heart voice from Kokoro-82M v1.0
+  (<a href="../credits.html#speech">Apache 2.0</a>).</p>
 
 <h2 id="voice-add">Put the dispatch on its own track</h2>
 <p class="prose">A <a href="open.html#tracks">track</a> groups clips. Gain changes their level and is expressed in decibels (dB). The dispatch name in the saved settings identifies the media. The clip ID identifies this use of it on the timeline.</p>
@@ -34,8 +34,8 @@ carries important production sound, leave it audible on its own track as well.</
 <blockquote class="prose"><p>Add dispatch-raw.wav as a voiceover starting at the beginning. Keep it on its own track
 and name the clip dispatch-voiceover.</p></blockquote>
 <p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared dispatch-voiceover on its own voiceover audio track, starting at 0:00 and
-using the full 6.19-second WAV. Publication is pending dalcy-ui validation.</p></blockquote>
+<blockquote class="prose"><p>Prepared dispatch-raw.wav as a voiceover starting at 0:00 on its own audio track,
+with the clip named dispatch-voiceover.</p></blockquote>
 <details><summary>Changed sound or caption settings</summary>
 <pre><code>voiceover:
   name: voiceover
@@ -45,7 +45,7 @@ using the full 6.19-second WAV. Publication is pending dalcy-ui validation.</p><
     media: dispatch
     at: 0s
     in: 0s
-    out: 6.192925s
+    out: 134f
 media:
   dispatch: dispatch-raw.wav</code></pre>
 </details>
@@ -103,7 +103,7 @@ media:
         alt="The audio editing request, Codex reply, and editor preview."></a>
     <div>
       <audio controls preload="none" src="../media/walkthrough/voice/radio-add.m4a"></audio>
-      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+      <p class="credit">Sound excerpt. Synthetic speech from Kokoro af_heart and filtered radio noise.</p>
     </div>
   </div>
   <figcaption>The burst ends before the voice starts. Listen for the gap between them.</figcaption>
@@ -142,7 +142,7 @@ radio: removed</code></pre>
         alt="The audio editing request, Codex reply, and editor preview."></a>
     <div>
       <audio controls preload="none" src="../media/walkthrough/voice/source-sound.m4a"></audio>
-      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+      <p class="credit">Sound excerpt. Synthetic speech from Kokoro af_heart and filtered radio noise.</p>
     </div>
   </div>
   <figcaption>The opening shot carries the radio burst in its own audio stream.</figcaption>
@@ -184,7 +184,7 @@ media:
         alt="The audio editing request, Codex reply, and editor preview."></a>
     <div>
       <audio controls preload="none" src="../media/walkthrough/voice/source-sound-off.m4a"></audio>
-      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+      <p class="credit">Sound excerpt. Synthetic speech from Kokoro af_heart and filtered radio noise.</p>
     </div>
   </div>
   <figcaption>The same ship stays on screen while the separate WAV supplies the burst.</figcaption>
@@ -218,7 +218,7 @@ level and timing remain unchanged, preserving the gap before the first word.</p>
         alt="The audio editing request, Codex reply, and editor preview."></a>
     <div>
       <audio controls preload="none" src="../media/walkthrough/voice/radio-level.m4a"></audio>
-      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+      <p class="credit">Sound excerpt. Synthetic speech from Kokoro af_heart and filtered radio noise.</p>
     </div>
   </div>
   <figcaption>Compare the quieter burst and its softer ending with the previous version.</figcaption>
@@ -265,7 +265,7 @@ volume and fade-out are unchanged.</p></blockquote>
         alt="The audio editing request, Codex reply, and editor preview."></a>
     <div>
       <audio controls preload="none" src="../media/walkthrough/voice/radio-pan.m4a"></audio>
-      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+      <p class="credit">Sound excerpt. Synthetic speech from Kokoro af_heart and filtered radio noise.</p>
     </div>
   </div>
   <figcaption>Use headphones and listen for the burst on the left. The words stay centered.</figcaption>
@@ -304,7 +304,7 @@ unchanged.</p></blockquote>
         alt="The audio editing request, Codex reply, and editor preview."></a>
     <div>
       <audio controls preload="none" src="../media/walkthrough/voice/voice-eq.m4a"></audio>
-      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+      <p class="credit">Sound excerpt. Synthetic speech from Kokoro af_heart and filtered radio noise.</p>
     </div>
   </div>
   <figcaption>Listen for the thinner, narrower voice while the radio burst keeps its tone.</figcaption>
@@ -348,7 +348,7 @@ unchanged.</p></blockquote>
         alt="The audio editing request, Codex reply, and editor preview."></a>
     <div>
       <audio controls preload="none" src="../media/walkthrough/voice/voice-compress.m4a"></audio>
-      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+      <p class="credit">Sound excerpt. Synthetic speech from Kokoro af_heart and filtered radio noise.</p>
     </div>
   </div>
   <figcaption>Listen to the difference between softer and louder words.</figcaption>
@@ -357,11 +357,10 @@ unchanged.</p></blockquote>
 <h2 id="voice-gains">Raise one phrase with a short gain change</h2>
 <p class="prose">Use gain keys when only one phrase needs help. If the whole recording is quiet, a track-level
 adjustment is simpler and keeps its original dynamics.</p>
-<blockquote class="prose"><p>Lift the phrase ‘The ship is in view’ a little. Use smooth level changes on either side
-of it.</p></blockquote>
+<blockquote class="prose"><p>Lift the phrase ‘The ship is in view’ 2 dB on dispatch-voiceover. Use clip-relative gain keys with smooth ramps
+from 2.80 to 3.08 seconds and from 4.10 to 4.34 seconds. Keep other processing unchanged.</p></blockquote>
 <p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a 2 dB lift on “The ship is in view,” with smooth 290 ms ramps on either side.
-The rest of the dispatch stays at its previous level.</p></blockquote>
+<blockquote class="prose"><p>Prepared the +2 dB lift on dispatch-voiceover using clip-relative gain keys.</p></blockquote>
 <details><summary>Changed sound or caption settings</summary>
 <pre><code>voiceover:
   clips:
@@ -369,16 +368,16 @@ The rest of the dispatch stays at its previous level.</p></blockquote>
       volume:
       - at: 0s
         value: 0dB
-      - at: 2.54s
+      - at: 2.80s
         value: 0dB
         ease: in_out
-      - at: 2.83s
+      - at: 3.08s
         value: 2dB
         ease: in_out
-      - at: 3.96s
+      - at: 4.10s
         value: 2dB
         ease: in_out
-      - at: 4.25s
+      - at: 4.34s
         value: 0dB
         ease: in_out</code></pre>
 </details>
@@ -393,7 +392,7 @@ The rest of the dispatch stays at its previous level.</p></blockquote>
         alt="The audio editing request, Codex reply, and editor preview."></a>
     <div>
       <audio controls preload="none" src="../media/walkthrough/voice/voice-gains.m4a"></audio>
-      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+      <p class="credit">Sound excerpt. Synthetic speech from Kokoro af_heart and filtered radio noise.</p>
     </div>
   </div>
   <figcaption>Listen for the small lift on the ship line.</figcaption>
@@ -426,7 +425,7 @@ version first.</p></blockquote>
         alt="The audio editing request, Codex reply, and editor preview."></a>
     <div>
       <audio controls preload="none" src="../media/walkthrough/voice/voice-hum.m4a"></audio>
-      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+      <p class="credit">Sound excerpt. Synthetic speech from Kokoro af_heart and filtered radio noise.</p>
     </div>
   </div>
   <figcaption>Listen under the voice for the added low tone and hiss.</figcaption>
@@ -472,7 +471,7 @@ pauses, timing, and existing mix settings are preserved.</p></blockquote>
         alt="The audio editing request, Codex reply, and editor preview."></a>
     <div>
       <audio controls preload="none" src="../media/walkthrough/voice/voice-hum-off.m4a"></audio>
-      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+      <p class="credit">Sound excerpt. Synthetic speech from Kokoro af_heart and filtered radio noise.</p>
     </div>
   </div>
   <figcaption>Compare the low tone with the previous excerpt.</figcaption>
@@ -522,7 +521,7 @@ unchanged.</p></blockquote>
         alt="The audio editing request, Codex reply, and editor preview."></a>
     <div>
       <audio controls preload="none" src="../media/walkthrough/voice/voice-denoise.m4a"></audio>
-      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+      <p class="credit">Sound excerpt. Synthetic speech from Kokoro af_heart and filtered radio noise.</p>
     </div>
   </div>
   <figcaption>Listen for the noise between phrases as well as the consonants.</figcaption>
@@ -574,7 +573,7 @@ unchanged. The other audio and picture are untouched.</p></blockquote>
         alt="The audio editing request, Codex reply, and editor preview."></a>
     <div>
       <audio controls preload="none" src="../media/walkthrough/voice/voice-pitch.m4a"></audio>
-      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+      <p class="credit">Sound excerpt. Synthetic speech from Kokoro af_heart and filtered radio noise.</p>
     </div>
   </div>
   <figcaption>Compare the lower voice with the previous recording at the same speed.</figcaption>
@@ -583,12 +582,11 @@ unchanged. The other audio and picture are untouched.</p></blockquote>
 <h2 id="voice-duck">Lower the bed automatically under speech</h2>
 <p class="prose">Ducking can keep a steady bed from covering a voice that comes and goes. Use a fixed lower level if
 the bed is already quiet enough or if it sounds like it pumps between words.</p>
-<blockquote class="prose"><p>Put the steady radio-bed.wav under the dispatch and turn it down automatically while
-the voice speaks. Keep the short radio click from before.</p></blockquote>
+<blockquote class="prose"><p>Place radio-bed.wav under the dispatch. Start the bed at frame 12 and use 5.585208 seconds of it. Duck it by 6
+dB keyed to the voiceover track, with 20 ms attack and 300 ms release. Fade the first two and last three frames.
+Keep the original radio click.</p></blockquote>
 <p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Corrected the radio bed’s timing to exactly 149 frames and specified the automatic
-ducking settings. The dispatch and original radio click remain unchanged. The edit is ready for dalcy-ui to
-recheck.</p></blockquote>
+<blockquote class="prose"><p>Prepared radio-bed.wav under the dispatch with all requested settings.</p></blockquote>
 <details><summary>Changed sound or caption settings</summary>
 <pre><code>radio-bed:
   name: radio-bed
@@ -599,11 +597,11 @@ recheck.</p></blockquote>
     attack: 20
     release: 300
   clips:
-  - id: dispatch-bed
+  - id: radio-bed
     media: radio-bed
     at: 12f
     in: 0f
-    out: 149f
+    out: 5.585208s
     effects:
     - fade_in:
         length: 2f
@@ -623,7 +621,7 @@ media:
         alt="The audio editing request, Codex reply, and editor preview."></a>
     <div>
       <audio controls preload="none" src="../media/walkthrough/voice/voice-duck.m4a"></audio>
-      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+      <p class="credit">Sound excerpt. Synthetic speech from Kokoro af_heart and filtered radio noise.</p>
     </div>
   </div>
   <figcaption>Listen to the steady noise beneath the words and in the pause.</figcaption>
@@ -670,7 +668,7 @@ radio-bed: removed</code></pre>
         alt="The audio editing request, Codex reply, and editor preview."></a>
     <div>
       <audio controls preload="none" src="../media/walkthrough/voice/voice-restore.m4a"></audio>
-      <p class="credit">Sound excerpt. Synthetic speech from eSpeak NG and filtered radio noise.</p>
+      <p class="credit">Sound excerpt. Synthetic speech from Kokoro af_heart and filtered radio noise.</p>
     </div>
   </div>
   <figcaption>The short radio burst remains before the clean recording.</figcaption>
@@ -681,8 +679,8 @@ radio-bed: removed</code></pre>
 <blockquote class="prose"><p>Can you show me a waveform and spectrum for the first four seconds of this mix? I want
 to check the level and the radio burst. Leave the edit as it is.</p></blockquote>
 <p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>The radio burst is about 34 dB quieter than the voice. It fades out before the dispatch
-begins at 0.50 seconds. ...</p></blockquote>
+<blockquote class="prose"><p>The radio fades out cleanly before the dispatch begins. The edit is unchanged.</p>
+<p>The radio is approximately 30 dB quieter than the dispatch on average.</p></blockquote>
 <details><summary>Changed sound or caption settings</summary>
 <pre><code>The saved project is unchanged.</code></pre>
 </details>
@@ -715,12 +713,13 @@ begins at 0.50 seconds. ...</p></blockquote>
 <blockquote class="prose"><p>Set up English speech recognition for dalcy-ui using the public dalcy-ui README.
   Install FFmpeg and FFprobe 9.1 or newer with the Whisper filter in FFmpeg. Make both programs and any runtime
   libraries available inside dalcy-ui's bubblewrap sandbox. Get the official whisper.cpp
-  <code>ggml-base.en.bin</code> model and put it in a <code>speech-models</code> folder beside <code>canal-relay</code>.
-  Use the CPU to transcribe <code>canal-relay/dispatch-raw.wav</code> with the FFmpeg Whisper filter and show me
+  <code>ggml-base.en.bin</code> model and put the file in a <code>speech-models</code> folder beside <code>canal-relay</code>.
+  Dalcy-ui requires a regular model file. Use the CPU to transcribe <code>canal-relay/dispatch-raw.wav</code>
+  with the FFmpeg Whisper filter. Save the JSON segments as <code>canal-relay/dispatch-whisper.jsonl</code> and show me
   the transcript. Show me how to select this FFmpeg and FFprobe in the shell that will launch dalcy-ui.
   Tell me before any command that needs administrator rights.</p></blockquote>
-<p class="prose">Check that the transcript contains speech before continuing. In the Ubuntu run, Whisper returned
-  “Canal relay.” and “Umm...”. It misheard “The ship is in view.” as “A ship is in view.”</p>
+<p class="prose">Check that the transcript contains speech before continuing. Whisper returned “Canal Relay.”,
+  “Um.”, “The ship is in view.” and “Keep the channel clear.” as four separate segments.</p>
 <p class="prose">Stop the editor you opened for this project. In the shell configured for the new FFmpeg and FFprobe,
   run this from the parent of <code>canal-relay</code> and open the address it prints. <code>--whisper-models</code> points at the model directory. <code>realpath -e</code> resolves its full path and requires the directory to exist. See <a href="open.html#open">the other editor flags</a>. If you use Claude Code,
   keep <code>--agent claude</code> in place of <code>--agent codex</code>.</p>
@@ -733,17 +732,35 @@ begins at 0.50 seconds. ...</p></blockquote>
   Without the model, clip tightening detects silence only.</p>
 <p class="prose">Cut a pause when it holds up the message, but keep enough space for the next phrase. Check the join
 by ear. A plausible transcript can still miss a word or put a boundary too close to it.</p>
-<blockquote class="prose"><p>The pause after ‘Canal relay’ feels too long and I can hear an ‘um’. Find the pause and
-filler and show me a review before cutting them. Keep a little room between the phrases.</p></blockquote>
+<p class="prose">The terminal run of <code>dalcy tighten</code> with Whisper proposed two ranges, from frame 66 to 76
+  and from frame 36 to 63. The editor request below reviews a single cut across the filler and most of the pause.</p>
+<blockquote class="prose"><p>Use Dalcy’s tighten tool on dispatch-voiceover with language en and the supplied
+Whisper model. Tell me what ranges it finds for the pause and filler. Then show one review plan for a program
+range cut from frame 37 up to frame 84 to leave about 0.32 seconds between the phrases.</p></blockquote>
 <p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>The adjusted review is ready. It proposes removing the “um” and excess silence from
-1.625–3.250 seconds, leaving about 0.4 seconds between phrases. This also shortens the picture and opening title.
-Nothing has been cut yet. Review the adjusted plan before choosing Apply.</p></blockquote>
+<blockquote class="prose">
+<p>Tighten ran on dispatch-voiceover with language en and detected both silence and filler.</p>
+<table>
+  <thead><tr><th>Detection</th><th>Program frames</th><th>Duration</th></tr></thead>
+  <tbody>
+    <tr><td>Pause</td><td>36–63</td><td>1.125 s</td></tr>
+    <tr><td>Filler “Um”</td><td>66–76</td><td>0.417 s</td></tr>
+  </tbody>
+</table>
+<p>Your requested review plan is ready.</p>
+<ul>
+  <li>Single program cut from frame 37 up to frame 84, exclusive</li>
+  <li>Removes 47 frames (1.958 seconds)</li>
+  <li>Leaves approximately 0.32 seconds between phrases</li>
+  <li>Shortens the program from 214 to 167 frames</li>
+</ul>
+<p>Choose Draft to preview the single-cut plan or Apply to accept it. Nothing has been applied yet.</p>
+</blockquote>
 <details><summary>Changed sound or caption settings</summary>
 <pre><code>ops:
 - op: range.cut
-  from: 39f
-  to: 78f</code></pre>
+  from: 37f
+  to: 84f</code></pre>
 </details>
 <p class="prose">I reopened that checkpoint in a new chat and checked what viewers would see.</p>
 <blockquote class="prose"><p>Check what the saved cut removed. Did it shorten the whole picture timeline or just the voiceover? Leave the cut as it is.</p></blockquote>
@@ -769,57 +786,31 @@ Nothing has been cut yet. Review the adjusted plan before choosing Apply.</p></b
 <h2 id="voice-caption">Generate and check the captions</h2>
 <p class="prose">Captions let readers follow the recording without sound. Compare the text with the words you can
 hear, especially after cutting a pause or at a place where two sounds meet.</p>
-<blockquote class="prose"><p>Add English captions for the tightened voiceover. Check the words and put the captions
-low enough to read without colliding with the opening title.</p></blockquote>
+<blockquote class="prose"><p>Compare dispatch-en.srt with the CPU Whisper transcript in dispatch-whisper.jsonl.
+The review removes Um and the surrounding pause. On the reviewed cut the remaining lines start at 0.57, 1.66
+and 2.89 seconds. Use that SRT and put the captions below the center and above the opening title.</p></blockquote>
 <p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared English captions for the tightened voiceover and checked all three lines
-against the audio. “Canal Relay.”“The ship is in view.”“Keep the channel clear.”The captions use white text on a
-dark backing. The first sits above the opening title to avoid overlap, and the remaining lines sit low and
-centered.</p></blockquote>
+<blockquote class="prose">
+<p>The SRT matches all three retained Whisper lines exactly and correctly omits “Um.”</p>
+<table>
+  <thead><tr><th>Caption</th><th>Start</th></tr></thead>
+  <tbody>
+    <tr><td>Canal Relay.</td><td>0.570 s</td></tr>
+    <tr><td>The ship is in view.</td><td>1.661 s</td></tr>
+    <tr><td>Keep the channel clear.</td><td>2.885 s</td></tr>
+  </tbody>
+</table>
+<p>I configured dispatch-en.srt with white, 26-pixel captions and a 112-pixel bottom margin to position them below
+center and above the opening title.</p>
+<p>The reviewed cut is preserved. Caption placement still needs visual verification.</p>
+</blockquote>
 <details><summary>Changed sound or caption settings</summary>
-<pre><code>captions-en:
-  name: captions-en
-  kind: video
-  clips:
-  - id: caption-en-1
-    text: Canal Relay.
-    at: 12f
-    length: 26f
-    style:
-      position: bottom-center
-      margin: 94
-      font: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
-      size: 26
-      color: white
-      box:
-        color: &#x27;#000000CC&#x27;
-        padding: 7
-  - id: caption-en-2
-    text: The ship is in view.
-    at: 80f
-    length: 34f
-    style:
-      position: bottom-center
-      margin: 32
-      font: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
-      size: 26
-      color: white
-      box:
-        color: &#x27;#000000CC&#x27;
-        padding: 7
-  - id: caption-en-3
-    text: Keep the channel clear.
-    at: 115f
-    length: 38f
-    style:
-      position: bottom-center
-      margin: 32
-      font: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
-      size: 26
-      color: white
-      box:
-        color: &#x27;#000000CC&#x27;
-        padding: 7</code></pre>
+<pre><code>captions:
+  file: dispatch-en.srt
+  language: en
+  size: 26
+  color: white
+  margin: 112</code></pre>
 </details>
 <p class="prose">I reopened that checkpoint in a new chat and checked what viewers would see.</p>
 <blockquote class="prose"><p>Check whether captions are attached to this saved edit yet. Tell me what the viewer will see. Leave the project as it is.</p></blockquote>
@@ -842,41 +833,38 @@ centered.</p></blockquote>
   <figcaption>Follow the first two phrases and check where their captions appear.</figcaption>
 </figure>
 
-<p class="prose">The test export removed 39 frames from the full timeline. We reopened the uncut checkpoint for the next request. You can use Undo last change immediately after applying such a plan.</p>
+<p class="prose">The test export removed 47 frames from the full timeline. We reopened the uncut checkpoint for the next request. You can use Undo last change immediately after applying such a plan.</p>
 
 <h2 id="voice-only-cut">Correct the cut without shortening the picture</h2>
 <p class="prose">Make the cut on the audio track when the pictures need to stay in sync. Restart from the uncut
 checkpoint and remove the same span from the voice alone.</p>
-<blockquote class="prose"><p>The test cut from 1.625 to 3.25 seconds also shortened the picture. Start from this
-uncut version and remove that span from the voiceover only. Close the audio gap and keep the picture, title and
-radio timing as they are.</p></blockquote>
+<blockquote class="prose"><p>Remove frames 37 through 83 from the voiceover only. Close the audio gap.
+Keep the picture, title and radio timing. The voice is the dispatch-voiceover clip.</p></blockquote>
 <p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared the voiceover-only cut from 1.625s to 3.25s, closing the audio gap. The
-picture, title, and radio timing remain unchanged. The edit is ready for dalcy-ui to validate and
-publish.</p></blockquote>
+<blockquote class="prose"><p>Prepared the voiceover-only cut for timeline frames 37–83 inclusive. The 47-frame gap is
+closed, with picture, title, and radio timing unchanged.</p></blockquote>
 <details><summary>Changed sound or caption settings</summary>
 <pre><code>voiceover:
   clips:
     dispatch-voiceover:
-      out: 1.125s
+      out: 25f
       volume: 0dB
     dispatch-voiceover-tail:
       id: dispatch-voiceover-tail
       media: dispatch
-      at: 1.625s
-      in: 2.75s
-      out: 6.192925s
+      at: 37f
+      in: 72f
+      out: 5.585208s
       volume:
       - at: 0s
         value: 1.6dB
-        ease: in_out
       - at: 0.08s
         value: 2dB
         ease: in_out
-      - at: 1.21s
+      - at: 1.10s
         value: 2dB
         ease: in_out
-      - at: 1.5s
+      - at: 1.34s
         value: 0dB
         ease: in_out
       effects:
@@ -951,20 +939,16 @@ captions above the opening title so both remain readable, leaving the title and 
 a few frames in the preview to check that the chosen font includes the characters.</p>
 <p class="prose">Save <a href="../media/walkthrough/voice/dispatch-ja.vtt" download>dispatch-ja.vtt</a> beside
   the project.</p>
-<blockquote class="prose"><p>For the Japanese version, use dispatch-ja.vtt instead of the English captions. Use a
-font that displays Japanese. Keep the English voice and the opening title.</p></blockquote>
+<blockquote class="prose"><p>For the Japanese version, use dispatch-ja.vtt instead of the English captions. Use a Noto Sans CJK font. Keep
+the English voice and the opening title.</p></blockquote>
 <p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Corrected the voiceover endpoint to frame 149, matching Dalcy’s diagnostic. The
-Japanese captions, Japanese font, English voiceover, and opening title are preserved. The revised file is ready for
-validation.</p></blockquote>
+<blockquote class="prose"><p>Prepared the Japanese captions using dispatch-ja.vtt and Noto Sans CJK JP. The English voiceover and opening
+“Canal Relay” title remain unchanged.</p></blockquote>
 <details><summary>Changed sound or caption settings</summary>
-<pre><code>voiceover:
-  clips:
-    dispatch-voiceover-tail:
-      out: 149f
-captions:
+<pre><code>captions:
   file: dispatch-ja.vtt
-  font: /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
+  language: ja
+  font: Noto Sans CJK JP
   size: 28
   color: white
   margin: 96</code></pre>
@@ -1025,8 +1009,8 @@ styling. Verified that the tighter audio, picture timing, and opening title are 
   <code>-filter_complex</code> mixes inputs, <code>-af</code> filters one stream, and <code>-ar</code> sets the
   output sample rate. The remaining flags limit log output. Add both resulting files through Add clips.</p>
 <pre><code>ffmpeg -nostdin -hide_banner -loglevel error -y -i dispatch-raw.wav \
-  -f lavfi -i 'sine=frequency=60:sample_rate=48000:duration=6.193' \
-  -f lavfi -i 'anoisesrc=color=pink:amplitude=0.035:d=6.193:r=48000:seed=52' \
+  -f lavfi -i 'sine=frequency=60:sample_rate=48000:duration=5.585208' \
+  -f lavfi -i 'anoisesrc=color=pink:amplitude=0.035:d=5.585208:r=48000:seed=52' \
   -filter_complex '[1:a]volume=0.75[hum];[0:a][hum][2:a]amix=inputs=3:duration=first:normalize=0' \
   -ar 48000 dispatch-hum.wav
 ffmpeg -nostdin -hide_banner -loglevel error -y \

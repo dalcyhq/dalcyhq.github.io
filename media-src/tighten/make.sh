@@ -2,8 +2,24 @@ set -eu -o pipefail
 : "${DALCY_WHISPER_MODEL:?set DALCY_WHISPER_MODEL to a multilingual whisper.cpp model}"
 cd "$WORK"
 
+# Make a picture track for the English WAV so tighten can show what the range
+# cuts do to both video and audio. Round up to a full frame and pad the audio.
+frames_en=$(python3 - <<'PY'
+import wave
+
+with wave.open("speech-en.wav", "rb") as speech:
+    frames = speech.getnframes()
+    rate = speech.getframerate()
+    print((frames * 25 + rate - 1) // rate)
+PY
+)
+duration_en=$(awk -v frames="$frames_en" 'BEGIN { print frames / 25 }')
+ffmpeg -nostdin -hide_banner -loglevel error -y \
+  -f lavfi -i 'color=0x182638:s=640x360:r=25' -i speech-en.wav \
+  -af apad -t "$duration_en" -c:v libx264 -threads 2 -pix_fmt yuv420p -c:a aac source-en.mp4
+
 for lang in en ja; do
-  frames=179
+  frames=$frames_en
   if [ "$lang" = ja ]; then frames=220; fi
   cat > "$lang.dalcy.yaml" <<YAML
 version: 1
