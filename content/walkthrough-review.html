@@ -6,9 +6,17 @@ title: "Review changes and go back in dalcy-ui"
 description: "Inspect a still and a draft, review a plan, and turn a single edit off and back on."
 ---
 <h1>Review changes and go back in dalcy-ui</h1>
-<p class="lead" id="review-inputs">Review the masked cut of <cite><a href="./#film">Canal Relay</a></cite> before
-  exporting. Use a still and a short draft to check the join, then try a temporary title and compare it with the working
-  cut. This checkpoint has the title, label, narration and masks in place.</p>
+<p class="lead" id="review-inputs">The working cut of <cite><a href="./#film">Canal Relay</a></cite> has a title, a label, narration and face coverage.
+  Check a still and a short draft, then preview a temporary title. Compare the cut with the change on and off
+  before returning to the version you want to export.</p>
+<figure class="walkthrough-lead-visual" id="review-lead-sheet">
+  <a href="../media/walkthrough/review/review-contact.webp"><img src="../media/walkthrough/review/review-contact.webp" width="1024" height="501"
+    alt="Nine stills from the reviewed cut step from the labeled ship to the pixelated walk and close-up."></a>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
+  <figcaption>Scan the nine stills for the opening label and the face coverage. Play the join to check what happens between stills.</figcaption>
+</figure>
 <p class="prose">You need:</p>
 <ul class="prose">
   <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
@@ -113,7 +121,7 @@ Only 0.23% of pixels fall outside the standard video brightness range. No signif
 
 <p class="prose">I used these commands to inspect the graph and see the picture scopes. A
   waveform and a vectorscope answer questions about brightness and color. A contact sheet gives you several
-  points across the whole film.</p>
+  points across the whole film. See the <a href="#review-lead-sheet">contact sheet</a>.</p>
 <pre><code>dalcy graph --json
 dalcy scope --at 4s --json
 dalcy sheet --json</code></pre>
@@ -126,9 +134,6 @@ dalcy sheet --json</code></pre>
     <a href="../media/walkthrough/review/review-graph-chat.webp">
       <img loading="lazy" src="../media/walkthrough/review/review-graph-chat.webp" width="1024" height="776"
         alt="Codex summarizes the picture, the sound and the brightness at 4 seconds."></a>
-    <a href="../media/walkthrough/review/review-contact.webp">
-      <img loading="lazy" src="../media/walkthrough/review/review-contact.webp" width="1024" height="501"
-        alt="A contact sheet across the full cut."></a>
   </div>
   <figcaption>Compare the frame at four seconds with what the chat reports.</figcaption>
 </figure>

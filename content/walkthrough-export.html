@@ -6,9 +6,20 @@ title: "Check and export Canal Relay in dalcy-ui"
 description: "Run preflight, export a playback MP4 and check the saved result, then compare delivery formats."
 ---
 <h1>Check and export Canal Relay in dalcy-ui</h1>
-<p class="lead" id="export-inputs">Turn the reviewed cut of <cite><a href="./#film">Canal Relay</a></cite> into an MP4
-  for playback. Check the picture, sound and captions before saving, then play the file to check what the viewer will
-  see. The examples also show formats for a website, another editor and an archive.</p>
+<p class="lead" id="export-inputs">The reviewed cut of <cite><a href="./#film">Canal Relay</a></cite> is ready for delivery. Check the
+  sources, timing and sound, then correct the late caption before you render. Save an MP4 and play the saved file to verify what viewers
+  will get.</p>
+<figure class="walkthrough-lead-visual" id="export-lead-save">
+  <a href="../media/walkthrough/export/export-local-save.webp">
+    <img src="../media/walkthrough/leads/export-save-panel.webp" width="715" height="654"
+      alt="Dalcy-ui shows the finished preview and the Save video link for the playback MP4."></a>
+  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
+    <a href="https://mango.blender.org/">mango.blender.org</a>,
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpt.
+    Kokoro 0.9.4 synthesizes the narration with the af_heart voice from Kokoro-82M v1.0
+    (<a href="../credits.html#speech">Apache 2.0</a>). The radio noise is generated.</p>
+  <figcaption>The corrected render is ready, and Save video is beside it.</figcaption>
+</figure>
 <p class="prose">You need:</p>
 <ul class="prose">
   <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
@@ -87,17 +98,7 @@ your browser&#x27;s downloads folder, and you can move it to the desktop from th
 <p>...</p>
 <p>I haven&#x27;t changed the edit, and neither button changes it.</p>
 </blockquote>
-<figure>
-  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
-    <a href="https://mango.blender.org/">mango.blender.org</a>,
-    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpt.
-    Kokoro 0.9.4 synthesizes the narration with the af_heart voice from Kokoro-82M v1.0
-    (<a href="../credits.html#speech">Apache 2.0</a>). The radio noise is generated.</p>
-  <a href="../media/walkthrough/export/export-local-save.webp">
-    <img loading="lazy" src="../media/walkthrough/export/export-local-save.webp" width="1240" height="940"
-      alt="Claude names Render video and Save video. The Save video link is beside the finished render."></a>
-  <figcaption>The corrected render is ready, and Save video is beside it.</figcaption>
-</figure>
+<p class="prose">The <a href="#export-lead-save">render capture above</a> shows where Save video appears.</p>
 
 <h2 id="verify">Verify the saved output</h2>
 <p class="prose">H.264 is the picture codec and AAC is the sound codec in this MP4. A codec specifies how a stream is encoded.</p>
