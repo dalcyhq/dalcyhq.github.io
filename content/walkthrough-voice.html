@@ -3,13 +3,16 @@ url: "/walkthrough/voice.html"
 aliases: ["/dalcy-walkthrough-voice.html"]
 walkthrough: true
 title: "Add and tighten the radio voiceover in dalcy-ui"
-description: "Mix a short radio dispatch, review a speech cut, and check the resulting captions."
+description: "Mix voice and sound, choose a voice-only cut and check captions from a timed text file."
 ---
 
 <h1>Add and tighten the radio voiceover in dalcy-ui</h1>
-<p class="lead" id="voice-inputs">The ship in <cite><a href="./#film">Canal Relay</a></cite> has its opening title, and the cut is still silent. Mix a burst of static
-  with the spoken dispatch, then cut a filler word and pause from the voice alone. You will have a shorter
-  dispatch and captions that follow it without shifting the pictures.</p>
+<p class="lead" id="voice-inputs">An agent can mix a voice recording with other sounds, cut a pause you choose and add
+  captions from a timed text file.
+  Set up speech recognition if you want help finding filler words, then choose what to remove and listen to the join.
+  Check the caption timing and placement in the preview.
+  In <cite><a href="./#film">Canal Relay</a></cite>, you end up with a shorter radio dispatch and matching English
+  captions while the picture timing stays the same.</p>
 <figure class="walkthrough-lead-visual">
   <p class="credit">Dispatch by <a href="https://pypi.org/project/kokoro/0.9.4/">Kokoro 0.9.4</a> with the
     af_heart voice from Kokoro-82M v1.0 (<a href="../credits.html#speech">Apache 2.0</a>).</p>
@@ -853,8 +856,9 @@ range cut from frame 37 up to frame 84 to leave about 0.32 seconds between the p
   <figcaption>Listen to the join after “Canal relay” and check that the beginning of the next line is intact.</figcaption>
 </figure>
 
-<h2 id="voice-caption">Generate and check the captions</h2>
-<p class="prose">Captions let readers follow the recording without sound. Compare the text with the words you can
+<h2 id="voice-caption">Check supplied captions against the cut</h2>
+<p class="prose">Here we use a supplied caption file, though <code>dalcy captions</code> can also generate one
+  with the <a href="#speech-setup">Whisper setup</a>. Compare the text with the words you can
 hear, especially after cutting a pause or at a place where two sounds meet.</p>
 <blockquote class="prose"><p>Compare dispatch-en.srt with the CPU Whisper transcript in dispatch-whisper.jsonl.
 The review removes Um and the surrounding pause. On the reviewed cut the remaining lines start at 0.57, 1.66
