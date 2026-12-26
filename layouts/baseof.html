@@ -3,7 +3,7 @@
 <head>
 {{ partial "head.html" . }}</head>
 <body>
-{{ partial "header.html" . }}<main id="main">
+{{ partial "header.html" . }}<main id="main"{{ if .Params.walkthrough }} class="walkthrough"{{ end }}>
 {{ if .Params.walkthrough }}{{ partial "walkthrough.html" . }}
 {{ else }}{{ .Content }}{{ if .Params.group }}{{ partial "pager.html" . }}{{ end }}{{ end }}</main>
 {{ partial "footer.html" . }}</body>
