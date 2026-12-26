@@ -14,6 +14,9 @@ description: "Mix voice and sound, choose a voice-only cut and check captions fr
   Check the caption timing and placement in the preview.
   In <cite><a href="./#film">Canal Relay</a></cite>, you end up with a shorter radio dispatch and matching English
     captions while the picture timing stays the same.</p>
+<p class="prose">At the end of a direct chat edit, dalcy-ui checks the change and adds it to the project and preview if it passes
+  and the project has not changed. Undo last change takes back that edit. A proposal in <a
+  href="review.html#review-marker">Review plans</a> leaves the project as it is until you choose Apply.</p>
 <figure class="walkthrough-lead-visual">
   <p class="credit">Dispatch by <a href="https://pypi.org/project/kokoro/0.9.4/">Kokoro 0.9.4</a> with the
     af_heart voice from Kokoro-82M v1.0 (<a href="../credits.html#speech">Apache 2.0</a>).</p>
@@ -89,8 +92,8 @@ description: "Mix voice and sound, choose a voice-only cut and check captions fr
   <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
   <li><a href="../media/walkthrough/projects/05-titles-final.dalcy.yaml" download>The title checkpoint</a> from
     <a href="titles.html#title-add">Give the dispatch a title</a> preserves the cut and opening title while you work
-    on the sound. To follow the example, <a href="open.html#project-files">load it with the three picture sources</a>
-    and use <a href="titles.html#title-inputs">DejaVu Sans Bold</a> so the saved title renders as shown. For your
+    on the sound. Use <a href="open.html#open">the three picture sources</a>
+    (<a href="open.html#project-files">how to load them</a>) and use <a href="titles.html#title-inputs">DejaVu Sans Bold</a> so the saved title renders as shown. For your
     own recording, start with the picture edit and title you want to keep.</li>
   <li>Download <a href="../media/walkthrough/voice/dispatch-raw.wav" download>dispatch-raw.wav</a> for the practice
     voice and <a href="../media/walkthrough/voice/radio.wav" download>radio.wav</a> to mix a short effect around it.
@@ -107,12 +110,13 @@ description: "Mix voice and sound, choose a voice-only cut and check captions fr
 
 <h2 id="voice-add">Put the dispatch on its own track</h2>
 <p class="prose">A <a href="open.html#tracks">track</a> groups clips. Gain changes their level and is expressed in decibels (dB). The dispatch name in the saved settings identifies the media. The clip ID identifies this use of it on the timeline.</p>
-<p class="prose">The title checkpoint has the picture and title but no dispatch. Have the agent prepare the speech on a separate
-  track so you can change its level and timing without touching the picture or any production sound.</p>
+<p class="prose">The title checkpoint has picture and title but no dispatch. Ask Codex to add the voice on its own track so you
+  can change its level and timing without touching the picture or production sound.</p>
 {{< speech "user" >}}<p>Add dispatch-raw.wav as a voiceover starting at the beginning. Keep it on its own track
 and name the clip dispatch-voiceover.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Prepared dispatch-raw.wav as a voiceover starting at 0:00 on its own audio track,
 with the clip named dispatch-voiceover.</p>{{< /speech >}}
+<p class="prose">If the picture carries important production sound, leave it audible on its own track.</p>
 <details><summary>Changed sound or caption settings</summary>
 <pre><code>voiceover:
   name: voiceover
@@ -144,13 +148,14 @@ media:
 </figure>
 
 <h2 id="radio-add">Give the radio sound room before the first word</h2>
-<p class="prose">The dispatch now starts at the first frame. To keep the static from masking its first word, ask for a staged
-  edit with a short radio burst on its own track and a small gap before speech.</p>
+<p class="prose">The dispatch starts at the first frame. A short radio burst before the voice tells the listener where it comes
+  from. Ask Codex to put it on its own track with a small gap so it does not cover the first word.</p>
 {{< speech "user" >}}<p>Put radio.wav first on a separate audio track. Start the voiceover half a second into
 the film so the radio sound does not cover the first word.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Prepared the edit with radio.wav on its own track at 0:00 and dispatch-voiceover
 starting at 0:00.5. The radio ends at 0.35 seconds, leaving a 0.15-second gap before the voiceover.
 ...</p>{{< /speech >}}
+<p class="prose">Keep the gap short enough that the burst still sounds like part of the dispatch.</p>
 <details><summary>Changed sound or caption settings</summary>
 <pre><code>radio:
   name: radio
@@ -187,13 +192,15 @@ media:
 
 <h2 id="source-sound">Listen to sound embedded in a video clip</h2>
 <p class="prose">Import the <a href="../media/walkthrough/voice/ship-with-sound.mp4" download>ship shot with a burst of static in
-  its audio</a> using <strong>Add clips</strong>. Ask the agent for a comparison edit that uses the sound tied
-  to the ship picture and removes the duplicate burst from the separate track.</p>
+  its audio</a> using <strong>Add clips</strong>. Ask Codex to make the comparison with the sound tied to the
+  ship picture and remove the duplicate burst from the separate track.</p>
 {{< speech "user" >}}<p>For a comparison, replace the opening ship with ship-with-sound.mp4 at the same in and
 out points. Use its embedded radio sound instead of the separate radio clip. Leave the voiceover and title where
 they are.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Prepared the comparison edit using ship-with-sound.mp4 with the original 12f–84f trim
 and embedded audio enabled. Removed the separate radio track. ...</p>{{< /speech >}}
+<p class="prose">Use embedded audio when its timing belongs to the picture. Mute the separate effect so the two copies do not
+  play together.</p>
 <details><summary>Changed sound or caption settings</summary>
 <p class="prose">This summary marks removed entries with <code>removed</code>.</p>
 <pre><code>main:
@@ -225,11 +232,13 @@ radio: removed</code></pre>
 
 <h2 id="source-sound-off">Switch off the embedded sound</h2>
 <p class="prose">The comparison uses the sound embedded in the ship shot. To control the burst separately from the picture, ask
-  for an edit that mutes the ship and brings back the radio WAV at the same point.</p>
+  Codex to mute the ship and bring back the radio WAV at the same point.</p>
 {{< speech "user" >}}<p>Mute the ship’s embedded sound and bring back the separate radio WAV. Leave the ship
 picture, voice timing and title in place.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Prepared the edit with the ship’s embedded audio muted and radio.wav restored on its
 own track at 0:00. ...</p>{{< /speech >}}
+<p class="prose">When the sound needs to stay locked to action in the frame, keep the source audio or check the sync after
+  separating it.</p>
 <details><summary>Changed sound or caption settings</summary>
 <pre><code>main:
   clips:
@@ -265,12 +274,13 @@ media:
 </figure>
 
 <h2 id="radio-level">Turn down the burst and fade its tail</h2>
-<p class="prose">The separate burst gets too much attention before the dispatch starts. Ask for a staged level cut and a short
+<p class="prose">The separate burst gets too much attention before the dispatch starts. Ask Codex to lower it and give it a short
   fade that softens the tail while keeping the opening snap.</p>
 {{< speech "user" >}}<p>The radio sound is too loud. Turn it down about 12 dB and fade its tail out. Keep the
 voice clear.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Prepared a 12 dB reduction on the radio clip with a 125 ms fade-out. The voiceover
 level and timing remain unchanged, preserving the gap before the first word.</p>{{< /speech >}}
+<p class="prose">A short fade can soften the tail. A longer fade may erase the snap that makes the burst recognizable.</p>
 <details><summary>Changed sound or caption settings</summary>
 <pre><code>radio:
   clips:
@@ -312,8 +322,8 @@ level and timing remain unchanged, preserving the gap before the first word.</p>
 </figure>
 
 <h2 id="radio-pan">Pan the radio sound</h2>
-<p class="prose">The burst and speech are both centered. To separate them on stereo speakers, ask for a small left pan on the
-  burst and confirmation that the voice stays centered.</p>
+<p class="prose">The burst and speech are both centered. To separate them on stereo speakers, ask Codex to pan the burst slightly
+  left and keep the voice centered.</p>
 {{< speech "user" >}}<p>Pan the radio sound slightly to the left. Keep the dispatch centered.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Prepared a 20% left pan for the radio. The dispatch stays centered, and the existing
 volume and fade-out are unchanged.</p>{{< /speech >}}
@@ -346,13 +356,15 @@ volume and fade-out are unchanged.</p>{{< /speech >}}
 
 <h2 id="voice-eq">Shape the voice with EQ</h2>
 <p class="prose">Equalization (EQ) raises or lowers parts of the frequency range. A high-pass filter cuts low frequencies and a low-pass filter cuts high frequencies.</p>
-<p class="prose">The dispatch is still full-range speech. Ask for a staged EQ adjustment that gives it the narrow sound of a
-  small radio speaker, then compare how easily you can hear the words.</p>
+<p class="prose">The dispatch is still full-range speech. Ask Codex to adjust the EQ for the narrow sound of a small radio
+  speaker, then compare how easily you can hear the words.</p>
 {{< speech "user" >}}<p>Make the dispatch sound like a small radio speaker. Roll off the low bass and the high
 frequencies in the voice only.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Prepared a small-radio speaker effect on the dispatch voice only, rolling off
 frequencies below 300 Hz and above 3,400 Hz. The voice stays centered, and the radio intro is
 unchanged.</p>{{< /speech >}}
+<p class="prose">A narrower frequency range can make speech harder to understand, so compare the words before and after the
+  change.</p>
 <details><summary>Changed sound or caption settings</summary>
 <pre><code>voiceover:
   clips:
@@ -383,8 +395,8 @@ unchanged.</p>{{< /speech >}}
 </figure>
 
 <h2 id="voice-compress">Keep changes in speech level manageable</h2>
-<p class="prose">The radio EQ is in place, but some words are quieter than others. Try a staged light compression pass to even
-  out the voice while keeping its emphasis and avoiding an increase in background noise.</p>
+<p class="prose">The radio EQ is in place, but some words are quieter than others. Ask Codex to apply light compression to even
+  out the voice while keeping its emphasis.</p>
 {{< speech "user" >}}<p>Try light compression so the quieter words are easier to hear. Keep the track&#x27;s
 level about where it is now.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Prepared gentle 1.6:1 compression on the dispatch voice, with 2 dB of makeup gain to
@@ -427,8 +439,8 @@ unchanged.</p>{{< /speech >}}
 </figure>
 
 <h2 id="voice-gains">Raise one phrase with a short gain change</h2>
-<p class="prose">One phrase needs more level than the rest of the dispatch. Ask for a staged edit with gain keys that lift that
-  phrase and return the level smoothly, leaving the rest of the voice alone.</p>
+<p class="prose">One phrase needs more level than the rest of the dispatch. Ask Codex to set gain keys that lift that phrase and
+  return the level smoothly, leaving the rest of the voice alone.</p>
 {{< speech "user" >}}<p>Lift the phrase ‘The ship is in view’ 2 dB on dispatch-voiceover. Use clip-relative gain keys with smooth ramps
 from 2.80 to 3.08 seconds and from 4.10 to 4.34 seconds. Keep other processing unchanged.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Prepared the +2 dB lift on dispatch-voiceover using clip-relative gain keys.</p>{{< /speech >}}
@@ -473,8 +485,8 @@ from 2.80 to 3.08 seconds and from 4.10 to 4.34 seconds. Keep other processing u
 <p class="prose">For the following sound comparisons, we opened a copy of the mix made so far. <a href="#comparison-sources">Make dispatch-hum.wav and radio-bed.wav</a> before opening this copy. The noisy recording adds a 60 Hz tone (60 cycles per second) and pink noise to the spoken dispatch. The bed is steady filtered noise.</p>
 
 <h2 id="voice-hum">Bring in a sample with hum</h2>
-<p class="prose">The mix uses the clean recording. Switch to the test recording with hum and ask the agent to identify the low
-  tone, then show the noisy edit before removing it.</p>
+<p class="prose">The mix uses the clean recording. Ask Codex to put in the recording with hum, identify the low tone and let you
+  hear it before removing it.</p>
 {{< speech "user" >}}<p>Can you show how to remove the electrical hum? Put the noisy dispatch in place of the
 clean one for this test, identify the hum, and show me the version before you remove it.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>The hum is 60 Hz, confirmed by comparing the noisy and clean recordings. I’ve staged
@@ -505,13 +517,14 @@ version first.</p>{{< /speech >}}
 </figure>
 
 <h2 id="voice-hum-off">Reduce a steady electrical hum</h2>
-<p class="prose">The test recording has a steady 60 Hz hum. Ask for a narrow filter at that frequency and a staged edit you can
-  compare with the original speech.</p>
+<p class="prose">The test recording has a steady 60 Hz hum. Ask Codex to filter that frequency, then listen to the result against
+  the unfiltered speech.</p>
 {{< speech "user" >}}<p>Clean up the hum you found. Keep the spoken words and the timing as they
 are.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>I’ve staged a targeted 60 Hz hum filter on the noisy dispatch. All spoken words,
 pauses, timing, and existing mix settings are preserved.</p>{{< /speech >}}
-<p class="prose">If the noise is broad or changes pitch, one fixed notch may have little effect.</p>
+<p class="prose">A narrow filter at the hum frequency can leave nearby tones alone. If the noise is broad or changes pitch, one
+  fixed notch may have little effect.</p>
 <details><summary>Changed sound or caption settings</summary>
 <pre><code>voiceover:
   clips:
@@ -551,8 +564,8 @@ pauses, timing, and existing mix settings are preserved.</p>{{< /speech >}}
 </figure>
 
 <h2 id="voice-denoise">Reduce the remaining hiss</h2>
-<p class="prose">The hum filter is in place, but a steady hiss remains. Ask for a staged light denoise on the voice and listen
-  for damage to the consonants.</p>
+<p class="prose">The hum filter is in place, but a steady hiss remains. Ask Codex to apply light denoise on the voice, then
+  listen for damage to the consonants.</p>
 {{< speech "user" >}}<p>There’s still a hiss under the words. Apply a light audio denoise and leave the radio
 effect on its own track.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Staged light FFT denoising at 20% strength on the dispatch only. The 60 Hz hum filter
@@ -602,12 +615,13 @@ unchanged.</p>{{< /speech >}}
 
 <h2 id="voice-pitch">Try a small pitch change</h2>
 <p class="prose">A semitone is one step on a twelve-note scale. This test uses the Rubber Band pitch filter. Check for it with <code>ffmpeg -h filter=rubberband</code> in the shell that launches the editor. This asks FFmpeg for help on the named filter.</p>
-<p class="prose">The cleaned dispatch is still at its original pitch. Ask for a small pitch shift in a staged comparison so you
-  can hear a lower voice with the same timing.</p>
+<p class="prose">The cleaned dispatch is still at its original pitch. Ask Codex for a small pitch shift so you can hear a lower
+  voice with the same timing.</p>
 {{< speech "user" >}}<p>Try lowering the voice one semitone without slowing it down. Leave the other audio and
 the picture alone.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Staged a one-semitone drop in the dispatch voice. Playback speed and duration are
 unchanged. The other audio and picture are untouched.</p>{{< /speech >}}
+<p class="prose">Use a small pitch change to test character or clarity. An obvious shift calls attention to the processing.</p>
 <details><summary>Changed sound or caption settings</summary>
 <pre><code>voiceover:
   clips:
@@ -652,8 +666,8 @@ unchanged. The other audio and picture are untouched.</p>{{< /speech >}}
 </figure>
 
 <h2 id="voice-duck">Lower the bed automatically under speech</h2>
-<p class="prose">The mix has the short click but no steady radio bed. Ask for an edit that lowers the bed under the speech
-  automatically so it leaves room for the words.</p>
+<p class="prose">The mix has a short radio click but no steady background sound. Ask Codex to add the bed and duck it, which
+  means lowering it automatically while the voice speaks.</p>
 {{< speech "user" >}}<p>Place radio-bed.wav under the dispatch. Start the bed at frame 12 and use 5.585208 seconds of it. Duck it by 6
 dB keyed to the voiceover track, with 20 ms attack and 300 ms release. Fade the first two and last three frames.
 Keep the original radio click.</p>{{< /speech >}}
@@ -700,12 +714,14 @@ media:
 </figure>
 
 <h2 id="voice-restore">Restore the cleaner mix</h2>
-<p class="prose">The comparison now has a lowered voice and a steady bed. Ask for an edit that restores the clean dispatch at its
-  original pitch and leaves the quieter opening click.</p>
+<p class="prose">The comparison has a lower-pitched voice and a steady bed. Ask Codex to restore the clean dispatch at its
+  original pitch and leave the quieter opening click.</p>
 {{< speech "user" >}}<p>Go back to the clean voice at its original pitch and take out the steady radio noise.
 Keep the quieter short click before the dispatch.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Staged the original clean dispatch at its natural pitch and removed the steady radio
 bed. The short click stays at −12 dB before the voice. The picture and speech timing are unchanged.</p>{{< /speech >}}
+<p class="prose">Keep a short effect if it sets the scene. Remove the steady noise or pitch processing if the dispatch already
+  gives it enough texture.</p>
 <details><summary>Changed sound or caption settings</summary>
 <pre><code>voiceover:
   clips:
@@ -746,12 +762,13 @@ radio-bed: removed</code></pre>
 </figure>
 
 <h2 id="voice-sound-check">Inspect the sound with a waveform and spectrum</h2>
-<p class="prose">The cleaner mix has a burst followed by speech. Ask for a waveform to see the gap and a spectrum to see which
-  frequencies carry the sound, plus a report with no edit.</p>
+<p class="prose">A waveform shows level over time and a spectrum shows how the sound is spread across frequencies. Ask Codex to
+  check the burst and the gap before speech using both, and report back without editing the mix.</p>
 {{< speech "user" >}}<p>Can you show me a waveform and spectrum for the first four seconds of this mix? I want
 to check the level and the radio burst. Leave the edit as it is.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>The radio fades out cleanly before the dispatch begins. The edit is unchanged.</p>
 <p>The radio is approximately 30 dB quieter than the dispatch on average.</p>{{< /speech >}}
+<p class="prose">Listen to the result before deciding to change its tone.</p>
 <details><summary>Changed sound or caption settings</summary>
 <pre><code>The saved project is unchanged.</code></pre>
 </details>
@@ -780,8 +797,8 @@ to check the level and the radio burst. Leave the edit as it is.</p>{{< /speech 
 <p class="prose">Whisper turns recorded speech into timed text. Use the <a href="setup.html#advanced">FFmpeg and FFprobe checks</a>, then run <code>ffmpeg -h filter=whisper</code> to check the filter. Download <a href="https://huggingface.co/ggerganov/whisper.cpp/blob/main/ggml-base.en.bin">ggml-base.en.bin</a>,
   the English model, from the whisper.cpp model repository.</p>
 <p class="prose">The editor can mix the voice without speech recognition, but it needs a Whisper-enabled FFmpeg and a model to
-  find filler words. From the folder containing <code>canal-relay</code>, ask the setup agent for the
-  installation and CPU transcript, then check its transcript and launch instructions.</p>
+  find filler words. From the folder containing <code>canal-relay</code>, ask Codex for the installation and CPU
+  transcript, then check the transcript and launch instructions.</p>
 {{< speech "user" >}}<p>Set up English speech recognition for dalcy-ui using the public dalcy-ui README.
   Install FFmpeg and FFprobe 9.1 or newer with the Whisper filter in FFmpeg. Make both programs and any runtime
   libraries available inside dalcy-ui's bubblewrap sandbox. Get the official whisper.cpp
@@ -804,8 +821,8 @@ to check the level and the radio burst. Leave the edit as it is.</p>{{< /speech 
   Without the model, clip tightening detects silence only.</p>
 <p class="prose">Cut a pause when it holds up the message, but keep enough space for the next phrase. Check the join
 by ear. A plausible transcript can still miss a word or put a boundary too close to it.</p>
-<p class="prose">The terminal run of <code>dalcy tighten</code> with Whisper found frame ranges 66–76 and 36–63. Ask for one
-  review plan across the filler and most of the pause so you can inspect the range before applying it.</p>
+<p class="prose">The terminal run of <code>dalcy tighten</code> with Whisper found frame ranges 66–76 and 36–63. Ask Codex for
+  one review plan across the filler and most of the pause so you can inspect the range before choosing Apply.</p>
 {{< speech "user" >}}<p>Use Dalcy’s tighten tool on dispatch-voiceover with language en and the supplied
 Whisper model. Tell me what ranges it finds for the pause and filler. Then show one review plan for a program
 range cut from frame 37 up to frame 84 to leave about 0.32 seconds between the phrases.</p>{{< /speech >}}
@@ -833,8 +850,8 @@ range cut from frame 37 up to frame 84 to leave about 0.32 seconds between the p
   from: 37f
   to: 84f</code></pre>
 </details>
-<p class="prose">The saved comparison has a shorter pause, but it is unclear whether the picture moved too. Reopen the checkpoint
-  in a fresh chat and ask for a report on what changed, with no further edit.</p>
+<p class="prose">If you choose Apply and save the project, reopen it in a fresh Codex chat to check what changed. Ask Codex for a
+  report on whether the cut shortened the picture too, with no further edit.</p>
 {{< speech "user" >}}<p>Check what the saved cut removed. Did it shorten the whole picture timeline or just the voiceover? Leave the cut as it is.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>The saved cut shortened the whole timeline, including the picture and voiceover. ...</p>{{< /speech >}}
 
@@ -856,8 +873,8 @@ range cut from frame 37 up to frame 84 to leave about 0.32 seconds between the p
 </figure>
 
 <h2 id="voice-caption">Check supplied captions against the cut</h2>
-<p class="prose">The program cut removed “Um,” and the captions need to line up with the retained words. Ask the agent to compare
-  the supplied SRT with the transcript and prepare captions that sit clear of the opening title.</p>
+<p class="prose">The program cut removed “Um,” and the captions need to line up with the retained words. Ask Codex to check the
+  supplied SRT against the transcript and add captions that sit clear of the opening title.</p>
 {{< speech "user" >}}<p>Compare dispatch-en.srt with the CPU Whisper transcript in dispatch-whisper.jsonl.
 The review removes Um and the surrounding pause. On the reviewed cut the remaining lines start at 0.57, 1.66
 and 2.89 seconds. Use that SRT and put the captions below the center and above the opening title.</p>{{< /speech >}}
@@ -885,8 +902,8 @@ center and above the opening title.</p>
   color: white
   margin: 112</code></pre>
 </details>
-<p class="prose">The caption comparison is saved, but the file alone does not show how viewers get captions. Reopen it in a fresh
-  chat and ask for a report on whether the captions are already in the picture.</p>
+<p class="prose">The caption comparison is saved. Reopen it in a fresh Codex chat and ask whether the captions are already in the
+  picture, with no further edit.</p>
 {{< speech "user" >}}<p>Check whether captions are attached to this saved edit yet. Tell me what the viewer will see. Leave the project as it is.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Yes, the saved edit already includes English captions. They’re burned into the video as text overlays, so viewers cannot toggle them off. ...</p>{{< /speech >}}
 
@@ -910,8 +927,8 @@ center and above the opening title.</p>
 <p class="prose">The test export removed 47 frames from the full timeline. We reopened the uncut checkpoint for the next request. You can use Undo last change immediately after applying such a plan.</p>
 
 <h2 id="voice-only-cut">Correct the cut without shortening the picture</h2>
-<p class="prose">The program cut shortened the picture along with the speech. Restart from the uncut checkpoint and ask for a
-  staged voice-only cut so the title, picture and radio stay on their original frames.</p>
+<p class="prose">The program cut shortened the picture along with the speech. Restart from the uncut checkpoint and ask Codex to
+  cut the voice only so the title, picture and radio stay on their original frames.</p>
 {{< speech "user" >}}<p>Remove frames 37 through 83 from the voiceover only. Close the audio gap.
 Keep the picture, title and radio timing. The voice is the dispatch-voiceover clip.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Prepared the voiceover-only cut for timeline frames 37–83 inclusive. The 47-frame gap is
@@ -976,8 +993,8 @@ closed, with picture, title, and radio timing unchanged.</p>{{< /speech >}}
 <p class="prose">Import an SRT when you already have words and timings you trust. A file timed to a different
 version of the cut will need retiming before it matches.</p>
 <p class="prose">The voice-only cut is ready for English captions. Save <a href="../media/walkthrough/voice/dispatch-en.srt"
-  download>dispatch-en.srt</a> beside <code>edit.dalcy.yaml</code>, then ask the agent to prepare the captions
-  where they will clear the title.</p>
+  download>dispatch-en.srt</a> beside <code>edit.dalcy.yaml</code>, then ask Codex to add the captions where
+  they clear the title.</p>
 {{< speech "user" >}}<p>Use dispatch-en.srt for the voiceover captions. Keep the words as written, and make
 sure the early caption and the opening title can both be read.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Prepared captions using dispatch-en.srt, preserving all wording and timing. Raised the
@@ -1010,9 +1027,9 @@ captions above the opening title so both remain readable, leaving the title and 
 <p class="prose">WebVTT is another timed text format. The Japanese file translates the sample captions. Use an installed <a href="https://github.com/notofonts/noto-cjk">Noto Sans CJK font</a> for Japanese characters.</p>
 <p class="prose">A second caption file lets you keep the original recording and change the language on screen. Open
 a few frames in the preview to check that the chosen font includes the characters.</p>
-<p class="prose">The English version has captions in place. Save <a href="../media/walkthrough/voice/dispatch-ja.vtt"
-  download>dispatch-ja.vtt</a> beside the project and ask for a Japanese comparison with a font that can draw
-  its characters, keeping the English voice and title.</p>
+<p class="prose">Save <a href="../media/walkthrough/voice/dispatch-ja.vtt" download>dispatch-ja.vtt</a> beside the English
+  project. Ask Codex to switch to the Japanese captions for comparison, with a font that can draw their
+  characters, and keep the English voice and title.</p>
 {{< speech "user" >}}<p>For the Japanese version, use dispatch-ja.vtt instead of the English captions. Use a Noto Sans CJK font. Keep
 the English voice and the opening title.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Prepared the Japanese captions using dispatch-ja.vtt and Noto Sans CJK JP. The English voiceover and opening
@@ -1044,12 +1061,13 @@ the English voice and the opening title.</p>{{< /speech >}}
 </figure>
 
 <h2 id="voice-final">Return to the English delivery version</h2>
-<p class="prose">The comparison now uses Japanese captions. Ask for a prepared English delivery edit with the tighter voice and
+<p class="prose">The comparison now uses Japanese captions. Ask Codex to restore the English captions with the tighter voice and
   original picture timing, then render a comparison to check for leftover captions.</p>
 {{< speech "user" >}}<p>Switch back to our English captions for the main version, using dispatch-en.srt. Keep
 the tighter audio, original picture timing and title.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Prepared the main version with dispatch-en.srt and the original English caption
 styling. Verified that the tighter audio, picture timing, and opening title are unchanged.</p>{{< /speech >}}
+<p class="prose">Keep a checkpoint with the caption language intended for the audience.</p>
 <details><summary>Changed sound or caption settings</summary>
 <pre><code>captions:
   file: dispatch-en.srt

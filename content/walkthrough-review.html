@@ -11,6 +11,9 @@ description: "Inspect a still and a draft, review a plan, and turn a single edit
   You look at the preview and use the editor controls to apply, undo or switch changes on and off.
   In <cite><a href="./#film">Canal Relay</a></cite>, you test a temporary title and a brighter opening, then return to
   the cut you want to export.</p>
+<p class="prose">At the end of a direct chat edit, dalcy-ui checks the change and adds it to the project and preview if it passes
+  and the project has not changed. Undo last change takes back that edit. A proposal in <a
+  href="review.html#review-marker">Review plans</a> leaves the project as it is until you choose Apply.</p>
 <figure class="walkthrough-lead-visual">
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
     <a href="https://mango.blender.org/">mango.blender.org</a>,
@@ -74,8 +77,8 @@ distracting jumps.</p>
 <h2 id="review-draft">Play only the join</h2>
 <p class="prose">A short draft makes a hard-to-see change easier to replay while you are still editing. Use a full
 render for delivery, where you need to check the opening and ending as well.</p>
-<p class="prose">The dissolve needs a closer look without rerendering the whole film. Ask for a short draft and expect the agent
-  to explain how to view it if the editor only plays the full preview.</p>
+<p class="prose">The dissolve needs a closer look without rerendering the whole film. Ask Codex for a short draft and expect the
+  agent to explain how to view it if the editor only plays the full preview.</p>
 {{< speech "user" >}}
 <p>Can you make a short draft for the dissolve from 4.75 to 6.5 seconds so we can check the join? Leave the project
 and export settings alone. Tell me where to see it in the editor.</p>
@@ -110,8 +113,8 @@ other.</figcaption>
 <p class="prose"><code>dalcy graph</code> shows the render steps, <a href="grade.html#read-the-scopes-after-grading"><code>dalcy scope</code></a> measures the frame at a given time, and <code>dalcy sheet</code> saves a <a href="open.html#source-sheet">contact sheet</a>.</p>
 <p class="prose">A graph is useful when you need to see which clips, tracks and filters contribute to a range. It
 describes the inputs and processing, so use the player to judge rhythm, coverage and visibility.</p>
-<p class="prose">The cut looks ready for review, but you want to know what the render will do. Ask for a report on the render
-  graph and the picture at four seconds, without an edit.</p>
+<p class="prose">The cut looks ready for review, but you want to know what the render will do. Ask Codex for a report on the
+  render graph and the picture at four seconds, without an edit.</p>
 {{< speech "user" >}}
 <p>Summarize what the render will do to the picture and sound. Can you check the render graph and the brightness and
 colors at 4 seconds? Leave the edit alone and report what you found without file links.</p>
@@ -164,7 +167,6 @@ separate title track so the existing title and label would stay in place.</p>
 named review-marker. I want to compare it with the current opening before committing to it. Let me review the plan
 first. Add the title track at the end of the track list so the other tracks stay in their current order.</p>
 {{< /speech >}}
-<p class="prose">This example uses Claude as the chat agent.</p>
 {{< speech "agent" >}}
 <p>The CHECK title is ready as a plan for you to review. Your project hasn&#x27;t changed.</p>
 <p>...</p>
@@ -243,8 +245,8 @@ gamma of 2 over the first second of the ship shot (frames 0 to 24).</p>
 <h2 id="review-light-revert">Ask the chat to remove the comparison</h2>
 <p class="prose">When a test hurts the picture, name the temporary layer and ask to remove only that edit. You can
 also use Undo last change immediately after applying it.</p>
-<p class="prose">The comparison makes the ship lights less distinct. Ask Codex to remove the temporary layer and report whether
-  the edit is ready to publish, leaving the rest of the project alone.</p>
+<p class="prose">The comparison makes the ship lights less distinct. Ask Codex to remove only the temporary layer and leave the
+  rest of the cut alone.</p>
 {{< speech "user" >}}
 <p>The brighter version takes attention away from the ship&#x27;s own lights. Remove just the temporary review-light
 layer and leave the rest of the cut alone.</p>
@@ -269,8 +271,8 @@ unchanged. Publication is pending dalcy-ui’s final check.</p>
 <h2 id="review-controls">Turn one edit off and back on</h2>
 <p class="prose">Switch a track off to judge its contribution without starting the edit over. When you know a test
 has no place in the film, remove just that track instead of deleting all the effects around it.</p>
-<p class="prose">The comparison layer is gone, and the editor offers several ways to remove or undo changes. Ask for a list of
-  what each control does before trying one, with the current edit left alone.</p>
+<p class="prose">The comparison layer is gone, and the editor offers several ways to remove or undo changes. Ask Codex for a list
+  of what each control does before trying one, with the current edit left alone.</p>
 {{< speech "user" >}}
 <p>What is the difference between turning one track off, deleting it, and using Undo last change in Applied changes?
 Tell me the steps and leave the edit as it is.</p>
@@ -320,8 +322,7 @@ Tell me the steps and leave the edit as it is.</p>
 <p class="prose">Delete a track when you know its clips should leave the project. For two versions you still need to
 compare, turn the entry off instead. The editor asks before it deletes, and Undo last change cannot bring a deleted
 track back.</p>
-<p class="prose">The previous title was only a comparison. For a test of Applied changes, ask Codex to prepare a temporary CHECK
-  title and check its reply for what the editor still needs to validate and publish.</p>
+<p class="prose">To test the controls in Applied changes, ask Codex to add and apply a temporary CHECK title on its own track.</p>
 {{< speech "user" >}}
 <p>Add and apply a temporary white CHECK title over the center of the ship for two seconds, on a video track called
 review-marker. I&#x27;m testing the controls in Applied changes. Keep my existing title, graphic and sound.</p>
@@ -350,7 +351,7 @@ this turn.</p>
 <h2 id="review-end">Return to the working cut</h2>
 <p class="prose">Check for test edits before the final export. A title or temporary crop can be easy to forget after
 a long comparison, so also verify the original film details are still present.</p>
-<p class="prose">After undoing the temporary changes, ask Claude to check which overlays and audio are still in the saved edit.
+<p class="prose">After removing the temporary changes, ask Claude to check which overlays and audio are still in the saved edit.
   Expect a report without another change.</p>
 {{< speech "user" >}}
 <p>Check that the temporary CHECK title and brighter comparison are gone, and the CANAL 04 label, title, voice and

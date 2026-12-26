@@ -11,6 +11,8 @@ description: "Compare a level correction on the canal walk and stabilization and
   You compare the previews for black corners, lost framing and softened details before keeping a change.
   In <cite><a href="./#film">Canal Relay</a></cite>, you restore the original framing of both shots and keep light noise
   reduction on the ship.</p>
+<p class="prose">At the end of a direct chat edit, dalcy-ui checks the change and adds it to the project and preview if it passes
+  and the project has not changed. Undo last change takes back that edit.</p>
 <figure class="walkthrough-lead-visual">
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
     <a href="https://mango.blender.org/">mango.blender.org</a>,
@@ -41,8 +43,8 @@ description: "Compare a level correction on the canal walk and stabilization and
 <p class="prose">Find something that really should be level before rotating the shot. A rail that recedes into the
 distance can look tilted even when the camera is straight. A long vertical edge closer to the center can make a
 better reference.</p>
-<p class="prose">The canal walk looks tilted, but the perspective changes as the camera moves. Ask for a report on usable level
-  references and possible repairs without changing the edit.</p>
+<p class="prose">The canal walk looks tilted, but the perspective changes as the camera moves. Ask Codex for a report on usable
+  level references and possible repairs without changing the edit.</p>
 {{< speech "user" >}}<p>Look for visible changes we could make to straighten or steady the canal shot. Use the
 top of the rail as a reference, and tell me when it does not give you a reliable level. Leave the edit as it
 is.</p>{{< /speech >}}
@@ -66,7 +68,7 @@ eliminate the visible judder. ...</p>{{< /speech >}}
 <h2 id="repair-level">Rotate to level the shot</h2>
 <p class="prose">Leveling can make a small tilt less distracting. Rotation reveals empty corners unless you crop or
 zoom, so check what you lose at the top and bottom of the picture.</p>
-<p class="prose">The scan identified a clearer vertical reference than the rail. Ask for a staged rotation using that reference,
+<p class="prose">The scan identified a clearer vertical reference than the rail. Ask Codex for a rotation using that reference,
   then compare how much of the person stays in frame.</p>
 {{< speech "user" >}}<p>Try leveling the canal shot using the clearest straight reference you found. Keep
 enough of the picture to see the whole person.</p>{{< /speech >}}
@@ -99,8 +101,8 @@ corners.</figcaption>
   <a href="pace.html#constant">frames</a>.</p>
 <p class="prose">Use stabilization when camera shake makes the subject hard to follow. On a shot with an
 intentional pan, a strong setting can fight the motion or crop away useful picture.</p>
-<p class="prose">The leveled walk also plays at 1.25×. Ask for a stabilization comparison and check the reply for any limit that
-  keeps the agent from preparing one.</p>
+<p class="prose">The canal walk is leveled and still runs at 1.25×. Ask Codex for a stabilization comparison anyway to see how it
+  reports the limit.</p>
 {{< speech "user" >}}<p>Try a modest stabilization on the canal walk. Show what changes at the edge of the
 frame as the shot moves.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Fixed the YAML by removing the incompatible stabilization effect. The 1.25× speed and
@@ -112,8 +114,8 @@ frame as the shot moves.</p>{{< /speech >}}
 <h2 id="repair-denoise">Reduce video noise</h2>
 <p class="prose">Light noise reduction can help a dark or grainy shot. Check hair, clothes and pavement, because
 stronger settings can erase texture or smear detail across moving frames.</p>
-<p class="prose">The walk is still faster than its source, and the stabilization test did not change it. Ask for a light denoise
-  comparison, then see whether the same speed setting affects that request.</p>
+<p class="prose">The stabilization test left the faster walk untouched. Ask Codex to try light denoise and check whether the same
+  speed setting also prevents that edit.</p>
 {{< speech "user" >}}<p>Try light video noise reduction on the canal shot. Keep the fine texture in the
 pavement and jacket if you can.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Removed the incompatible noise reduction and verified that the YAML matches the last
@@ -133,7 +135,7 @@ same.</figcaption>
 <h2 id="repair-blur">Compare a softer picture</h2>
 <p class="prose">A little blur can soften an over-detailed background or a harsh edge. Applying it to the whole
 clip will soften the subject too, so compare it at normal playback size.</p>
-<p class="prose">The previous test left the walk unchanged. Ask for a staged light blur on the picture so you can compare texture
+<p class="prose">The previous test left the walk unchanged. Ask Codex for a light blur on the picture so you can compare texture
   while keeping the captions sharp.</p>
 {{< speech "user" >}}<p>Soften the canal picture just a little. Leave the captions sharp, and describe the
 adjustment in a sentence or two without file links.</p>{{< /speech >}}
@@ -161,7 +163,7 @@ the captions sharp.</p>{{< /speech >}}
 <h2 id="repair-sharpen">Compare sharpening</h2>
 <p class="prose">Small sharpening can make existing edges easier to see. Too much puts a bright or dark outline on
 edges and can bring the noise back.</p>
-<p class="prose">The canal picture is slightly soft in the current test. Ask for a staged sharpen instead and inspect the jacket
+<p class="prose">The canal picture is slightly soft in the current test. Ask Codex for a sharpen instead and inspect the jacket
   edges for bright outlines.</p>
 {{< speech "user" >}}<p>Try a modest sharpen instead of that blur. I want to see jacket detail without a
 bright rim. Reply briefly, without file links.</p>{{< /speech >}}
@@ -190,15 +192,14 @@ out jacket detail while minimizing bright halos. Captions remain untouched.</p>{
 </figure>
 
 <h2 id="repair-final">Restore the original framing</h2>
-<p class="prose">A straightened test can leave more distracting corners than the original tilt. I asked to return
-to the original framing here so the black wedges would go away without zooming in on the walker.</p>
-<p class="prose">The sharpened comparison still includes the rotated frame and its dark wedges. Ask for a staged return to the
-  original framing without dropping the grade or speed.</p>
+<p class="prose">The rotated picture now has dark wedges at the edges. Ask Codex to remove the rotation and sharpening while
+  keeping the grade and speed.</p>
 {{< speech "user" >}}<p>I can see dark wedges at the edges of the rotated picture. Remove the test rotation
 and sharpening so the canal shot has its original framing. Keep its color, speed and everything else we already
 had. A short reply is fine.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Prepared the canal shot with its original framing restored and sharpening removed.
 Color, speed, and everything else are unchanged.</p>{{< /speech >}}
+<p class="prose">Restoring the original framing removes the dark wedges without zooming in on the walker.</p>
 <details><summary>Changes in the saved project</summary>
 <pre><code>@@ -38,9 +38,4 @@
 
@@ -226,8 +227,7 @@ retiming.</figcaption>
 <p class="prose">The ship shot plays at normal speed, so it can take the same kind of stabilization. Check the
 round porthole at the edges to see what the effect changes. On an already steady shot, the added movement or crop
 can be more distracting than the original.</p>
-<p class="prose">The canal walk remains at 1.25× and the opening ship is at normal speed. Ask for a staged stabilization test on
-  the ship and check what smoothing value the agent actually prepares.</p>
+<p class="prose">Ask Codex to try stabilizing the ship and check which smoothing value it uses.</p>
 {{< speech "user" >}}<p>Try a light stabilization on the opening ship shot instead. It plays at normal speed.
 Keep the label and title steady and keep the canal walk at 1.25 times speed.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Corrected the stabilization duration to 5f (five frames). Everything else remains
@@ -259,7 +259,7 @@ smoothing, and the project applied.</p>
 <h2 id="repair-ship-correction">Keep the original ship framing</h2>
 <p class="prose">Watch the entire shot once after a repair. When the change helps less than expected, removing just
 that effect preserves the rest of the edit.</p>
-<p class="prose">The ship is stabilized in the current test. Ask for a staged return to its original framing while keeping the
+<p class="prose">The ship is stabilized in the current test. Ask Codex for a return to its original framing while keeping the
   graphic, title and rest of the timeline.</p>
 {{< speech "user" >}}<p>I prefer the original framing for this cut. Remove only the stabilization from the
 ship so I can keep the opening as it was. Keep the graphic, title and canal walk where they are.</p>{{< /speech >}}
@@ -288,8 +288,8 @@ title, and canal walk remain unchanged.</p>{{< /speech >}}
 <h2 id="repair-denoise-ship">Clean up the normal-speed shot</h2>
 <p class="prose">Apply a light dose when noise draws attention in a dark part of a shot. Too much can soften fine
 texture and leave smears behind moving details.</p>
-<p class="prose">The ship has its original framing again, but the porthole still shows texture you want to keep. Ask for a staged
-  light denoise on that shot only, then compare the detail.</p>
+<p class="prose">The ship has its original framing again. To try reducing its video noise, ask Codex to denoise that shot only
+  and keep the porthole detail.</p>
 {{< speech "user" >}}<p>Apply light video noise reduction to just the opening ship shot. Keep the detail
 around the porthole and leave the canal walk, label, title and timing alone.</p>{{< /speech >}}
 {{< speech "agent" >}}<p>Prepared light noise reduction on the opening ship shot only, using a low strength to

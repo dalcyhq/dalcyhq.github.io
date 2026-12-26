@@ -13,6 +13,9 @@ description: "Set up a face detector, review its mosaic plans and check face cov
     keep.
   In <cite><a href="./#film">Canal Relay</a></cite>, you check the finished join where the two shots overlap and end up
     with both faces covered there.</p>
+<p class="prose">At the end of a direct chat edit, dalcy-ui checks the change and adds it to the project and preview if it passes
+  and the project has not changed. Undo last change takes back that edit. A proposal in <a
+  href="review.html#review-marker">Review plans</a> leaves the project as it is until you choose Apply.</p>
 <figure class="walkthrough-lead-visual" id="mosaic-lead-frames">
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
     <a href="https://mango.blender.org/">mango.blender.org</a>,
@@ -166,8 +169,8 @@ mv .tmp/face-detection-retail-0004.{xml,bin} .local/share/dalcy/FP32/</code></pr
 <h2 id="correct-dissolve">See how much small blocks leave visible</h2>
 <p class="prose">Start from the <a href="../media/walkthrough/projects/06-voice-final.dalcy.yaml" download>voiceover
   checkpoint</a> with the same shots and dissolve, and use the <a href="#mosaic-inputs">extra inputs</a>. Ask
-  Codex for a plan with small blocks to see how much facial detail remains, even when the mask reaches every
-  frame. You get a plan to inspect before applying it.</p>
+  Codex for a plan with small blocks to see how much facial detail remains when the mask reaches every frame.
+  Inspect the plan before choosing Apply.</p>
 {{< speech "user" >}}<p>Pixelate the man’s face throughout the final close-up, including the dissolve into it. Start with small blocks,
 about 8 pixels wide, and leave a little margin. Show me the plan before applying it.</p>{{< /speech >}}
 {{< speech "agent" >}}
@@ -261,8 +264,7 @@ face remains exposed to the right of the mosaic.</p>
 
 <h2 id="normal-walk">Keep the walk at 1.25× and mask it too</h2>
 <p class="prose">The walking face still shows during the dissolve, and the walk plays at a steady 1.25×. Ask Claude for a
-  separate mosaic plan for the walk and look for a report on coverage at that speed. Review the plan before
-  applying it.</p>
+  separate mosaic plan for the walk, then check the coverage at that speed before choosing Apply.</p>
 {{< speech "user" >}}<p>The walking face also shows through during the dissolve. Add a separate mosaic to the canal walk and keep it at
 1.25 times speed. Keep the close-up mosaic and the 12-frame dissolve. Use 36-pixel blocks and 50 percent padding, and
 show me the plan before applying it.</p>{{< /speech >}}
@@ -300,10 +302,11 @@ show me the plan before applying it.</p>{{< /speech >}}
   <figcaption>The walk plays at 1.25× with its own mosaic. Watch both faces as the close-up takes over.</figcaption>
 </figure>
 
+<p class="prose">Undo last change immediately after applying the 1.25× walking mosaic restores the close-up-only project and
+  leaves the walk at 1.25×.</p>
 <p class="prose">In a separate copy of the <a href="../media/walkthrough/projects/06-voice-final.dalcy.yaml" download>voiceover
-  checkpoint</a>, neither shot has a mosaic yet. Ask Codex to prepare the walk at normal speed while keeping its
-  last source frame, 58-frame length and dissolve so you can compare it with the 1.25× edit. You get a prepared
-  edit to compare.</p>
+  checkpoint</a>, neither shot has a mosaic yet. Ask Codex to set the walk to normal speed and keep its last
+  source frame, 58-frame length and dissolve so you can compare it with the 1.25× edit.</p>
 {{< speech "user" >}}<p>For this version, put the canal walk at normal speed. Keep its last source frame and its 58-frame length on the
 timeline. Keep the 12-frame dissolve into the close-up and leave the title, voice and captions as they are.</p>{{< /speech >}}
 {{< speech "agent" >}}
@@ -311,8 +314,6 @@ timeline. Keep the 12-frame dissolve into the close-up and leave the title, voic
 length.</p>
 <p>The 12-frame dissolve, title, voiceover, and captions remain unchanged.</p>
 {{< /speech >}}
-<p class="prose">Undo last change immediately after applying the 1.25× walking mosaic restores the close-up-only project and
-  leaves the walk at 1.25×.</p>
 
 <figure>
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
@@ -326,9 +327,8 @@ length.</p>
 </figure>
 
 <h2 id="both-shots">Mask the walking face and the close-up separately</h2>
-<p class="prose">The comparison walk now plays at normal speed, with neither face masked. Ask Codex for a plan with separate
-  mosaics that cover both shots during the dissolve and a report on any uncovered frames. Review the proposed
-  coverage before applying the plan.</p>
+<p class="prose">The comparison walk now plays at normal speed, with neither face masked. Ask Codex for separate mosaics on both
+  shots in a review plan and check for uncovered frames before choosing Apply.</p>
 {{< speech "user" >}}<p>Mosaic the man’s face in both the canal walk and the close-up. Use separate 36-pixel masks for the two shots and
 include the whole dissolve on both sides. Keep enough margin to cover the eyes, nose and mouth. Show me the
 proposed plan and tell me if any frames stay uncovered.</p>{{< /speech >}}
@@ -472,8 +472,9 @@ shows through unpixelated.</p>
 <h2 id="select-one">Check whether the detector can select one face</h2>
 <p class="prose">Two faces can share a frame. Check what the tool can select before asking for one person to be
   covered. In this test, the automatic mosaic could describe two tracks but could not select only the left one.</p>
-<p class="prose">The first six frames show two people in profile, then the clip cuts to a pink-lit scene. The excerpts use the <a
-  href="open.html#open">same CC BY 3.0 footage</a> as the main cut.</p>
+<p class="prose">The first six frames of <code>bridge-pair.mp4</code> show two people in profile on the bridge, then the clip
+  cuts to a pink-lit scene. The excerpts use the <a href="open.html#open">same CC BY 3.0 footage</a> as the main
+  cut.</p>
 <p class="prose">Add <a href="../media/walkthrough/mosaic/bridge-pair.mp4" download>bridge-pair.mp4</a> to Sources. Two people
   share the opening frame, so ask Codex which faces the detector sees and whether it can isolate just the person
   on the left.</p>
@@ -501,11 +502,11 @@ mosaic if both faces share a frame? Leave the edit as it is.</p>{{< /speech >}}
 <h2 id="face-returns">Check a face that leaves and comes back</h2>
 <p class="prose">A track number follows a set of boxes, and it can jump to someone else across a cut.
   Look at the cut frames before using a track to decide which times to cover.</p>
-<p class="prose">This clip also uses the <a href="open.html#open">CC BY 3.0 footage</a>. The first man is present from 0 to 1.25
-  seconds of the clip, the camera cuts away, and he returns at 2.5 seconds.</p>
+<p class="prose">The clip <code>face-return.mp4</code> uses the <a href="open.html#open">same CC BY 3.0 footage</a>. The first
+  man is present from 0 to 1.25 seconds of the clip, the camera cuts away, and he returns at 2.5 seconds.</p>
 <p class="prose">In a separate copy of the paced project, add <a href="../media/walkthrough/mosaic/face-return.mp4"
-  download>face-return.mp4</a>, where the camera cuts away from a man and later shows him again. Ask Codex when
-  the man leaves and returns, and whether the detector can tell if both shots show the same person.</p>
+  download>face-return.mp4</a>. Ask Codex when the man leaves and returns, and whether the detector can tell if
+  both shots show the same person.</p>
 {{< speech "user" >}}<p>Scan this last clip for faces. Where does the first man leave the picture and come back? Can the detector tell
 whether it is the same person across both cuts? Leave the edit as it is.</p>{{< /speech >}}
 {{< speech "agent" >}}
