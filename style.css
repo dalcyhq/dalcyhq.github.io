@@ -65,7 +65,7 @@ header.site .name {
   text-decoration: none;
 }
 header.site .logo { height: 44px; width: auto; }
-header.site nav a { margin-right: 16px; }
+header.site nav a { display: inline-block; margin-right: 16px; }
 footer.site {
   margin-top: 3rem;
   padding-top: 16px;
