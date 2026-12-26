@@ -17,6 +17,10 @@ target = "static/logo"
 source = "style.css"
 target = "static/style.css"
 
+[[module.mounts]]
+source = "static"
+target = "static"
+
 # Pages are HTML content files, which Hugo blocks by default.
 [security]
 allowContent = ['^text/html$', '^text/markdown$']

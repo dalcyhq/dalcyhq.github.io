@@ -10,6 +10,9 @@ description: "Compare exposure, color, curves and selective adjustments on one f
   part of the picture.
   Check which shot the proposed edit targets, compare stills and watch the result in motion before you choose a look.
   In <cite><a href="./#film">Canal Relay</a></cite>, you keep the canal walk slightly brighter with cooler shadows.</p>
+<p class="prose">At the end of a direct chat edit, dalcy-ui checks the change and adds it to the project and preview if it passes
+  and the project has not changed. Undo last change takes back that edit. A proposal in <a
+  href="review.html#review-marker">Review plans</a> leaves the project as it is until you choose Apply.</p>
 <figure class="walkthrough-lead-visual">
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
     <a href="https://mango.blender.org/">mango.blender.org</a>,
@@ -26,23 +29,28 @@ description: "Compare exposure, color, curves and selective adjustments on one f
 <ul class="prose">
   <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
   <li><a href="../media/walkthrough/projects/06-voice-final.dalcy.yaml" download>The saved voiceover project</a> from <a
-    href="voice.html#voice-final">Add and tighten the radio voiceover</a>.</li>
+    href="voice.html#voice-final">Add and tighten the radio voiceover</a> so you can grade the picture over the completed
+    mix.</li>
   <li><a href="open.html#open">The three picture sources</a>, <a href="voice.html#voice-inputs">both WAV files</a> and
     <a href="voice.html#voice-srt">the English SRT</a> (<a href="open.html#project-files">how to load the project and
     its sources</a>). The saved title uses <a href="titles.html#title-inputs">DejaVu Sans Bold</a>.</li>
   <li>For the saved color transform, download <a href="../media/walkthrough/grade/warm-neutral.cube"
-    download>warm-neutral.cube</a> and keep it beside the project file.</li>
+    download>warm-neutral.cube</a> and keep it beside the project file for the warm look comparison. For your
+    own footage, use a look file suited to its colors or skip that comparison.</li>
 </ul>
+<p class="prose">The checkpoint uses the listed input filenames. To follow the same steps with your own
+  material, open your own project at the same stage and use its clip names and timing.</p>
 
 <h2 id="grade-original">Look at the shot before grading</h2>
 <p class="prose">Highlights are the brightest parts of a frame. Shadows are the darkest. A histogram counts pixels at each level. In the example below, luma is the brightness signal on a scale from 0 to 255.</p>
 <p class="prose">Pick one frame to compare after every change. Check the brighter buildings, the darker clothing and
 how much detail you can see in each. A single frame can miss changes in light during the walk.</p>
-<blockquote class="prose"><p>Look at the canal walk before grading it. What do you see in the shadows and
-highlights? If you can, use a scope or histogram. Keep the edit as it is.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>The canal walk has slightly lifted shadows and restrained highlights, giving it a soft,
-muted look. ...</p></blockquote>
+<p class="prose">The canal walk has no grade yet. Ask Codex for a report on the shadows and highlights so you can choose a first
+  adjustment without changing the picture.</p>
+{{< speech "user" >}}<p>Look at the canal walk before grading it. What do you see in the shadows and
+highlights? If you can, use a scope or histogram. Keep the edit as it is.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>The canal walk has slightly lifted shadows and restrained highlights, giving it a soft,
+muted look. ...</p>{{< /speech >}}
 
 <details><summary>Changed picture settings</summary>
 <pre><code>The saved grade is unchanged.</code></pre>
@@ -68,11 +76,12 @@ muted look. ...</p></blockquote>
 <p class="prose">A small exposure lift can make an underlit subject easier to see. If the brighter parts of the shot
 already look washed out, lifting the whole image can make them harder to read. Half a stop is half of one
 step on the exposure scale, where a full stop doubles the exposure.</p>
-<blockquote class="prose"><p>Lift the exposure of the canal walk by about half a stop so we can see more of the
-person. Keep the rest of the film unchanged.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a +0.5-stop exposure lift for the canal walk only. Everything else remains
-unchanged.</p></blockquote>
+<p class="prose">The person is hard to see in the canal walk. Ask Codex for an exposure lift on that shot so you can compare
+  visibility with the original.</p>
+{{< speech "user" >}}<p>Lift the exposure of the canal walk by about half a stop so we can see more of the
+person. Keep the rest of the film unchanged.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a +0.5-stop exposure lift for the canal walk only. Everything else remains
+unchanged.</p>{{< /speech >}}
 
 <details><summary>Changed picture settings</summary>
 <pre><code>effects:
@@ -95,11 +104,12 @@ unchanged.</p></blockquote>
 <h2 id="grade-contrast">Adjust contrast</h2>
 <p class="prose">Contrast changes the separation between light and dark. A large increase can bury shadow detail you
 just recovered with the exposure lift.</p>
-<blockquote class="prose"><p>The brighter version feels a little flat. Bring back a touch of contrast without
-burying the darker parts of the walk.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a subtle 4% contrast boost on the canal walk, keeping the half-stop exposure
-lift to help preserve shadow detail. The rest of the film remains unchanged.</p></blockquote>
+<p class="prose">The exposure lift makes the walk easier to see, but the image feels flat. Ask Codex for a contrast adjustment
+  and compare the shadows.</p>
+{{< speech "user" >}}<p>The brighter version feels a little flat. Bring back a touch of contrast without
+burying the darker parts of the walk.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a subtle 4% contrast boost on the canal walk, keeping the half-stop exposure
+lift to help preserve shadow detail. The rest of the film remains unchanged.</p>{{< /speech >}}
 
 <details><summary>Changed picture settings</summary>
 <pre><code>effects:
@@ -123,11 +133,12 @@ lift to help preserve shadow detail. The rest of the film remains unchanged.</p>
 <h2 id="grade-saturation">Reduce saturation</h2>
 <p class="prose">Pull back saturation if colorful details compete with the subject. Leave enough color to
 distinguish the parts of the image that matter, such as the jacket against the background.</p>
-<blockquote class="prose"><p>Try a more muted look on the canal walk. Bring the saturation down slightly without
-making it black and white.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a 12% saturation reduction on the canal walk for a subtly muted look that
-retains color. Exposure, contrast, and the rest of the film remain unchanged.</p></blockquote>
+<p class="prose">The contrast is back, but the colors still feel strong. Ask Codex for a slightly less saturated comparison that
+  keeps some color in the walk.</p>
+{{< speech "user" >}}<p>Try a more muted look on the canal walk. Bring the saturation down slightly without
+making it black and white.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a 12% saturation reduction on the canal walk for a subtly muted look that
+retains color. Exposure, contrast, and the rest of the film remain unchanged.</p>{{< /speech >}}
 
 <details><summary>Changed picture settings</summary>
 <pre><code>effects:
@@ -152,12 +163,13 @@ retains color. Exposure, contrast, and the rest of the film remain unchanged.</p
 <h2 id="grade-gamma">Adjust the middle tones</h2>
 <p class="prose">Use gamma when the middle of the tonal range needs more light. If the whole image is dark, an
 exposure lift may get you closer with one adjustment.</p>
-<blockquote class="prose"><p>Lift the middle tones a little so the person is easier to see. Keep the bright sky and
-deep shadows close to where they are.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a gentle gamma lift to 1.06 on the canal walk to brighten the person while
+<p class="prose">The whole-shot exposure helped, but the person still sits in darker middle tones. Ask Codex for a lift in those
+  tones and compare what happens to sky and shadows.</p>
+{{< speech "user" >}}<p>Lift the middle tones a little so the person is easier to see. Keep the bright sky and
+deep shadows close to where they are.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a gentle gamma lift to 1.06 on the canal walk to brighten the person while
 keeping highlights and deep shadows close to their current levels. All other settings remain
-unchanged.</p></blockquote>
+unchanged.</p>{{< /speech >}}
 
 <details><summary>Changed picture settings</summary>
 <pre><code>effects:
@@ -183,11 +195,12 @@ unchanged.</p></blockquote>
 <h2 id="grade-temperature">Warm the shot</h2>
 <p class="prose">A warmer white balance can make a cool frame look closer to daylight. Check skin and any surface
 you expect to be neutral so they do not pick up a distracting cast.</p>
-<blockquote class="prose"><p>Give the canal walk a slightly warmer white balance. Keep the other shots as they
-are.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a slightly warmer white balance for the canal walk at 6000 K, preserving its
-existing grade and leaving the other shots unchanged.</p></blockquote>
+<p class="prose">The walk has a basic exposure and color grade. Ask Codex for a warmer white balance so you can compare that shot
+  against the other two.</p>
+{{< speech "user" >}}<p>Give the canal walk a slightly warmer white balance. Keep the other shots as they
+are.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a slightly warmer white balance for the canal walk at 6000 K, preserving its
+existing grade and leaving the other shots unchanged.</p>{{< /speech >}}
 
 <details><summary>Changed picture settings</summary>
 <pre><code>effects:
@@ -214,12 +227,13 @@ existing grade and leaving the other shots unchanged.</p></blockquote>
 <h2 id="grade-curves">Try a master curve</h2>
 <p class="prose">A curve gives you more control over which levels of the shot change. A steep curve is easy to
 overdo. Watch for dark areas that turn into solid shapes.</p>
-<blockquote class="prose"><p>Let’s compare the basic grade with a gentle S-curve. Replace the contrast and gamma
-changes with a subtle master curve and preserve the rest.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a gentle master S-curve in place of contrast and gamma, with slightly deeper
+<p class="prose">Contrast and gamma now shape the walk. Ask Codex for a comparison using one gentle curve in place of those two
+  adjustments so you can judge the tonal change.</p>
+{{< speech "user" >}}<p>Let’s compare the basic grade with a gentle S-curve. Replace the contrast and gamma
+changes with a subtle master curve and preserve the rest.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a gentle master S-curve in place of contrast and gamma, with slightly deeper
 shadows, a small midtone lift, and brighter upper tones. Exposure, saturation, white balance, and all other shots
-remain unchanged.</p></blockquote>
+remain unchanged.</p>{{< /speech >}}
 
 <details><summary>Changed picture settings</summary>
 <pre><code>effects:
@@ -256,11 +270,11 @@ remain unchanged.</p></blockquote>
 <h2 id="grade-balance">Adjust shadows separately</h2>
 <p class="prose">Color balance can cool the shadows without warming or cooling the rest of the picture by the same
 amount. A large shift will make a neutral shadow look colored.</p>
-<blockquote class="prose"><p>Try slightly cooler shadows and leave the highlights alone. Keep the apparent
-brightness of the walk.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a subtle cooling of the canal walk’s shadows, with lightness preservation
-enabled. Highlights and the existing grade remain unchanged.</p></blockquote>
+<p class="prose">The walk is now warmer. Ask Codex to cool only its shadows while keeping its brightness.</p>
+{{< speech "user" >}}<p>Try slightly cooler shadows and leave the highlights alone. Keep the apparent
+brightness of the walk.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a subtle cooling of the canal walk’s shadows, with lightness preservation
+enabled. Highlights and the existing grade remain unchanged.</p>{{< /speech >}}
 
 <details><summary>Changed picture settings</summary>
 <pre><code>effects:
@@ -302,11 +316,12 @@ enabled. Highlights and the existing grade remain unchanged.</p></blockquote>
 <h2 id="grade-vignette">Darken the edges</h2>
 <p class="prose">A gentle vignette can keep attention near the center. On a shot where the subject moves to an edge,
 the same vignette can hide the part you want viewers to follow.</p>
-<blockquote class="prose"><p>Add a soft dark vignette to lead the eye toward the person in the canal shot. Keep it
-subtle.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a soft, subtle vignette on the canal shot to gently darken the edges and draw
-attention toward the person. The existing grade and other shots remain unchanged.</p></blockquote>
+<p class="prose">The grade is in place, but the edges compete with the person. Ask Codex to add a vignette, a gradual darkening
+  at the edges, so you can compare where your eye goes.</p>
+{{< speech "user" >}}<p>Add a soft dark vignette to lead the eye toward the person in the canal shot. Keep it
+subtle.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a soft, subtle vignette on the canal shot to gently darken the edges and draw
+attention toward the person. The existing grade and other shots remain unchanged.</p>{{< /speech >}}
 
 <details><summary>Changed picture settings</summary>
 <pre><code>effects:
@@ -351,10 +366,11 @@ attention toward the person. The existing grade and other shots remain unchanged
 <p class="prose">Save a copy of <code>edit.dalcy.yaml</code> after the vignette. Reopen that copy for each selective comparison. In <a href="review.html#review-marker">Review plans</a>, check the shot and the affected timeline frames before applying the change.</p>
 <p class="prose">I first asked about a bright area without naming the shot. The plan card showed the ship
   and program frames 0–72. I went back to the vignette checkpoint before asking again.</p>
-<blockquote class="prose"><p>Make the bright area of the sky a little less saturated without taking
-  color out of the darker part of the picture. Can you show a comparison?</p></blockquote>
-<p class="prose">Claude replied:</p>
-<blockquote class="prose"><p>The sky is in the opening ship shot (0–72f), so I&#x27;ll limit the change to the brighter tones
+<p class="prose">The bright area you intend to change belongs to the canal walk, but the request can also describe the ship shot.
+  Ask Claude for a comparison and check which shot it chooses before applying anything.</p>
+{{< speech "user" >}}<p>Make the bright area of the sky a little less saturated without taking
+  color out of the darker part of the picture. Can you show a comparison?</p>{{< /speech >}}
+{{< speech "agent" >}}<p>The sky is in the opening ship shot (0–72f), so I&#x27;ll limit the change to the brighter tones
   in the upper part of that shot.</p>
   <p>...</p>
   <ul>
@@ -362,7 +378,7 @@ attention toward the person. The existing grade and other shots remain unchanged
       sky.</li>
     <li><strong>Amount:</strong> saturation drops to 75% in the bright sky.</li>
   </ul>
-  <p>...</p></blockquote>
+  <p>...</p>{{< /speech >}}
 <figure>
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
     <a href="https://mango.blender.org/">mango.blender.org</a>,
@@ -376,11 +392,12 @@ attention toward the person. The existing grade and other shots remain unchanged
 <p class="prose">A luminance qualifier selects pixels by brightness. Other objects with the same brightness may be
 selected too, so check the skin and clothing before accepting the result. Put this adjustment on a
 <a href="layers.html#layer-inputs">layer</a> to choose its frames, and use a mask to choose its area.</p>
-<blockquote class="prose"><p>On the canal walk only, reduce saturation a little in the bright upper background. The
+<p class="prose">The first plan targeted the ship. Name the canal walk and frame range for Claude, then check that the new plan
+  selects the upper background before choosing Apply.</p>
+{{< speech "user" >}}<p>On the canal walk only, reduce saturation a little in the bright upper background. The
 walk starts at 3 seconds. If you use a layer, run it from frame 72 to frame 118, just before the dissolve. Keep the
-ship shot as it is. Let me review the change before applying it.</p></blockquote>
-<p class="prose">Claude replied:</p>
-<blockquote class="prose"><p>The plan is ready to review, and nothing in the project has changed yet. ...</p>
+ship shot as it is. Let me review the change before applying it.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>The plan is ready to review, and nothing in the project has changed yet. ...</p>
   <ul>
     <li><strong>Amount:</strong> saturation drops by 20% (0.8), on top of the clip&#x27;s existing grade.</li>
     <li><strong>Area:</strong> only the brighter tones in the upper right are affected, mainly the leaves and the
@@ -388,7 +405,7 @@ ship shot as it is. Let me review the change before applying it.</p></blockquote
     <li><strong>Left out on purpose:</strong> the bright stone wall on the left keeps its color. The man walks through
       the left half, and its tones are close to his skin, so including it could make his face look dull.</li>
   </ul>
-  <p>...</p></blockquote>
+  <p>...</p>{{< /speech >}}
 <p class="prose">Open <a href="review.html#review-marker">Review plans</a> to compare the pictures. Choose Apply to keep the change.</p>
 <details><summary>Planned picture settings</summary>
 <pre><code>layers:
@@ -427,18 +444,19 @@ ship shot as it is. Let me review the change before applying it.</p></blockquote
 <p class="prose">I used the vignette checkpoint again so I could judge the change without the earlier luminance
 mask. A hue qualifier selects a band of colors. It can catch green reflections elsewhere in frame, so compare areas
 outside the foliage as well.</p>
-<blockquote class="prose"><p>Tone down the green foliage during the canal walk before the dissolve, from program
+<p class="prose">The last test targeted a bright area by position. Ask Claude for a plan that selects the green foliage by color,
+  then check the jacket and skin before choosing Apply.</p>
+{{< speech "user" >}}<p>Tone down the green foliage during the canal walk before the dissolve, from program
 frame 72 to frame 118. Use a green hue qualifier and leave the blue jacket and skin tones as they are. Give me a
-plan I can review and apply.</p></blockquote>
-<p class="prose">Claude replied:</p>
-<blockquote class="prose"><p>The plan is ready to review, and nothing in the project has changed yet. ...</p>
+plan I can review and apply.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>The plan is ready to review, and nothing in the project has changed yet. ...</p>
   <ul>
     <li><strong>Change:</strong> saturation drops to 0.6 (40% less colour) inside the mask only. ...</li>
     <li><strong>Green qualifier:</strong> hue 62–150 with saturation of at least 0.2 and a soft edge. ...</li>
     <li><strong>Jacket and skin:</strong> I set the range to stop short of the blue jacket and the orange-red skin tones. ...</li>
   </ul>
   <p>I chose the range by eye from a still at frame 72 and a contact sheet of the source clip, and I haven&#x27;t seen the
-  graded result. ...</p></blockquote>
+  graded result. ...</p>{{< /speech >}}
 <p class="prose">We added the planned layer to the project and rendered the walk with dalcy.</p>
 <details><summary>Changed picture settings</summary>
 <pre><code>layers:
@@ -477,13 +495,14 @@ plan I can review and apply.</p></blockquote>
 <h2 id="grade-lut">Try a saved color transform</h2>
 <p class="prose">A lookup table (LUT) maps input colors to new colors. The downloadable <code>.cube</code> file supplies that map. Check it on your footage before keeping it. A
 transform made for a different source can push shadows or highlights much further than you wanted.</p>
-<blockquote class="prose"><p>Show me how warm-neutral.cube looks on the canal walk. Use it in place of the shadow
-balance and leave the rest of the edit as it is.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Left — existing grade · Right — Warm Neutral LUT The LUT gives the stonework and skin a
+<p class="prose">The cooler shadow adjustment is active. Ask Codex to substitute the downloaded warm look file and compare the
+  two versions in the preview.</p>
+{{< speech "user" >}}<p>Show me how warm-neutral.cube looks on the canal walk. Use it in place of the shadow
+balance and leave the rest of the edit as it is.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Left — existing grade · Right — Warm Neutral LUT The LUT gives the stonework and skin a
 slightly warmer tone while softening the blue cast in the jacket. I’ve prepared the LUT replacement for the canal
 walk only, preserving the exposure, saturation, temperature, S-curve, vignette, and everything else in the
-edit.</p></blockquote>
+edit.</p>{{< /speech >}}
 
 <details><summary>Changed picture settings</summary>
 <pre><code>effects:
@@ -508,11 +527,12 @@ edit.</p></blockquote>
 - vignette:
     strength: 0.2</code></pre>
 </details>
-<p class="prose">I reopened that saved grade and asked a fresh chat to check it.</p>
-<blockquote class="prose"><p>Which color transform is active on the canal walk here? Tell me what it changes, and
-leave the edit as it is.</p></blockquote>
-<blockquote class="prose"><p>The canal walk (clip-1) uses the Warm neutral 3D LUT (warm-neutral.cube).
-...</p></blockquote>
+<p class="prose">The warm look comparison is saved. Reopen it in a fresh Codex chat and ask what the active color transform does,
+  with the grade left alone.</p>
+{{< speech "user" >}}<p>Which color transform is active on the canal walk here? Tell me what it changes, and
+leave the edit as it is.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>The canal walk (clip-1) uses the Warm neutral 3D LUT (warm-neutral.cube).
+...</p>{{< /speech >}}
 <figure>
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
     <a href="https://mango.blender.org/">mango.blender.org</a>,
@@ -528,13 +548,14 @@ leave the edit as it is.</p></blockquote>
 <h2 id="grade-final">Keep a lighter grade</h2>
 <p class="prose">Watch the edit with the neighboring shots before choosing a grade. A strong look on one frame can
 call attention to its cut, especially when the next shot is graded differently.</p>
-<blockquote class="prose"><p>The last look is more stylized than I want. Keep just a small exposure lift and a
+<p class="prose">The warm look feels too strong. Ask Codex to leave only a small exposure lift and slightly cooler shadows, then
+  inspect the revised picture.</p>
+{{< speech "user" >}}<p>The last look is more stylized than I want. Keep just a small exposure lift and a
 subtle shadow adjustment on the canal walk. Remove the other test grades and leave the other shots
-alone.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a more natural canal grade with just +0.25 stops of exposure and a subtle cool
+alone.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a more natural canal grade with just +0.25 stops of exposure and a subtle cool
 shadow adjustment. Removed the LUT, S-curve, vignette, saturation and temperature adjustments. All other shots
-remain unchanged.</p></blockquote>
+remain unchanged.</p>{{< /speech >}}
 
 <details><summary>Changed picture settings</summary>
 <pre><code>effects:
@@ -546,11 +567,12 @@ remain unchanged.</p></blockquote>
       blue: 0.012
     keep_lightness: true</code></pre>
 </details>
-<p class="prose">I reopened that saved grade and asked a fresh chat to check it.</p>
-<blockquote class="prose"><p>What grade is left on the canal walk after we backed out the stronger look? Check the
-settings and tell me which shots it applies to. Do not change the edit.</p></blockquote>
-<blockquote class="prose"><p>The canal walk retains a subtle exposure lift and slightly cooler shadows.
-...</p></blockquote>
+<p class="prose">The simpler grade is saved. Reopen it in a fresh Codex chat and ask which effects and shots remain graded, with
+  the project left alone.</p>
+{{< speech "user" >}}<p>What grade is left on the canal walk after we backed out the stronger look? Check the
+settings and tell me which shots it applies to. Do not change the edit.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>The canal walk retains a subtle exposure lift and slightly cooler shadows.
+...</p>{{< /speech >}}
 <figure>
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
     <a href="https://mango.blender.org/">mango.blender.org</a>,

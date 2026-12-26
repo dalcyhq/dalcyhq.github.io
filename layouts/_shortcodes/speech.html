@@ -1,0 +1,5 @@
+{{- $speaker := .Get 0 -}}
+<div class="speech speech--{{ $speaker }} prose">
+  <p class="speech__speaker"><span class="speech__avatar" aria-hidden="true"></span>{{ cond (eq $speaker "user") "You" "Agent" }}</p>
+  <blockquote class="speech__quote">{{ .Inner | safeHTML }}</blockquote>
+</div>

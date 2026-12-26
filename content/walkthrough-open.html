@@ -8,6 +8,8 @@ description: "Open a folder of footage, import a missing clip and ask the agent 
 <p class="lead">Open a folder of footage in the editor and ask the agent to list the clips or add one to the timeline.
   You bring in any missing files with Add clips and open the grid of stills from a source thumbnail.
   In <cite><a href="./#film">Canal Relay</a></cite>, you add the ship and end up with all three shots ready to cut.</p>
+<p class="prose">At the end of a direct chat edit, dalcy-ui checks the change and adds it to the project and preview if it passes
+  and the project has not changed. Undo last change takes back that edit.</p>
 <figure class="walkthrough-lead-visual">
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
     <a href="https://mango.blender.org/">mango.blender.org</a>,
@@ -26,7 +28,8 @@ description: "Open a folder of footage, import a missing clip and ask the agent 
 <p class="prose">You need:</p>
 <ul class="prose">
   <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
-  <li>A new folder named <code>canal-relay</code> and the three source downloads below.</li>
+  <li>A new <code>canal-relay</code> folder to keep the practice project and clips together. Use the three
+    downloads to follow the clip names in the examples, or put your own source clips in the folder.</li>
 </ul>
 <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
 <a href="https://mango.blender.org/">mango.blender.org</a>,
@@ -52,11 +55,12 @@ Sources lists the files the editor can see. The timeline gives the order and tim
 <h2 id="inventory">Check the sources</h2>
 <p class="prose">Check the number and duration of your sources before you decide what to cut. Ask about the files
 in Sources when you want the inventory. Use Add clips for something still outside the project.</p>
-<blockquote class="prose"><p>Which clips are in this project, and how long is each one? I expected a ship shot as well. Can you add it from my computer?</p></blockquote>
-<p class="prose">Claude replied:</p>
-<blockquote class="prose"><p>The timeline has two clips, 8 seconds in total at 24 fps: ...</p>
+<p class="prose">The starter project is open, but the ship may be missing. Ask Claude for a clip inventory and whether it can
+  import a file from your computer.</p>
+{{< speech "user" >}}<p>Which clips are in this project, and how long is each one? I expected a ship shot as well. Can you add it from my computer?</p>{{< /speech >}}
+{{< speech "agent" >}}<p>The timeline has two clips, 8 seconds in total at 24 fps: ...</p>
   <p>There&#x27;s no ship shot on the timeline, and those two are the only video files in the project folder. ...</p>
-  <p>I can&#x27;t copy files from your computer into the project, so you&#x27;ll need to do that part: ...</p></blockquote>
+  <p>I can&#x27;t copy files from your computer into the project, so you&#x27;ll need to do that part: ...</p>{{< /speech >}}
 <p class="prose">Claude checked the timeline and the files in the folder. Chat can only access files in the opened project.</p>
 <figure>
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
@@ -70,11 +74,12 @@ in Sources when you want the inventory. Use Add clips for something still outsid
 <h2 id="import">Add the missing shot</h2>
 <p class="prose">Select <strong>Add clips</strong> and choose <code>ship.mp4</code>. Add a source to the timeline
 when you want it to play in the film. Leave a reference take in Sources until you decide to use it.</p>
-<blockquote class="prose"><p>I added ship.mp4 to Sources. Add it at the end of the preview, and tell me the duration, dimensions and frame rate of each source.</p></blockquote>
-<p class="prose">Claude replied:</p>
-<blockquote class="prose"><p>I&#x27;ve added all of <code>ship.mp4</code> to the end of the timeline in the project file,
+<p class="prose">The inventory showed no ship clip, and you have now added it to Sources. Ask Claude to prepare the ship at the
+  end of the preview and report the properties of all three source files.</p>
+{{< speech "user" >}}<p>I added ship.mp4 to Sources. Add it at the end of the preview, and tell me the duration, dimensions and frame rate of each source.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>I&#x27;ve added all of <code>ship.mp4</code> to the end of the timeline in the project file,
   as <code>clip-3</code>. ... Once it does, the ship shot plays from 8 to 12 s, straight after the face clip with a hard
-  cut, and the program is 12 seconds long. ...</p></blockquote>
+  cut, and the program is 12 seconds long. ...</p>{{< /speech >}}
 <p class="prose">Claude checked the media, then added <code>ship.mp4</code> and its full 96-frame clip to the project.
 The project uses <code>clip-3</code> as the timeline ID for this use of the ship source. All three sources are four seconds, 960 × 400 pixels and 24 frames per second. The preview gained four seconds.</p>
 <figure>
@@ -105,8 +110,8 @@ you find promising in and out points. Use the player when a fast change falls be
 <p class="prose">The project file is a YAML text file that lists media filenames, tracks, clip timing, effects and
   output settings. The <a href="setup.html#advanced">installed guide</a> lists every field. A checkpoint is a saved copy of that file at a particular step. For a new comparison, put the
   checkpoint in a fresh folder as <code>edit.dalcy.yaml</code>. Put the source files it names beside it without
-  renaming them. Keep any subfolders supplied in a checkpoint ZIP. Launch dalcy-ui with the new folder as its last
-  argument.</p>
+  renaming them and keep any subfolders from the ZIP, since the project reads those relative paths. Launch
+  dalcy-ui with the new folder as its last argument so it opens the comparison copy.</p>
 <p class="prose">To return to the earlier timeline, save the
 <a href="../media/walkthrough/projects/02-before-import.dalcy.yaml" download>two-clip project</a>
 as <code>edit.dalcy.yaml</code> beside the clips. For the next chapter, use the

@@ -11,6 +11,8 @@ description: "Find source cuts, choose ranges, order shots, adjust framing, add 
   You watch the cuts and ask for another pass if a shot runs long or a crop hides too much.
   In <cite><a href="./#film">Canal Relay</a></cite>, you try a brief cut back to the ship, then save a ten-second cut
   with three shots and straight cuts between them.</p>
+<p class="prose">At the end of a direct chat edit, dalcy-ui checks the change and adds it to the project and preview if it passes
+  and the project has not changed. Undo last change takes back that edit.</p>
 <figure class="walkthrough-lead-visual">
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
     <a href="https://mango.blender.org/">mango.blender.org</a>,
@@ -36,21 +38,25 @@ description: "Find source cuts, choose ranges, order shots, adjust framing, add 
 <ul class="prose">
   <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
   <li><a href="../media/walkthrough/projects/02-open.dalcy.yaml" download>The three-clip project</a> saved in <a
-    href="open.html#import">Open the project folder</a>.</li>
+    href="open.html#import">Open the project folder</a> so you can start with the ship added and all three clips
+    still whole.</li>
   <li><a href="open.html#open">The three picture sources</a> (<a href="open.html#project-files">how to load the project
     and its sources</a>).</li>
 </ul>
+<p class="prose">Load the checkpoint with the named picture files so the editor can open the three shots.
+  With your own footage, open your project at the same stage and use its clip names and timing.</p>
 
 <h2 id="scenes">Look for cuts inside a source</h2>
 <p class="prose">Each source is four seconds at 24 frames per second, or 96 frames. A scene check looks for a change inside a source file.</p>
 <p class="prose">Run a scene check when a file may already contain several shots. A sudden change in picture content gives you a candidate cut point; watch around it before making a split.</p>
-<blockquote class="prose"><p>Before we cut, check the three source clips for scene changes within each file. Do any of the clips contain a cut of their own? Leave the edit as it is.</p></blockquote>
-<p class="prose">Claude replied:</p>
-<blockquote class="prose"><p>I don&#x27;t see a clear cut in any of the three, but
+<p class="prose">The three source clips are ready, but one could already contain an edit. Ask Claude for a scene-change report
+  before arranging the clips, with the project left as it is.</p>
+{{< speech "user" >}}<p>Before we cut, check the three source clips for scene changes within each file. Do any of the clips contain a cut of their own? Leave the edit as it is.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>I don&#x27;t see a clear cut in any of the three, but
   <strong><code>ship.mp4</code> needs a closer look between 2 and 3 s</strong>. I have no scene-change detector here, so I
   only compared dalcy-ui&#x27;s still frames at 0, 1, 2 and 3 s of each file. ...</p>
   <p>To settle the ship shot, play the preview from 10 to 11 s ... If the ship grows smoothly, it&#x27;s one shot; if it
-  jumps in size on a single frame, that&#x27;s a cut. ...</p></blockquote>
+  jumps in size on a single frame, that&#x27;s a cut. ...</p>{{< /speech >}}
 
 <p class="prose">Stills a second apart can miss a short cutaway, so play the part the chat names. In a separate run,
   Codex scanned all 96 frames of each file for scene changes and found no cut. The project file stayed as it was.</p>
@@ -67,9 +73,10 @@ description: "Find source cuts, choose ranges, order shots, adjust framing, add 
 
 <h2 id="reorder">Put the shots in story order</h2>
 <p class="prose">The ship is <code>clip-3</code> in the saved project. It establishes the dispatch before you meet the walker. Starting with the close-up would work for a reaction, but would change when the audience learns what is approaching.</p>
-<blockquote class="prose"><p>Put the ship first, the canal walk second, and the close-up last. Keep each shot at its full length for now.</p></blockquote>
-<p class="prose">Claude replied:</p>
-<blockquote class="prose"><p>I&#x27;ve reordered the shots in the project file, each at its full 4 seconds. ...</p></blockquote>
+<p class="prose">The clips are still in their starting order. Ask Claude to prepare a ship, walk and close-up sequence at full
+  source length so you can judge the order before trimming.</p>
+{{< speech "user" >}}<p>Put the ship first, the canal walk second, and the close-up last. Keep each shot at its full length for now.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>I&#x27;ve reordered the shots in the project file, each at its full 4 seconds. ...</p>{{< /speech >}}
 
 <details><summary>Changed clip lines</summary>
 <pre><code>changed:
@@ -94,9 +101,10 @@ description: "Find source cuts, choose ranges, order shots, adjust framing, add 
 <h2 id="trim">Choose where each shot starts and ends</h2>
 <p class="prose">An in point and an out point select the source range. Times in the preview refer to the whole cut, not to the clock in a source file.</p>
 <p class="prose">A trim keeps the part of the source that serves the sequence. Keep a full shot when the action needs the extra time, as it does in the close-up here.</p>
-<blockquote class="prose"><p>Make a short cut with the ship first, then the canal walk, then the close-up. Trim a little off the start and end of the first two shots. Keep the whole close-up.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared an 11-second cut, trimming 0.25 seconds from each end of the first two shots. ...</p></blockquote>
+<p class="prose">The shots are in order, but the full-length sequence needs a tighter start. Ask Codex to prepare a shorter cut
+  and report what it trimmed.</p>
+{{< speech "user" >}}<p>Make a short cut with the ship first, then the canal walk, then the close-up. Trim a little off the start and end of the first two shots. Keep the whole close-up.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared an 11-second cut, trimming 0.25 seconds from each end of the first two shots. ...</p>{{< /speech >}}
 <p class="prose"><code>6f</code> means frame 6. At 24 frames per second, that is a quarter second.</p>
 <details><summary>Changed clip lines</summary>
 <pre><code>changed:
@@ -120,12 +128,13 @@ description: "Find source cuts, choose ranges, order shots, adjust framing, add 
 
 <h2 id="crop">Try a tighter frame</h2>
 <p class="prose">Zoom in when a subject is too small to read at the delivery size. A large zoom costs the background and can cut off the visual context that makes the subject readable.</p>
-<blockquote class="prose"><p>Tighten the framing on the ship. Zoom in about 50% and keep it centred. Leave the other two shots alone.</p></blockquote>
-<p class="prose">Claude replied:</p>
-<blockquote class="prose"><p>I set a 1.5× zoom (50% larger) on the ship shot, <code>clip-3</code>, for its whole
+<p class="prose">The trimmed cut leaves the ship small in the frame. Ask Claude to prepare a tighter crop for comparison and
+  explain how it affects the framing.</p>
+{{< speech "user" >}}<p>Tighten the framing on the ship. Zoom in about 50% and keep it centred. Leave the other two shots alone.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>I set a 1.5× zoom (50% larger) on the ship shot, <code>clip-3</code>, for its whole
   length, and left the canal and face shots alone. ...</p>
   <ul><li><strong>Centring:</strong> I added no sideways or vertical shift. ... It drifts slightly as it approaches, and
-  the zoom doesn&#x27;t track it.</li></ul></blockquote>
+  the zoom doesn&#x27;t track it.</li></ul>{{< /speech >}}
 
 <details><summary>Changed clip lines</summary>
 <pre><code>changed:
@@ -146,9 +155,10 @@ description: "Find source cuts, choose ranges, order shots, adjust framing, add 
 
 <h2 id="crop-fix">Restore room around the subject</h2>
 <p class="prose">A smaller zoom preserves more of the rim and still brings the ship closer. Use this correction when the setting matters as much as the subject.</p>
-<blockquote class="prose"><p>The ship looks too tight and I’ve lost too much of the porthole. Back off to a 10% zoom and keep it centred.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a 10% zoom (1.1×) on the ship, keeping it centred and restoring more of the porthole. Everything else remains unchanged.</p></blockquote>
+<p class="prose">The 50% zoom hides too much of the porthole. Ask Codex for a 10% version so you can compare how much of the
+  opening it restores.</p>
+{{< speech "user" >}}<p>The ship looks too tight and I’ve lost too much of the porthole. Back off to a 10% zoom and keep it centred.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a 10% zoom (1.1×) on the ship, keeping it centred and restoring more of the porthole. Everything else remains unchanged.</p>{{< /speech >}}
 
 <details><summary>Changed clip lines</summary>
 <pre><code>changed:
@@ -171,9 +181,10 @@ description: "Find source cuts, choose ranges, order shots, adjust framing, add 
 
 <h2 id="insert">Add a cutaway</h2>
 <p class="prose">A cutaway briefly returns to another angle or location and gives a viewer something new to look at. A cutaway can interrupt a reaction you want to hold in one shot.</p>
-<blockquote class="prose"><p>Try a half-second cutaway back to the ship between the canal walk and the close-up. Use the first half-second of the ship source.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a 0.5-second ship cutaway at 0:07–0:07.5, using the first 12 source frames and matching the centred 10% zoom. ...</p></blockquote>
+<p class="prose">The cut goes straight from the walk to the close-up. Ask Codex to prepare a short return to the ship between
+  them so you can compare the rhythm.</p>
+{{< speech "user" >}}<p>Try a half-second cutaway back to the ship between the canal walk and the close-up. Use the first half-second of the ship source.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a 0.5-second ship cutaway at 0:07–0:07.5, using the first 12 source frames and matching the centred 10% zoom. ...</p>{{< /speech >}}
 
 <details><summary>Changed clip lines</summary>
 <pre><code>changed:
@@ -203,9 +214,10 @@ description: "Find source cuts, choose ranges, order shots, adjust framing, add 
 
 <h2 id="split">Split a shot for a local edit</h2>
 <p class="prose">Split a shot when only one part needs an edit. Keeping the source ranges adjacent preserves playback, so you can check the split before adjusting either half.</p>
-<blockquote class="prose"><p>Split the canal walk halfway through. Keep both pieces next to each other with no gap or transition so I can edit them separately.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared the canal walk split at 0:05.25 on the timeline. ...</p></blockquote>
+<p class="prose">The canal walk is still one clip. Ask Codex to prepare a split so you can edit either half separately, and check
+  that the timeline stays continuous.</p>
+{{< speech "user" >}}<p>Split the canal walk halfway through. Keep both pieces next to each other with no gap or transition so I can edit them separately.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared the canal walk split at 0:05.25 on the timeline. ...</p>{{< /speech >}}
 
 <details><summary>Changed clip lines</summary>
 <pre><code>changed:
@@ -233,9 +245,10 @@ description: "Find source cuts, choose ranges, order shots, adjust framing, add 
 
 <h2 id="join">Join the two pieces again</h2>
 <p class="prose">Join adjacent ranges when they come from the same source and should share one set of settings. Keep them separate when the two parts need different timing or effects.</p>
-<blockquote class="prose"><p>Join those two halves of the canal walk back into a single clip. Keep the same frames in the same place.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared the canal walk as a single 3.5-second clip again. Verified that all 276 timeline frames remain in exactly the same positions. Total duration is unchanged at 11.5 seconds.</p></blockquote>
+<p class="prose">The two walk segments meet without a gap. Ask Codex to prepare a join and verify that each frame stays where it
+  was.</p>
+{{< speech "user" >}}<p>Join those two halves of the canal walk back into a single clip. Keep the same frames in the same place.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared the canal walk as a single 3.5-second clip again. Verified that all 276 timeline frames remain in exactly the same positions. Total duration is unchanged at 11.5 seconds.</p>{{< /speech >}}
 
 <details><summary>Changed clip lines</summary>
 <pre><code>removed:
@@ -260,10 +273,11 @@ changed:
 
 <h2 id="cut-final">Keep the clean three-shot cut</h2>
 <p class="prose">Return to the simpler version once you have compared the crop and cutaway. The straight joins give you a clean starting point for the next chapter&#x27;s pacing changes.</p>
-<blockquote class="prose"><p>For the main edit, remove the half-second ship cutaway and restore the framing of the opening shot. Keep the trimmed ship, the trimmed walk, and the full close-up with straight cuts.</p></blockquote>
-<p class="prose">Claude replied:</p>
-<blockquote class="prose"><p>I removed the half-second ship cutaway and took the 1.1× zoom off the opening ship
-  shot, so it returns to its original framing. ...</p></blockquote>
+<p class="prose">The comparison still includes the cutaway and the zoom. Ask Claude to restore a three-shot cut with the original
+  ship framing, keeping the trims you already chose.</p>
+{{< speech "user" >}}<p>For the main edit, remove the half-second ship cutaway and restore the framing of the opening shot. Keep the trimmed ship, the trimmed walk, and the full close-up with straight cuts.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>I removed the half-second ship cutaway and took the 1.1× zoom off the opening ship
+  shot, so it returns to its original framing. ...</p>{{< /speech >}}
 
 <details><summary>Changed clip lines</summary>
 <pre><code>removed:
@@ -287,11 +301,12 @@ changed:
 <h2 id="trim-exact">Set the final trim precisely</h2>
 <p class="prose">This trim produces the <a href="../media/walkthrough/projects/03-cut.dalcy.yaml" download>checkpoint for Set the pace</a>.</p>
 <p class="prose">The first trim was a quarter second on either end. A full half-second makes the first two shots three seconds each and gives the unit a ten-second duration.</p>
-<blockquote class="prose"><p>The first cut still feels a little long. Take a full half-second off each end of the ship and canal walk, and keep the whole close-up. Keep the ship first and use straight cuts.</p></blockquote>
-<p class="prose">Claude replied:</p>
-<blockquote class="prose"><p>The total goes from 11s to 10s, with straight cuts throughout.</p>
+<p class="prose">The three-shot cut still feels long. Ask Claude for a shorter version and check how it interprets a half-second
+  trim when both opening shots already have trims.</p>
+{{< speech "user" >}}<p>The first cut still feels a little long. Take a full half-second off each end of the ship and canal walk, and keep the whole close-up. Keep the ship first and use straight cuts.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>The total goes from 11s to 10s, with straight cuts throughout.</p>
   <p>I read &quot;a full half-second&quot; as the total trim from each end of the original footage. ... If you meant a
-  half-second on top of that, the ship and canal walk would each be 2.5s, for 9s total. ...</p></blockquote>
+  half-second on top of that, the ship and canal walk would each be 2.5s, for 9s total. ...</p>{{< /speech >}}
 
 <details><summary>Changed clip lines</summary>
 <pre><code>changed:

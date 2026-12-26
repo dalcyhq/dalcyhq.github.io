@@ -11,6 +11,8 @@ description: "Check timing and sound, switch to corrected captions and save and 
   You check the picture and captions, click Render video and Save video, and play the downloaded file.
   In <cite><a href="./#film">Canal Relay</a></cite>, you supply a caption file with the last line moved earlier, then
   save and check the corrected MP4.</p>
+<p class="prose">At the end of a direct chat edit, dalcy-ui checks the change and adds it to the project and preview if it passes
+  and the project has not changed. Undo last change takes back that edit.</p>
 <figure class="walkthrough-lead-visual" id="export-lead-save">
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
     <a href="https://mango.blender.org/">mango.blender.org</a>,
@@ -29,25 +31,28 @@ description: "Check timing and sound, switch to corrected captions and save and 
 <p class="prose">You need:</p>
 <ul class="prose">
   <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
-  <li><a href="review.html#review-inputs">The review ZIP and its picture, sound, caption and graphic inputs</a>.</li>
-  <li>For the terminal examples and corrected captions, get <a href="#delivery-project">the delivery ZIP</a>.</li>
+  <li><a href="review.html#review-inputs">The review ZIP and its picture, sound, caption and graphic inputs</a>
+    give you the finished cut to check before delivery. With your own film, open the project you reviewed.</li>
+  <li>Use <a href="#delivery-project">the delivery ZIP</a> to fix the example’s late caption or try the optional
+    terminal render variants. To fix your own captions, supply the updated file for your cut.</li>
 </ul>
 
 <h2 id="export-check">Check the picture and sound</h2>
 <p class="prose">Frame rate (fps) counts pictures per second. Integrated loudness in LUFS describes the level over the full render, while true peak in dB gives the highest level, including peaks between audio samples.</p>
 <p class="prose">Run preflight (<code>dalcy check</code>) to catch missing sources and invalid timing before committing to a full render. Play
 the join too, since a check cannot decide whether each face stays covered.</p>
-<blockquote class="prose">
+<p class="prose">The finished preview is ready but the last caption may have moved when the picture was cut. Ask Codex for a
+  timing and sound report and a checklist for the dissolve before exporting.</p>
+{{< speech "user" >}}
 <p>Check the final film before I export. Report the verified timing, caption offset and sound measurements, and tell
 me what to look for during the dissolve. The last caption in dispatch-en.srt is three frames late because of the
 final picture cut. Leave the project as it is. Reply without file links.</p>
-</blockquote>
-<p class="prose">Codex replied.</p>
-<blockquote class="prose">
+{{< /speech >}}
+{{< speech "agent" >}}
 <p>The current preview is 211 frames at 24 fps, running 8.792 seconds at 960 × 400.</p>
 <p>Confirmed. The final caption, “Keep the channel clear.”, is three frames (125 ms) late following the picture cut.</p>
 <p>No clipping detected. The final 4.615 seconds are effectively silent at a −50 dBFS threshold.</p>
-</blockquote>
+{{< /speech >}}
 <p class="prose">The check measured −20.0 LUFS integrated loudness and a −5.5 dBTP true peak. Watch the dissolve from
   4.79 to 5.29 seconds and look for gaps in the face coverage as the mosaic expands.</p>
 
@@ -68,11 +73,12 @@ final picture cut. Leave the project as it is. Reply without file links.</p>
 <p class="prose">The timeline cut removed three frames before the last line of dialogue. I used a copy of the SRT
 with that one cue moved earlier by three frames. Check the caption at the start of the line, when a small offset is
 easiest to see.</p>
-<blockquote class="prose"><p>The last caption is three frames late. Use dispatch-synced.srt beside the project. I moved only “Keep the
-channel clear.” earlier in that file. Keep the title, sound, mosaics and cut exactly as they are.</p></blockquote>
-<p class="prose">Codex replied.</p>
-<blockquote class="prose"><p>Prepared the switch to dispatch-synced.srt. Verified that only “Keep the channel clear.” moves three frames
-earlier, to 3.051–4.208 seconds.</p></blockquote>
+<p class="prose">The report found the last caption three frames late. Ask Codex to prepare the supplied corrected SRT and verify
+  that only that caption moves.</p>
+{{< speech "user" >}}<p>The last caption is three frames late. Use dispatch-synced.srt beside the project. I moved only “Keep the
+channel clear.” earlier in that file. Keep the title, sound, mosaics and cut exactly as they are.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared the switch to dispatch-synced.srt. Verified that only “Keep the channel clear.” moves three frames
+earlier, to 3.051–4.208 seconds.</p>{{< /speech >}}
 <figure>
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
     <a href="https://mango.blender.org/">mango.blender.org</a>,
@@ -88,12 +94,13 @@ earlier, to 3.051–4.208 seconds.</p></blockquote>
 <h2 id="export-local-save">Save the playback MP4</h2>
 <p class="prose">Click <strong>Render video</strong> and wait for it to finish. <strong>Save video</strong> then appears
 beside it and downloads the file in your browser.</p>
-<blockquote class="prose">
+<p class="prose">The caption timing is corrected and the preview is ready for delivery. Ask Claude for the controls that render
+  and save the MP4 on the device where you opened the editor.</p>
+{{< speech "user" >}}
 <p>I want to save this corrected MP4 on my desktop. Which buttons should I click in this window? Please leave the edit
 as it is.</p>
-</blockquote>
-<p class="prose">This example uses Claude as the chat agent. Claude replied.</p>
-<blockquote class="prose">
+{{< /speech >}}
+{{< speech "agent" >}}
 <ol>
   <li>Click <strong>Render video</strong>. This renders the whole finished program to an MP4 file.</li>
   <li>When the render is done, <strong>Save video</strong> appears beside it. Click it to save the MP4 on the device that
@@ -103,7 +110,7 @@ as it is.</p>
 your browser&#x27;s downloads folder, and you can move it to the desktop from there.</p>
 <p>...</p>
 <p>I haven&#x27;t changed the edit, and neither button changes it.</p>
-</blockquote>
+{{< /speech >}}
 <p class="prose">The <a href="#export-lead-save">render capture above</a> shows where Save video appears.</p>
 
 <h2 id="verify">Verify the saved output</h2>
@@ -132,12 +139,13 @@ dalcy measure --json canal-relay.mp4</code></pre>
 <h3 id="export-alternatives">Choose formats for other destinations</h3>
 <p class="prose">Keep the editable project when another person needs to continue cutting. Choose a playback file for
 someone who only needs to watch, and an editing or archive file when the next tool calls for it.</p>
-<blockquote class="prose">
+<p class="prose">The current project is set up for MP4. Ask Codex what it would take to deliver a web version, an editing master
+  or a lossless archive, and expect a list of formats and requests with the MP4 settings intact.</p>
+{{< speech "user" >}}
 <p>What would I ask for if I needed a WebM for a site, a version for another editor, or a lossless archive? Tell me
 what can be done from this project. Keep the MP4 setup.</p>
-</blockquote>
-<p class="prose">Codex replied.</p>
-<blockquote class="prose">
+{{< /speech >}}
+{{< speech "agent" >}}
 <p>You can produce all three from this project without rebuilding the edit.</p>
 <table>
   <thead><tr><th scope="col">Purpose</th><th scope="col">What to ask for</th><th scope="col">Format</th></tr></thead>
@@ -155,7 +163,7 @@ they would also need the project and source assets. Lossless archive preserves t
 additional lossy compression. It cannot recover detail already lost in the original footage.</p>
 <p>These formats are supported through the project’s output configuration and require separate renders.</p>
 <p>Your current MP4 setup remains unchanged.</p>
-</blockquote>
+{{< /speech >}}
 <figure>
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
     <a href="https://mango.blender.org/">mango.blender.org</a>,
@@ -193,7 +201,8 @@ additional lossy compression. It cannot recover detail already lost in the origi
 <p class="prose" id="delivery-project">Download the
   <a href="../media/walkthrough/export/12-export-project.zip" download>delivery ZIP</a>. It contains the corrected
   MP4 project, two mosaic mattes, original and synced captions, WebM, editing and archive variants, and separate
-  YAML files for the chunking, seeking and stream-copy examples. Extract it into a new folder. Add the same
+  YAML files for the chunking, seeking and stream-copy examples. Extract it into a new folder so the delivery
+  variants do not overwrite your review checkpoint. Add the same
   <a href="review.html#review-inputs">picture, audio and label files used by the review checkpoint</a>.
   <code>render -p</code> reads the named project and writes its configured output. The WebM, editing and archive
   settings use <code>dispatch-en.srt</code>, so their last caption is still three frames late.</p>
