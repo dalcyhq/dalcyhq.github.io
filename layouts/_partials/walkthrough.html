@@ -41,3 +41,19 @@
   </nav>
   {{ end }}
 </div>
+<script>
+  const currentChapter = document.querySelector('.walkthrough-nav-chapters [aria-current="page"]');
+  const chapterMenu = currentChapter.closest('.walkthrough-menu');
+
+  function revealCurrentChapter() {
+    if (chapterMenu.scrollHeight <= chapterMenu.clientHeight) return;
+    const menu = chapterMenu.getBoundingClientRect();
+    const chapter = currentChapter.getBoundingClientRect();
+    const bottom = Math.min(menu.bottom, window.innerHeight);
+    if (chapter.top < menu.top || chapter.bottom > bottom) {
+      chapterMenu.scrollTop += chapter.top - menu.top - 5;
+    }
+  }
+  revealCurrentChapter();
+  window.addEventListener('resize', revealCurrentChapter);
+</script>

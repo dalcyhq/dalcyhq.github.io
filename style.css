@@ -188,6 +188,7 @@ main.walkthrough { max-width: 90rem; }
 .walkthrough-content {
   min-width: 0;
   overflow-wrap: anywhere;
+  container-type: inline-size;
 }
 .walkthrough-content [id], #walkthrough-navigation { scroll-margin-top: 1rem; }
 .walkthrough-navigation-link {
@@ -216,7 +217,7 @@ main.walkthrough { max-width: 90rem; }
 }
 .walkthrough-menu a {
   display: block;
-  padding: 0.31rem 0.35rem;
+  padding: 0.25rem 0.35rem;
   border-radius: 0.25rem;
   overflow-wrap: anywhere;
 }
@@ -226,6 +227,10 @@ main.walkthrough { max-width: 90rem; }
   box-shadow: inset 3px 0 var(--accent);
 }
 .walkthrough-menu .walkthrough-subsection { padding-left: 0.65rem; }
+
+@container (width < 60rem) {
+  .walkthrough-content .pair-grid { grid-template-columns: minmax(0, 1fr); }
+}
 
 @media (width < 1100px) {
   .walkthrough-content #capability-table + table {
@@ -250,7 +255,17 @@ main.walkthrough { max-width: 90rem; }
     padding-top: var(--walkthrough-inset);
   }
   .walkthrough-content { grid-area: 1 / 2; }
-  .walkthrough-navigation-link { display: none; }
+  .walkthrough-navigation-link { margin: 0; }
+  .walkthrough-navigation-link a {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .walkthrough-navigation-link a:focus {
+    z-index: 1;
+    clip-path: none;
+    padding: 0.25rem 0.5rem;
+    background: var(--bg);
+  }
   .walkthrough-navigation {
     position: sticky;
     top: var(--walkthrough-inset);
@@ -271,14 +286,14 @@ main.walkthrough { max-width: 90rem; }
   .walkthrough-menu { overflow-y: auto; }
 }
 
-@media (768px <= width < 1100px) {
+@media (768px <= width < 1280px) {
   .walkthrough-nav-chapters {
     flex-shrink: 0;
-    max-height: calc(var(--walkthrough-rail-height) * 0.62);
+    max-height: calc(var(--walkthrough-rail-height) - 7.5rem);
   }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1280px) {
   main.walkthrough {
     grid-template-columns: 9.5rem minmax(0, 1fr) 9.5rem;
   }
@@ -286,6 +301,7 @@ main.walkthrough { max-width: 90rem; }
   .walkthrough-nav {
     position: sticky;
     top: var(--walkthrough-inset);
+    max-height: calc(var(--walkthrough-rail-height) - 4.5rem);
   }
   .walkthrough-nav-chapters { grid-area: 1 / 1; }
   .walkthrough-nav-sections { grid-area: 1 / 3; }
