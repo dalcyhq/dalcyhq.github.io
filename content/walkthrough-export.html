@@ -6,13 +6,19 @@ title: "Check and export Canal Relay in dalcy-ui"
 description: "Run preflight, export a playback MP4 and check the saved result, then compare delivery formats."
 ---
 <h1>Check and export Canal Relay in dalcy-ui</h1>
-<p class="lead">Check the masked cut, render a playback file, and verify the saved result.</p>
-<p class="prose"><a href="./">Walkthrough contents</a> · Start from the
-  <a href="../media/walkthrough/review/11-review-project.zip" download>review checkpoint</a>.</p>
-
+<p class="lead" id="export-inputs">Turn the reviewed cut of <cite><a href="./#film">Canal Relay</a></cite> into an MP4
+  for playback. Check the picture, sound and captions before saving, then play the file to check what the viewer will
+  see. The examples also show formats for a website, another editor and an archive.</p>
+<p class="prose">You need:</p>
+<ul class="prose">
+  <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
+  <li><a href="review.html#review-inputs">The review ZIP and its picture, sound, caption and graphic inputs</a>.</li>
+  <li>For the terminal examples and corrected captions, get <a href="#delivery-project">the delivery ZIP</a>.</li>
+</ul>
 
 <h2 id="export-check">Check the picture and sound</h2>
-<p class="prose">Use preflight to catch missing sources and invalid timing before committing to a full render. Play
+<p class="prose">Frame rate (fps) counts pictures per second. Integrated loudness in LUFS describes the level over the full render, while true peak in dB gives the highest level, including peaks between audio samples.</p>
+<p class="prose">Run preflight (<code>dalcy check</code>) to catch missing sources and invalid timing before committing to a full render. Play
 the join too, since a check cannot decide whether each face stays covered.</p>
 <blockquote class="prose">
 <p>Check the final film before I export. Tell me what you checked about timing, captions and sound, and what I still
@@ -43,6 +49,7 @@ intentional.</p>
 </figure>
 
 <h2 id="export-fix-caption">Fix the late caption</h2>
+<p class="prose">The review ZIP uses <a href="voice.html#voice-srt">dispatch-en.srt</a>. The corrected copy is <code>dispatch-synced.srt</code>, supplied in <a href="#delivery-project">the delivery ZIP</a>.</p>
 <p class="prose">The timeline cut removed three frames before the last line of dialogue. I used a copy of the SRT
 with that one cue moved earlier by three frames. Check the caption at the start of the line, when a small offset is
 easiest to see.</p>
@@ -98,6 +105,7 @@ your browser&#x27;s downloads folder, and you can move it to the desktop from th
 </figure>
 
 <h2 id="verify">Verify the saved output</h2>
+<p class="prose">H.264 is the picture codec and AAC is the sound codec in this MP4. A codec specifies how a stream is encoded.</p>
 <p class="prose">The editor's render contains 211 frames at 24 fps,
   960 × 400, with H264 picture and
   AAC sound. The verifier passed 10 checks.</p>
@@ -112,6 +120,7 @@ your browser&#x27;s downloads folder, and you can move it to the desktop from th
   judge face coverage by itself. The last four seconds are deliberately silent.</p>
 
 <h2 id="delivery">Advanced delivery and checks</h2>
+<p class="prose">Run the commands from the project folder. <code>check</code> reads the edit, <code>verify</code> compares the saved file against it, and <code>measure</code> reads properties of the saved file. See <a href="setup.html#advanced">the common Dalcy flags</a>.</p>
 <p class="prose">After saving the file, I checked the project, compared the render against it, and measured
   the picture and sound.</p>
 <pre><code>dalcy check --json
@@ -173,35 +182,38 @@ additional lossy compression. It cannot recover detail already lost in the origi
 
   </tbody>
 </table>
-<p class="prose">The editing sample uses ProRes 422 LT with 16-bit PCM. For ProRes 422 HQ with 24-bit PCM,
+<p class="prose">See <a href="../delivery-codecs.html">Delivery codecs</a> for the encoders and containers.
+  The editing sample uses ProRes 422 LT with 16-bit PCM. For ProRes 422 HQ with 24-bit PCM,
   set <code>output.video.profile</code> to <code>hq</code> and <code>output.audio.codec</code> to
   <code>pcm24</code>. The FFV1 archive sample also uses 16-bit PCM. For a 24-bit archive, set
   <code>output.audio.codec</code> to <code>pcm24</code>. Dalcy accepted both settings in my checks.</p>
+<p class="prose" id="delivery-project">Download the
+  <a href="../media/walkthrough/export/12-export-project.zip" download>delivery ZIP</a>. It contains the corrected
+  MP4 project, two mosaic mattes, original and synced captions, WebM, editing and archive variants, and separate
+  YAML files for the chunking, seeking and stream-copy examples. Extract it into a new folder. Add the same
+  <a href="review.html#review-inputs">picture, audio and label files used by the review checkpoint</a>.
+  <code>render -p</code> reads the named project and writes its configured output. The WebM, editing and archive
+  settings use <code>dispatch-en.srt</code>, so their last caption is still three frames late.</p>
 <details><summary>Terminal commands for the delivery variants</summary>
 <pre><code>dalcy render -p delivery-webm.dalcy.yaml --json
 dalcy render -p delivery-editing.dalcy.yaml --json
 dalcy render -p delivery-archive.dalcy.yaml --json</code></pre>
 </details>
 <p class="prose">The finished project has ordered operations, including the mosaics and the cut. Dalcy
-  refused to split that project into chunks. I ran a three-chunk H.264 render of the
-  <a href="cut.html">earlier three-shot checkpoint</a>, one part at a time.</p>
+  refused to use <a href="../chunked-rendering.html">chunked rendering</a> on that project. I ran a three-chunk H.264 render of the
+  <a href="cut.html">earlier three-shot checkpoint</a>, one part at a time. <code>--chunks 3</code> divides the render into three parts, <code>--jobs 1</code> runs them in sequence, and <code>-o</code> names the joined output.</p>
 <pre><code>dalcy render -p 03-cut.dalcy.yaml --chunks 3 --jobs 1 -o chunked.mp4 --json</code></pre>
 <p class="prose">These runs used CPU encoding. GPU presets require a supported GPU encoder.</p>
 
-<p class="prose"><code>dalcy export otio -o canal-relay.otio --json</code> wrote a timeline
-  for a compatible editor. Keep the Dalcy project beside it, since the receiving editor may ignore the effects
+<p class="prose"><code>dalcy export otio -o canal-relay.otio --json</code> writes an OpenTimelineIO timeline for editors that can import that interchange format. Keep the Dalcy project beside it, since the receiving editor may ignore the effects
   stored in Dalcy metadata. The finished MP4 includes the rendered effects.</p>
 
-<p class="prose">Source seeking controls when the decoder starts reading input. I asked Dalcy to print
+<p class="prose"><a href="../input-seeking.html">Source seeking</a> controls when the decoder starts reading input. I asked Dalcy to print
   this single-ship-shot render graph before deciding whether to enable it for a project.</p>
 <pre><code>dalcy graph -p delivery-seek.dalcy.yaml --json</code></pre>
 
-<p class="prose">I tried stream copy on the unedited ship source as a separate one-clip example.
-  It uses the source keyframes and leaves the original encoding in place. The full cut needs a render to make
+<p class="prose">I tried <a href="../copy-cut.html">stream copy</a> on the unedited ship source as a separate one-clip example.
+  It uses the source’s independently decodable frames and leaves the original encoding in place. The full cut needs a render to make
   its titles, levels and mosaics.</p>
 <pre><code>dalcy check -p delivery-copy.dalcy.yaml --json
 dalcy render -p delivery-copy.dalcy.yaml --json</code></pre>
-
-<p class="prose">Download the <a href="../media/walkthrough/export/12-export-project.zip" download>delivery
-  project, mattes, captions and sample encoder settings</a>. Extract them beside the same source picture,
-  graphics and sound.</p>

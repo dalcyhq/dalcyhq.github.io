@@ -6,16 +6,20 @@ title: "Review changes and go back in dalcy-ui"
 description: "Inspect a still and a draft, review a plan, and turn a single edit off and back on."
 ---
 <h1>Review changes and go back in dalcy-ui</h1>
-<p class="lead">Check the join and try a temporary title before returning to the working cut. The comparison clip is silent.</p>
-<p class="prose"><a href="./">Walkthrough contents</a> · This review uses a copy of
-  the masked edit. The title, label, narration and dissolve into the close-up are in place.</p>
-<p class="prose">Start with the <a href="../media/walkthrough/review/11-review-project.zip" download>review checkpoint</a>.
-  Extract <code>edit.dalcy.yaml</code> and keep the <code>mattes/</code> directory beside it. In that same folder, put
-  <code>canal.mp4</code>, <code>face.mp4</code> and <code>ship.mp4</code> from
-  <a href="open.html#open">Chapter 2</a>, <code>dispatch-raw.wav</code>, <code>radio.wav</code> and
-  <code>dispatch-en.srt</code> from <a href="voice.html">Chapter 6</a>, and
-  <code>dispatch-green.mp4</code> from <a href="layers.html">Chapter 8</a>. Open that folder in dalcy-ui.</p>
-
+<p class="lead" id="review-inputs">Review the masked cut of <cite><a href="./#film">Canal Relay</a></cite> before
+  exporting. Use a still and a short draft to check the join, then try a temporary title and compare it with the working
+  cut. This checkpoint has the title, label, narration and masks in place.</p>
+<p class="prose">You need:</p>
+<ul class="prose">
+  <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
+  <li><a href="../media/walkthrough/review/11-review-project.zip" download>The review ZIP</a> with
+    <code>edit.dalcy.yaml</code> and <code>mattes/</code>, containing the two videos that tell dalcy where to apply the
+    <a href="mosaic.html#review-mask">face mosaics</a>. Extract both into the same folder.</li>
+  <li><a href="open.html#open">The three picture sources</a>, <a href="voice.html#voice-inputs">both WAV files</a> and
+    <a href="voice.html#voice-srt">the English SRT</a>, <a href="layers.html#layer-inputs">the tagged green label
+    video</a> (<a href="open.html#project-files">how to load the project and its sources</a>). The saved title uses <a
+    href="titles.html#title-inputs">DejaVu Sans Bold</a>.</li>
+</ul>
 
 <h2 id="review-still">Inspect a still at a known time</h2>
 <p class="prose">A still makes it easy to compare mask placement, caption readability and reframing. A good still
@@ -32,7 +36,7 @@ distracting jumps.</p>
 <p>The edit is unchanged.</p>
 </blockquote>
 
-<p class="prose">Run <code>dalcy still --at 4s --json</code> in the project folder to save a still.</p>
+<p class="prose">Run <code>dalcy still --at 4s --json</code> in the project folder to save the frame at four seconds. See <a href="setup.html#advanced">the JSON output flag</a>.</p>
 
 <figure>
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
@@ -65,7 +69,7 @@ the existing player.</p>
 </blockquote>
 
 <p class="prose">The short draft is separate from the full preview in Result. The terminal
-  command below writes just the selected range and reports the file it made.</p>
+  command below renders a draft from 4.75 to 6.5 seconds. <code>--draft</code> selects the draft settings and <code>--range</code> selects the preview times. The result includes the output filename.</p>
 <pre><code>dalcy render --draft --range 4.75s-6.5s --json</code></pre>
 
 <figure>
@@ -84,6 +88,7 @@ other.</figcaption>
 </figure>
 
 <h2 id="review-graph">Ask what the render will use</h2>
+<p class="prose"><code>dalcy graph</code> shows the render steps, <a href="grade.html#read-the-scopes-after-grading"><code>dalcy scope</code></a> measures the frame at a given time, and <code>dalcy sheet</code> saves a <a href="open.html#source-sheet">contact sheet</a>.</p>
 <p class="prose">A graph is useful when you need to see which clips, tracks and filters contribute to a range. It
 describes the inputs and processing, so use the player to judge rhythm, coverage and visibility.</p>
 <blockquote class="prose">
@@ -129,6 +134,7 @@ dalcy sheet --json</code></pre>
 </figure>
 
 <h2 id="review-marker">Preview a title before you apply it</h2>
+<p class="prose">A review plan is a proposed edit. The preview shows what the plan would render. Apply writes the accepted change to the project file. Applied changes lists the edits you can inspect or switch.</p>
 <p class="prose">When a title might compete with text already on screen, ask for a preview first. I tried this on a
 separate title track so the existing title and label would stay in place.</p>
 <blockquote class="prose">
@@ -169,7 +175,7 @@ would change. I closed the card without applying it, and the project file stayed
 </figure>
 
 <h2 id="review-light-plan">Apply a temporary plan and try Undo</h2>
-<p class="prose">A plan that changes the brightness of a short range makes the before and after easy to compare. A
+<p class="prose">The test plan adds a temporary layer called <code>review-light</code> to make the brightness comparison easy to find. A
 gamma of 2 is deliberately strong here, so watch the already bright parts of the ship and skyline.</p>
 <blockquote class="prose">
 <p>Show me a review plan that brightens the midtones in the first second of the ship shot with a gamma of 2 on a

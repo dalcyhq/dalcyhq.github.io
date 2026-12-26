@@ -6,18 +6,25 @@ title: "Set the pace in dalcy-ui"
 description: "Compare retiming and transitions on one join in the Canal Relay project."
 ---
 <h1 id="pace">Set the pace in dalcy-ui</h1>
-<p class="lead">Retiming changes the way the canal walk moves. A transition changes how that shot gives way to the
-close-up. Make one change at a time in the <cite>Canal Relay</cite> project and watch the same section after each edit.
-The comparison clips are silent.</p>
-<p class="prose"><a href="./#chapters">Back to the walkthrough</a>. Start from the
-<a href="../media/walkthrough/projects/03-cut.dalcy.yaml" download>first-cut project file</a>.</p>
+<p class="lead" id="pace-inputs">In <cite><a href="./#film">Canal Relay</a></cite>, the canal walk leads into a
+  close-up. Change how fast the walk plays and how one shot gives way to the other. Replay the same section to judge the
+  movement and the join. The comparisons are silent.</p>
+<p class="prose">You need:</p>
+<ul class="prose">
+  <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
+  <li><a href="../media/walkthrough/projects/03-cut.dalcy.yaml" download>The ten-second project</a> from <a
+    href="cut.html#trim-exact">Make the first cut</a>.</li>
+  <li><a href="open.html#open">The three picture sources</a> (<a href="open.html#project-files">how to load the project
+    and its sources</a>).</li>
+</ul>
 
 <h2 id="constant">Keep one speed through the walk</h2>
+<p class="prose">Retiming changes playback speed. At 1.25×, the clip plays five source seconds in four timeline seconds. A dissolve overlaps the outgoing and incoming shots while one fades into the other. Here <code>6f</code> is six frames, or a quarter second at 24 frames per second.</p>
 <p class="prose">A small constant speed increase makes a walk fit the space between two story beats. Use the original speed when the pace of the walk matters to the story.</p>
 <blockquote class="prose"><p>Speed up the canal walk to 1.25× and add a short dissolve into the close-up. Keep the rest as it is.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared the canal walk at 1.25× speed with a 0.25-second dissolve into the close-up. Everything else remains unchanged. ...</p></blockquote>
-<p class="prose">The saved timeline changed these fields:</p>
+<p class="prose">Here are the changed settings for the two shots.</p>
 <pre><code>Canal walk:
   speed: 1.25
 Close-up:
@@ -39,11 +46,12 @@ Close-up:
 </figure>
 
 <h2 id="ramp">Ramp the speed up</h2>
+<p class="prose">A ramp changes speed gradually. <a href="../keyframes.html">Keyframes</a> set values at specific times. Dalcy interpolates speed between the points, while motion interpolation makes new pictures between source frames for smoother slow motion.</p>
 <p class="prose">Start at the original pace so the first stride feels natural, then accelerate as the walk approaches the next shot. Use a constant speed when every stride should feel equally spaced.</p>
 <blockquote class="prose"><p>Let the canal walk start at normal speed and gradually pick up to 1.5× over its first two seconds. Keep the other shots and the dissolve.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared a gradual speed ramp for the canal walk from 1× to 1.5× over two seconds, holding 1.5× afterward. ...</p></blockquote>
-<p class="prose">The saved timeline changed these fields:</p>
+<p class="prose">Here are the changed settings.</p>
 <pre><code>Canal walk:
   speed:
   - at: 0s
@@ -66,11 +74,11 @@ Close-up:
 </figure>
 
 <h2 id="speed-step">Change speed on a beat</h2>
-<p class="prose">A hold key gives you a clear moment for a change of pace. Use a gradual ramp if the jump would pull attention away from the subject.</p>
+<p class="prose">A hold key keeps one speed until the next key. It gives you a clear moment for a change of pace. Use a gradual ramp if the jump would pull attention away from the subject.</p>
 <blockquote class="prose"><p>Try a sharp tempo change instead. Keep the canal walk at normal speed for one second, then jump to 1.5×. Keep the other shots and the dissolve.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared the sharp tempo change. The canal walk holds 1× for one second, then jumps immediately to 1.5×. ...</p></blockquote>
-<p class="prose">The saved timeline changed these fields:</p>
+<p class="prose">Here are the changed settings.</p>
 <pre><code>Canal walk:
   speed:
   - at: 0s
@@ -97,7 +105,7 @@ Close-up:
 <blockquote class="prose"><p>Try the same canal walk at half speed without making new frames. Leave the rest of the edit as it is.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared the canal walk at 0.5× speed using repeated source frames, with no interpolation. The shot now lasts six seconds. Everything else remains unchanged.</p></blockquote>
-<p class="prose">The saved timeline changed these fields:</p>
+<p class="prose">Here are the changed settings.</p>
 <pre><code>Canal walk:
   speed: 0.5</code></pre>
 <figure>
@@ -119,7 +127,7 @@ Close-up:
 <blockquote class="prose"><p>The half-speed walk looks jumpy. Keep it at half speed and fill in the repeated frames so the motion is smoother. Keep the same cut and dissolve.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared frame interpolation to smooth the 0.5× canal walk. The existing cut timing and six-frame dissolve remain unchanged.</p></blockquote>
-<p class="prose">The saved timeline changed these fields:</p>
+<p class="prose">Here are the changed settings.</p>
 <pre><code>Canal walk:
   smooth: true</code></pre>
 <figure>
@@ -141,7 +149,7 @@ Close-up:
 <blockquote class="prose"><p>Restore the canal walk to 1.25× without smoothing. Make the join into the close-up a straight cut so I can compare transitions on that one join.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared the canal walk at 1.25× with smoothing off and a straight cut into the close-up. All clip trims and the ship shot remain unchanged.</p></blockquote>
-<p class="prose">The saved timeline changed these fields:</p>
+<p class="prose">Here are the changed settings for the two shots.</p>
 <pre><code>Canal walk:
   speed: 1.25
   smooth: false
@@ -167,7 +175,7 @@ Close-up:
 <blockquote class="prose"><p>Try the dissolve on that join again. The first dissolve passed too quickly for me. Let the walk blend into the close-up over half a second.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared a 0.5-second dissolve from the canal walk into the close-up, twice as long as the first dissolve. Everything else remains unchanged.</p></blockquote>
-<p class="prose">The saved timeline changed these fields:</p>
+<p class="prose">Here are the changed settings.</p>
 <pre><code>Close-up:
   transition:
     kind: dissolve
@@ -191,7 +199,7 @@ Close-up:
 <blockquote class="prose"><p>On the same join, make the picture fade through black over half a second. Keep the shots and the walk speed.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared a half-second fade through black from the canal walk into the close-up. All shots and the 1.25× walk speed remain unchanged.</p></blockquote>
-<p class="prose">The saved timeline changed these fields:</p>
+<p class="prose">Here are the changed settings.</p>
 <pre><code>Close-up:
   transition:
     kind: fadeblack
@@ -215,7 +223,7 @@ Close-up:
 <blockquote class="prose"><p>Try a left wipe instead. Keep it at half a second and only change the join into the close-up.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared a half-second left wipe into the close-up. Only that transition changed.</p></blockquote>
-<p class="prose">The saved timeline changed these fields:</p>
+<p class="prose">Here are the changed settings.</p>
 <pre><code>Close-up:
   transition:
     kind: wipeleft
@@ -239,7 +247,7 @@ Close-up:
 <blockquote class="prose"><p>Now try a circle opening from the centre on the same join, again over half a second.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared a half-second circle opening that reveals the close-up from the centre outward. Everything else remains unchanged.</p></blockquote>
-<p class="prose">The saved timeline changed these fields:</p>
+<p class="prose">Here are the changed settings.</p>
 <pre><code>Close-up:
   transition:
     kind: circleopen
@@ -263,7 +271,7 @@ Close-up:
 <blockquote class="prose"><p>Try sliding the close-up in from the right over half a second. Leave the rest alone.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared the close-up to slide in from the right over 0.5 seconds. Everything else remains unchanged.</p></blockquote>
-<p class="prose">The saved timeline changed these fields:</p>
+<p class="prose">Here are the changed settings.</p>
 <pre><code>Close-up:
   transition:
     kind: slideleft
@@ -287,7 +295,7 @@ Close-up:
 <blockquote class="prose"><p>Try the pixelated transition on the same join so the whole picture breaks into blocks briefly. Keep it to half a second.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared a half-second pixelated transition from the canal walk into the close-up. The whole picture briefly breaks into blocks. Everything else remains unchanged.</p></blockquote>
-<p class="prose">The saved timeline changed these fields:</p>
+<p class="prose">Here are the changed settings.</p>
 <pre><code>Close-up:
   transition:
     kind: pixelize
@@ -311,12 +319,13 @@ Close-up:
 <blockquote class="prose"><p>Make a custom half-second transition for the same join. Reveal the close-up along a diagonal from the top left to the bottom right. Keep the clips and pace.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared a custom half-second diagonal reveal from the top left to the bottom right into the close-up. All clips, trims, and playback speeds remain unchanged.</p></blockquote>
-<p class="prose">The saved timeline changed these fields:</p>
+<p class="prose">Here are the changed settings.</p>
 <pre><code>Close-up:
   transition:
     kind: custom
     length: 12f
     expr: if(lt(X/W+Y/H,2*(1-P)),B,A)</code></pre>
+<p class="prose">The <a href="../transitions.html#custom">transition expression</a> in <code>expr</code> selects one of the two shots at each pixel based on its position and the progress of the join.</p>
 <figure>
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
     <a href="https://mango.blender.org/">mango.blender.org</a>,
@@ -336,7 +345,7 @@ Close-up:
 <blockquote class="prose"><p>For the finished film, go back to the half-second dissolve into the close-up. Keep the canal walk at 1.25× and leave the rest alone.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared the half-second dissolve into the close-up. The canal walk remains at 1.25×, and everything else is unchanged.</p></blockquote>
-<p class="prose">The saved timeline changed these fields:</p>
+<p class="prose">Here are the changed settings for the two shots.</p>
 <pre><code>Close-up:
   transition:
     kind: dissolve
@@ -427,7 +436,7 @@ to become the whole picture.</p>
   </div>
 </figure>
 <h2 id="back">Go back or continue</h2>
-<p class="prose">Use <strong>Undo last change</strong> in Applied changes to reverse the latest applied edit.
+<p class="prose">Use <a href="review.html#review-light-plan">Undo last change</a> in Applied changes to reverse the latest applied edit.
 You can also switch a single edit off and back on or delete it. Keep the
 <a href="../media/walkthrough/projects/03-cut.dalcy.yaml" download>first-cut project</a>
 to return to the straight cut. Continue from the
@@ -449,7 +458,7 @@ dedicated held-frame command.</p>
       <td>A specific direction or shape.</td></tr>
   </tbody>
 </table>
-<p class="prose">The installed guide also lists <code>wiperight</code>, <code>wipeup</code>, <code>wipedown</code>,
+<p class="prose">The <a href="../transitions.html#all-kinds">full transition list</a> includes <code>wiperight</code>, <code>wipeup</code>, <code>wipedown</code>,
 <code>fadewhite</code>, <code>slideright</code>, <code>slideup</code>, <code>slidedown</code>, <code>circleclose</code>,
 <code>scatter</code>, <code>circlecrop</code>, <code>rectcrop</code>, <code>distance</code>, <code>radial</code>,
 <code>smoothleft</code>, <code>smoothright</code>, <code>smoothup</code>, <code>smoothdown</code>, <code>vertopen</code>,
@@ -460,5 +469,5 @@ dedicated held-frame command.</p>
 <code>fadefast</code>, <code>fadeslow</code>, <code>hlwind</code>, <code>hrwind</code>, <code>vuwind</code>,
 <code>vdwind</code>, <code>coverleft</code>, <code>coverright</code>, <code>coverup</code>, <code>coverdown</code>,
 <code>revealleft</code>, <code>revealright</code>, <code>revealup</code> and <code>revealdown</code>.
-See the <a href="../transitions.html">transition reference</a>.</p>
+</p>
 <p class="prose"><a href="./#chapters">Return to the chapter list</a>.</p>

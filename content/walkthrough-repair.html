@@ -6,10 +6,20 @@ title: "Repair a shot in dalcy-ui"
 description: "Compare level, stabilization, denoise, blur and sharpening on the canal walk."
 ---
 <h1>Repair a shot in dalcy-ui</h1>
-<p class="lead">Compare level, stabilization, denoise, blur and sharpening on the canal walk. The comparison clips have no sound.</p>
-<p class="prose"><a href="./">Walkthrough contents</a> · Start with the
-  <a href="../media/walkthrough/projects/08-layers-final.dalcy.yaml" download>graphics project</a>.</p>
-
+<p class="lead" id="repair-inputs">Try to straighten and steady the canal walk in <cite><a href="./#film">Canal
+  Relay</a></cite>, then compare ways to soften detail, sharpen edges or reduce noise. The walk plays faster than its
+  source, so use the normal-speed ship shot for the stabilization and noise reduction tests. The comparisons are
+  silent.</p>
+<p class="prose">You need:</p>
+<ul class="prose">
+  <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
+  <li><a href="../media/walkthrough/projects/08-layers-final.dalcy.yaml" download>The saved graphics project</a> from <a
+    href="layers.html#layer-final">Put a graphic over the ship</a>.</li>
+  <li><a href="open.html#open">The three picture sources</a>, <a href="voice.html#voice-inputs">both WAV files</a> and
+    <a href="voice.html#voice-srt">the English SRT</a>, <a href="layers.html#layer-inputs">the tagged green label
+    video</a> (<a href="open.html#project-files">how to load the project and its sources</a>). The saved title uses <a
+    href="titles.html#title-inputs">DejaVu Sans Bold</a>.</li>
+</ul>
 
 <h2 id="repair-original">Look for a trustworthy reference</h2>
 <p class="prose">Find something that really should be level before rotating the shot. A rail that recedes into the
@@ -66,6 +76,9 @@ corners.</figcaption>
 </figure>
 
 <h2 id="repair-stabilize">Check stabilization in motion</h2>
+<p class="prose">The walk is a <a href="pace.html#constant">retimed clip</a>, so Dalcy cannot stabilize it.
+  The ship runs at source speed and can be stabilized. Its smoothing setting is given in
+  <a href="pace.html#constant">frames</a>.</p>
 <p class="prose">Use stabilization when camera shake makes the subject hard to follow. On a shot with an
 intentional pan, a strong setting can fight the motion or crop away useful picture.</p>
 <blockquote class="prose"><p>Try a modest stabilization on the canal walk. Show what changes at the edge of the
@@ -73,7 +86,7 @@ frame as the shot moves.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Fixed the YAML by removing the incompatible stabilization effect. The 1.25× speed and
 2.5° rotation remain intact. I verified that the file matches the last accepted project revision.</p></blockquote>
-<p class="prose">Dalcy cannot stabilize a clip with a speed change.</p>
+<p class="prose">The walk’s speed change prevents stabilization. Try the effect on the <a href="#repair-steady-ship">ship</a>, which runs at source speed.</p>
 <p class="prose">The saved project stayed the same.</p>
 <blockquote class="prose"><p>dalcy check refused the edit: clip clip-1 has a speed; stabilize does not work on a retimed clip</p></blockquote>
 

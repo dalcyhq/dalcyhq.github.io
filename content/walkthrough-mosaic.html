@@ -6,20 +6,29 @@ title: "Track a face and check the mosaic in dalcy-ui"
 description: "Install a CPU face detector, read its mosaic plan, and inspect a real missed face in an opening dissolve."
 ---
 <h1>Track a face and check the mosaic in dalcy-ui</h1>
-<p class="lead">Follow the face through the final close-up and inspect the join where it first appears.
-  The comparison clips are silent.</p>
-<p class="prose"><a href="./">Walkthrough contents</a> ·
-  <a href="#detector">Install the detector</a> · <a href="#find-face">Find the face</a> ·
-  <a href="#review-mask">Read the first plan</a> · <a href="#check-frames">Find a missed face</a> ·
-  <a href="#replace-mosaic">Replace a mosaic</a> · <a href="#both-shots">Cover both shots</a> ·
-  <a href="#inspect-export">Check the final export</a> ·
-  <a href="#select-one">Select a face</a> · <a href="#face-returns">Check a returning face</a></p>
-<p class="prose">Start with the <a href="../media/walkthrough/projects/04-pace-final.dalcy.yaml" download>paced cut</a>
-  and the same three clips. The close-up overlaps the canal walk in a 12-frame dissolve.</p>
+<p class="lead" id="mosaic-inputs">Use a mosaic, a patch of large pixels, to hide a face in <cite><a
+  href="./#film">Canal Relay</a></cite>. Check the 12-frame <a href="pace.html#constant">dissolve</a> because both shots
+  can show through the join. The comparisons are silent.</p>
+<p class="prose">You need:</p>
+<ul class="prose">
+  <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
+  <li><a href="../media/walkthrough/projects/04-pace-final.dalcy.yaml" download>The saved pacing project</a> from <a
+    href="pace.html#pace-final">Set the pace</a>.</li>
+  <li><a href="open.html#open">The three picture sources</a> (<a href="open.html#project-files">how to load the project
+    and its sources</a>).</li>
+  <li>For the later branch, <a href="../media/walkthrough/projects/06-voice-final.dalcy.yaml" download>the voiceover
+    project</a> with <a href="voice.html#voice-inputs">both WAV files</a> and <a href="voice.html#voice-srt">the English
+    SRT</a>. That cut uses <a href="titles.html#title-inputs">DejaVu Sans Bold</a>.</li>
+  <li>For automatic tracking, <a href="#detector">install and check the CPU face detector</a>.</li>
+</ul>
 
 <h2 id="detector">Install the CPU face detector</h2>
-<p class="prose">Dalcy's detector uses a local OpenVINO model. Paste this request into your signed-in
-  setup agent after installing dalcy and dalcy-ui.</p>
+<p class="prose">Use the signed-in <a href="setup.html#setup">Codex CLI or Claude Code</a> from setup. The example uses
+  <a href="https://docs.openvino.ai/2023.3/omz_models_model_face_detection_retail_0004.html">Intel's face model</a>
+  and OpenVINO to run it on the CPU. FP32 means 32-bit floating point. Keep the XML model description and BIN
+  weights together. SSD7 describes the shape of each detection record, and class 1 labels a face. The runtime uses
+  OpenCV for images and NumPy for numeric arrays. Install these packages in a Python virtual environment so this
+  detector has its own dependencies.</p>
 <blockquote class="prose"><p>Install dalcy-ui&#x27;s CPU face detector for canal-relay. Follow the public README at github.com/dalcyhq/dalcy-ui.
   Use Intel&#x27;s face-detection-retail-0004 FP32 model (SSD7, face class 1). Install OpenVINO, OpenCV and NumPy
   in a virtual environment and keep the XML and BIN files together. Check imports and files only. Show me the
@@ -30,12 +39,15 @@ description: "Install a CPU face detector, read its mosaic plan, and inspect a r
   <li>Intel’s FP32 XML and BIN files are together in <code>FP32/</code>. The BIN size matches the XML.</li>
   <li>I did not run inference or launch the UI.</li>
 </ul><p>...</p></blockquote>
-<p class="prose">We tested the request in a fresh Ubuntu container with Python virtual environment support and
-  curl. Codex installed the Python packages and downloaded both model files. The model uses a face class of 1,
+<p class="prose">We tested the request in a fresh Ubuntu container with Python virtual environment support and the <code>curl</code> download tool.
+  Check for both with <code>python3 -m venv --help</code> and <code>curl --version</code>. Codex installed the Python packages and downloaded both model files. The model uses a face class of 1,
   as listed in <a href="https://docs.openvino.ai/2023.3/omz_models_model_face_detection_retail_0004.html">Intel's
   model documentation</a>.</p>
 <details><summary>See the agent’s installation commands</summary>
-<p class="prose">Run the following commands from your home directory so the relative paths match the launch command.</p>
+<p class="prose">Run these commands from your home directory. <code>mkdir -p</code> makes the directories, <code>python3 -m venv</code>
+  creates the isolated environment, and its <code>pip</code> installs prebuilt packages. The loop uses
+  <code>curl -fsSL</code> to download both model files, following redirects and reporting errors, and <code>-o</code>
+  to name each output. <code>mv</code> puts the pair together for the launch below.</p>
 <pre><code>mkdir -p .tmp .local/share/dalcy/FP32
 python3 -m venv .local/share/dalcy/venv
 .local/share/dalcy/venv/bin/pip install --only-binary=:all: \
@@ -50,7 +62,9 @@ mv .tmp/face-detection-retail-0004.{xml,bin} .local/share/dalcy/FP32/</code></pr
 </details>
 <p class="prose">The setup test checked the packages and files. The separate editor run below used the same
   model and a real Python environment directory. Stop the editor for this project, then restart it with the detector.
-  Replace the last argument with the full path to your own <code>canal-relay</code> folder if it is elsewhere.</p>
+  <code>--detect-runtime</code> points at the Python environment, <code>--detect-face-model</code> selects the XML
+  beside its BIN, and the format and class flags tell dalcy-ui how to read the result. The last argument is your
+  project folder. To use Codex, add <code>--agent codex</code> as in <a href="open.html#open">Open the project folder</a>.</p>
 <pre><code>dalcy-ui \
   --detect-runtime "$HOME/.local/share/dalcy/venv" \
   --detect-face-model "$HOME/.local/share/dalcy/FP32/face-detection-retail-0004.xml" \
@@ -88,8 +102,9 @@ mv .tmp/face-detection-retail-0004.{xml,bin} .local/share/dalcy/FP32/</code></pr
 </figure>
 
 <h2 id="review-mask">Read the plan and compare both sides</h2>
+<p class="prose">A detection box locates a face. A mask limits the mosaic to an area around the box. A detector track links boxes across frames, and the mosaic block size controls how much detail is visible.</p>
 <p class="prose">A tracked mask follows the face as the actor moves. Padding gives the mask room around the detection,
-  which helps at the edge of the face but may cover nearby details. Ask for a review when you need to see what
+  which helps at the edge of the face but may cover nearby details. Open <a href="review.html#review-marker">Review plans</a> to see what
   the mask covers before accepting the change.</p>
 <blockquote class="prose"><p>Pixelate the visible face throughout the final close-up. Give the mask enough margin for
   movement. Show me a review plan and preview before applying it.</p></blockquote>
@@ -126,7 +141,7 @@ mv .tmp/face-detection-retail-0004.{xml,bin} .local/share/dalcy/FP32/</code></pr
 
 <h2 id="correct-dissolve">See how much small blocks leave visible</h2>
 <p class="prose">The next steps start from the <a href="../media/walkthrough/projects/06-voice-final.dalcy.yaml"
-  download>voiceover checkpoint</a>. It has the same shots and dissolve. Try small blocks to see how much detail
+  download>voiceover checkpoint</a>. It has the same shots and dissolve. See the <a href="#mosaic-inputs">extra inputs</a>. Try small blocks to see how much detail
   they preserve. A mosaic can be too fine even when its mask reaches every frame.</p>
 
 <blockquote class="prose"><p>Pixelate the man’s face throughout the final close-up, including the dissolve into it. Start with small blocks,
@@ -141,7 +156,7 @@ excluded.</p>
 <p>Review the preview before clicking Apply. Small blocks may leave facial features recognizable.</p>
 </blockquote>
 
-<details><summary>Saved operations</summary><pre><code>- op: layer.add
+<details><summary>Summary of the mosaic operation</summary><pre><code>- op: layer.add
   id: closeup-face
   from: 118f
   to: 214f
@@ -174,7 +189,7 @@ covered, including the entire 12-frame dissolve. Replaces the existing mosaic wi
 <p>Nothing has been applied. Review the plan and click Apply when satisfied.</p>
 </blockquote>
 
-<details><summary>Saved operations</summary><pre><code>- op: layer.add
+<details><summary>Summary of the mosaic operation</summary><pre><code>- op: layer.add
   id: closeup-face
   from: 118f
   to: 214f
@@ -304,7 +319,7 @@ faces.</p>
 <p>Both masks span the entire 12-frame dissolve (frames 118–129).</p>
 </blockquote>
 
-<details><summary>Saved operations</summary><pre><code>- op: layer.add
+<details><summary>Summary of the planned operations</summary><pre><code>- op: layer.add
   id: canal-face-mosaic
   from: 72f
   to: 130f
@@ -348,7 +363,7 @@ program frames 72, 73 and 74.</p>
 <p class="prose">The film is now 211 frames long. The mosaics keep their original frame numbers in the project file
   because the cut is applied after them.</p>
 
-<details><summary>Saved operations</summary><pre><code>- op: layer.add
+<details><summary>Summary of the planned operations</summary><pre><code>- op: layer.add
   id: canal-face-mosaic
   from: 72f
   to: 130f
@@ -414,13 +429,16 @@ shows through unpixelated.</p>
 </figure>
 
 <p class="prose">Download the <a href="../media/walkthrough/mosaic/10-face-project.zip" download>final project and its two mattes</a>.
-  Extract them beside the three picture sources, two WAVs, and English SRT from the voiceover chapter.</p>
+  Keep the hidden <code>.dalcy/ui/analysis/</code> folder from the ZIP beside <code>edit.dalcy.yaml</code>.
+  Its two matte videos mark where the effect applies. Add <a href="open.html#open">the picture sources</a>,
+  <a href="voice.html#voice-inputs">the WAVs</a> and <a href="voice.html#voice-srt">the English SRT</a>.</p>
 
 <h2 id="select-one">Check whether the detector can select one face</h2>
 <p class="prose">Two faces can share a frame. Check what the tool can select before asking for one person to be
   covered. In this test, the automatic mosaic could describe two tracks but could not select only the left one.</p>
 <p class="prose">Add <a href="../media/walkthrough/mosaic/bridge-pair.mp4" download>bridge-pair.mp4</a>
-  to Sources for the comparison.</p>
+ to Sources for the comparison. The first six frames show two people in profile on the bridge, then the clip cuts to a pink-lit scene.
+  The excerpts use the <a href="open.html#open">same CC BY 3.0 footage</a> as the main cut.</p>
 
 <blockquote class="prose"><p>Check the bridge-pair clip in Sources. What faces are visible, and can you select just the person on the left for a
 mosaic if both faces share a frame? Leave the edit as it is.</p></blockquote>
@@ -448,7 +466,7 @@ mosaic if both faces share a frame? Leave the edit as it is.</p></blockquote>
 <p class="prose">A track number follows a set of boxes, and it can jump to someone else across a cut.
   Look at the cut frames before using a track to decide which times to cover.</p>
 <p class="prose">We added <a href="../media/walkthrough/mosaic/face-return.mp4" download>face-return.mp4</a>
-  to a separate comparison copy. The first man is present from 0 to 1.25 seconds of this clip, the camera
+  to a separate comparison copy of the paced project. This clip also uses the <a href="open.html#open">CC BY 3.0 footage</a>. The first man is present from 0 to 1.25 seconds of this clip, the camera
   cuts away, and he returns at 2.5 seconds.</p>
 
 <blockquote class="prose"><p>Scan this last clip for faces. Where does the first man leave the picture and come back? Can the detector tell
@@ -493,7 +511,7 @@ is fully hidden throughout.</p>
 <p>...</p>
 </blockquote>
 
-<details><summary>Saved operations</summary><pre><code>- op: layer.add
+<details><summary>Summary of the planned operations</summary><pre><code>- op: layer.add
   id: face-mosaic-start
   from: 130f
   to: 160f

@@ -5,20 +5,29 @@ title: "Set up with an agent"
 description: "Install dalcy and dalcy-ui and check that the first preview plays."
 ---
 <h1 id="setup">Set up with an agent</h1>
-<p class="prose">Use Linux or Windows Subsystem for Linux (WSL) and a browser. The setup tests run on clean Ubuntu 26.04
-  containers. Native Windows and macOS were outside these tests. See the
+<p class="lead">Install dalcy, which turns a project file into video, and dalcy-ui, its browser editor.
+  Play the ship shot as a preview to check the tools before making <cite><a href="./#film">Canal Relay</a></cite>.</p>
+<p class="prose">You need:</p>
+<ul class="prose">
+  <li>Linux or <a href="https://learn.microsoft.com/en-us/windows/wsl/install">Windows Subsystem for Linux</a> (WSL), and a browser.</li>
+  <li>A signed-in <a href="https://developers.openai.com/codex/cli/">Codex CLI</a> or
+    <a href="https://code.claude.com/docs/en/quickstart">Claude Code</a> to install the tools from your request.</li>
+  <li>The <a href="../media/walkthrough/source/ship.mp4" download>four-second ship shot</a> for the preview.</li>
+</ul>
+<p class="prose">The setup tests ran on clean Ubuntu 26.04 containers. See the
   <a href="../ui-install.html">dalcy-ui installation guide</a> for platform requirements.</p>
 <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
   <a href="https://mango.blender.org/">mango.blender.org</a>,
   <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpt.</p>
 <ol class="prose">
-  <li>Install the <a href="https://developers.openai.com/codex/cli/">Codex CLI</a> or
-    <a href="https://code.claude.com/docs/en/quickstart">Claude Code</a> and sign in with an account that has
-    access to that agent. Start the agent in a directory where it can create the project folder.</li>
-  <li>Download <a href="../media/walkthrough/source/ship.mp4" download>ship.mp4</a>, the opening shot of the film, and
-    put it in that directory. The agent uses it to check the first preview.</li>
+  <li>Start the signed-in agent in a directory where it can create the project folder.</li>
+  <li>Put the downloaded <code>ship.mp4</code> in that directory. The agent uses it to check the first preview.</li>
   <li>Paste this request into the agent. Review any administrator command before approving it.</li>
 </ol>
+<p class="prose"><a href="https://ffmpeg.org/">FFmpeg</a> renders picture and sound, and FFprobe reads media
+  properties such as size and duration. Bubblewrap (<code>bwrap</code>) isolates the agent's tools from files
+  outside the project. Whisper is the optional speech recognition filter used in the
+  <a href="voice.html#speech-setup">voiceover chapter</a>.</p>
 <blockquote class="prose"><p>Set up dalcy and dalcy-ui in a new folder called canal-relay. Follow the public READMEs at
 github.com/dalcyhq/dalcy and github.com/dalcyhq/dalcy-ui. Install the prerequisites, including
 self-contained FFmpeg and FFprobe 9.1 or newer that run inside bubblewrap. Check the installed
@@ -27,7 +36,7 @@ preview of the provided ship.mp4. Tell me before any command that needs administ
 <p class="prose">Open the local address the agent gives you. For editing through chat, the editor needs access
   to the signed-in agent. For the installation tests, the signed-in agents sent commands to the clean containers
   and checked the editor there. Sign-in stayed outside the containers.</p>
-<p class="prose">Go downloads and builds both programs during the install. If the agent replies that the install is still
+<p class="prose"><a href="https://go.dev/doc/install">Go</a> downloads and builds both programs during the install. If the agent replies that the install is still
   running, wait and ask it to continue. Claude Code ended its first turn this way and finished the setup when asked
   to go on.</p>
 
@@ -37,7 +46,7 @@ preview of the provided ship.mp4. Tell me before any command that needs administ
 <blockquote class="prose"><p>... Nothing is installed yet. ... The next step needs administrator rights, so
   <strong>I need your approval to run this as administrator</strong>: ...</p></blockquote>
 <p class="prose">FFmpeg 9.1 from conda-forge works as installed. We checked it on its own with dalcy-ui
-  <code>cd91064b55ba</code>: the chat made an edit and the editor rendered its preview.</p>
+  revision <code>cd91064b55ba</code>: the chat made an edit and the editor rendered its preview.</p>
 <p class="prose">Both agents reported that their FFmpeg build has no Whisper filter. Claude Code explained what that means for
   the film.</p>
 <blockquote class="prose"><p>... Transcription, caption generation and filler detection need a different FFmpeg build and a
@@ -63,14 +72,21 @@ preview of the provided ship.mp4. Tell me before any command that needs administ
   open the editor and press Play to check playback in yours.</p>
 <p class="prose">Both tests used Go 1.26.8, bubblewrap 0.11.1, dalcy <code>4c55bd605cbd</code>, dalcy-ui
   <code>34f7b6d99301</code>. Codex used FFmpeg and FFprobe 9.1. Claude Code used
-  <code>n9.1-60-g6e8d120833</code> for both tools.</p>
+  build <code>n9.1-60-g6e8d120833</code> for both media tools.</p>
 
 <h2 id="advanced">Advanced editing from the command line</h2>
 <p class="prose">The browser editor and the terminal use the same dalcy project format. From the folder with
-<code>edit.dalcy.yaml</code>, use <a href="../guide.html">the installed guide</a> to inspect the timeline fields
-and check the project. If you keep the file under another name, pass that name with <code>-p</code>.</p>
+<code>edit.dalcy.yaml</code>, use <code>dalcy check</code> to check the project. Run <code>dalcy guide project</code> for the YAML fields
+and <code>dalcy guide commands</code> for command flags. <code>-p</code> selects a different
+<a href="open.html#project-files">project file</a>. On commands that take <code>--json</code>, that flag
+prints structured output you can read or pass to another program.</p>
 
-<p class="prose">The public Go installs checked in clean Ubuntu 26.04 were:</p>
+<p class="prose">Use <code>go version</code>, <code>bwrap --version</code>, <code>ffmpeg -version</code> and
+  <code>ffprobe -version</code> to print the installed versions. Run <code>dalcy --help</code> and
+  <code>dalcy-ui --help</code> to check that the programs are on your shell's PATH. Play the preview to check the
+  tools together.</p>
+<p class="prose">With <a href="https://go.dev/doc/install">Go</a> installed, these commands build and install
+  the current Dalcy programs. The last line adds their default install directory to the shell's PATH:</p>
 <pre><code>go install github.com/dalcyhq/dalcy/cmd/dalcy@latest
 go install github.com/dalcyhq/dalcy-ui/cmd/dalcy-ui@latest
 export PATH="$HOME/go/bin:$PATH"</code></pre>
