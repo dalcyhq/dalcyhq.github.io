@@ -32,9 +32,16 @@ description: "Sources and licenses of the footage, music and pictures on the dal
     The sample is trimmed, rotated, and leveled for a side-by-side comparison.</li>
   </ul>
 
-  <h2>Synthesized speech</h2>
-  <p class="prose">The <a href="tighten.html">tightening examples</a> use original scripts. The English example
-    uses <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a>. The Japanese example uses the
+  <h2 id="speech">Synthesized speech</h2>
+  <p class="prose"><a href="walkthrough/#film">Canal Relay</a> and the
+    <a href="tighten.html">English tightening example</a> use original scripts.
+    <a href="https://pypi.org/project/kokoro/0.9.4/">Kokoro 0.9.4</a> synthesizes both with the
+    <a href="https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md#american-english">af_heart voice</a>
+    from <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M v1.0</a> under
+    <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.
+    The model card credits the <a href="https://huggingface.co/hexgrad/Kokoro-82M#creative-commons-attribution">Koniwa
+    and SIWIS recordings</a> in its training data.</p>
+  <p class="prose">The Japanese tightening example uses the
     <a href="https://open-jtalk.sourceforge.net/">Open JTalk Nitech voice</a> by Nagoya Institute of Technology
     and Tokyo Institute of Technology, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
 

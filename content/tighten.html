@@ -15,11 +15,14 @@ card:
   <p class="lead">Shorten long pauses and remove fillers from a clip. Each removal is a cut you can preview and undo.</p>
 
   <h2>English example</h2>
+  <p class="prose">The sample uses one isolated “um.” Whisper returns it as a timed word, so the cut can remove both
+    the filler and most of the pause after it.</p>
   <figure>
-    <p class="credit">Original sample synthesized with <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a>.</p>
+    <p class="credit">Kokoro 0.9.4 synthesizes the sample with the af_heart voice from Kokoro-82M v1.0
+      (<a href="credits.html#speech">Apache 2.0</a>).</p>
     <div class="pair-grid">
       <div>
-        <p>Before · 7.16 seconds</p>
+        <p>Before · 5.60 seconds</p>
         <video controls preload="metadata" width="640" height="360" aria-label="English before tightening"
           poster="media/tighten/before-en.jpg">
           <source src="media/tighten/before-en.webm" type="video/webm">
@@ -28,7 +31,7 @@ card:
         </video>
       </div>
       <div>
-        <p>After · 4.08 seconds</p>
+        <p>After · 3.20 seconds</p>
         <video controls preload="metadata" width="640" height="360" aria-label="English after tightening"
           poster="media/tighten/after-en.jpg">
           <source src="media/tighten/after-en.webm" type="video/webm">
@@ -37,7 +40,7 @@ card:
         </video>
       </div>
     </div>
-    <figcaption>Two cuts remove a group of fillers and shorten a pause.</figcaption>
+    <figcaption>One cut removes “um” and shortens the pause that follows.</figcaption>
   </figure>
 
   <h2>Japanese example</h2>

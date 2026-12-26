@@ -346,6 +346,32 @@ faces.</p>
   Cut uncovered frames when the shot can lose them. If the detector found a face there, try extending the mask
   over those frames before deciding to cut. Check the new first frame after either change.</p>
 
+<p class="prose">On the voiceover branch, move the last sentence clear of the cut before removing the three
+  frames. A program cut ripples across audio tracks too, and these frames would take sound from “Keep.” Download
+  <a href="../media/walkthrough/mosaic/dispatch-mosaic.srt" download>dispatch-mosaic.srt</a> and put it beside the
+  project. The first two cues match the voice chapter's SRT. The last cue starts later, with the moved line.</p>
+<blockquote class="prose"><p>The next picture edit will remove frames 72, 73 and 74. Before that cut, move ‘Keep the channel clear’ out of
+the cut. Shorten dispatch-voiceover-tail to source out 103f, then add dispatch-voiceover-close on the same
+track at 76f, source in 104f and out 134f, with the same EQ and compression at 0 dB. Keep +2 dB through frame
+26 of the tail and return to 0 dB at frame 31. Switch the caption file to dispatch-mosaic.srt, whose last cue
+starts at 3.176 seconds. Leave picture, title, and mosaics alone. Report what actually changed.</p></blockquote>
+<p class="prose">Codex replied:</p>
+<blockquote class="prose">
+<p>Updated the project edit file and verified the changes.</p>
+<ul>
+  <li>Voiceover tail shortened to source out 103f. Gain stays at +2 dB through frame 26 and returns to 0 dB at frame 31.</li>
+  <li>Voiceover close added at 76f, using source 104f–134f at 0 dB with matching EQ and compression.</li>
+  <li>Captions switched to dispatch-mosaic.srt. Confirmed “Keep the channel clear” starts at 3.176 seconds.</li>
+</ul>
+<p>Frames 72–74 are now clear of the voiceover. Picture, title, and both mosaics remain unchanged.
+The picture cut has not been made.</p>
+<p>Publication is pending dalcy-ui validation.</p>
+</blockquote>
+<p class="prose">Compare the result after the picture cut with the
+  <a href="../media/walkthrough/mosaic/10-face-project.zip" download>mosaic checkpoint</a>. The review ZIP supplies
+  these same cue timings in its own <code>dispatch-en.srt</code>. The
+  <a href="export.html#export-fix-caption">export step</a> moves the last cue 125 ms earlier to match the picture cut.</p>
+
 <blockquote class="prose"><p>The first three frames of the canal walk still show his face. Cut just program frames 72, 73 and 74 so the walk
 starts on the first masked frame. Keep both mosaics and the 12-frame dissolve. Show me the plan before applying it.</p></blockquote>
 <p class="prose">Claude replied:</p>
@@ -428,10 +454,10 @@ shows through unpixelated.</p>
   <figcaption>The twelve crops are consecutive exported frames, left to right and top to bottom.</figcaption>
 </figure>
 
-<p class="prose">Download the <a href="../media/walkthrough/mosaic/10-face-project.zip" download>final project and its two mattes</a>.
+<p class="prose">Download the <a href="../media/walkthrough/mosaic/10-face-project.zip" download>final project, captions and mattes</a>.
   Keep the hidden <code>.dalcy/ui/analysis/</code> folder from the ZIP beside <code>edit.dalcy.yaml</code>.
-  Its two matte videos mark where the effect applies. Add <a href="open.html#open">the picture sources</a>,
-  <a href="voice.html#voice-inputs">the WAVs</a> and <a href="voice.html#voice-srt">the English SRT</a>.</p>
+  Its two matte videos mark where the effect applies. Keep the supplied <code>dispatch-mosaic.srt</code> beside the project.
+  Add <a href="open.html#open">the picture sources</a> and <a href="voice.html#voice-inputs">the WAVs</a>.</p>
 
 <h2 id="select-one">Check whether the detector can select one face</h2>
 <p class="prose">Two faces can share a frame. Check what the tool can select before asking for one person to be
