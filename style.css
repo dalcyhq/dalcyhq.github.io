@@ -171,6 +171,99 @@ th, td { border: 1px solid var(--line); padding: 0.3rem 0.6rem; text-align: left
 
 blockquote { margin: 1rem 0; padding: 0 0 0 16px; border-left: 3px solid var(--line); color: var(--muted); }
 blockquote p { margin: 0; }
+/* Keep the speaker outside the selectable quote and aim the tail at the avatar. */
+.speech {
+  --speech-paper: var(--card);
+  --speech-ink: var(--fg);
+  margin: 1.15rem 9% 1.15rem 0;
+  min-width: 0;
+}
+.speech--agent {
+  margin-inline: auto 0;
+  width: 91%;
+}
+.speech__speaker {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.55rem;
+  padding-inline: 0.45rem;
+  color: var(--fg);
+  font-weight: 650;
+  user-select: none;
+}
+.speech--agent .speech__speaker { flex-direction: row-reverse; }
+.speech__avatar {
+  flex: none;
+  width: 3.75rem;
+  height: 3.75rem;
+  background: var(--speech-ink);
+  mask: url("icons/speaker-person.svg") center / contain no-repeat;
+}
+.speech--agent .speech__avatar { mask-image: url("icons/speaker-robot.svg"); }
+.speech__quote {
+  position: relative;
+  margin: 0;
+  padding: 0.9rem 1.16rem;
+  border: 3px solid var(--speech-ink);
+  border-radius: 2.7rem 2.1rem 2.85rem 2.2rem / 1.65rem 2.25rem 1.75rem 2.15rem;
+  background: var(--speech-paper);
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+.speech__quote::before,
+.speech__quote::after {
+  position: absolute;
+  content: "";
+  top: -23px;
+  left: 1.55rem;
+  width: 36px;
+  pointer-events: none;
+}
+.speech__quote::before {
+  height: 20px;
+  background: var(--speech-ink);
+  clip-path: polygon(0 0, 30% 32%, 61% 67%, 100% 100%, 19% 100%, 14% 65%);
+}
+.speech__quote::after {
+  height: 26px;
+  background: var(--speech-paper);
+  clip-path: polygon(16% 29%, 56% 66%, 86% 78%, 86% 100%, 28% 100%, 28% 78%, 22% 55%);
+}
+.speech--agent .speech__quote { border-radius: 0.45rem 0.82rem 0.38rem 0.95rem / 0.7rem 0.4rem 0.82rem 0.4rem; }
+.speech--agent .speech__quote::before,
+.speech--agent .speech__quote::after {
+  left: auto;
+  right: 1.55rem;
+  transform: scaleX(-1);
+}
+.speech__quote > * + * { margin-top: 0.65em; }
+.speech__quote > :last-child { margin-bottom: 0; }
+.speech__quote :is(ul, ol) { padding-inline-start: 1.45em; }
+.speech__quote :is(pre, code) { font-size: 1em; }
+.speech__quote table { overflow-wrap: normal; }
+
+@media (max-width: 480px) {
+  .speech { margin-inline: 0 0.35rem; }
+  .speech--agent { width: auto; margin-inline: 0.35rem 0; }
+  .speech__quote { padding-inline: 0.95rem; }
+  .speech__avatar { width: 3rem; height: 3rem; }
+  .speech__quote::before, .speech__quote::after { left: 1.3rem; }
+  .speech--agent .speech__quote::before, .speech--agent .speech__quote::after { right: 1.3rem; }
+}
+
+@media print {
+  .speech {
+    --speech-paper: white;
+    --speech-ink: black;
+  }
+  .speech__speaker, .speech__quote { color: black; }
+  .speech__avatar, .speech__quote::before, .speech__quote::after { print-color-adjust: exact; }
+  .speech__speaker { break-after: avoid; }
+  .speech__quote a { color: black; }
+  .speech__quote pre { white-space: pre-wrap; }
+}
+
 .agent-line { color: var(--fg); }
 details { margin: 0 0 12px; }
 summary { cursor: pointer; color: var(--accent); }

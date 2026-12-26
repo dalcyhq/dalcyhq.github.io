@@ -31,17 +31,20 @@ description: "Ask an agent to change playback speed and compare transitions befo
 <ul class="prose">
   <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
   <li><a href="../media/walkthrough/projects/03-cut.dalcy.yaml" download>The ten-second project</a> from <a
-    href="cut.html#trim-exact">Make the first cut</a>.</li>
+    href="cut.html#trim-exact">Make the first cut</a> so both speed tests start with the same trims.</li>
   <li><a href="open.html#open">The three picture sources</a> (<a href="open.html#project-files">how to load the project
     and its sources</a>).</li>
 </ul>
+<p class="prose">Load the checkpoint with the named picture files so the editor can open the three shots.
+  With your own footage, open your project at the same stage and use its clip names and timing.</p>
 
 <h2 id="constant">Keep one speed through the walk</h2>
 <p class="prose">Retiming changes playback speed. At 1.25×, the clip plays five source seconds in four timeline seconds. A dissolve overlaps the outgoing and incoming shots while one fades into the other. Here <code>6f</code> is six frames, or a quarter second at 24 frames per second.</p>
 <p class="prose">A small constant speed increase makes a walk fit the space between two story beats. Use the original speed when the pace of the walk matters to the story.</p>
-<blockquote class="prose"><p>Speed up the canal walk to 1.25× and add a short dissolve into the close-up. Keep the rest as it is.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared the canal walk at 1.25× speed with a 0.25-second dissolve into the close-up. Everything else remains unchanged. ...</p></blockquote>
+<p class="prose">The trimmed cut plays the walk at normal speed and joins it directly to the close-up. Ask for a staged faster
+  walk with a short dissolve so you can compare the pace and join.</p>
+{{< speech "user" >}}<p>Speed up the canal walk to 1.25× and add a short dissolve into the close-up. Keep the rest as it is.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared the canal walk at 1.25× speed with a 0.25-second dissolve into the close-up. Everything else remains unchanged. ...</p>{{< /speech >}}
 <p class="prose">Here are the changed settings for the two shots.</p>
 <pre><code>Canal walk:
   speed: 1.25
@@ -66,9 +69,10 @@ Close-up:
 <h2 id="ramp">Ramp the speed up</h2>
 <p class="prose">A ramp changes speed gradually. <a href="../keyframes.html">Keyframes</a> set values at specific times. Dalcy interpolates speed between the points, while motion interpolation makes new pictures between source frames for smoother slow motion.</p>
 <p class="prose">Start at the original pace so the first stride feels natural, then accelerate as the walk approaches the next shot. Use a constant speed when every stride should feel equally spaced.</p>
-<blockquote class="prose"><p>Let the canal walk start at normal speed and gradually pick up to 1.5× over its first two seconds. Keep the other shots and the dissolve.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a gradual speed ramp for the canal walk from 1× to 1.5× over two seconds, holding 1.5× afterward. ...</p></blockquote>
+<p class="prose">The walk now plays at one faster speed. Ask for a staged gradual pickup so you can compare how the movement
+  feels when it starts at normal speed.</p>
+{{< speech "user" >}}<p>Let the canal walk start at normal speed and gradually pick up to 1.5× over its first two seconds. Keep the other shots and the dissolve.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a gradual speed ramp for the canal walk from 1× to 1.5× over two seconds, holding 1.5× afterward. ...</p>{{< /speech >}}
 <p class="prose">Here are the changed settings.</p>
 <pre><code>Canal walk:
   speed:
@@ -93,9 +97,10 @@ Close-up:
 
 <h2 id="speed-step">Change speed on a beat</h2>
 <p class="prose">A hold key keeps one speed until the next key. It gives you a clear moment for a change of pace. Use a gradual ramp if the jump would pull attention away from the subject.</p>
-<blockquote class="prose"><p>Try a sharp tempo change instead. Keep the canal walk at normal speed for one second, then jump to 1.5×. Keep the other shots and the dissolve.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared the sharp tempo change. The canal walk holds 1× for one second, then jumps immediately to 1.5×. ...</p></blockquote>
+<p class="prose">The walk accelerates gradually in the current test. Ask for a staged sudden speed change after the first second
+  and compare how much you notice it.</p>
+{{< speech "user" >}}<p>Try a sharp tempo change instead. Keep the canal walk at normal speed for one second, then jump to 1.5×. Keep the other shots and the dissolve.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared the sharp tempo change. The canal walk holds 1× for one second, then jumps immediately to 1.5×. ...</p>{{< /speech >}}
 <p class="prose">Here are the changed settings.</p>
 <pre><code>Canal walk:
   speed:
@@ -120,9 +125,10 @@ Close-up:
 
 <h2 id="slow-plain">Slow down with the existing frames</h2>
 <p class="prose">Plain slow motion gives the viewer more time to see a step and retains the recorded frames. Choose this when interpolation artifacts would be more distracting than a stepped movement.</p>
-<blockquote class="prose"><p>Try the same canal walk at half speed without making new frames. Leave the rest of the edit as it is.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared the canal walk at 0.5× speed using repeated source frames, with no interpolation. The shot now lasts six seconds. Everything else remains unchanged.</p></blockquote>
+<p class="prose">The walk now jumps to a faster speed. Ask for a staged half-speed comparison made by repeating frames so you can
+  see how the original frames look when held longer.</p>
+{{< speech "user" >}}<p>Try the same canal walk at half speed without making new frames. Leave the rest of the edit as it is.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared the canal walk at 0.5× speed using repeated source frames, with no interpolation. The shot now lasts six seconds. Everything else remains unchanged.</p>{{< /speech >}}
 <p class="prose">Here are the changed settings.</p>
 <pre><code>Canal walk:
   speed: 0.5</code></pre>
@@ -141,10 +147,12 @@ Close-up:
 </figure>
 
 <h2 id="slow-smooth">Fill in the slow-motion frames</h2>
-<p class="prose">Motion interpolation can smooth a slow shot by creating pictures between the recorded frames. Prefer plain slow motion if you see bending or doubled edges where the legs pass the railing.</p>
-<blockquote class="prose"><p>The half-speed walk looks jumpy. Keep it at half speed and fill in the repeated frames so the motion is smoother. Keep the same cut and dissolve.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared frame interpolation to smooth the 0.5× canal walk. The existing cut timing and six-frame dissolve remain unchanged.</p></blockquote>
+<p class="prose">Motion interpolation can smooth a slow shot by creating pictures between the recorded frames.
+  Use the existing <a href="setup.html#setup">FFmpeg setup</a> for this optional comparison. Prefer plain slow motion if you see bending or doubled edges where the legs pass the railing.</p>
+<p class="prose">Repeated frames make the half-speed walk jumpy. Ask for a staged comparison with new frames between the
+  originals, and check the motion for artifacts.</p>
+{{< speech "user" >}}<p>The half-speed walk looks jumpy. Keep it at half speed and fill in the repeated frames so the motion is smoother. Keep the same cut and dissolve.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared frame interpolation to smooth the 0.5× canal walk. The existing cut timing and six-frame dissolve remain unchanged.</p>{{< /speech >}}
 <p class="prose">Here are the changed settings.</p>
 <pre><code>Canal walk:
   smooth: true</code></pre>
@@ -164,9 +172,10 @@ Close-up:
 
 <h2 id="join-cut">Cut straight to the close-up</h2>
 <p class="prose">A cut gives the close-up a clear entrance and keeps the pace brisk. Use a soft join if the change in framing feels abrupt.</p>
-<blockquote class="prose"><p>Restore the canal walk to 1.25× without smoothing. Make the join into the close-up a straight cut so I can compare transitions on that one join.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared the canal walk at 1.25× with smoothing off and a straight cut into the close-up. All clip trims and the ship shot remain unchanged.</p></blockquote>
+<p class="prose">The slow-motion comparison uses frame interpolation. Ask for a staged return to 1.25× without it and a straight
+  join to use as the reference for the next transitions.</p>
+{{< speech "user" >}}<p>Restore the canal walk to 1.25× without smoothing. Make the join into the close-up a straight cut so I can compare transitions on that one join.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared the canal walk at 1.25× with smoothing off and a straight cut into the close-up. All clip trims and the ship shot remain unchanged.</p>{{< /speech >}}
 <p class="prose">Here are the changed settings for the two shots.</p>
 <pre><code>Canal walk:
   speed: 1.25
@@ -190,9 +199,10 @@ Close-up:
 
 <h2 id="join-dissolve">Give the dissolve a little more time</h2>
 <p class="prose">A longer dissolve makes the two shots overlap visibly, useful when you want the new image to arrive gradually. A quick reaction or a clear change of viewpoint usually reads better with a cut.</p>
-<blockquote class="prose"><p>Try the dissolve on that join again. The first dissolve passed too quickly for me. Let the walk blend into the close-up over half a second.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a 0.5-second dissolve from the canal walk into the close-up, twice as long as the first dissolve. Everything else remains unchanged.</p></blockquote>
+<p class="prose">The straight cut gives you a reference, and the first dissolve felt too quick. Ask for a staged half-second
+  dissolve so you can compare the longer overlap.</p>
+{{< speech "user" >}}<p>Try the dissolve on that join again. The first dissolve passed too quickly for me. Let the walk blend into the close-up over half a second.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a 0.5-second dissolve from the canal walk into the close-up, twice as long as the first dissolve. Everything else remains unchanged.</p>{{< /speech >}}
 <p class="prose">Here are the changed settings.</p>
 <pre><code>Close-up:
   transition:
@@ -214,9 +224,10 @@ Close-up:
 
 <h2 id="join-fade">Fade through black</h2>
 <p class="prose">A brief fade through black gives the close-up a distinct entrance, like a small scene break. Use a cut or dissolve when you want to suggest continuous action.</p>
-<blockquote class="prose"><p>On the same join, make the picture fade through black over half a second. Keep the shots and the walk speed.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a half-second fade through black from the canal walk into the close-up. All shots and the 1.25× walk speed remain unchanged.</p></blockquote>
+<p class="prose">The walk dissolves into the close-up over half a second. Ask to compare a fade through black at the same join
+  and duration.</p>
+{{< speech "user" >}}<p>On the same join, make the picture fade through black over half a second. Keep the shots and the walk speed.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a half-second fade through black from the canal walk into the close-up. All shots and the 1.25× walk speed remain unchanged.</p>{{< /speech >}}
 <p class="prose">Here are the changed settings.</p>
 <pre><code>Close-up:
   transition:
@@ -238,9 +249,10 @@ Close-up:
 
 <h2 id="join-wipe">Wipe across the picture</h2>
 <p class="prose">A wipe makes the join visible as a moving edge. Use a less conspicuous transition when the join should disappear into the action.</p>
-<blockquote class="prose"><p>Try a left wipe instead. Keep it at half a second and only change the join into the close-up.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a half-second left wipe into the close-up. Only that transition changed.</p></blockquote>
+<p class="prose">The fade through black separates the shots. Ask for a staged left wipe at the same duration so you can compare
+  two shots visible together.</p>
+{{< speech "user" >}}<p>Try a left wipe instead. Keep it at half a second and only change the join into the close-up.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a half-second left wipe into the close-up. Only that transition changed.</p>{{< /speech >}}
 <p class="prose">Here are the changed settings.</p>
 <pre><code>Close-up:
   transition:
@@ -262,9 +274,10 @@ Close-up:
 
 <h2 id="join-circle">Open a circle</h2>
 <p class="prose">A circular reveal directs attention to one area before showing the rest of the shot. Use a cut when the full composition matters at the instant the close-up appears.</p>
-<blockquote class="prose"><p>Now try a circle opening from the centre on the same join, again over half a second.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a half-second circle opening that reveals the close-up from the centre outward. Everything else remains unchanged.</p></blockquote>
+<p class="prose">The left wipe reveals the close-up from one edge. Ask for a staged center-opening circle at the same join and
+  duration.</p>
+{{< speech "user" >}}<p>Now try a circle opening from the centre on the same join, again over half a second.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a half-second circle opening that reveals the close-up from the centre outward. Everything else remains unchanged.</p>{{< /speech >}}
 <p class="prose">Here are the changed settings.</p>
 <pre><code>Close-up:
   transition:
@@ -286,9 +299,10 @@ Close-up:
 
 <h2 id="join-slide">Slide the new shot into place</h2>
 <p class="prose">Both pictures move during a slide. It can follow motion already happening on screen, but can distract when the close-up should feel steady.</p>
-<blockquote class="prose"><p>Try sliding the close-up in from the right over half a second. Leave the rest alone.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared the close-up to slide in from the right over 0.5 seconds. Everything else remains unchanged.</p></blockquote>
+<p class="prose">The circle reveals the close-up from the middle. Ask for a staged slide from the right so you can compare
+  movement of the incoming picture.</p>
+{{< speech "user" >}}<p>Try sliding the close-up in from the right over half a second. Leave the rest alone.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared the close-up to slide in from the right over 0.5 seconds. Everything else remains unchanged.</p>{{< /speech >}}
 <p class="prose">Here are the changed settings.</p>
 <pre><code>Close-up:
   transition:
@@ -310,9 +324,10 @@ Close-up:
 
 <h2 id="join-pixels">Break the join into pixels</h2>
 <p class="prose">A brief pixel transition can fit a stylized interruption such as a damaged video signal. Use a simpler join when the audience needs to read the face throughout the transition.</p>
-<blockquote class="prose"><p>Try the pixelated transition on the same join so the whole picture breaks into blocks briefly. Keep it to half a second.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a half-second pixelated transition from the canal walk into the close-up. The whole picture briefly breaks into blocks. Everything else remains unchanged.</p></blockquote>
+<p class="prose">The slide moves the whole close-up into place. Ask for a staged pixelated transition of the same length and
+  compare how the break into blocks changes the join.</p>
+{{< speech "user" >}}<p>Try the pixelated transition on the same join so the whole picture breaks into blocks briefly. Keep it to half a second.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a half-second pixelated transition from the canal walk into the close-up. The whole picture briefly breaks into blocks. Everything else remains unchanged.</p>{{< /speech >}}
 <p class="prose">Here are the changed settings.</p>
 <pre><code>Close-up:
   transition:
@@ -334,9 +349,10 @@ Close-up:
 
 <h2 id="join-custom">Reveal the close-up on a diagonal</h2>
 <p class="prose">A custom transition controls which pixels from each shot appear as the join progresses. A preset is easier to maintain when its direction and shape already match the edit.</p>
-<blockquote class="prose"><p>Make a custom half-second transition for the same join. Reveal the close-up along a diagonal from the top left to the bottom right. Keep the clips and pace.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a custom half-second diagonal reveal from the top left to the bottom right into the close-up. All clips, trims, and playback speeds remain unchanged.</p></blockquote>
+<p class="prose">The pixelated version uses a built-in transition. Ask for a staged diagonal reveal of the same length to see
+  what a custom transition looks like.</p>
+{{< speech "user" >}}<p>Make a custom half-second transition for the same join. Reveal the close-up along a diagonal from the top left to the bottom right. Keep the clips and pace.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a custom half-second diagonal reveal from the top left to the bottom right into the close-up. All clips, trims, and playback speeds remain unchanged.</p>{{< /speech >}}
 <p class="prose">Here are the changed settings.</p>
 <pre><code>Close-up:
   transition:
@@ -360,9 +376,10 @@ Close-up:
 
 <h2 id="pace-final">Return to the dissolve</h2>
 <p class="prose">The experiments use the same two shots at the join. The half-second dissolve makes both shots visible during the transition.</p>
-<blockquote class="prose"><p>For the finished film, go back to the half-second dissolve into the close-up. Keep the canal walk at 1.25× and leave the rest alone.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared the half-second dissolve into the close-up. The canal walk remains at 1.25×, and everything else is unchanged.</p></blockquote>
+<p class="prose">The transition comparisons are complete. Ask for a staged return to the half-second dissolve, then check that
+  the walk still plays at 1.25×.</p>
+{{< speech "user" >}}<p>For the finished film, go back to the half-second dissolve into the close-up. Keep the canal walk at 1.25× and leave the rest alone.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared the half-second dissolve into the close-up. The canal walk remains at 1.25×, and everything else is unchanged.</p>{{< /speech >}}
 <p class="prose">Here are the changed settings for the two shots.</p>
 <pre><code>Close-up:
   transition:

@@ -30,7 +30,8 @@ description: "Inspect a still and a draft, review a plan, and turn a single edit
   <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
   <li><a href="../media/walkthrough/review/11-review-project.zip" download>The review ZIP</a> with
     <code>edit.dalcy.yaml</code>, <code>dispatch-en.srt</code> and two matte videos that tell dalcy where to apply the
-    <a href="mosaic.html#review-mask">face mosaics</a>. Extract the contents into the same folder.</li>
+    <a href="mosaic.html#review-mask">face mosaics</a>. Extract the files together so the project can find
+    those captions and mattes. For a review of your own film, open its saved project and inputs.</li>
   <li><a href="open.html#open">The three picture sources</a>, <a href="voice.html#voice-inputs">both WAV files</a> and
     <a href="layers.html#layer-inputs">the tagged green label
     video</a> (<a href="open.html#project-files">how to load the project and its sources</a>). The saved title uses <a
@@ -40,17 +41,18 @@ description: "Inspect a still and a draft, review a plan, and turn a single edit
 <h2 id="review-still">Inspect a still at a known time</h2>
 <p class="prose">A still makes it easy to compare mask placement, caption readability and reframing. A good still
 alone cannot prove that a face stays covered through a transition.</p>
-<blockquote class="prose">
+<p class="prose">The preview has masks and captions through the dissolve. Ask Codex for a short checklist from a still and
+  neighboring frames so you know what to inspect with the edit left alone.</p>
+{{< speech "user" >}}
 <p>Inspect a still from 4 seconds and a few frames around the dissolve into the close-up. Tell me what to check in
 the player. Leave the edit as it is and keep the reply short without file links.</p>
-</blockquote>
-<p class="prose">Codex replied.</p>
-<blockquote class="prose">
+{{< /speech >}}
+{{< speech "agent" >}}
 <p>4.00s — Check that the mosaic covers the walking face and the caption stays readable. 4.79–5.29s — Step through
 the dissolve frame by frame. The mosaic expands noticeably. Check for exposed facial details, flicker, or
 distracting jumps.</p>
 <p>The edit is unchanged.</p>
-</blockquote>
+{{< /speech >}}
 
 <p class="prose">Run <code>dalcy still --at 4s --json</code> in the project folder to save the frame at four seconds. See <a href="setup.html#advanced">the JSON output flag</a>.</p>
 
@@ -72,17 +74,18 @@ distracting jumps.</p>
 <h2 id="review-draft">Play only the join</h2>
 <p class="prose">A short draft makes a hard-to-see change easier to replay while you are still editing. Use a full
 render for delivery, where you need to check the opening and ending as well.</p>
-<blockquote class="prose">
+<p class="prose">The dissolve needs a closer look without rerendering the whole film. Ask for a short draft and expect the agent
+  to explain how to view it if the editor only plays the full preview.</p>
+{{< speech "user" >}}
 <p>Can you make a short draft for the dissolve from 4.75 to 6.5 seconds so we can check the join? Leave the project
 and export settings alone. Tell me where to see it in the editor.</p>
-</blockquote>
-<p class="prose">Codex replied.</p>
-<blockquote class="prose">
+{{< /speech >}}
+{{< speech "agent" >}}
 <p>Created a 1.75-second draft covering 4.75–6.50s, with audio.</p>
 <p>The editor only supports full previews in Result, so the short draft is separate. You can check the same range in
 the existing player.</p>
 <p>Project and export settings are unchanged.</p>
-</blockquote>
+{{< /speech >}}
 
 <p class="prose">The short draft is separate from the full preview in Result. The terminal
   command below renders a draft from 4.75 to 6.5 seconds. <code>--draft</code> selects the draft settings and <code>--range</code> selects the preview times. The result includes the output filename.</p>
@@ -107,12 +110,13 @@ other.</figcaption>
 <p class="prose"><code>dalcy graph</code> shows the render steps, <a href="grade.html#read-the-scopes-after-grading"><code>dalcy scope</code></a> measures the frame at a given time, and <code>dalcy sheet</code> saves a <a href="open.html#source-sheet">contact sheet</a>.</p>
 <p class="prose">A graph is useful when you need to see which clips, tracks and filters contribute to a range. It
 describes the inputs and processing, so use the player to judge rhythm, coverage and visibility.</p>
-<blockquote class="prose">
+<p class="prose">The cut looks ready for review, but you want to know what the render will do. Ask for a report on the render
+  graph and the picture at four seconds, without an edit.</p>
+{{< speech "user" >}}
 <p>Summarize what the render will do to the picture and sound. Can you check the render graph and the brightness and
 colors at 4 seconds? Leave the edit alone and report what you found without file links.</p>
-</blockquote>
-<p class="prose">Codex replied.</p>
-<blockquote class="prose">
+{{< /speech >}}
+{{< speech "agent" >}}
 <p>I checked the render graph and the rendered frame at 4 seconds.</p>
 <p>Picture</p>
 <p>960×400 at 24 fps, lasting 8.79 seconds. Denoised ship opening with keyed graphic and fading title. Brighter
@@ -125,7 +129,7 @@ automation. Stereo at 48 kHz. The three-frame cut affects both picture and sound
 <p>Average brightness is 116/255, with moderate contrast. Colors are relatively muted, with a slight green bias.
 Only 0.23% of pixels fall outside the standard video brightness range. No significant clipping concern.</p>
 <p>The edit remains unchanged.</p>
-</blockquote>
+{{< /speech >}}
 
 <p class="prose">I used these commands to inspect the graph and see the picture scopes. A
   waveform and a vectorscope answer questions about brightness and color. A contact sheet gives you several
@@ -153,13 +157,15 @@ dalcy sheet --json</code></pre>
 <p class="prose">A review plan is a proposed edit. The preview shows what the plan would render. Apply writes the accepted change to the project file. Applied changes lists the edits you can inspect or switch.</p>
 <p class="prose">When a title might compete with text already on screen, ask for a preview first. I tried this on a
 separate title track so the existing title and label would stay in place.</p>
-<blockquote class="prose">
+<p class="prose">The opening has the existing Canal Relay title. Ask Claude for a temporary CHECK title in a review plan so you
+  can compare the overlay before approving it.</p>
+{{< speech "user" >}}
 <p>Add a temporary white title that reads CHECK for the first two seconds, centered over the ship, on its own track
 named review-marker. I want to compare it with the current opening before committing to it. Let me review the plan
 first. Add the title track at the end of the track list so the other tracks stay in their current order.</p>
-</blockquote>
-<p class="prose">This example uses Claude as the chat agent. Claude replied.</p>
-<blockquote class="prose">
+{{< /speech >}}
+<p class="prose">This example uses Claude as the chat agent.</p>
+{{< speech "agent" >}}
 <p>The CHECK title is ready as a plan for you to review. Your project hasn&#x27;t changed.</p>
 <p>...</p>
 <p>Overlap: the &quot;Canal Relay&quot; title at bottom left and the dispatch graphic stay as they are, so they share
@@ -168,7 +174,7 @@ those two seconds with CHECK.</p>
 <p>To compare: open Review plans to see the before and after pictures, or click Draft for a short playable video of
 the change. Apply adds the title, and Discard leaves the project as it is. If you apply it and change your mind, Undo
 last change takes it back.</p>
-</blockquote>
+{{< /speech >}}
 
 <p class="prose">Click <strong>Review plans</strong> under the reply. Drag the slider below the picture to move between
 the current opening and the version with the title. <strong>Project file changes</strong> lists the exact lines the plan
@@ -193,13 +199,14 @@ would change. I closed the card without applying it, and the project file stayed
 <h2 id="review-light-plan">Apply a temporary plan and try Undo</h2>
 <p class="prose">The test plan adds a temporary layer called <code>review-light</code> to make the brightness comparison easy to find. A
 gamma of 2 is deliberately strong here, so watch the already bright parts of the ship and skyline.</p>
-<blockquote class="prose">
+<p class="prose">The opening has its original lighting. Ask Claude for a review plan that brightens only the first second on a
+  temporary layer so you can compare it before approving.</p>
+{{< speech "user" >}}
 <p>Show me a review plan that brightens the midtones in the first second of the ship shot with a gamma of 2 on a
 temporary layer called review-light. Keep the title, sound and timing where they are. I want to compare the two pictures
 before applying it.</p>
-</blockquote>
-<p class="prose">Claude replied:</p>
-<blockquote class="prose">
+{{< /speech >}}
+{{< speech "agent" >}}
 <p>The review plan is ready, and nothing in your project has changed. It adds one layer, <code>review-light</code>, with a
 gamma of 2 over the first second of the ship shot (frames 0 to 24).</p>
 <ul>
@@ -211,7 +218,7 @@ gamma of 2 over the first second of the ship shot (frames 0 to 24).</p>
     brightness at the 1-second mark.</li>
 </ul>
 <p>...</p>
-</blockquote>
+{{< /speech >}}
 
 <p class="prose">I applied the test and used <strong>Undo last change</strong>.
   Undo restored the file from before the light adjustment. <strong>Redo</strong> restored the same adjustment.
@@ -236,15 +243,16 @@ gamma of 2 over the first second of the ship shot (frames 0 to 24).</p>
 <h2 id="review-light-revert">Ask the chat to remove the comparison</h2>
 <p class="prose">When a test hurts the picture, name the temporary layer and ask to remove only that edit. You can
 also use Undo last change immediately after applying it.</p>
-<blockquote class="prose">
+<p class="prose">The comparison makes the ship lights less distinct. Ask Codex to remove the temporary layer and report whether
+  the edit is ready to publish, leaving the rest of the project alone.</p>
+{{< speech "user" >}}
 <p>The brighter version takes attention away from the ship&#x27;s own lights. Remove just the temporary review-light
 layer and leave the rest of the cut alone.</p>
-</blockquote>
-<p class="prose">Codex replied.</p>
-<blockquote class="prose">
+{{< /speech >}}
+{{< speech "agent" >}}
 <p>Removed only the temporary review-light layer from the project file. Verified that the rest of the cut is
 unchanged. Publication is pending dalcy-ui’s final check.</p>
-</blockquote>
+{{< /speech >}}
 
 <figure>
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
@@ -261,12 +269,13 @@ unchanged. Publication is pending dalcy-ui’s final check.</p>
 <h2 id="review-controls">Turn one edit off and back on</h2>
 <p class="prose">Switch a track off to judge its contribution without starting the edit over. When you know a test
 has no place in the film, remove just that track instead of deleting all the effects around it.</p>
-<blockquote class="prose">
+<p class="prose">The comparison layer is gone, and the editor offers several ways to remove or undo changes. Ask for a list of
+  what each control does before trying one, with the current edit left alone.</p>
+{{< speech "user" >}}
 <p>What is the difference between turning one track off, deleting it, and using Undo last change in Applied changes?
 Tell me the steps and leave the edit as it is.</p>
-</blockquote>
-<p class="prose">Codex replied.</p>
-<blockquote class="prose">
+{{< /speech >}}
+{{< speech "agent" >}}
 <table>
   <thead><tr><th scope="col">Action</th><th scope="col">What it does</th><th scope="col">Steps</th></tr></thead>
   <tbody>
@@ -280,7 +289,7 @@ Tell me the steps and leave the edit as it is.</p>
 </table>
 <p>For comparing two openings, turning the track off and on is the best choice.</p>
 <p>I haven’t changed the edit.</p>
-</blockquote>
+{{< /speech >}}
 <p class="prose">The track switches are in <strong>Applied changes</strong>, below Sources.</p>
 
 <p class="prose"><strong>Undo last change</strong> covers applied plans and direct chat edits. On/Off and Delete
@@ -311,16 +320,17 @@ Tell me the steps and leave the edit as it is.</p>
 <p class="prose">Delete a track when you know its clips should leave the project. For two versions you still need to
 compare, turn the entry off instead. The editor asks before it deletes, and Undo last change cannot bring a deleted
 track back.</p>
-<blockquote class="prose">
+<p class="prose">The previous title was only a comparison. For a test of Applied changes, ask Codex to prepare a temporary CHECK
+  title and check its reply for what the editor still needs to validate and publish.</p>
+{{< speech "user" >}}
 <p>Add and apply a temporary white CHECK title over the center of the ship for two seconds, on a video track called
 review-marker. I&#x27;m testing the controls in Applied changes. Keep my existing title, graphic and sound.</p>
-</blockquote>
-<p class="prose">Codex replied.</p>
-<blockquote class="prose">
+{{< /speech >}}
+{{< speech "agent" >}}
 <p>Prepared the white CHECK title, centered over the ship from 0–2 seconds on its own review-marker video track.</p>
 <p>Your existing title, graphic, and sound are unchanged. Dalcy will validate and publish the edit at the end of
 this turn.</p>
-</blockquote>
+{{< /speech >}}
 
 <p class="prose">I selected <strong>Delete</strong> on the separate CHECK title track and
   confirmed. The next preview showed the opening without the extra title.</p>
@@ -340,12 +350,13 @@ this turn.</p>
 <h2 id="review-end">Return to the working cut</h2>
 <p class="prose">Check for test edits before the final export. A title or temporary crop can be easy to forget after
 a long comparison, so also verify the original film details are still present.</p>
-<blockquote class="prose">
+<p class="prose">After undoing the temporary changes, ask Claude to check which overlays and audio are still in the saved edit.
+  Expect a report without another change.</p>
+{{< speech "user" >}}
 <p>Check that the temporary CHECK title and brighter comparison are gone, and the CANAL 04 label, title, voice and
 face mosaics are still in place. Do not make any new changes.</p>
-</blockquote>
-<p class="prose">Claude replied:</p>
-<blockquote class="prose">
+{{< /speech >}}
+{{< speech "agent" >}}
 <p>The temporary CHECK title is gone, and I found no brighter comparison left. The CANAL 04 label, title, voice and face
 mosaics are all still in place. I checked the project file only: I didn&#x27;t render or watch the video, and I made no
 changes.</p>
@@ -355,7 +366,7 @@ changes.</p>
     check that the blocks sit on the faces in every frame.</li>
 </ul>
 <p>To confirm it by eye, press <strong>Play</strong> and watch from about 3s to the end for the mosaics.</p>
-</blockquote>
+{{< /speech >}}
 
 <figure>
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |

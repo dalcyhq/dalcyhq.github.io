@@ -29,22 +29,25 @@ description: "Add an opening title, compare type and background styles, and anim
 <ul class="prose">
   <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
   <li><a href="../media/walkthrough/projects/04-pace-final.dalcy.yaml" download>The saved pacing project</a> with the <a
-    href="pace.html#pace-final">dissolve into the close-up</a>.</li>
+    href="pace.html#pace-final">dissolve into the close-up</a> so you can add a title to the existing cut.</li>
   <li><a href="open.html#open">The three picture sources</a> (<a href="open.html#project-files">how to load the project
     and its sources</a>).</li>
   <li>DejaVu Sans Bold, the font used by the saved title. If the font path differs on your system, ask chat to select
     your installed copy.</li>
 </ul>
+<p class="prose">Load the checkpoint with the named picture files so the editor can open the three shots.
+  With your own footage, open your project at the same stage and use its clip names and timing.</p>
 
 <h2 id="title-add">Start with a title over the opening shot</h2>
 <p class="prose">A title can go on its own <a href="open.html#tracks">track</a>. Its opacity controls how much of the lettering and backdrop you see. The <a href="../title-style.html">title style reference</a> explains the position, size, shadow and color fields in the examples.</p>
 <p class="prose">An opening title tells the viewer what they are watching while the action gets underway. Centered
 text is quick to read, but it can cover the part of the image that should introduce the scene.</p>
-<blockquote class="prose"><p>Put “Canal Relay” in large white letters in the middle of the opening ship shot. Show
-it for the first two seconds.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared “Canal Relay” in large, centered white letters with a subtle shadow over the
-opening ship shot, visible from 0:00 to 0:02.</p></blockquote>
+<p class="prose">The paced cut opens on the ship without a title. Ask for a prepared title over the first two seconds so you can
+  judge its placement and readability.</p>
+{{< speech "user" >}}<p>Put “Canal Relay” in large white letters in the middle of the opening ship shot. Show
+it for the first two seconds.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared “Canal Relay” in large, centered white letters with a subtle shadow over the
+opening ship shot, visible from 0:00 to 0:02.</p>{{< /speech >}}
 <details><summary>Summary of the title settings</summary>
 <pre><code>title:
 - track: titles
@@ -77,11 +80,12 @@ opening ship shot, visible from 0:00 to 0:02.</p></blockquote>
 <h2 id="title-place">Move the title out of the ship’s way</h2>
 <p class="prose">A corner title lets the subject keep the middle of the shot. Leave enough margin for the edge of
 the screen, and avoid the lower third if another graphic or a caption needs that space.</p>
-<blockquote class="prose"><p>The title is drawing attention away from the ship. Move it to the lower left with some
-breathing room and make it smaller, about 36 pixels.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared “Canal Relay” at 36 pixels in the lower left, with 32 pixels of breathing room
-from both edges. The white lettering, subtle shadow, and two-second duration are preserved.</p></blockquote>
+<p class="prose">The large centered title covers too much of the ship. Ask for a staged smaller title in the lower left and
+  compare how much of the image it frees.</p>
+{{< speech "user" >}}<p>The title is drawing attention away from the ship. Move it to the lower left with some
+breathing room and make it smaller, about 36 pixels.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared “Canal Relay” at 36 pixels in the lower left, with 32 pixels of breathing room
+from both edges. The white lettering, subtle shadow, and two-second duration are preserved.</p>{{< /speech >}}
 <details><summary>Summary of the title settings</summary>
 <pre><code>changed:
   style:
@@ -105,11 +109,12 @@ from both edges. The white lettering, subtle shadow, and two-second duration are
 <h2 id="title-type">Set the typeface and color</h2>
 <p class="prose">A heavier weight gives small text more presence. Try a muted color that belongs with the image, but
 check contrast through the whole shot before using it in place of white.</p>
-<blockquote class="prose"><p>Try DejaVu Sans Bold for the title and make the letters a pale yellow. Keep its size
-and placement.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared the title in DejaVu Sans Bold with pale yellow lettering (#FFF3A6). The
-36-pixel size, lower-left placement, and 32-pixel margins are unchanged.</p></blockquote>
+<p class="prose">The title now sits in the lower left. Ask for a staged font and color change at the same size and position so
+  you can compare readability.</p>
+{{< speech "user" >}}<p>Try DejaVu Sans Bold for the title and make the letters a pale yellow. Keep its size
+and placement.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared the title in DejaVu Sans Bold with pale yellow lettering (#FFF3A6). The
+36-pixel size, lower-left placement, and 32-pixel margins are unchanged.</p>{{< /speech >}}
 <details><summary>Summary of the title settings</summary>
 <pre><code>changed:
   style:
@@ -132,11 +137,12 @@ and placement.</p></blockquote>
 <h2 id="title-outline">Keep the letters legible with an outline</h2>
 <p class="prose">A dark outline adds contrast along the edge of a light letter. A thick stroke can close up the gaps
 inside small letters and make them harder to read.</p>
-<blockquote class="prose"><p>Give the letters a thin dark outline so they stay clear over bright parts of the
-picture.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a 1-pixel charcoal outline for better contrast over bright areas. All other
-title settings remain unchanged.</p></blockquote>
+<p class="prose">The pale yellow letters can still blend into bright parts of the ship. Ask for a staged thin outline and inspect
+  those areas in the preview.</p>
+{{< speech "user" >}}<p>Give the letters a thin dark outline so they stay clear over bright parts of the
+picture.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a 1-pixel charcoal outline for better contrast over bright areas. All other
+title settings remain unchanged.</p>{{< /speech >}}
 <details><summary>Summary of the title settings</summary>
 <pre><code>changed:
   style:
@@ -160,11 +166,12 @@ title settings remain unchanged.</p></blockquote>
 <h2 id="title-shadow">Try a drop shadow over the picture</h2>
 <p class="prose">A small offset shadow lifts the title from the background while leaving the letter shapes intact.
 Over a very busy or changing background, a shadow may leave parts of the letters hard to read.</p>
-<blockquote class="prose"><p>Take off the outline and try a small dark drop shadow instead. Keep the title in the
-same spot.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared the title without the outline and with a small dark drop shadow, offset 2
-pixels down and right. Its position is unchanged.</p></blockquote>
+<p class="prose">The outline improves separation but changes the edge of each letter. Ask for a staged soft shadow in its place
+  so you can compare the two treatments.</p>
+{{< speech "user" >}}<p>Take off the outline and try a small dark drop shadow instead. Keep the title in the
+same spot.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared the title without the outline and with a small dark drop shadow, offset 2
+pixels down and right. Its position is unchanged.</p>{{< /speech >}}
 <details><summary>Summary of the title settings</summary>
 <pre><code>changed:
   style:
@@ -190,11 +197,12 @@ pixels down and right. Its position is unchanged.</p></blockquote>
 <h2 id="title-box">Put a tight box behind the text</h2>
 <p class="prose">A tinted box makes the background more even behind the words. It takes less space than a banner,
 but it still covers picture detail and can make an opening title look like a label.</p>
-<blockquote class="prose"><p>Remove the shadow and put a translucent dark box just behind the words, with a little
-padding.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a black box at 60% opacity with 8 pixels of padding behind the words. The
-shadow is removed, and the title’s size and placement are unchanged.</p></blockquote>
+<p class="prose">The title currently uses a drop shadow. Ask for a staged translucent box instead and compare whether it makes
+  the words easier to read.</p>
+{{< speech "user" >}}<p>Remove the shadow and put a translucent dark box just behind the words, with a little
+padding.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a black box at 60% opacity with 8 pixels of padding behind the words. The
+shadow is removed, and the title’s size and placement are unchanged.</p>{{< /speech >}}
 <details><summary>Summary of the title settings</summary>
 <pre><code>changed:
   style:
@@ -219,11 +227,12 @@ shadow is removed, and the title’s size and placement are unchanged.</p></bloc
 <h2 id="title-bar">Compare a fixed-width lower-third bar</h2>
 <p class="prose">A bar gives a series of labels a consistent width, even when the words change. For this short
 title, it adds a large dark shape in a picture that already has a clear place for the text.</p>
-<blockquote class="prose"><p>Replace that tight box with a short dark lower-third bar, about a third of the picture
-wide. Leave the title in the lower left.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a 320 × 60 pixel translucent dark lower-third bar, exactly one-third of the
-picture width. The title stays in the lower left with its existing font, color, and timing.</p></blockquote>
+<p class="prose">The box fits tightly around the title. Ask for a staged wider lower-third bar so you can compare the shape
+  without moving the words.</p>
+{{< speech "user" >}}<p>Replace that tight box with a short dark lower-third bar, about a third of the picture
+wide. Leave the title in the lower left.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a 320 × 60 pixel translucent dark lower-third bar, exactly one-third of the
+picture width. The title stays in the lower left with its existing font, color, and timing.</p>{{< /speech >}}
 <details><summary>Summary of the title settings</summary>
 <pre><code>changed:
   style:
@@ -250,11 +259,12 @@ picture width. The title stays in the lower left with its existing font, color, 
 <h2 id="title-fade">Fade the title without dimming the shot</h2>
 <p class="prose">A short fade lets the eye move from the opening image to the title. Leave the lettering steady when
 a viewer needs all of the available time to read it.</p>
-<blockquote class="prose"><p>Fade the title and its bar in over the first half second and out over the last half
-second of the title. Keep the ship video at full brightness.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared the title and bar to fade in together from 0–0.5 seconds and fade out from
-1.5–2 seconds. The ship video stays at full brightness throughout.</p></blockquote>
+<p class="prose">The lower third appears and disappears abruptly. Ask for a staged fade on the words and bar so you can compare
+  the entrances without dimming the shot.</p>
+{{< speech "user" >}}<p>Fade the title and its bar in over the first half second and out over the last half
+second of the title. Keep the ship video at full brightness.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared the title and bar to fade in together from 0–0.5 seconds and fade out from
+1.5–2 seconds. The ship video stays at full brightness throughout.</p>{{< /speech >}}
 <details><summary>Summary of the title settings</summary>
 <pre><code>changed:
   effects:
@@ -282,11 +292,12 @@ second of the title. Keep the ship video at full brightness.</p></blockquote>
 <h2 id="title-final">Keep the fade and replace the bar</h2>
 <p class="prose">Compare the two fades at playback size. The smaller shadow leaves more of this opening shot
 visible, while a bar would suit a series of names over backgrounds with changing contrast.</p>
-<blockquote class="prose"><p>The bar is heavier than I want. Remove it and use a small dark shadow on the pale
-yellow letters instead. Keep that lower-left position and the fade.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared the pale yellow title with a small dark shadow in place of the bar. The
-lower-left placement and half-second fades are preserved.</p></blockquote>
+<p class="prose">The faded bar still takes up too much of the picture. Ask for a staged return to a small shadow while keeping
+  the lower-left position and fade.</p>
+{{< speech "user" >}}<p>The bar is heavier than I want. Remove it and use a small dark shadow on the pale
+yellow letters instead. Keep that lower-left position and the fade.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared the pale yellow title with a small dark shadow in place of the bar. The
+lower-left placement and half-second fades are preserved.</p>{{< /speech >}}
 <details><summary>Summary of the title settings</summary>
 <pre><code>changed:
   style:

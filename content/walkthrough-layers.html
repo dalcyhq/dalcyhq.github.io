@@ -29,28 +29,34 @@ description: "Import a graphic, key its backing and compare blending, masking an
 <ul class="prose">
   <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
   <li><a href="../media/walkthrough/projects/07-grade-final.dalcy.yaml" download>The saved grade</a> from <a
-    href="grade.html#grade-final">Grade the canal shot</a>.</li>
+    href="grade.html#grade-final">Grade the canal shot</a> so the overlay comparisons use the same graded picture and
+    sound.</li>
   <li><a href="open.html#open">The three picture sources</a>, <a href="voice.html#voice-inputs">both WAV files</a> and
     <a href="voice.html#voice-srt">the English SRT</a> (<a href="open.html#project-files">how to load the project and
     its sources</a>). The saved title uses <a href="titles.html#title-inputs">DejaVu Sans Bold</a>.</li>
-  <li><a href="../media/walkthrough/layers/dispatch-green.png" download>dispatch-green.png</a> (the green-backed label
-    as a still), <a href="../media/walkthrough/layers/dispatch-green.mp4" download>dispatch-green.mp4</a> (the green
-    label as video), and <a href="../media/walkthrough/layers/dispatch-dark.mp4" download>dispatch-dark.mp4</a> (the
-    label on a dark backing).</li>
+  <li>Use <a href="../media/walkthrough/layers/dispatch-green.png" download>dispatch-green.png</a> to try placing a
+    still first. Switch to <a href="../media/walkthrough/layers/dispatch-green.mp4" download>dispatch-green.mp4</a>
+    for the color key. Its solid green backing gives the key one color to remove. Use
+    <a href="../media/walkthrough/layers/dispatch-dark.mp4" download>dispatch-dark.mp4</a> to compare removing a
+    backing by brightness. With your own graphic, use a video with a backing you can separate from the lettering.</li>
   <li><a href="../media/walkthrough/layers/panel-path.track.json" download>panel-path.track.json</a> (timed window
     positions) and <a href="../media/walkthrough/layers/panel-matte.mp4" download>panel-matte.mp4</a> (a black-and-white
-    video that controls which parts of the overlay show). Keep these beside the project file.</li>
+    video that controls which parts of the overlay show). Keep them beside the project for the two moving
+    window comparisons. Your own window needs points or a matte aligned to your clip.</li>
 </ul>
+<p class="prose">The checkpoint uses the listed input filenames. To follow the same steps with your own
+  material, open your own project at the same stage and use its clip names and timing.</p>
 
 <h2 id="layer-add">Add a label above the footage</h2>
 <p class="prose">PNG is the still-image format used for the first label. A <a href="#layer-chroma">chroma key</a> removes a chosen color from a video layer. Here the first attempt switches to <a href="#layer-blend">Screen blending</a> after the still fails the key check.</p>
 <p class="prose">Put the graphic on its own track so you can edit it without touching the source footage. If you
 only need a line of type, a title is easier to revise than a flattened image.</p>
-<blockquote class="prose"><p>Put the CANAL 04 graphic from dispatch-green.png on a layer over the opening ship shot
-for two seconds. Keep our opening title.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Fixed the duplicate color effects. The two-second overlay and opening title remain
-intact in the staged YAML. Validation and visual confirmation are pending.</p></blockquote>
+<p class="prose">The opening has a ship shot and title, and the CANAL 04 PNG is ready to add. Ask Codex for a staged overlay and
+  check its report before applying it, since it may need to repair the project settings first.</p>
+{{< speech "user" >}}<p>Put the CANAL 04 graphic from dispatch-green.png on a layer over the opening ship shot
+for two seconds. Keep our opening title.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Fixed the duplicate color effects. The two-second overlay and opening title remain
+intact in the staged YAML. Validation and visual confirmation are pending.</p>{{< /speech >}}
 <p class="prose">The first attempt used a chroma key on the PNG and Dalcy rejected it. Codex then used a color
 adjustment and Screen blending, fixing a duplicate color effect before the edit applied.</p>
 <details><summary>Changes in the saved project</summary>
@@ -95,12 +101,13 @@ this picture was taken.</figcaption>
 <h2 id="layer-still-key">Check whether a still can be keyed</h2>
 <p class="prose">Start with the simplest source you have. Here the label is a PNG, so I asked whether the same
 image could take a key before preparing a video version.</p>
-<blockquote class="prose"><p>Can I remove the green with a chroma key directly on this PNG? Check whether this
-project can do it and leave the edit as it is.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>No. Dalcy’s chroma_key requires a video file and rejects PNG images, as confirmed by
+<p class="prose">The label is still a PNG with a green backing. Ask Codex whether the video key can remove green from that image
+  and expect a capability check with the edit left alone.</p>
+{{< speech "user" >}}<p>Can I remove the green with a chroma key directly on this PNG? Check whether this
+project can do it and leave the edit as it is.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>No. Dalcy’s chroma_key requires a video file and rejects PNG images, as confirmed by
 the earlier validation error.  Your current overlay uses Screen blending and color adjustments. For a true chroma
-key, you’d need to convert the PNG into a video clip first.  I left the project unchanged.</p></blockquote>
+key, you’d need to convert the PNG into a video clip first.  I left the project unchanged.</p>{{< /speech >}}
 <p class="prose">Dalcy keys opaque video clips. In the first test, the dispatch graphic is a still; the video copies let you compare green and dark backings. Use a PNG with transparency already in it when you need just a
 still graphic.</p>
 <p class="prose">The saved project stayed the same.</p>
@@ -116,12 +123,13 @@ still graphic.</p>
 <h2 id="layer-chroma">Remove a solid green backing</h2>
 <p class="prose">A chroma key can remove a backing with a distinct color. If the lettering has that same color, the
 key can eat into the lettering too.</p>
-<blockquote class="prose"><p>Replace the CANAL 04 still with dispatch-green.mp4 on the same track. This copy is
-tagged BT.709. Key out the green so the ship shows through. Keep the writing and outline.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared the replacement on the same track, preserving the original two-second timing.
+<p class="prose">The key requires video, so import the labeled green-backed MP4 to replace the still. Ask Codex for a staged
+  keying edit that reveals the ship and keeps the letters and outline.</p>
+{{< speech "user" >}}<p>Replace the CANAL 04 still with dispatch-green.mp4 on the same track. This copy is
+tagged BT.709. Key out the green so the ship shows through. Keep the writing and outline.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared the replacement on the same track, preserving the original two-second timing.
 The green is keyed out so the ship shows through. A test composite confirmed the CANAL 04 lettering and outline
-remain visible.</p></blockquote>
+remain visible.</p>{{< /speech >}}
 <p class="prose">The first video copy had no color tags, so Dalcy refused the key. The replacement used here
 declares the BT.709 color matrix and limited range, tags that tell dalcy how to interpret the video’s color values.</p>
 <details><summary>Changes in the saved project</summary>
@@ -171,12 +179,13 @@ declares the BT.709 color matrix and limited range, tags that tell dalcy how to 
 <h2 id="layer-transform">Place the label</h2>
 <p class="prose">Use scale, rotation and position together when a label needs to fit in part of the shot. A steep
 angle or small scale can make a short label hard to read at playback size.</p>
-<blockquote class="prose"><p>Make the CANAL 04 graphic a little smaller, tilt it slightly and move it toward the
-upper right. Keep it clear of the title.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared the CANAL 04 graphic at 85% size with a 4° clockwise tilt in the upper right.
+<p class="prose">The keyed label is visible but competes with the opening title. Ask for a staged smaller, tilted version in the
+  upper right so you can compare the spacing.</p>
+{{< speech "user" >}}<p>Make the CANAL 04 graphic a little smaller, tilt it slightly and move it toward the
+upper right. Keep it clear of the title.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared the CANAL 04 graphic at 85% size with a 4° clockwise tilt in the upper right.
 The test composite shows it clearly separated from the title, with the lettering and outline
-intact.</p></blockquote>
+intact.</p>{{< /speech >}}
 <details><summary>Changes in the saved project</summary>
 <pre><code>@@ -59,4 +59,9 @@
 
@@ -203,11 +212,12 @@ intact.</p></blockquote>
 <p class="prose">Opacity is how much of the graphic shows. Set <a href="../keyframes.html">keyframes</a> at two times to let Dalcy change opacity between them.</p>
 <p class="prose">A fade brings attention to a graphic without introducing a new cut. If the label carries an urgent
 cue, show it sooner so the viewer has time to read it.</p>
-<blockquote class="prose"><p>Bring the CANAL 04 layer up slowly from transparent over its first second. Leave the
-ship and title at their current levels.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a smooth one-second fade-in for CANAL 04, from fully transparent to fully
-opaque. The ship and title levels remain unchanged.</p></blockquote>
+<p class="prose">The keyed label appears at full strength on its first frame. Ask for a staged fade over its first second, then
+  compare the label against the steady ship and title.</p>
+{{< speech "user" >}}<p>Bring the CANAL 04 layer up slowly from transparent over its first second. Leave the
+ship and title at their current levels.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a smooth one-second fade-in for CANAL 04, from fully transparent to fully
+opaque. The ship and title levels remain unchanged.</p>{{< /speech >}}
 <details><summary>Changes in the saved project</summary>
 <pre><code>@@ -64,4 +64,10 @@
 
@@ -236,12 +246,13 @@ opaque. The ship and title levels remain unchanged.</p></blockquote>
 <h2 id="layer-luma">Key out a dark backing</h2>
 <p class="prose">A luminance key is useful when bright lettering sits on an evenly dark backing. It can also remove
 darker details you want to keep, so check the stroke edges and shadows.</p>
-<blockquote class="prose"><p>Try dispatch-dark.mp4 in the same layer, replacing the green-backed clip. Use a luma
-key so the dark background disappears and the bright writing remains.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared dispatch-dark.mp4 on the same layer with a luma key. The test composite shows
+<p class="prose">The green-backed clip works, and there is also a dark-backed version to compare. Ask for a staged luma key that
+  removes the dark background by brightness.</p>
+{{< speech "user" >}}<p>Try dispatch-dark.mp4 in the same layer, replacing the green-backed clip. Use a luma
+key so the dark background disappears and the bright writing remains.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared dispatch-dark.mp4 on the same layer with a luma key. The test composite shows
 the dark background removed and the bright lettering and outline intact. The size, tilt, position, and one-second
-fade remain unchanged.</p></blockquote>
+fade remain unchanged.</p>{{< /speech >}}
 <details><summary>Changes in the saved project</summary>
 <pre><code>@@ -13,5 +13,5 @@
 
@@ -279,12 +290,13 @@ fade remain unchanged.</p></blockquote>
 <h2 id="layer-blend">Compare a Screen blend</h2>
 <p class="prose">Screen mix is useful for a light detail on a dark field. It blends that detail with the shot
 below, so it is the wrong choice when the graphic has to keep a fixed color against different backgrounds.</p>
-<blockquote class="prose"><p>Compare that with Screen blend. Remove the luma key for this version and keep the
-graphic timing and placement.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared the Screen blend version with the luma key removed. Timing, placement, tilt,
+<p class="prose">The luma key is in place for the dark-backed label. Ask to compare it with Screen blend, which combines the
+  bright lettering with the ship, and expect a separate prepared version.</p>
+{{< speech "user" >}}<p>Compare that with Screen blend. Remove the luma key for this version and keep the
+graphic timing and placement.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared the Screen blend version with the luma key removed. Timing, placement, tilt,
 and fade are unchanged.  In the comparison, Screen gives the lettering and outline slightly softer, brighter edges.
-The ship remains visible through the dark background.</p></blockquote>
+The ship remains visible through the dark background.</p>{{< /speech >}}
 <details><summary>Changes in the saved project</summary>
 <pre><code>@@ -47,4 +47,5 @@
 
@@ -316,13 +328,14 @@ The ship remains visible through the dark background.</p></blockquote>
 <h2 id="layer-garbage">Limit the keyed area</h2>
 <p class="prose">Use a garbage matte when unwanted marks or parts of the backing are outside the subject. Its edge
 can cut into the subject if it is too tight or if the subject later moves.</p>
-<blockquote class="prose"><p>Switch back to dispatch-green.mp4 and normal blending. Give the green key a
+<p class="prose">The Screen comparison is ready. Ask for a return to the green-backed clip with a rectangular mask that also
+  hides everything beyond the lettering, and check the staged result.</p>
+{{< speech "user" >}}<p>Switch back to dispatch-green.mp4 and normal blending. Give the green key a
 rectangular garbage matte around the lettering and outline so it discards everything outside the
-label.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared dispatch-green.mp4 with normal blending and a green chroma key. The
+label.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared dispatch-green.mp4 with normal blending and a green chroma key. The
 rectangular garbage matte discards everything outside the label, leaving a small margin around the outline across
-all 48 frames.  Placement, tilt, size, and fade are unchanged.</p></blockquote>
+all 48 frames.  Placement, tilt, size, and fade are unchanged.</p>{{< /speech >}}
 <details><summary>Changes in the saved project</summary>
 <pre><code>@@ -13,5 +13,5 @@
 
@@ -371,13 +384,14 @@ all 48 frames.  Placement, tilt, size, and fade are unchanged.</p></blockquote>
 <p class="prose">Save a separate copy of the Screen-blended comparison for the window tests. A mask limits an effect or overlay to a region, such as this oval.</p>
 <p class="prose">An oval lets you show a small piece of another shot without replacing the whole picture. It can
 feel busy when the lower shot already has an important subject or title.</p>
-<blockquote class="prose"><p>For a separate comparison, add the first two seconds of the canal clip on an upper
+<p class="prose">The ship already carries the keyed label and title. Ask for a separate comparison that adds the canal in a soft
+  oval window, then inspect the staged composite.</p>
+{{< speech "user" >}}<p>For a separate comparison, add the first two seconds of the canal clip on an upper
 video track over the ship. Give the canal overlay a small, soft oval shape mask high in the picture. Keep the CANAL
-04 layer and opening title.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a separate two-second canal overlay with a small, softly feathered oval high
+04 layer and opening title.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a separate two-second canal overlay with a small, softly feathered oval high
 in the picture. The CANAL 04 graphic, opening title, and existing audio remain unchanged.  Pending Dalcy
-validation.</p></blockquote>
+validation.</p>{{< /speech >}}
 <p class="prose">For these window comparisons I worked from the Screen-blended label, before the tagged-video
 keying test.</p>
 <details><summary>Changes in the saved project</summary>
@@ -417,12 +431,13 @@ keying test.</p>
 <h2 id="layer-window">Animate the shape</h2>
 <p class="prose">Keyframe the dimensions when a window should reveal more of the image over time. If viewers need
 to read a graphic beside it, a widening window can split their attention.</p>
-<blockquote class="prose"><p>Animate that same canal window: make the oval widen over the first second. Keep the
-ship, CANAL 04 label and opening title steady.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared a smooth widening animation from 232 to 360 pixels over the first second. The
+<p class="prose">The canal window is a fixed oval. Ask for a staged widening animation so you can compare how it introduces the
+  walk while the other layers stay steady.</p>
+{{< speech "user" >}}<p>Animate that same canal window: make the oval widen over the first second. Keep the
+ship, CANAL 04 label and opening title steady.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared a smooth widening animation from 232 to 360 pixels over the first second. The
 oval stays centered, with its height and soft edges unchanged.  The ship, CANAL 04 label, and opening title remain
-untouched. Pending Dalcy validation.</p></blockquote>
+untouched. Pending Dalcy validation.</p>{{< /speech >}}
 <details><summary>Changes in the saved project</summary>
 <pre><code>@@ -57,7 +57,17 @@
 
@@ -461,12 +476,13 @@ untouched. Pending Dalcy validation.</p></blockquote>
 <p class="prose">A track file can move a window along a supplied path without changing the video below it. Dalcy
 reads the points and interpolates between them. Check the coordinates against the output picture before using a
 track on a moving subject.</p>
-<blockquote class="prose"><p>Try moving the canal oval with the points in panel-path.track.json beside the project.
-Use that file as the window tracker, remove its size keyframes and keep the window small.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared the canal oval to follow panel-path.track.json at a fixed 160 × 88 pixels.
+<p class="prose">The window currently widens in place. Ask for a staged comparison that follows the supplied tracking points
+  while keeping its size fixed.</p>
+{{< speech "user" >}}<p>Try moving the canal oval with the points in panel-path.track.json beside the project.
+Use that file as the window tracker, remove its size keyframes and keep the window small.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared the canal oval to follow panel-path.track.json at a fixed 160 × 88 pixels.
 Removed the size keyframes and preserved the soft edges.  All five tracking points fit within the picture. Other
-layers are unchanged. Pending Dalcy validation.</p></blockquote>
+layers are unchanged. Pending Dalcy validation.</p>{{< /speech >}}
 <details><summary>Changes in the saved project</summary>
 <pre><code>@@ -57,18 +57,11 @@
 
@@ -511,12 +527,13 @@ layers are unchanged. Pending Dalcy validation.</p></blockquote>
 <p class="prose">An external matte lets you use shapes or motion you made in another tool. White shows the overlay
 and black hides it. If the matte fits a different crop or has different timing, it can reveal the wrong part of the
 picture.</p>
-<blockquote class="prose"><p>Try panel-matte.mp4 as the shape matte for the canal overlay. Replace the tracker and
-oval with the matte file, with white revealing the canal and black showing the ship.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Replaced the tracked oval in the staged edit with panel-matte.mp4. White reveals the
+<p class="prose">The window follows a tracker and uses an oval shape. Ask to compare it with the supplied matte, whose white and
+  black areas choose the canal or ship, and inspect the staged composite.</p>
+{{< speech "user" >}}<p>Try panel-matte.mp4 as the shape matte for the canal overlay. Replace the tracker and
+oval with the matte file, with white revealing the canal and black showing the ship.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Replaced the tracked oval in the staged edit with panel-matte.mp4. White reveals the
 canal, and black shows the ship.  The matte matches the project’s resolution and two-second duration. Other layers
-are unchanged. Pending Dalcy validation.</p></blockquote>
+are unchanged. Pending Dalcy validation.</p>{{< /speech >}}
 <details><summary>Changes in the saved project</summary>
 <pre><code>@@ -56,13 +56,6 @@
 
@@ -548,14 +565,15 @@ are unchanged. Pending Dalcy validation.</p></blockquote>
 <h2 id="layer-remove-inset">Remove the moving inset</h2>
 <p class="prose">Play the opening once from the start and notice where your eye goes. Here, the animated inset
 competes with the opening title, so the final cut keeps the label and drops the inset.</p>
-<blockquote class="prose"><p>The moving inset draws too much attention. Remove the canal inset track. Keep only a
+<p class="prose">The moving inset draws attention away from the opening label. Ask for a staged simpler version that removes the
+  inset and keeps the title and ship as they are.</p>
+{{< speech "user" >}}<p>The moving inset draws too much attention. Remove the canal inset track. Keep only a
 small, steady CANAL 04 label in the upper right over the ship, using the keyed dispatch-green.mp4 video. Leave the
-ship and opening title as they are.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared the edit with the canal inset removed and a small, steady CANAL 04 label in
+ship and opening title as they are.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared the edit with the canal inset removed and a small, steady CANAL 04 label in
 the upper right. The ship and opening title are unchanged.  The green MP4 still lacks required color metadata, so I
 used Screen blending and color adjustments as a fallback. True chroma keying remains unavailable.  Pending Dalcy
-validation.</p></blockquote>
+validation.</p>{{< /speech >}}
 <details><summary>Changes in the saved project</summary>
 <pre><code>@@ -13,5 +13,5 @@
 
@@ -623,13 +641,14 @@ run.</figcaption>
 <h2 id="layer-final">Keep the final keyed label</h2>
 <p class="prose">A small steady label leaves room for the title and the picture. I returned to the tagged video
 after comparing the inset.</p>
-<blockquote class="prose"><p>Keep a small, steady CANAL 04 label in the upper right on the opening ship shot. Keep
+<p class="prose">The small label stays in place, but previous crop and fade settings can make it hard to read. Ask for a prepared
+  opening with the keyed label fully visible while the title stays where it was.</p>
+{{< speech "user" >}}<p>Keep a small, steady CANAL 04 label in the upper right on the opening ship shot. Keep
 the green key. Remove any crop or fade that makes the letters hard to read, and leave the opening title where it
-is.</p></blockquote>
-<p class="prose">Codex replied:</p>
-<blockquote class="prose"><p>Prepared CANAL 04 as a steady, fully visible upper-right label. Removed the crop and
+is.</p>{{< /speech >}}
+{{< speech "agent" >}}<p>Prepared CANAL 04 as a steady, fully visible upper-right label. Removed the crop and
 fade, retained the green key, and left the opening title untouched. The label keeps its existing two-second
-timing.</p></blockquote>
+timing.</p>{{< /speech >}}
 <details><summary>Changes in the saved project</summary>
 <pre><code>@@ -60,10 +60,4 @@
 

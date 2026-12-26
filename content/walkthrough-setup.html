@@ -39,11 +39,13 @@ description: "Ask an agent to install dalcy and dalcy-ui, then play a preview to
   properties such as size and duration. Bubblewrap (<code>bwrap</code>) isolates the agent's tools from files
   outside the project. Whisper is the optional speech recognition filter used in the
   <a href="voice.html#speech-setup">voiceover chapter</a>.</p>
-<blockquote class="prose"><p>Set up dalcy and dalcy-ui in a new folder called canal-relay. Follow the public READMEs at
+<p class="prose">You have the footage and want a preview before starting the edit. Ask the setup agent to prepare Dalcy and the
+  editor in a fresh project folder, then expect a package and permission check before it can verify playback.</p>
+{{< speech "user" >}}<p>Set up dalcy and dalcy-ui in a new folder called canal-relay. Follow the public READMEs at
 github.com/dalcyhq/dalcy and github.com/dalcyhq/dalcy-ui. Install the prerequisites, including
 self-contained FFmpeg and FFprobe 9.1 or newer that run inside bubblewrap. Check the installed
 versions and whether FFmpeg has Whisper. Start dalcy-ui locally and verify that it plays a
-preview of the provided ship.mp4. Tell me before any command that needs administrator rights.</p></blockquote>
+preview of the provided ship.mp4. Tell me before any command that needs administrator rights.</p>{{< /speech >}}
 <p class="prose">Open the local address the agent gives you. For editing through chat, the editor needs access
   to the signed-in agent. For the installation tests, the signed-in agents sent commands to the clean containers
   and checked the editor there. Sign-in stayed outside the containers.</p>
@@ -54,31 +56,31 @@ preview of the provided ship.mp4. Tell me before any command that needs administ
 <h2 id="setup-checks">Check the package choices</h2>
 <p class="prose">dalcy and dalcy-ui need FFmpeg 9.1 or newer. Ubuntu 26.04 offers FFmpeg 8.0.1, so both agents downloaded a
   newer build. Claude Code listed the system packages it wanted and why, then waited for approval.</p>
-<blockquote class="prose"><p>... Nothing is installed yet. ... The next step needs administrator rights, so
-  <strong>I need your approval to run this as administrator</strong>: ...</p></blockquote>
+{{< speech "agent" >}}<p>... Nothing is installed yet. ... The next step needs administrator rights, so
+  <strong>I need your approval to run this as administrator</strong>: ...</p>{{< /speech >}}
 <p class="prose">FFmpeg 9.1 from conda-forge works as installed. We checked it on its own with dalcy-ui
   revision <code>cd91064b55ba</code>: the chat made an edit and the editor rendered its preview.</p>
 <p class="prose">Both agents reported that their FFmpeg build has no Whisper filter. Claude Code explained what that means for
   the film.</p>
-<blockquote class="prose"><p>... Transcription, caption generation and filler detection need a different FFmpeg build and a
-  whisper.cpp model. ...</p></blockquote>
+{{< speech "agent" >}}<p>... Transcription, caption generation and filler detection need a different FFmpeg build and a
+  whisper.cpp model. ...</p>{{< /speech >}}
 <p class="prose">You can edit, preview and render without Whisper. Before the filler-word step, follow the
   <a href="voice.html#speech-setup">Whisper check in the voiceover chapter</a>.</p>
 
 <h2 id="setup-codex">Codex checks the preview</h2>
 <p class="prose">Codex named each administrator command before running it, installed the tools and started the editor.</p>
-<blockquote class="prose"><p>... Both media tools run inside bubblewrap. I decoded all 96 frames of the four-second preview served
+{{< speech "agent" >}}<p>... Both media tools run inside bubblewrap. I decoded all 96 frames of the four-second preview served
   by dalcy-ui and confirmed they match <code>ship.mp4</code> with an SSIM score of 0.9936. I did not test browser playback
   directly.</p>
-  <p>...</p></blockquote>
+  <p>...</p>{{< /speech >}}
 
 <h2 id="setup-claude">Claude Code checks the preview</h2>
 <p class="prose">Claude Code sent the editor the same requests its page sends, then decoded the preview it got back.</p>
-<blockquote class="prose"><p>... I tested this by sending the page&#x27;s own requests with <code>curl</code>, not by watching it in
+{{< speech "agent" >}}<p>... I tested this by sending the page&#x27;s own requests with <code>curl</code>, not by watching it in
   a browser, because the container doesn&#x27;t have one.</p>
   <p>...</p>
   <p>All 96 frames decoded without errors, and the picture closely matches <code>ship.mp4</code> (SSIM 0.994).</p>
-  <p>...</p></blockquote>
+  <p>...</p>{{< /speech >}}
 <p class="prose">SSIM compares two pictures, and 1 means they are identical. Neither agent watched the preview in a browser, so
   open the editor and press Play to check playback in yours.</p>
 <p class="prose">Both tests used Go 1.26.8, bubblewrap 0.11.1, dalcy <code>4c55bd605cbd</code>, dalcy-ui
@@ -93,7 +95,8 @@ and <code>dalcy guide commands</code> for command flags. <code>-p</code> selects
 prints structured output you can read or pass to another program.</p>
 
 <p class="prose">Use <code>go version</code>, <code>bwrap --version</code>, <code>ffmpeg -version</code> and
-  <code>ffprobe -version</code> to print the installed versions. Run <code>dalcy --help</code> and
+  <code>ffprobe -version</code> to check which prerequisites your shell finds if the install or preview fails.
+  Run <code>dalcy --help</code> and
   <code>dalcy-ui --help</code> to check that the programs are on your shell's PATH. Play the preview to check the
   tools together.</p>
 <p class="prose">With <a href="https://go.dev/doc/install">Go</a> installed, these commands build and install
