@@ -328,3 +328,72 @@ main.walkthrough { max-width: 90rem; }
   text-align: right;
 }
 .walkthrough-chapters li { margin-bottom: 0.25rem; }
+
+.walkthrough-lead-visual { max-width: 44rem; }
+.walkthrough-lead-visual img, .walkthrough-lead-visual video { display: block; border-radius: 0.4rem; }
+.walkthrough-lead-visual .credit { margin: 0.4rem 0; }
+.walkthrough-lead-visual figcaption { margin-top: 0.4rem; }
+.walkthrough-lead-tiles {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+.walkthrough-lead-tiles strong { display: block; margin-top: 0.2rem; }
+.walkthrough-lead-tiles img { width: 100%; }
+.walkthrough-lead-tiles-paired {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.walkthrough-lead-timing, .walkthrough-lead-waveform {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+}
+.walkthrough-lead-timing { padding: 0.65rem; font-size: 0.9rem; }
+.walkthrough-lead-timing div + div { margin-top: 0.45rem; }
+.walkthrough-lead-timing span {
+  display: block;
+  height: 0.9rem;
+  margin-left: var(--start);
+  width: var(--length);
+  border: 1px solid var(--accent);
+  border-radius: 0.2rem;
+  background: var(--accent);
+}
+.walkthrough-lead-timing > div:first-child span {
+  background: repeating-linear-gradient(135deg, var(--accent) 0 3px, var(--card) 3px 6px) right / 20.69% 100% no-repeat,
+    var(--accent);
+}
+.walkthrough-lead-timing > div:last-child span {
+  background: repeating-linear-gradient(135deg, var(--accent) 0 3px, var(--card) 3px 6px) left / 12.5% 100% no-repeat,
+    var(--accent);
+}
+.walkthrough-lead-waveform { display: block; width: 100%; }
+.walkthrough-lead-state { margin: 0.45rem 0 0.25rem; font-size: 0.9rem; font-weight: 700; }
+.walkthrough-lead-order {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  margin: 0 0 0.65rem;
+  padding-left: 1.4rem;
+  font-size: 0.9rem;
+}
+.walkthrough-lead-cues {
+  display: flex;
+  gap: 1rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+}
+.walkthrough-lead-cues dd { margin: 0; font-weight: 700; }
+@container (width < 28rem) {
+  .walkthrough-lead-comparison {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+}

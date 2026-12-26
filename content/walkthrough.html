@@ -6,18 +6,11 @@ description: "Use dalcy-ui and a coding agent to cut, preview and export a short
 walkthrough: true
 ---
 <h1>Dalcy walkthrough</h1>
-<p class="lead" id="workflow">Make <cite>Canal Relay</cite>, a short radio dispatch told with a ship shot, a walk
-  along the canal and a close-up. Ask a coding agent for edits in dalcy-ui, the browser editor. The agent changes
-  the <a href="open.html#project-files">project file</a>, and dalcy uses FFmpeg to render the picture and sound.</p>
-<p class="prose">You need:</p>
-<ul class="prose">
-  <li>Linux or Windows Subsystem for Linux, a browser, and
-    <a href="setup.html#setup">dalcy, dalcy-ui and a signed-in Codex CLI or Claude Code</a>.</li>
-  <li>The <a href="open.html#open">three source clips</a>. Later chapters link to the extra files they need and the
-    saved project you can use to start there.</li>
-</ul>
-
-<figure id="film">
+<p class="lead" id="workflow">Start with silent footage of a ship, a canal walk and a close-up.
+  Use a coding agent in dalcy-ui, the browser editor, to trim and join them, then add a title, a radio dispatch
+  and captions. Check that patches of large pixels cover both faces where the shots overlap.
+  Finish by checking and saving <cite>Canal Relay</cite> as a playable MP4.</p>
+<figure class="walkthrough-lead-visual" id="film">
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.
@@ -25,6 +18,7 @@ walkthrough: true
     (<a href="../credits.html#speech">Apache 2.0</a>).
     The radio noise is generated.</p>
   <video controls preload="none" width="640" height="266"
+    aria-label="Finished Canal Relay film with English captions"
     poster="../media/walkthrough/export/canal-relay-poster.webp"
     src="../media/walkthrough/export/canal-relay.mp4">
     <track kind="captions" src="../media/walkthrough/export/canal-relay.vtt" srclang="en" label="English">
@@ -32,5 +26,12 @@ walkthrough: true
   <figcaption><cite>Canal Relay</cite>. Listen for the radio dispatch and watch how the <a href="mosaic.html#review-mask">face mosaic</a> covers
     the walk and the close-up through the <a href="pace.html#constant">dissolve</a>. The last 4.6 seconds are silent on purpose.</figcaption>
 </figure>
+<p class="prose">You need:</p>
+<ul class="prose">
+  <li>Linux or Windows Subsystem for Linux, a browser, and
+    <a href="setup.html#setup">dalcy, dalcy-ui and a signed-in Codex CLI or Claude Code</a>.</li>
+  <li>The <a href="open.html#open">three source clips</a>. Later chapters link to the extra files they need and the
+    saved project you can use to start there.</li>
+</ul>
 
 <h2 id="chapters">Chapters</h2>
