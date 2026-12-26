@@ -11,6 +11,9 @@ description: "Mix a short radio dispatch, review a speech cut, and check the res
   with the spoken dispatch, then cut a filler word and pause from the voice alone. You will have a shorter
   dispatch and captions that follow it without shifting the pictures.</p>
 <figure class="walkthrough-lead-visual">
+  <p class="credit">Dispatch by <a href="https://pypi.org/project/kokoro/0.9.4/">Kokoro 0.9.4</a> with the
+    af_heart voice from Kokoro-82M v1.0 (<a href="../credits.html#speech">Apache 2.0</a>).</p>
+  <p class="walkthrough-lead-state">Original · filler and pause shaded</p>
   <svg class="walkthrough-lead-waveform" viewBox="0 0 600 84" role="img" aria-labelledby="dispatch-wave-title">
     <title id="dispatch-wave-title">Original dispatch waveform. A shaded band marks the filler and pause removed from the voice track.</title>
     <rect x="111.9" y="0" width="210.38" height="84" fill="var(--accent)" opacity=".24"/>
@@ -47,6 +50,33 @@ description: "Mix a short radio dispatch, review a speech cut, and check the res
       M560 52.2V30.2 M562 49.6V29.8 M564 50.3V30.2 M566 51.6V26.4 M568 50.9V33.4 M570 50.2V26.4 M572 53.9V21.1 M574 43.2V39.4 M576 52.0V30.5 M578 46.2V37.1
       M580 45.5V38.8 M582 43.8V39.2 M584 43.0V41.0 M586 42.3V41.6 M588 42.1V41.9 M590 42.0V42.0 M592 42.0V42.0 M594 42.0V42.0 M596 42.0V42.0 M598 42.0V42.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <path d="M111.9 0V84M322.28 0V84" stroke="var(--accent)" stroke-dasharray="4 4"/>
+  </svg>
+  <p class="walkthrough-lead-state">After trimming · remaining speech closes the gap</p>
+  <svg class="walkthrough-lead-waveform" viewBox="0 0 600 84" role="img" aria-labelledby="trimmed-dispatch-wave-title">
+    <title id="trimmed-dispatch-wave-title">Waveform of the retained voice samples. The later speech moves left to meet the first phrase.</title>
+    <path d="M0 42H600" stroke="var(--line)"/>
+    <path d="
+      M0 42.0V42.0 M2 42.0V42.0 M4 42.0V42.0 M6 42.0V42.0 M8 52.1V33.5 M10 48.9V35.0 M12 46.5V36.6 M14 58.7V21.5 M16 60.5V18.7 M18 57.2V24.0
+      M20 57.4V24.5 M22 64.4V23.5 M24 66.1V16.9 M26 63.6V12.7 M28 63.6V19.2 M30 62.7V23.0 M32 59.4V27.9 M34 62.7V24.3 M36 63.3V23.2 M38 61.6V23.9
+      M40 52.3V28.7 M42 47.6V34.6 M44 46.4V36.6 M46 46.2V36.5 M48 51.9V26.2 M50 53.7V22.8 M52 52.3V22.9 M54 52.1V27.5 M56 59.1V24.5 M58 59.7V22.2
+      M60 52.1V29.1 M62 47.5V34.5 M64 49.4V34.4 M66 53.3V27.7 M68 56.2V26.4 M70 52.6V28.9 M72 46.4V30.8 M74 47.2V31.6 M76 47.1V28.5 M78 48.3V29.9
+      M80 45.0V37.6 M82 47.0V35.7 M84 46.3V37.4 M86 44.5V38.8 M88 42.9V41.1 M90 42.4V41.5 M92 42.1V41.9 M94 42.0V42.0 M96 42.0V42.0 M98 42.0V42.0
+      M100 42.0V42.0 M102 42.0V42.0 M104 42.0V42.0 M106 42.0V42.0 M108 42.0V42.0 M110 42.0V42.0 M112 42.0V42.0 M114 42.0V42.0 M116 42.0V42.0 M118 42.0V42.0
+      M120 42.0V42.0 M122 42.0V42.0 M124 44.1V38.4 M126 57.1V24.0 M128 57.4V23.0 M130 53.4V29.4 M132 57.2V27.3 M134 55.6V25.2 M136 53.5V29.3 M138 54.5V31.7
+      M140 54.1V32.1 M142 52.9V25.8 M144 66.5V24.3 M146 70.3V15.9 M148 66.0V16.9 M150 67.3V19.6 M152 59.5V26.9 M154 43.2V41.3 M156 42.2V41.8 M158 42.1V41.9
+      M160 56.0V24.9 M162 64.5V22.1 M164 64.5V24.6 M166 56.5V26.9 M168 58.5V30.1 M170 57.7V26.0 M172 63.8V22.4 M174 55.4V31.6 M176 57.6V22.4 M178 58.2V20.7
+      M180 57.0V22.3 M182 53.6V24.4 M184 52.5V25.9 M186 51.2V25.8 M188 51.0V26.9 M190 50.1V29.4 M192 46.6V36.1 M194 44.7V39.6 M196 45.9V34.0 M198 49.5V30.9
+      M200 50.0V31.0 M202 50.5V31.6 M204 49.8V32.8 M206 49.8V30.2 M208 48.6V29.6 M210 46.7V31.4 M212 46.6V33.7 M214 46.3V33.7 M216 46.4V32.0 M218 47.3V36.5
+      M220 45.9V35.2 M222 46.2V35.3 M224 47.1V35.9 M226 44.6V39.7 M228 42.5V41.5 M230 42.2V41.9 M232 42.1V41.9 M234 42.1V41.9 M236 42.1V41.9 M238 42.1V41.9
+      M240 42.1V41.9 M242 42.0V42.0 M244 42.0V42.0 M246 42.0V42.0 M248 42.0V42.0 M250 42.0V42.0 M252 42.0V42.0 M254 42.2V41.9 M256 48.7V35.1 M258 45.9V38.5
+      M260 45.6V38.9 M262 58.8V22.6 M264 58.3V24.9 M266 61.1V24.1 M268 49.7V26.4 M270 42.8V41.0 M272 42.2V41.6 M274 43.6V40.1 M276 42.2V41.8 M278 46.1V37.8
+      M280 57.2V22.1 M282 62.8V17.6 M284 49.3V30.0 M286 43.1V41.1 M288 45.2V38.8 M290 52.5V31.3 M292 54.2V28.9 M294 52.2V34.0 M296 45.3V38.7 M298 48.7V34.9
+      M300 57.9V26.2 M302 57.9V20.5 M304 54.8V14.0 M306 53.4V13.6 M308 53.9V12.5 M310 54.4V11.6 M312 56.0V11.8 M314 52.1V29.6 M316 55.5V20.3 M318 56.8V18.3
+      M320 56.1V21.6 M322 55.5V21.7 M324 50.9V23.5 M326 49.7V28.5 M328 44.9V40.0 M330 42.2V41.7 M332 42.1V41.9 M334 49.7V35.6 M336 45.3V39.3 M338 44.0V39.8
+      M340 43.3V40.9 M342 54.1V32.1 M344 54.2V28.4 M346 53.1V28.0 M348 51.7V29.9 M350 52.2V30.2 M352 49.5V29.8 M354 50.3V26.4 M356 51.6V26.5 M358 50.9V33.4
+      M360 50.2V26.4 M362 53.9V21.1 M364 52.0V30.5 M366 46.5V36.4 M368 46.2V37.1 M370 45.5V38.8 M372 43.8V40.0 M374 42.8V41.2 M376 42.3V41.7 M378 42.0V41.9
+      M380 42.0V42.0 M382 42.0V42.0 M384 42.0V42.0 M386 42.0V42.0 M388 42.0V42.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M111.90 0V84" stroke="var(--accent)" stroke-dasharray="4 4"/>
   </svg>
   <figcaption>The shaded span in <code>dispatch-raw.wav</code> runs from source frame 25 up to frame 72 (about 1.04–3.00 seconds).</figcaption>
 </figure>

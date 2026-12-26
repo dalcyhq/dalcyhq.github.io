@@ -10,12 +10,18 @@ description: "Install a CPU face detector, read its mosaic plan, and inspect a r
   Use a mosaic, a patch of large pixels, to cover a face as it moves. Check every frame of the overlap and
   end with both faces covered through the join.</p>
 <figure class="walkthrough-lead-visual" id="mosaic-lead-frames">
-  <a href="../media/walkthrough/mosaic/final-dissolve-frames.webp"><img src="../media/walkthrough/mosaic/final-dissolve-frames.webp" width="1080" height="800"
-    alt="Twelve consecutive crops show large pixels covering the walker and then both faces as the close-up fades in."></a>
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
-  <figcaption>Read the twelve exported frames left to right, top to bottom. Watch for either face emerging from the pixelated patches.</figcaption>
+  <ul class="walkthrough-lead-tiles walkthrough-lead-comparison">
+    <li><a href="../media/walkthrough/mosaic/walk-before.webp"><img src="../media/walkthrough/mosaic/walk-before.webp" width="960" height="400"
+        alt="The walker’s face is visible at the start of the canal shot."></a>
+      <strong>Old first frame</strong></li>
+    <li><a href="../media/walkthrough/mosaic/walk-after.webp"><img src="../media/walkthrough/mosaic/walk-after.webp" width="960" height="400"
+        alt="Large pixels cover the walker’s face at the new start."></a>
+      <strong>New first frame</strong></li>
+  </ul>
+  <figcaption>The walk now starts with the face covered. Check the overlap with the close-up frame by frame later in this chapter.</figcaption>
 </figure>
 <p class="prose">You need:</p>
 <ul class="prose">
@@ -422,18 +428,7 @@ program frames 72, 73 and 74.</p>
   <figcaption>The player shows the new first frame of the walk. Its face is already pixelated.</figcaption>
 </figure>
 
-<figure>
-  <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
-    <a href="https://mango.blender.org/">mango.blender.org</a>,
-    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
-  <div class="pair-grid">
-    <a href="../media/walkthrough/mosaic/walk-before.webp">
-      <img loading="lazy" src="../media/walkthrough/mosaic/walk-before.webp" width="960" height="400" alt="Unpixelated walking face in the old first frame."></a>
-    <a href="../media/walkthrough/mosaic/walk-after.webp">
-      <img loading="lazy" src="../media/walkthrough/mosaic/walk-after.webp" width="960" height="400" alt="Pixelated face in the new first frame."></a>
-  </div>
-  <figcaption>The old first frame is clear. After the cut, the new first frame already has a mask.</figcaption>
-</figure>
+<p class="prose">Compare the <a href="#mosaic-lead-frames">old and new first frames</a> to see what removing the first three frames changes.</p>
 
 <h2 id="inspect-export">Inspect every frame of the final exported join</h2>
 <p class="prose">The cut moved the still-12-frame dissolve three frames earlier. We checked both images of the
@@ -453,9 +448,13 @@ shows through unpixelated.</p>
   <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
     <a href="https://mango.blender.org/">mango.blender.org</a>,
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited excerpts.</p>
-  <video controls preload="none" width="640" height="266"
-    poster="../media/walkthrough/mosaic/final-poster.webp" src="../media/walkthrough/mosaic/final-excerpt.mp4"></video>
-  <figcaption>Watch both faces through the overlap. The <a href="#mosaic-lead-frames">frame grid</a> lets you check them one at a time.</figcaption>
+  <div class="pair-grid">
+    <a href="../media/walkthrough/mosaic/final-dissolve-frames.webp">
+      <img loading="lazy" src="../media/walkthrough/mosaic/final-dissolve-frames.webp" width="1080" height="800" alt="Both faces are pixelated throughout the twelve-frame dissolve."></a>
+    <video controls preload="none" width="640" height="266"
+      poster="../media/walkthrough/mosaic/final-poster.webp" src="../media/walkthrough/mosaic/final-excerpt.mp4"></video>
+  </div>
+  <figcaption>The twelve crops are consecutive exported frames, left to right and top to bottom.</figcaption>
 </figure>
 
 <p class="prose">Download the <a href="../media/walkthrough/mosaic/10-face-project.zip" download>final project, captions and mattes</a>.

@@ -374,3 +374,26 @@ main.walkthrough { max-width: 90rem; }
     var(--accent);
 }
 .walkthrough-lead-waveform { display: block; width: 100%; }
+.walkthrough-lead-state { margin: 0.45rem 0 0.25rem; font-size: 0.9rem; font-weight: 700; }
+.walkthrough-lead-order {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  margin: 0 0 0.65rem;
+  padding-left: 1.4rem;
+  font-size: 0.9rem;
+}
+.walkthrough-lead-cues {
+  display: flex;
+  gap: 1rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+}
+.walkthrough-lead-cues dd { margin: 0; font-weight: 700; }
+@container (width < 28rem) {
+  .walkthrough-lead-comparison {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+}
