@@ -5,28 +5,8 @@
   {{- if eq $page.path $.RelPermalink -}}{{- $current = $index -}}{{- end -}}
 {{- end -}}
 {{- $pager := dict "pages" $pages "current" $current -}}
-<nav class="walkthrough-jump" aria-label="Walkthrough navigation">
-  <details name="walkthrough-jump">
-    <summary>Chapters</summary>
-    <ul class="walkthrough-menu">
-      {{ range $pages }}
-      <li><a href="{{ .path }}"{{ if eq .path $.RelPermalink }} aria-current="page"{{ end }}>{{ .title }}</a></li>
-      {{ end }}
-    </ul>
-  </details>
-  {{ if $sections }}
-  <details name="walkthrough-jump">
-    <summary>On this page</summary>
-    <ul class="walkthrough-menu">
-      {{ range $sections }}
-      <li{{ if eq (index . 1) "3" }} class="walkthrough-subsection"{{ end }}>
-        <a href="#{{ index . 2 }}">{{ index . 3 | plainify | htmlUnescape }}</a>
-      </li>
-      {{ end }}
-    </ul>
-  </details>
-  {{ end }}
-</nav>
+<div class="walkthrough-content">
+<p class="walkthrough-navigation-link"><a href="#walkthrough-navigation">Jump to walkthrough navigation</a></p>
 {{ partial "walkthrough-pager.html" $pager }}
 {{ .Content }}
 {{ if eq $current 0 }}
@@ -38,3 +18,42 @@
 <p class="prose"><a href="/walkthrough/capabilities.html">Capability map</a></p>
 {{ end }}
 {{ partial "walkthrough-pager.html" $pager }}
+</div>
+<div class="walkthrough-navigation">
+  <nav class="walkthrough-nav walkthrough-nav-chapters" id="walkthrough-navigation" aria-labelledby="walkthrough-chapters-title" tabindex="-1">
+    <h2 id="walkthrough-chapters-title">Chapters</h2>
+    <ul class="walkthrough-menu">
+      {{ range $pages }}
+      <li><a href="{{ .path }}"{{ if eq .path $.RelPermalink }} aria-current="page"{{ end }}>{{ .title }}</a></li>
+      {{ end }}
+    </ul>
+  </nav>
+  {{ if $sections }}
+  <nav class="walkthrough-nav walkthrough-nav-sections" aria-labelledby="walkthrough-sections-title">
+    <h2 id="walkthrough-sections-title">On this page</h2>
+    <ul class="walkthrough-menu">
+      {{ range $sections }}
+      <li{{ if eq (index . 1) "3" }} class="walkthrough-subsection"{{ end }}>
+        <a href="#{{ index . 2 }}">{{ index . 3 | plainify | htmlUnescape }}</a>
+      </li>
+      {{ end }}
+    </ul>
+  </nav>
+  {{ end }}
+</div>
+<script>
+  const currentChapter = document.querySelector('.walkthrough-nav-chapters [aria-current="page"]');
+  const chapterMenu = currentChapter.closest('.walkthrough-menu');
+
+  function revealCurrentChapter() {
+    if (chapterMenu.scrollHeight <= chapterMenu.clientHeight) return;
+    const menu = chapterMenu.getBoundingClientRect();
+    const chapter = currentChapter.getBoundingClientRect();
+    const bottom = Math.min(menu.bottom, window.innerHeight);
+    if (chapter.top < menu.top || chapter.bottom > bottom) {
+      chapterMenu.scrollTop += chapter.top - menu.top - 5;
+    }
+  }
+  revealCurrentChapter();
+  window.addEventListener('resize', revealCurrentChapter);
+</script>
