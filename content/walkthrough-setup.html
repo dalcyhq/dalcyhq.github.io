@@ -6,16 +6,15 @@ description: "Install dalcy and dalcy-ui and check that the first preview plays.
 ---
 <h1 id="setup">Set up with an agent</h1>
 <p class="lead">Install dalcy, which turns a project file into video, and dalcy-ui, its browser editor.
-  Play the ship shot as a preview to check the tools before making the three-shot film.</p>
+  Play the ship shot as a preview to check the tools before making <cite><a href="./#film">Canal Relay</a></cite>.</p>
 <p class="prose">You need:</p>
 <ul class="prose">
-  <li>Linux or <a href="../ui-install.html">Windows Subsystem for Linux</a> and a browser.</li>
+  <li>Linux or <a href="https://learn.microsoft.com/en-us/windows/wsl/install">Windows Subsystem for Linux</a> (WSL), and a browser.</li>
   <li>A signed-in <a href="https://developers.openai.com/codex/cli/">Codex CLI</a> or
     <a href="https://code.claude.com/docs/en/quickstart">Claude Code</a> to install the tools from your request.</li>
   <li>The <a href="../media/walkthrough/source/ship.mp4" download>four-second ship shot</a> for the preview.</li>
 </ul>
-<p class="prose">Use Linux or Windows Subsystem for Linux (WSL) and a browser. The setup tests run on clean Ubuntu 26.04
-  containers. See the
+<p class="prose">The setup tests ran on clean Ubuntu 26.04 containers. See the
   <a href="../ui-install.html">dalcy-ui installation guide</a> for platform requirements.</p>
 <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
   <a href="https://mango.blender.org/">mango.blender.org</a>,
@@ -77,8 +76,8 @@ preview of the provided ship.mp4. Tell me before any command that needs administ
 
 <h2 id="advanced">Advanced editing from the command line</h2>
 <p class="prose">The browser editor and the terminal use the same dalcy project format. From the folder with
-<code>edit.dalcy.yaml</code>, use <code>dalcy guide</code> (see the <a href="../guide.html">Guide</a>) to inspect the timeline fields
-and <code>dalcy check</code> to check the project. <code>-p</code> selects a different
+<code>edit.dalcy.yaml</code>, use <code>dalcy check</code> to check the project. Run <code>dalcy guide project</code> for the YAML fields
+and <code>dalcy guide commands</code> for command flags. <code>-p</code> selects a different
 <a href="open.html#project-files">project file</a>. On commands that take <code>--json</code>, that flag
 prints structured output you can read or pass to another program.</p>
 

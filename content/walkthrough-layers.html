@@ -6,18 +6,26 @@ title: "Put a graphic over the ship in dalcy-ui"
 description: "Import a graphic, key its backing and compare blending, masking and movement."
 ---
 <h1>Put a graphic over the ship in dalcy-ui</h1>
-<p class="lead" id="layer-inputs">Put a CANAL 04 label over the ship in the graded cut of <cite>Canal Relay</cite>. Use a layer, a picture placed above the footage, so you can change the label independently. Compare ways to remove its backing and control what shows through. The comparisons are silent.</p>
+<p class="lead" id="layer-inputs">Put a CANAL 04 label over the ship in the graded cut of
+  <cite><a href="./#film">Canal Relay</a></cite>. A layer adds a picture or applies an effect above the footage.
+  Put the label on its own layer so you can change it independently. Compare ways to remove its backing and
+  control what shows through. The comparisons are silent.</p>
 <p class="prose">You need:</p>
 <ul class="prose">
-  <li><a href="setup.html#setup">dalcy-ui and a signed-in coding agent</a>.</li>
-  <li><a href="../media/walkthrough/projects/07-grade-final.dalcy.yaml" download>The saved grade</a> from <a href="grade.html#grade-final">Grade the canal shot</a>.</li>
-  <li><a href="open.html#open">the three picture sources</a>, <a href="voice.html#voice-inputs">both WAV files</a> and <a href="voice.html#voice-srt">the English SRT</a>. <a href="open.html#project-files">Load the project and its sources</a>. The saved title uses <a href="titles.html#title-inputs">DejaVu Sans Bold</a>.</li>
-  <li><a href="../media/walkthrough/layers/dispatch-green.png" download>dispatch-green.png</a> (the green-backed label as a still), <a href="../media/walkthrough/layers/dispatch-green.mp4" download>dispatch-green.mp4</a> (the green label as video), and <a href="../media/walkthrough/layers/dispatch-dark.mp4" download>dispatch-dark.mp4</a> (the label on a dark backing).</li>
-  <li><a href="../media/walkthrough/layers/panel-path.track.json" download>panel-path.track.json</a> (timed window positions) and <a href="../media/walkthrough/layers/panel-matte.mp4" download>panel-matte.mp4</a> (a black-and-white video that controls which parts of the overlay show). Keep these beside the project file.</li>
+  <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
+  <li><a href="../media/walkthrough/projects/07-grade-final.dalcy.yaml" download>The saved grade</a> from <a
+    href="grade.html#grade-final">Grade the canal shot</a>.</li>
+  <li><a href="open.html#open">The three picture sources</a>, <a href="voice.html#voice-inputs">both WAV files</a> and
+    <a href="voice.html#voice-srt">the English SRT</a> (<a href="open.html#project-files">how to load the project and
+    its sources</a>). The saved title uses <a href="titles.html#title-inputs">DejaVu Sans Bold</a>.</li>
+  <li><a href="../media/walkthrough/layers/dispatch-green.png" download>dispatch-green.png</a> (the green-backed label
+    as a still), <a href="../media/walkthrough/layers/dispatch-green.mp4" download>dispatch-green.mp4</a> (the green
+    label as video), and <a href="../media/walkthrough/layers/dispatch-dark.mp4" download>dispatch-dark.mp4</a> (the
+    label on a dark backing).</li>
+  <li><a href="../media/walkthrough/layers/panel-path.track.json" download>panel-path.track.json</a> (timed window
+    positions) and <a href="../media/walkthrough/layers/panel-matte.mp4" download>panel-matte.mp4</a> (a black-and-white
+    video that controls which parts of the overlay show). Keep these beside the project file.</li>
 </ul>
-<p class="prose">The walkthrough supplies the CANAL 04 files for the overlay comparisons below.
-  The saved settings below are excerpts from the project file.
-  The <a href="../guide.html">installed guide</a> documents the full YAML fields and command flags.</p>
 
 <h2 id="layer-add">Add a label above the footage</h2>
 <p class="prose">PNG is the still-image format used for the first label. A <a href="#layer-chroma">chroma key</a> removes a chosen color from a video layer. Here the first attempt switches to <a href="#layer-blend">Screen blending</a> after the still fails the key check.</p>

@@ -6,17 +6,21 @@ title: "Track a face and check the mosaic in dalcy-ui"
 description: "Install a CPU face detector, read its mosaic plan, and inspect a real missed face in an opening dissolve."
 ---
 <h1>Track a face and check the mosaic in dalcy-ui</h1>
-<p class="lead" id="mosaic-inputs">Use a mosaic, a patch of large pixels, to hide a face in <cite>Canal Relay</cite>. Check the 12-frame <a href="pace.html#constant">dissolve</a> because both shots can show through the join. The comparisons are silent.</p>
+<p class="lead" id="mosaic-inputs">Use a mosaic, a patch of large pixels, to hide a face in <cite><a
+  href="./#film">Canal Relay</a></cite>. Check the 12-frame <a href="pace.html#constant">dissolve</a> because both shots
+  can show through the join. The comparisons are silent.</p>
 <p class="prose">You need:</p>
 <ul class="prose">
-  <li><a href="setup.html#setup">dalcy-ui and a signed-in coding agent</a>.</li>
-  <li><a href="../media/walkthrough/projects/04-pace-final.dalcy.yaml" download>The saved pacing project</a> from <a href="pace.html#pace-final">Set the pace</a>.</li>
-  <li><a href="open.html#open">the three picture sources</a>. <a href="open.html#project-files">Load the project and its sources</a>.</li>
-  <li>For the later branch, <a href="../media/walkthrough/projects/06-voice-final.dalcy.yaml" download>the voiceover project</a> with <a href="voice.html#voice-inputs">both WAV files</a> and <a href="voice.html#voice-srt">the English SRT</a>.</li>
+  <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
+  <li><a href="../media/walkthrough/projects/04-pace-final.dalcy.yaml" download>The saved pacing project</a> from <a
+    href="pace.html#pace-final">Set the pace</a>.</li>
+  <li><a href="open.html#open">The three picture sources</a> (<a href="open.html#project-files">how to load the project
+    and its sources</a>).</li>
+  <li>For the later branch, <a href="../media/walkthrough/projects/06-voice-final.dalcy.yaml" download>the voiceover
+    project</a> with <a href="voice.html#voice-inputs">both WAV files</a> and <a href="voice.html#voice-srt">the English
+    SRT</a>. That cut uses <a href="titles.html#title-inputs">DejaVu Sans Bold</a>.</li>
   <li>For automatic tracking, <a href="#detector">install and check the CPU face detector</a>.</li>
 </ul>
-<p class="prose">The saved settings below are excerpts from the project file.
-  The <a href="../guide.html">installed guide</a> documents the full YAML fields and command flags.</p>
 
 <h2 id="detector">Install the CPU face detector</h2>
 <p class="prose">Use the signed-in <a href="setup.html#setup">Codex CLI or Claude Code</a> from setup. The example uses
@@ -100,7 +104,7 @@ mv .tmp/face-detection-retail-0004.{xml,bin} .local/share/dalcy/FP32/</code></pr
 <h2 id="review-mask">Read the plan and compare both sides</h2>
 <p class="prose">A detection box locates a face. A mask limits the mosaic to an area around the box. A detector track links boxes across frames, and the mosaic block size controls how much detail is visible.</p>
 <p class="prose">A tracked mask follows the face as the actor moves. Padding gives the mask room around the detection,
-  which helps at the edge of the face but may cover nearby details. Ask for a review when you need to see what
+  which helps at the edge of the face but may cover nearby details. Open <a href="review.html#review-marker">Review plans</a> to see what
   the mask covers before accepting the change.</p>
 <blockquote class="prose"><p>Pixelate the visible face throughout the final close-up. Give the mask enough margin for
   movement. Show me a review plan and preview before applying it.</p></blockquote>
@@ -152,7 +156,7 @@ excluded.</p>
 <p>Review the preview before clicking Apply. Small blocks may leave facial features recognizable.</p>
 </blockquote>
 
-<details><summary>Saved operations</summary><pre><code>- op: layer.add
+<details><summary>Summary of the mosaic operation</summary><pre><code>- op: layer.add
   id: closeup-face
   from: 118f
   to: 214f
@@ -185,7 +189,7 @@ covered, including the entire 12-frame dissolve. Replaces the existing mosaic wi
 <p>Nothing has been applied. Review the plan and click Apply when satisfied.</p>
 </blockquote>
 
-<details><summary>Saved operations</summary><pre><code>- op: layer.add
+<details><summary>Summary of the mosaic operation</summary><pre><code>- op: layer.add
   id: closeup-face
   from: 118f
   to: 214f
@@ -315,7 +319,7 @@ faces.</p>
 <p>Both masks span the entire 12-frame dissolve (frames 118–129).</p>
 </blockquote>
 
-<details><summary>Saved operations</summary><pre><code>- op: layer.add
+<details><summary>Summary of the mosaic operation</summary><pre><code>- op: layer.add
   id: canal-face-mosaic
   from: 72f
   to: 130f
@@ -359,7 +363,7 @@ program frames 72, 73 and 74.</p>
 <p class="prose">The film is now 211 frames long. The mosaics keep their original frame numbers in the project file
   because the cut is applied after them.</p>
 
-<details><summary>Saved operations</summary><pre><code>- op: layer.add
+<details><summary>Summary of the mosaic operation</summary><pre><code>- op: layer.add
   id: canal-face-mosaic
   from: 72f
   to: 130f
@@ -433,8 +437,8 @@ shows through unpixelated.</p>
 <p class="prose">Two faces can share a frame. Check what the tool can select before asking for one person to be
   covered. In this test, the automatic mosaic could describe two tracks but could not select only the left one.</p>
 <p class="prose">Add <a href="../media/walkthrough/mosaic/bridge-pair.mp4" download>bridge-pair.mp4</a>
- to Sources for the comparison. It shows two profiles from <cite>Tears of Steel</cite>,
-  under the <a href="open.html#open">same CC BY 3.0 terms as the main footage</a>.</p>
+ to Sources for the comparison. The first six frames show two people in profile on the bridge, then the clip cuts to a pink-lit scene.
+  The excerpts use the <a href="open.html#open">same CC BY 3.0 footage</a> as the main cut.</p>
 
 <blockquote class="prose"><p>Check the bridge-pair clip in Sources. What faces are visible, and can you select just the person on the left for a
 mosaic if both faces share a frame? Leave the edit as it is.</p></blockquote>
@@ -507,7 +511,7 @@ is fully hidden throughout.</p>
 <p>...</p>
 </blockquote>
 
-<details><summary>Saved operations</summary><pre><code>- op: layer.add
+<details><summary>Summary of the mosaic operation</summary><pre><code>- op: layer.add
   id: face-mosaic-start
   from: 130f
   to: 160f

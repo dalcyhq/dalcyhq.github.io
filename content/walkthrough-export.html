@@ -6,19 +6,19 @@ title: "Check and export Canal Relay in dalcy-ui"
 description: "Run preflight, export a playback MP4 and check the saved result, then compare delivery formats."
 ---
 <h1>Check and export Canal Relay in dalcy-ui</h1>
-<p class="lead" id="export-inputs">Turn the reviewed cut of <cite>Canal Relay</cite> into an MP4 for playback. Check the picture, sound and captions before saving, then play the file to check what the viewer will see. The examples also show formats for a website, another editor and an archive.</p>
+<p class="lead" id="export-inputs">Turn the reviewed cut of <cite><a href="./#film">Canal Relay</a></cite> into an MP4
+  for playback. Check the picture, sound and captions before saving, then play the file to check what the viewer will
+  see. The examples also show formats for a website, another editor and an archive.</p>
 <p class="prose">You need:</p>
 <ul class="prose">
-  <li><a href="setup.html#setup">dalcy-ui and a signed-in coding agent</a>.</li>
-  <li><a href="review.html#review-inputs">The review ZIP and its picture, sound, caption and graphic inputs</a>. Follow the review loading steps to open the saved cut.</li>
+  <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
+  <li><a href="review.html#review-inputs">The review ZIP and its picture, sound, caption and graphic inputs</a>.</li>
   <li>For the terminal examples and corrected captions, get <a href="#delivery-project">the delivery ZIP</a>.</li>
 </ul>
-<p class="prose">The saved settings below are excerpts from the project file.
-  The <a href="../guide.html">installed guide</a> documents the full YAML fields and command flags.</p>
 
 <h2 id="export-check">Check the picture and sound</h2>
 <p class="prose">Frame rate (fps) counts pictures per second. Integrated loudness in LUFS describes the level over the full render, while true peak in dB gives the highest level, including peaks between audio samples.</p>
-<p class="prose">Use preflight to catch missing sources and invalid timing before committing to a full render. Play
+<p class="prose">Run preflight (<code>dalcy check</code>) to catch missing sources and invalid timing before committing to a full render. Play
 the join too, since a check cannot decide whether each face stays covered.</p>
 <blockquote class="prose">
 <p>Check the final film before I export. Tell me what you checked about timing, captions and sound, and what I still
@@ -192,7 +192,8 @@ additional lossy compression. It cannot recover detail already lost in the origi
   MP4 project, two mosaic mattes, original and synced captions, WebM, editing and archive variants, and separate
   YAML files for the chunking, seeking and stream-copy examples. Extract it into a new folder. Add the same
   <a href="review.html#review-inputs">picture, audio and label files used by the review checkpoint</a>.
-  <code>render -p</code> reads the named project and writes its configured output.</p>
+  <code>render -p</code> reads the named project and writes its configured output. The WebM, editing and archive
+  settings use <code>dispatch-en.srt</code>, so their last caption is still three frames late.</p>
 <details><summary>Terminal commands for the delivery variants</summary>
 <pre><code>dalcy render -p delivery-webm.dalcy.yaml --json
 dalcy render -p delivery-editing.dalcy.yaml --json

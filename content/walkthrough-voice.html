@@ -7,24 +7,28 @@ description: "Mix a short radio dispatch, review a speech cut, and check the res
 ---
 
 <h1>Add and tighten the radio voiceover in dalcy-ui</h1>
-<p class="lead" id="voice-inputs">Give the titled cut of <cite>Canal Relay</cite> a radio dispatch. Mix a burst of static and synthetic speech, shorten a pause, and use timed text so viewers can follow the words without sound. Turn sound on to compare the edits.</p>
+<p class="lead" id="voice-inputs">Give the titled cut of <cite><a href="./#film">Canal Relay</a></cite> a radio
+  dispatch. Mix a burst of static and synthetic speech, shorten a pause, and use timed text so viewers can follow the
+  words without sound. Turn sound on to compare the edits.</p>
 <p class="prose">You need:</p>
 <ul class="prose">
-  <li><a href="setup.html#setup">dalcy-ui and a signed-in coding agent</a>.</li>
-  <li><a href="../media/walkthrough/projects/05-titles-final.dalcy.yaml" download>The title checkpoint</a> from <a href="titles.html#title-add">Give the dispatch a title</a>.</li>
-  <li><a href="open.html#open">the three picture sources</a>. <a href="open.html#project-files">Load the project and its sources</a>. The saved title uses <a href="titles.html#title-inputs">DejaVu Sans Bold</a>.</li>
-  <li><a href="../media/walkthrough/voice/dispatch-raw.wav" download>dispatch-raw.wav</a> (the unedited English speech) and <a href="../media/walkthrough/voice/radio.wav" download>radio.wav</a> (a burst of filtered noise). Import both with <strong>Add clips</strong> in Sources.</li>
-  <li>For optional comparisons, <a href="#source-sound">get the ship clip with sound</a>, <a href="#comparison-sources">make the two test WAVs</a> or <a href="#speech-setup">set up speech recognition</a>.</li>
+  <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
+  <li><a href="../media/walkthrough/projects/05-titles-final.dalcy.yaml" download>The title checkpoint</a> from <a
+    href="titles.html#title-add">Give the dispatch a title</a>.</li>
+  <li><a href="open.html#open">The three picture sources</a> (<a href="open.html#project-files">how to load the project
+    and its sources</a>). The saved title uses <a href="titles.html#title-inputs">DejaVu Sans Bold</a>.</li>
+  <li><a href="../media/walkthrough/voice/dispatch-raw.wav" download>dispatch-raw.wav</a> (the unedited English speech)
+    and <a href="../media/walkthrough/voice/radio.wav" download>radio.wav</a> (a burst of filtered noise). Import both
+    with <strong>Add clips</strong> in Sources.</li>
+  <li>For optional comparisons, <a href="#source-sound">get the ship clip with sound</a>, <a
+    href="#comparison-sources">make the two test WAVs</a> or <a href="#speech-setup">set up speech recognition</a>.</li>
 </ul>
-<p class="prose">The saved settings below are excerpts from the project file.
-  The <a href="../guide.html">installed guide</a> documents the full YAML fields and command flags.</p>
 
-<p class="prose">The walkthrough supplies both WAVs for the voiceover and sound examples below. The narration
-  credit is <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> 1.52.0, software licensed under
+<p class="prose">The narration credit is <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> 1.52.0, software licensed under
   <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL v3 or later</a>.</p>
 
 <h2 id="voice-add">Put the dispatch on its own track</h2>
-<p class="prose">A <a href="open.html#project-files">track</a> groups clips. Gain changes their level and is expressed in decibels (dB). The dispatch name in the saved settings identifies the media. The clip ID identifies this use of it on the timeline.</p>
+<p class="prose">A <a href="open.html#tracks">track</a> groups clips. Gain changes their level and is expressed in decibels (dB). The dispatch name in the saved settings identifies the media. The clip ID identifies this use of it on the timeline.</p>
 <p class="prose">Keep speech on a separate track so a gain or timing change affects only the voice. If the picture
 carries important production sound, leave it audible on its own track as well.</p>
 <blockquote class="prose"><p>Add dispatch-raw.wav as a voiceover starting at the beginning. Keep it on its own track
@@ -116,6 +120,7 @@ they are.</p></blockquote>
 <blockquote class="prose"><p>Prepared the comparison edit using ship-with-sound.mp4 with the original 12f–84f trim
 and embedded audio enabled. Removed the separate radio track. ...</p></blockquote>
 <details><summary>Changed sound or caption settings</summary>
+<p class="prose">This summary marks removed entries with <code>removed</code>.</p>
 <pre><code>main:
   clips:
     clip-3:
@@ -703,7 +708,8 @@ begins at 0.50 seconds. ...</p></blockquote>
 <p class="prose">Back in the main edit, the review suggested a program range cut. Watch what happens to the pictures as well as the sound.</p>
 
 <h2 id="speech-setup">Optional setup for English filler detection</h2>
-<p class="prose">Whisper turns recorded speech into timed text. Use the <a href="setup.html#setup-checks">FFmpeg and FFprobe checks</a>, then run <code>ffmpeg -h filter=whisper</code> to check the filter. The <code>ggml-base.en.bin</code> file contains the English model. Get it from the model source linked in the <a href="https://github.com/dalcyhq/dalcy#readme">dalcy README</a>.</p>
+<p class="prose">Whisper turns recorded speech into timed text. Use the <a href="setup.html#advanced">FFmpeg and FFprobe checks</a>, then run <code>ffmpeg -h filter=whisper</code> to check the filter. Download <a href="https://huggingface.co/ggerganov/whisper.cpp/blob/main/ggml-base.en.bin">ggml-base.en.bin</a>,
+  the English model, from the whisper.cpp model repository.</p>
 <p class="prose">Use the normal editor setup for the earlier voice editing and mixing steps. Before detecting fillers,
   give your setup agent this request from the folder that contains <code>canal-relay</code>:</p>
 <blockquote class="prose"><p>Set up English speech recognition for dalcy-ui using the public dalcy-ui README.
@@ -1012,7 +1018,7 @@ styling. Verified that the tighter audio, picture timing, and opening title are 
   download>voiceover project file</a>. Keep both WAV files and <code>dispatch-en.srt</code> beside it.</p>
 
 <details id="comparison-sources"><summary>Make the sound comparison files with FFmpeg</summary>
-<p class="prose">Use the <a href="setup.html#setup-checks">installed FFmpeg</a> in a folder containing <code>dispatch-raw.wav</code>.
+<p class="prose">Use the <a href="setup.html#advanced">installed FFmpeg</a> in a folder containing <code>dispatch-raw.wav</code>.
   The first command mixes the dispatch, a sine tone and seeded pink noise at 48 kHz. The second filters seeded
   noise to the radio band. The commands overwrite their named WAV outputs (<code>-y</code>) and do not wait for
   keyboard input (<code>-nostdin</code>). <code>-f lavfi</code> creates an input from filters.

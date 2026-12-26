@@ -6,19 +6,22 @@ title: "Give the dispatch a title in dalcy-ui"
 description: "Add an opening title, compare type and background styles, and animate its opacity in dalcy-ui."
 ---
 <h1>Give the dispatch a title in dalcy-ui</h1>
-<p class="lead" id="title-inputs">Give <cite>Canal Relay</cite> a two-second opening title so viewers can place the radio dispatch that follows. Try several styles over the same ship shot and keep a short fade. The comparisons are silent.</p>
+<p class="lead" id="title-inputs">Give <cite><a href="./#film">Canal Relay</a></cite> a two-second opening title so
+  viewers can place the radio dispatch that follows. Try several styles over the same ship shot and keep a short fade.
+  The comparisons are silent.</p>
 <p class="prose">You need:</p>
 <ul class="prose">
-  <li><a href="setup.html#setup">dalcy-ui and a signed-in coding agent</a>.</li>
-  <li><a href="../media/walkthrough/projects/04-pace-final.dalcy.yaml" download>The saved pacing project</a> with the <a href="pace.html#pace-final">dissolve into the close-up</a>.</li>
-  <li><a href="open.html#open">the three picture sources</a>. <a href="open.html#project-files">Load the project and its sources</a>.</li>
-  <li><a href="../title-style.html">Title style fields</a> and DejaVu Sans Bold for the saved title. If the saved font path differs on your system, ask chat to select your installed copy.</li>
+  <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
+  <li><a href="../media/walkthrough/projects/04-pace-final.dalcy.yaml" download>The saved pacing project</a> with the <a
+    href="pace.html#pace-final">dissolve into the close-up</a>.</li>
+  <li><a href="open.html#open">The three picture sources</a> (<a href="open.html#project-files">how to load the project
+    and its sources</a>).</li>
+  <li>DejaVu Sans Bold, the font used by the saved title. If the font path differs on your system, ask chat to select
+    your installed copy.</li>
 </ul>
-<p class="prose">The saved settings below are excerpts from the project file.
-  The <a href="../guide.html">installed guide</a> documents the full YAML fields and command flags.</p>
 
 <h2 id="title-add">Start with a title over the opening shot</h2>
-<p class="prose">A title can go on its own <a href="open.html#project-files">track</a>. Its opacity controls how much of the lettering and backdrop you see. The <a href="../title-style.html">title style reference</a> explains the position, size, shadow and color fields in the examples.</p>
+<p class="prose">A title can go on its own <a href="open.html#tracks">track</a>. Its opacity controls how much of the lettering and backdrop you see. The <a href="../title-style.html">title style reference</a> explains the position, size, shadow and color fields in the examples.</p>
 <p class="prose">An opening title tells the viewer what they are watching while the action gets underway. Centered
 text is quick to read, but it can cover the part of the image that should introduce the scene.</p>
 <blockquote class="prose"><p>Put “Canal Relay” in large white letters in the middle of the opening ship shot. Show
@@ -26,7 +29,7 @@ it for the first two seconds.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared “Canal Relay” in large, centered white letters with a subtle shadow over the
 opening ship shot, visible from 0:00 to 0:02.</p></blockquote>
-<details><summary>Title changes in the saved project</summary>
+<details><summary>Summary of the title settings</summary>
 <pre><code>title:
 - track: titles
   id: opening-title
@@ -63,7 +66,7 @@ breathing room and make it smaller, about 36 pixels.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared “Canal Relay” at 36 pixels in the lower left, with 32 pixels of breathing room
 from both edges. The white lettering, subtle shadow, and two-second duration are preserved.</p></blockquote>
-<details><summary>Title changes in the saved project</summary>
+<details><summary>Summary of the title settings</summary>
 <pre><code>changed:
   style:
     position: bottom-left
@@ -91,7 +94,7 @@ and placement.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared the title in DejaVu Sans Bold with pale yellow lettering (#FFF3A6). The
 36-pixel size, lower-left placement, and 32-pixel margins are unchanged.</p></blockquote>
-<details><summary>Title changes in the saved project</summary>
+<details><summary>Summary of the title settings</summary>
 <pre><code>changed:
   style:
     font: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
@@ -118,7 +121,7 @@ picture.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared a 1-pixel charcoal outline for better contrast over bright areas. All other
 title settings remain unchanged.</p></blockquote>
-<details><summary>Title changes in the saved project</summary>
+<details><summary>Summary of the title settings</summary>
 <pre><code>changed:
   style:
     outline:
@@ -146,7 +149,7 @@ same spot.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared the title without the outline and with a small dark drop shadow, offset 2
 pixels down and right. Its position is unchanged.</p></blockquote>
-<details><summary>Title changes in the saved project</summary>
+<details><summary>Summary of the title settings</summary>
 <pre><code>changed:
   style:
     shadow:
@@ -176,7 +179,7 @@ padding.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared a black box at 60% opacity with 8 pixels of padding behind the words. The
 shadow is removed, and the title’s size and placement are unchanged.</p></blockquote>
-<details><summary>Title changes in the saved project</summary>
+<details><summary>Summary of the title settings</summary>
 <pre><code>changed:
   style:
     box:
@@ -205,7 +208,7 @@ wide. Leave the title in the lower left.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared a 320 × 60 pixel translucent dark lower-third bar, exactly one-third of the
 picture width. The title stays in the lower left with its existing font, color, and timing.</p></blockquote>
-<details><summary>Title changes in the saved project</summary>
+<details><summary>Summary of the title settings</summary>
 <pre><code>changed:
   style:
     bar:
@@ -236,7 +239,7 @@ second of the title. Keep the ship video at full brightness.</p></blockquote>
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared the title and bar to fade in together from 0–0.5 seconds and fade out from
 1.5–2 seconds. The ship video stays at full brightness throughout.</p></blockquote>
-<details><summary>Title changes in the saved project</summary>
+<details><summary>Summary of the title settings</summary>
 <pre><code>changed:
   effects:
   - fade_in:
@@ -268,7 +271,7 @@ yellow letters instead. Keep that lower-left position and the fade.</p></blockqu
 <p class="prose">Codex replied:</p>
 <blockquote class="prose"><p>Prepared the pale yellow title with a small dark shadow in place of the bar. The
 lower-left placement and half-second fades are preserved.</p></blockquote>
-<details><summary>Title changes in the saved project</summary>
+<details><summary>Summary of the title settings</summary>
 <pre><code>changed:
   style:
     shadow:

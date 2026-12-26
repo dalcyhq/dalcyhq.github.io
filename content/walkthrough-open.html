@@ -5,11 +5,11 @@ title: "Open the project folder"
 description: "Check the source clips, add the ship, and open a contact sheet."
 ---
 <h1 id="open">Open the project folder</h1>
-<p class="lead">Set up the picture sources for <cite>Canal Relay</cite>. Open the walk and the close-up, then
+<p class="lead">Set up the picture sources for <cite><a href="./#film">Canal Relay</a></cite>. Open the walk and the close-up, then
   add the ship and check which parts of each shot are worth keeping.</p>
 <p class="prose">You need:</p>
 <ul class="prose">
-  <li><a href="setup.html#setup">dalcy-ui and a signed-in coding agent</a>.</li>
+  <li>The <a href="setup.html#setup">dalcy-ui editor and a signed-in coding agent</a>.</li>
   <li>A new folder named <code>canal-relay</code> and the three source downloads below.</li>
 </ul>
 <p class="credit"><cite>Tears of Steel</cite>, (CC) Blender Foundation |
@@ -30,7 +30,8 @@ beside it until the import. Start dalcy-ui from the parent of <code>canal-relay<
 <p class="prose">Use <code>--agent codex</code> to chat with Codex. The examples name the agent that answered.</p>
 <p class="prose">Open the local address dalcy-ui prints. The editor creates an <a href="#project-files">editable project file</a> and previews the two clips.
 Sources lists the files the editor can see. The timeline gives the order and timing of the clips that play.
-A track groups clips on the timeline, for example the main picture or the voiceover.</p>
+</p>
+<p class="prose" id="tracks">A track groups clips on the timeline, for example the main picture or the voiceover.</p>
 
 <h2 id="inventory">Check the sources</h2>
 <p class="prose">Check the number and duration of your sources before you decide what to cut. Ask about the files
@@ -86,7 +87,7 @@ you find promising in and out points. Use the player when a fast change falls be
 </figure>
 <h2 id="project-files">Load a saved project</h2>
 <p class="prose">The project file is a YAML text file that lists media filenames, tracks, clip timing, effects and
-  output settings. A checkpoint is a saved copy of that file at a particular step. For a new comparison, put the
+  output settings. The <a href="setup.html#advanced">installed guide</a> lists every field. A checkpoint is a saved copy of that file at a particular step. For a new comparison, put the
   checkpoint in a fresh folder as <code>edit.dalcy.yaml</code>. Put the source files it names beside it without
   renaming them. Keep any subfolders supplied in a checkpoint ZIP. Launch dalcy-ui with the new folder as its last
   argument.</p>
